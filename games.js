@@ -131,4 +131,13 @@ window.GAMES = [
     meta: '36 challenges · English',
     status: 'ready',
   },
+  {
+    // Telephone with scripture: the front of each line sees a verse for fifteen
+    // seconds, then it hides itself and is whispered down the line.
+    title: 'Pass It Down',
+    href: 'games/pass-it-down/index.html',
+    blurb: 'A verse for fifteen seconds, then it hides. Whisper it down the line.',
+    meta: '45 verses · English and Tagalog',
+    status: 'ready',
+  },
 ];

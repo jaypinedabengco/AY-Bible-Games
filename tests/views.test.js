@@ -1080,6 +1080,7 @@ function probeFor(kind) {
     charades: { variants: [{ type: 'charades', category: 'Character' }] },
     corners: { variants: [{ type: 'corners', options: ['A', 'B', 'C', 'D'] }] },
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
+    whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1270,4 +1271,65 @@ test('together: a challenge with no seconds gets a minute', () => {
   const p = normalizePuzzle({ id: 'tg-02', answer: 'Count to twenty',
     variants: [{ type: 'challenge', check: 'Twenty reached.' }] });
   assert.equal(byType.challenge.view(p, p.variants[0], 1).countdown, 60);
+});
+
+test('pass it down hides the verse by itself and keeps it hidden until the end', () => {
+  const p = normalizePuzzle({ id: 'pd-01', answer: 'John 11:35',
+    variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' }] });
+  const v = p.variants[0];
+  assert.equal(byType.whisper.stages(v), 4);
+  const show = byType.whisper.view(p, v, 1);
+  assert.equal(show.quote, 'Jesus wept.');
+  assert.equal(show.countdown, 15);
+  assert.equal(show.advanceAtZero, true);
+  assert.equal(show.autoAdvance, undefined, 'no music while the verse is read');
+  [0, 2, 3].forEach((s) => {
+    assert.equal(byType.whisper.view(p, v, s).quote, undefined, 'the verse leaked at stage ' + s);
+  });
+  assert.equal(byType.whisper.view(p, v, 4).quote, 'Jesus wept.');
+});
+
+test('pass it down: instructions, then the whisper, then the one who says it, then the reveal', () => {
+  const p = normalizePuzzle({ id: 'pd-02', answer: 'John 11:35',
+    variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' },
+               { type: 'whisper', lang: 'fil', answer: 'Juan 11:35',
+                 quote: 'Si Jesus ay lumuha.', verse: 'Juan 11:35' }] });
+  const v = p.variants[0];
+  const view = (s) => byType.whisper.view(p, v, s);
+  assert.equal(view(0).instructions, true);
+  assert.equal(view(0).phase, undefined);
+  assert.equal(view(0).countdown, undefined);
+  assert.equal(view(1).instructions, undefined);
+  assert.equal(view(2).phase, 'whisper');
+  assert.equal(view(3).phase, 'say');
+  [0, 2, 3].forEach((s) => assert.equal(view(s).advanceAtZero, undefined, 'stage ' + s));
+  [0, 2, 3].forEach((s) => assert.equal(view(s).countdown, undefined, 'stage ' + s));
+  [0, 1, 2, 3].forEach((s) => assert.equal(view(s).answered, null, 'answer early at stage ' + s));
+  assert.equal(view(4).answered.answer, 'John 11:35');
+  assert.equal(view(4).countdown, undefined);
+  // The Tagalog card reveals the Tagalog reference.
+  const fil = byType.whisper.view(p, p.variants[1], 4);
+  assert.equal(fil.quote, 'Si Jesus ay lumuha.');
+  assert.equal(fil.answered.answer, 'Juan 11:35');
+  assert.equal(fil.badge, byType.whisper.view(p, p.variants[1], 1).badge);
+  assert.notEqual(fil.badge, view(4).badge);
+});
+
+test('pass it down is the only screen that advances itself at zero', () => {
+  const offenders = [];
+  let probed = 0;
+  Object.keys(byType).forEach((kind) => {
+    for (let stage = 0; stage < 5; stage += 1) {
+      const p = probeFor(kind);
+      probed += 1;
+      const v = byType[kind].view(p, p.variants[0], stage);
+      if (v && v.advanceAtZero === true && !(kind === 'whisper' && stage === 1)) {
+        offenders.push(kind + ' at stage ' + stage);
+      }
+    }
+  });
+  assert.ok(probed >= 5 * Object.keys(byType).length);
+  assert.deepEqual(offenders, []);
+  const p = probeFor('whisper');
+  assert.equal(byType.whisper.view(p, p.variants[0], 1).advanceAtZero, true);
 });

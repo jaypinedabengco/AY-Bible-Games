@@ -338,3 +338,15 @@ test('a challenge variant needs a check, and a sensible time when it has one', (
   assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 10 })).errors, []);
   assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 300 })).errors, []);
 });
+
+test('a whisper variant needs its verse text and its reference', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'pd-01', answer: 'John 11:35', variants: [Object.assign({ type: 'whisper' }, extra)] }] });
+  assert.deepEqual(validate(withV({ quote: 'Jesus wept.', verse: 'John 11:35' })).errors, []);
+  [undefined, '', '   ', 5, ['x']].forEach((q) => {
+    assert.match(errs(withV({ quote: q, verse: 'John 11:35' })), /quote/, JSON.stringify(q));
+  });
+  [undefined, '', '   ', 5, ['x']].forEach((r) => {
+    assert.match(errs(withV({ quote: 'Jesus wept.', verse: r })), /verse/, JSON.stringify(r));
+  });
+});

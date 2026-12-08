@@ -340,3 +340,11 @@ test('a corners row shows the colour and the answer', () => {
   assert.equal(mk(['A', 'B', 'C', 'D'], 'C').working, 'GREEN: C');
   assert.equal(mk(['A', 'B', 'C', 'D'], 'D').working, 'YELLOW: D');
 });
+
+test('a whisper row works as the verse and its reference', () => {
+  const r = rows({ id: 'pass-it-down', puzzles: [
+    { id: 'pd-01', answer: 'John 11:35',
+      variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' }] }] })[0];
+  assert.equal(r.working, 'Jesus wept.');
+  assert.deepEqual(r.workings, ['Jesus wept.']);
+});

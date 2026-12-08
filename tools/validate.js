@@ -11,7 +11,7 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -162,6 +162,18 @@
           && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
                && v.seconds >= 10 && v.seconds <= 300)) {
         errors.push(where + ': challenge seconds must be a whole number from 10 to 300');
+      }
+    }
+    if (v.type === 'whisper') {
+      // Both are shown to the room, the verse first and its reference when it
+      // is revealed, so unlike a quote there is no dormant form: a whisper with
+      // no text has nothing to read to the front of the line. Guarded for type:
+      // a number or an array here must report, not throw on .trim().
+      if (typeof v.quote !== 'string' || !v.quote.trim()) {
+        errors.push(where + ': a whisper needs its quote (the verse text)');
+      }
+      if (typeof v.verse !== 'string' || !v.verse.trim()) {
+        errors.push(where + ': a whisper needs its verse (the reference)');
       }
     }
     if (v.type === 'quote') {

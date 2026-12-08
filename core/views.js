@@ -441,6 +441,37 @@
         return v;
       },
     },
+    // Pass It Down. Five screens: how to line up; the verse, read by the front
+    // of each line under a fifteen-second clock that moves the game on BY ITSELF
+    // at zero; then two screens with no verse on them at all - the whisper, and
+    // the last in each line saying it aloud - and the verse and its reference
+    // at the end. The verse is left OUT of the view at stages 0, 2 and 3, not
+    // hidden by the renderer, so nothing can show it by mistake. It is the one
+    // screen that sets advanceAtZero, and it sets no autoAdvance: the clock is
+    // silent but for the beep, and nothing plays music while a verse is read.
+    whisper: {
+      stages: function () { return 4; },
+      view: function (puzzle, variant, stage) {
+        var v = base('whisper', puzzle, variant);
+        v.answered = null;
+        if (stage === 0) {
+          v.instructions = true;
+        } else if (stage === 1) {
+          v.quote = variant.quote;
+          v.countdown = 15;
+          v.advanceAtZero = true;
+        } else if (stage === 2) {
+          v.phase = 'whisper';
+        } else if (stage === 3) {
+          v.phase = 'say';
+        } else {
+          v.quote = variant.quote;
+          // The reference is the answer, in the language of the card.
+          v.answered = { answer: variant.answer || puzzle.answer, ref: null };
+        }
+        return v;
+      },
+    },
     // Together. Three screens: read the challenge (no clock - nobody starts
     // until GO), GO! with the clock, then how to tell whether the room did it.
     // advanceAtZero is deliberately not set: the driver moves on when the room

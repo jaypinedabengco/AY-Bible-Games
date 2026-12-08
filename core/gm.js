@@ -81,6 +81,10 @@
     // the Game Master is asked to judge.
     if (variant.type === 'challenge') { return variant.check || null; }
 
+    // A whisper row's working is the verse the front of each line was shown:
+    // that is what the Game Master compares the last person's version against.
+    if (variant.type === 'whisper') { return variant.quote || null; }
+
     // A charades row's working is what the team is looking at.
     if (variant.type === 'charades') {
       return (variant.category ? variant.category + ': ' : '') + (answer || '');

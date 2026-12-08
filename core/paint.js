@@ -153,6 +153,13 @@
     return row;
   }
 
+  // Pass It Down sets its verse by how long it is: "Jesus wept." fills the wall,
+  // John 3:16 in Tagalog has to fit it. The edges are the game's own bands.
+  function verseSize(text) {
+    var n = String(text).length;
+    return n < 60 ? 'pd-short' : (n < 120 ? 'pd-medium' : 'pd-long');
+  }
+
   function answerBlock(a, cls) {
     var block = el('div', 'answer-block' + (cls ? ' ' + cls : ''));
     block.appendChild(el('div', 'answer', a.answer));
@@ -259,6 +266,20 @@
       } else {
         body.appendChild(el('div', 'rc-category', view.category));
         body.appendChild(el('div', 'rc-word', view.word));
+      }
+    } else if (view.kind === 'whisper') {
+      if (view.instructions) {
+        body.appendChild(el('div', 'pd-instructions',
+          'Make two or three lines. Everyone faces away from the screen '
+          + 'except the front of each line.'));
+      } else if (view.phase === 'whisper') {
+        body.appendChild(el('div', 'pd-phase', 'WHISPER IT DOWN THE LINE'));
+      } else if (view.phase === 'say') {
+        body.appendChild(el('div', 'pd-phase', 'LAST IN EACH LINE: SAY IT OUT LOUD'));
+      } else {
+        // Sized by length, in CSS, so a long verse and a short one both fit.
+        body.appendChild(el('div', 'pd-verse ' + verseSize(view.quote),
+          '\u201c' + view.quote + '\u201d'));
       }
     } else if (view.kind === 'challenge') {
       if (view.go) { body.appendChild(el('div', 'tg-go', 'GO!')); }
@@ -387,6 +408,7 @@
         answerCls = String(view.answered.answer).length > 200
           ? 'answer-passage' : 'answer-list';
       }
+      if (view.kind === 'whisper') { answerCls = 'pd-answer'; }
       body.appendChild(answerBlock(view.answered, answerCls));
       // Where each object came from - after the answer, because the answer is
       // what the room is waiting for and this is the bit they read afterwards.
