@@ -563,6 +563,16 @@ html, body {
 @keyframes hp-pop { from { transform: scale(0.82); opacity: 0; }
                     to   { transform: none; opacity: 1; } }
 
+/* Group Up: GROUPS OF N, with the left-over line beneath and the countdown
+   (drawn by the generic code) below that. Same sizing pair as .hp-stop. */
+.gu-groups { font-size: 14vmin;
+             font-size: min(14vmin, 10vw); font-weight: 800;
+             letter-spacing: 0.06em; color: var(--accent); text-align: center;
+             animation: hp-pop 320ms ease-out 1; }
+.gu-leftover { font-size: 4vmin;
+               font-size: min(4vmin, 3vw); text-align: center;
+               max-width: 86vw; overflow-wrap: break-word; }
+
 /* A list card's answer: several names, comma-separated, and it wraps. .answer is
    12vmin and shared by every other game, where one word is all it ever holds, so
    a list has its own size and the shared rule is left alone. Capped on BOTH axes
@@ -601,7 +611,7 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .hp-orbit, .hp-hop, .hp-turn { animation: none; }
   .hp-wisp { animation: none; opacity: 0.5; }
-  .hp-stop { animation: none; }
+  .hp-stop, .gu-groups { animation: none; }
 }
 
 /* The room's clock. Capped on BOTH axes, like .masked, with the bare vmin as

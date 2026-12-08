@@ -90,4 +90,12 @@ window.GAMES = [
     meta: '162 cards · English',
     status: 'ready',
   },
+  {
+    // The mixer: music, then GROUPS OF N, then a short task for each group.
+    title: 'Group Up',
+    href: 'games/group-up/index.html',
+    blurb: 'Wander while the music plays. When it stops, find your group.',
+    meta: '45 tasks · English',
+    status: 'ready',
+  },
 ];

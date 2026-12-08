@@ -266,3 +266,12 @@ test('a deck-level teams field must be false or "required"', () => {
   assert.match(errs(withTeams(true)), /teams/);
   assert.match(errs(withTeams('yes')), /teams/);
 });
+
+test('a card group size must be an integer from 2 to 6', () => {
+  const withGroup = (g) => Object.assign(ok(), { puzzles: [
+    { id: 'gu-01', answer: 'Find one thing in common',
+      variants: [{ type: 'card', kind: 'task', group: g }] }] });
+  assert.deepEqual(validate(withGroup(2)).errors, []);
+  assert.deepEqual(validate(withGroup(6)).errors, []);
+  [1, 7, 2.5, '4'].forEach((g) => assert.match(errs(withGroup(g)), /group/, String(g)));
+});

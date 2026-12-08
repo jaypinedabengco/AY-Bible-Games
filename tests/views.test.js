@@ -1129,3 +1129,24 @@ test('no existing type asks for a countdown', () => {
   });
   assert.deepEqual(offenders, [], offenders.join('\n'));
 });
+
+test('a group card shouts the group size where Hot Potato says STOP', () => {
+  const p = normalizePuzzle({ id: 'gu-01', answer: 'Find one thing in common',
+    variants: [{ type: 'card', kind: 'task', group: 5 }] });
+  const v = p.variants[0];
+  assert.equal(byType.card.stages(v), 2);
+  const stop = byType.card.view(p, v, 1);
+  assert.equal(stop.phase, 'groups');
+  assert.equal(stop.group, 5);
+  assert.equal(stop.countdown, 10);
+  assert.notEqual(stop.advanceAtZero, true, 'the driver waits for stragglers');
+  assert.equal(byType.card.view(p, v, 0).autoAdvance, true, 'the music still stops by itself');
+  assert.equal(byType.card.view(p, v, 2).prompt, 'Find one thing in common');
+});
+
+test('a card without a group still says STOP', () => {
+  const p = normalizePuzzle({ id: 'hp-01', answer: 'Sing', variants: [{ type: 'card', kind: 'task' }] });
+  const stop = byType.card.view(p, p.variants[0], 1);
+  assert.equal(stop.phase, 'stop');
+  assert.equal(stop.countdown, undefined);
+});

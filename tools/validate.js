@@ -59,6 +59,10 @@
     if (typeof v.weight !== 'number' || !(v.weight > 0)) {
       errors.push(where + ': weight must be a positive number (got ' + v.weight + ')');
     }
+    if (v.group !== null && v.group !== undefined
+        && !(Number.isInteger(v.group) && v.group >= 2 && v.group <= 6)) {
+      errors.push(where + ': group must be an integer from 2 to 6 (got ' + v.group + ')');
+    }
     if (v.type === 'rebus') {
       if (!v.clues || !v.clues.length) {
         errors.push(where + ': rebus needs a non-empty clues array');

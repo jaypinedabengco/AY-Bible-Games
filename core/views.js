@@ -343,6 +343,14 @@
       view: function (puzzle, variant, stage) {
         var v = base('card', puzzle, variant);
         v.phase = stage === 0 ? 'playing' : (stage === 1 ? 'stop' : 'card');
+        // Group Up: the STOP screen becomes GROUPS OF N with a silent clock.
+        // advanceAtZero is deliberately NOT set - the driver waits for
+        // stragglers and presses the key when the room is ready.
+        if (stage === 1 && variant && variant.group) {
+          v.phase = 'groups';
+          v.group = variant.group;
+          v.countdown = 10;
+        }
         // The ONLY screen in this project that moves without a keypress. This
         // function stays pure and says only THAT it wants a clock; boot.js
         // owns the clock, because the deck - and so the range - is in scope

@@ -163,3 +163,14 @@ test('a BARE card puzzle (no variants array) keeps kind and prompt too', () => {
   assert.equal(p.variants[0].kind, 'knowledge');
   assert.equal(p.variants[0].prompt, 'Which king?');
 });
+
+test('a card variant keeps its group size, written either way', () => {
+  const withVariants = normalizePuzzle({ id: 'gu-01', answer: 'Find one thing in common',
+    variants: [{ type: 'card', kind: 'task', group: 4 }] });
+  assert.equal(withVariants.variants[0].group, 4);
+  const bare = normalizePuzzle({ id: 'gu-02', answer: 'Name your group',
+    type: 'card', kind: 'task', group: 3 });
+  assert.equal(bare.variants[0].group, 3);
+  const none = normalizePuzzle({ id: 'x-01', answer: 'A', variants: [{ type: 'card', kind: 'task' }] });
+  assert.equal(none.variants[0].group, null);
+});

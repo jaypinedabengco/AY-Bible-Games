@@ -10,7 +10,7 @@
 
   var VARIANT_KEYS = ['type', 'clues', 'img', 'prompt', 'options', 'items',
                       'correct', 'quote', 'verse', 'clue',
-                      'extent', 'at', 'kind',
+                      'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
@@ -29,6 +29,9 @@
       // ANSWER. It decides how many screens the card has, so a dropped `kind`
       // is a knowledge card that never reveals - silently, in a hall.
       kind: v.kind || null,
+      // Group Up: how many to a group. Dropped here, every group card quietly
+      // becomes a plain STOP card - the same silent failure `kind` once had.
+      group: v.group || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

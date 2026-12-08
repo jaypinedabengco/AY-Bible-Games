@@ -211,6 +211,9 @@
         // hall, a projector at full output and a room full of young people is
         // not a place to put a strobe.
         body.appendChild(passingRing());
+      } else if (view.phase === 'groups') {
+        body.appendChild(el('div', 'gu-groups', 'GROUPS OF ' + view.group));
+        body.appendChild(el('div', 'gu-leftover', 'Left over? Join the nearest group.'));
       } else if (view.phase === 'stop') {
         body.appendChild(el('div', 'hp-stop', 'STOP'));
       } else {
