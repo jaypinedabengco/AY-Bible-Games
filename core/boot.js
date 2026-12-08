@@ -265,6 +265,23 @@
     return { seconds: n, advanceAtZero: view.advanceAtZero === true };
   }
 
+  // What a countdown shows at a moment in time. Pure, so the end of a countdown
+  // (TIME!, the beep, advancing) can be asserted by running it. Rounds UP: a
+  // 10 second countdown shows 10 the instant it starts and 1 through its last
+  // second, and reads TIME! exactly when the time is up. Rounding down would
+  // show 9 at the start and a 0 for a whole second before anything happened.
+  function countdownState(plan, startedMs, nowMs) {
+    var left = plan.seconds * 1000 - (nowMs - startedMs);
+    var remaining = left > 0 ? Math.ceil(left / 1000) : 0;
+    var done = remaining === 0;
+    return {
+      remaining: remaining,
+      text: done ? 'TIME!' : String(remaining),
+      done: done,
+      advance: done && plan.advanceAtZero === true
+    };
+  }
+
   // Playing one evening: the rounds, the painting, the keys. Split out of
   // start() because start() now has a job before this one - showing the start
   // screen and asking how long the round should be and in which language.
@@ -426,19 +443,16 @@
       var readout = plan ? host.querySelector('.countdown') : null;
       if (plan && readout) {
         var startedAt = Date.now();
-        var endsAt = startedAt + plan.seconds * 1000;
+        // Applies countdownState and decides nothing itself.
         countdownTimer = setInterval(function () {
-          var left = endsAt - Date.now();
-          if (left > 0) {
-            readout.textContent = String(Math.ceil(left / 1000));
-            return;
-          }
+          var st = countdownState(plan, startedAt, Date.now());
+          readout.textContent = st.text;
+          if (!st.done) { return; }
           clearInterval(countdownTimer);
           countdownTimer = null;
-          readout.textContent = 'TIME!';
           readout.className = 'countdown done';
           if (BG.sound) { BG.sound.beep(); }
-          if (plan.advanceAtZero) {
+          if (st.advance) {
             machine.advance();
             draw();
           }
@@ -816,6 +830,7 @@
     buildSession: buildSession,
     autoDelayMs: autoDelayMs,
     countdownPlan: countdownPlan,
+    countdownState: countdownState,
     sizeOptions: sizeOptions,
     langOptions: langOptions,
     start: start,

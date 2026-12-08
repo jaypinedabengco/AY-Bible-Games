@@ -550,3 +550,35 @@ test('every redraw clears the countdown before it paints', () => {
   assert.ok(/clearInterval\(/.test(clear.slice(0, clear.indexOf('\n    }'))),
     'clearAuto must clear the countdown interval as well as the music timer');
 });
+
+test('countdownState counts down in whole seconds, rounding up', () => {
+  const { countdownState } = globalThis.BibleGames.boot;
+  const plan = { seconds: 10, advanceAtZero: false };
+  const T0 = 1000000;
+  assert.deepEqual(countdownState(plan, T0, T0),
+    { remaining: 10, text: '10', done: false, advance: false });
+  assert.equal(countdownState(plan, T0, T0 + 100).remaining, 10, 'still 10 a tenth in');
+  assert.equal(countdownState(plan, T0, T0 + 1000).remaining, 9);
+  assert.equal(countdownState(plan, T0, T0 + 9001).remaining, 1, 'the last second shows 1');
+  assert.deepEqual(countdownState(plan, T0, T0 + 10000),
+    { remaining: 0, text: 'TIME!', done: true, advance: false });
+  assert.equal(countdownState(plan, T0, T0 + 99999).remaining, 0, 'never negative');
+});
+
+test('only a countdown that asks to advance does, and only at zero', () => {
+  const { countdownState } = globalThis.BibleGames.boot;
+  const T0 = 1000000;
+  const plan = { seconds: 15, advanceAtZero: true };
+  assert.equal(countdownState(plan, T0, T0 + 14999).advance, false, 'not a moment early');
+  assert.equal(countdownState(plan, T0, T0 + 15000).advance, true);
+  assert.equal(countdownState({ seconds: 15, advanceAtZero: false }, T0, T0 + 20000).advance, false);
+});
+
+test('the countdown tick applies countdownState and computes nothing itself', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const tick = src.slice(src.indexOf('countdownTimer = setInterval('));
+  const body = tick.slice(0, tick.indexOf('}, 250)'));
+  assert.ok(/countdownState\(/.test(body), 'the tick must call countdownState');
+  assert.ok(!/remaining|Math\.ceil|Math\.floor/.test(body), 'the tick must not compute remaining itself');
+  assert.ok(/st\.advance/.test(body), 'advancing must come from the state');
+});
