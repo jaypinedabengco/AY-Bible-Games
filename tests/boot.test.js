@@ -582,3 +582,31 @@ test('the countdown tick applies countdownState and computes nothing itself', ()
   assert.ok(!/remaining|Math\.ceil|Math\.floor/.test(body), 'the tick must not compute remaining itself');
   assert.ok(/st\.advance/.test(body), 'advancing must come from the state');
 });
+
+test('every route out of a screen clears its timers: toStart() and dealing() follow clearAuto()', () => {
+  // The start-screen link, R/O and the next round all leave the current screen
+  // while a countdown or the music may be running. clearAuto() is the only
+  // thing that stops them, and a missing call is invisible to a test of what
+  // clearAuto contains. So check the callers.
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const from = src.indexOf('function play(');
+  const play = src.slice(from, src.indexOf('function start(deck', from));
+  const callRe = /(function\s+)?\b(toStart|dealing)\(/g;
+  const calls = [];
+  let m;
+  while ((m = callRe.exec(play))) {
+    if (m[1]) { continue; }                       // a declaration, not a call
+    if (m[2] === 'toStart' && play.slice(m.index).indexOf('toStart()') !== 0) { continue; }
+    calls.push(m.index);
+  }
+  assert.ok(calls.length >= 4, 'expected the link, S, rebuild and nextRound; found ' + calls.length);
+  const bad = [];
+  calls.forEach((at) => {
+    const before = play.slice(0, at);
+    const start = Math.max(before.lastIndexOf('function ('), before.lastIndexOf('function '));
+    if (!/clearAuto\(\)/.test(before.slice(start))) {
+      bad.push(play.slice(at, at + 40).replace(/\s+/g, ' '));
+    }
+  });
+  assert.deepEqual(bad, [], 'called without clearAuto() first in the same function: ' + bad.join(' | '));
+});

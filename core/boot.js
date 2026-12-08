@@ -381,6 +381,7 @@
       // The choice made on the start screen holds for the evening, so every
       // round after the first is the length the host asked for - not the
       // deck's own default, which is what round 2 quietly reverted to.
+      clearAuto();
       return dealing().then(function (next) {
         if (!next.items.length) { drawDone(0); return; }
         round++;
@@ -466,6 +467,7 @@
       // hand anything back, because only the puzzles actually SHOWN are
       // recorded - the ones this round had not reached were never marked.
       deckEmpty = false;
+      clearAuto();
       return dealing(d).then(function (next) {
         // Nothing left to deal. Say so instead of building a round out of an
         // empty list - which crashed on the next keypress, and was reached by
@@ -511,6 +513,7 @@
     toSetup.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
+      clearAuto();
       hideLegend();
       legend.remove();
       back.remove();
