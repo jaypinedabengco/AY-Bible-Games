@@ -752,7 +752,7 @@ Measure the longest verse in each language on stage 1 and stage 4. Mutations: sh
   - `total(state, answers)` → the sum of the revealed answers' `points`
   - `setAwarded(state, flag)`
 - Produces: `actionFor` maps `'1'`–`'8'` to `'reveal1'`–`'reveal8'`, and `'x'` to `'strike'`.
-- Produces: type `board`. A variant carries `prompt`, `answers: [{ text, points }]` with four to eight entries, and an optional `ref`. `byType.board.stages()` → `1`. The view gives `prompt` and `slots: [{ number, text, points }]`; at stage 1 every slot is shown. At stage 0, `boot.js` merges the live board state into the view before painting: `revealed`, `strikes` and `awarded`.
+- Produces: type `board`. A variant carries `prompt`, `answers: [{ text, points }]` with four to eight entries, and an optional `ref`. `byType.board.stages()` → `1`. The view gives `prompt` and `slots: [{ number, text, points, shown }]`. It always carries every slot's text and points; `shown` is `false` for every slot at stage 0 and `true` at stage 1. At stage 0, `boot.js` merges the live board state into the view before painting — `shown` from `revealed`, plus `strikes` and `awarded` — and `paint.js` draws text and points **only for a shown slot**, so a hidden answer is never in the DOM.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -799,7 +799,24 @@ In `tests/controls.test.js`: `'1'` maps to `'reveal1'`, `'8'` to `'reveal8'`, `'
 
 `answers` survives both normalize paths and defaults to `null`.
 
-In `tests/views.test.js`, add `board` to `probeFor` and test that stage 0 hides every slot's text, which is withheld by the view and revealed only through the state `boot.js` merges in, and that stage 1 shows all of it.
+In `tests/views.test.js`, add `board` to `probeFor` and:
+
+```js
+test('a board starts with every answer hidden and ends with all of them shown', () => {
+  const p = normalizePuzzle({ id: 'ta-01', answer: 'Disciples',
+    variants: [{ type: 'board', prompt: 'Name one of the twelve disciples', answers: ANSWERS }] });
+  const v = p.variants[0];
+  const play = byType.board.view(p, v, 0);
+  assert.equal(play.slots.length, 5);
+  assert.deepEqual(play.slots.map((x) => x.shown), [false, false, false, false, false]);
+  assert.deepEqual(play.slots.map((x) => x.number), [1, 2, 3, 4, 5]);
+  assert.equal(play.slots[2].text, 'Judas', 'the text travels with the view so a key can reveal it');
+  assert.deepEqual(byType.board.view(p, v, 1).slots.map((x) => x.shown),
+                   [true, true, true, true, true]);
+});
+```
+
+with `ANSWERS` as defined in the `tests/boot.test.js` block above. Hiding is then `paint.js`'s job: a slot whose `shown` is false must contribute no answer text to the DOM — check that in the browser step.
 
 `tests/validate.test.js`: four to eight answers; each with non-empty `text` and a positive integer `points`; no two `text` values equal.
 `tests/gm.test.js`: the row lists every answer with its points.
