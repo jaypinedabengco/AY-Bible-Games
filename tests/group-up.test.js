@@ -69,3 +69,14 @@ test('a shape card is made standing in place with no touching', () => {
     assert.match(p.answer, /no touching/, p.id);
   });
 });
+
+test('no two cards share their first four words', () => {
+  // A cheap guard against near-duplicates creeping back in.
+  const seen = {};
+  cards().forEach(({ p }) => {
+    const k = p.answer.toLowerCase().replace(/[^a-z' ]/g, '').split(/\s+/).slice(0, 4).join(' ');
+    assert.equal(seen[k], undefined, p.id + ' opens like ' + seen[k] + ': "' + k + '"');
+    seen[k] = p.id;
+  });
+  assert.equal(Object.keys(seen).length, deck().puzzles.length);
+});
