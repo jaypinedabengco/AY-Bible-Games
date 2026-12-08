@@ -12,7 +12,7 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check'];
+                      'category', 'seconds', 'check', 'answers'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -42,6 +42,9 @@
       // the last screen of every challenge is blank - the same silent failure
       // `kind` had.
       check: v.check || null,
+      // Top Answers: the board's numbered answers, each { text, points }.
+      // Dropped here, every board is empty - the same silent failure `kind` had.
+      answers: v.answers || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

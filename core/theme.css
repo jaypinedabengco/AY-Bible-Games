@@ -664,6 +664,48 @@ html, body {
                      color: var(--accent); letter-spacing: 0.08em;
                      max-width: 90vw; text-align: center; }
 
+/* Top Answers: the prompt, the numbered board, then strikes and the points.
+   Every size is a bare vmin followed by the min() pair, for the reason .masked
+   carries one. The board clears the scoreboard along the top (it ends about
+   7.5vmin down), and nothing here moves or flashes: STEAL! is a steady colour.
+   Two columns once there are more than four answers, filled down then across. */
+.body-board { width: 94vw; padding-top: 6.5vmin; gap: 2vmin; }
+.ta-prompt { font-size: 5.4vmin;
+             font-size: min(5.4vmin, 3.6vw); font-weight: 700; line-height: 1.2;
+             max-width: 90vw; text-align: center; text-wrap: balance; }
+.ta-slots { width: 100%; display: grid; grid-auto-flow: column;
+            grid-template-columns: 1fr 1fr; gap: 1.4vmin 2.4vmin; }
+.ta-one { grid-auto-flow: row; grid-template-columns: 1fr; }
+.ta-rows-3 { grid-template-rows: repeat(3, auto); }
+.ta-rows-4 { grid-template-rows: repeat(4, auto); }
+.ta-slot { display: flex; align-items: center; gap: 1.6vmin; min-height: 10vmin;
+           background: var(--card); border-radius: 1.6vmin; padding: 0.8vmin 1.8vmin;
+           border: 0.4vmin solid var(--dim); }
+.ta-slot.shown { border-color: var(--accent); }
+.ta-number { font-size: 5vmin; font-size: min(5vmin, 3.2vw); font-weight: 800;
+             color: var(--accent); min-width: 1.4em; text-align: center; }
+.ta-text { flex: 1; font-size: 5.2vmin; font-size: min(5.2vmin, 2.8vw);
+           font-weight: 700; line-height: 1.15; overflow-wrap: break-word; }
+.ta-points { font-size: 5.2vmin; font-size: min(5.2vmin, 2.8vw); font-weight: 800;
+             color: var(--accent); margin-left: auto; }
+.ta-status { display: flex; align-items: center; justify-content: center;
+             gap: 5vmin; min-height: 10vmin; }
+.ta-strikes { display: flex; gap: 1.4vmin; }
+.ta-strike { width: 8.4vmin; height: 8.4vmin; display: inline-flex;
+             align-items: center; justify-content: center;
+             border: 0.4vmin solid var(--dim); border-radius: 1.4vmin;
+             font-size: 6.4vmin; font-size: min(6.4vmin, 4.4vw); font-weight: 800;
+             color: var(--bad); }
+.ta-strike.struck { border-color: var(--bad); }
+.ta-steal { font-size: 8vmin; font-size: min(8vmin, 5.4vw); font-weight: 800;
+            letter-spacing: 0.06em; color: var(--bg); background: var(--bad);
+            padding: 0.4vmin 2.4vmin; border-radius: 1.6vmin; }
+.ta-total { display: flex; align-items: baseline; gap: 1.6vmin; }
+.ta-total-label { font-size: 3vmin; font-size: min(3vmin, 2vw); letter-spacing: 0.16em;
+                  color: var(--dim); }
+.ta-total-number { font-size: 8vmin; font-size: min(8vmin, 5.4vw); font-weight: 800;
+                   color: var(--accent); }
+
 /* Four Corners: a 2x2 grid laid out as the room is - red front left, blue front
    right, green back left, yellow back right. Every size is a bare vmin followed
    by the min() pair, for the reason .masked carries one. Each box is a flat

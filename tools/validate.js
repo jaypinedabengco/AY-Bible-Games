@@ -11,7 +11,7 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -174,6 +174,38 @@
       }
       if (typeof v.verse !== 'string' || !v.verse.trim()) {
         errors.push(where + ': a whisper needs its verse (the reference)');
+      }
+    }
+    if (v.type === 'board') {
+      // The projector draws one numbered slot per answer, and keys 1 to 8 reveal
+      // them: fewer than four is not a board and more than eight has no key.
+      // Each answer is read aloud and judged at a glance, so it needs its text
+      // and whole points, and two the same would be two slots for one guess.
+      if (typeof v.prompt !== 'string' || !v.prompt.trim()) {
+        errors.push(where + ': a board needs its prompt');
+      }
+      var boardAnswers = v.answers;
+      if (!Array.isArray(boardAnswers) || boardAnswers.length < 4 || boardAnswers.length > 8) {
+        errors.push(where + ': a board needs answers: four to eight of them');
+      } else {
+        var seenText = {};
+        boardAnswers.forEach(function (a, n) {
+          var at = where + ' answer ' + (n + 1);
+          if (!a || typeof a !== 'object') {
+            errors.push(at + ': a board answer must be { text, points }');
+            return;
+          }
+          if (typeof a.text !== 'string' || !a.text.trim()) {
+            errors.push(at + ': text must be non-empty');
+          } else if (seenText[a.text.trim()]) {
+            errors.push(at + ': the same text twice (' + a.text + ')');
+          } else {
+            seenText[a.text.trim()] = true;
+          }
+          if (typeof a.points !== 'number' || a.points % 1 !== 0 || !(a.points > 0)) {
+            errors.push(at + ': points must be a positive whole number');
+          }
+        });
       }
     }
     if (v.type === 'quote') {

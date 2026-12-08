@@ -23,7 +23,7 @@ test('letter keys are case-insensitive', () => {
 
 test('undocumented keys map to nothing', () => {
   // Escape is deliberately unbound: browsers already leave fullscreen on it.
-  ['d', 'Enter', 'ArrowRight', 'Escape', '1', 'Tab', '/'].forEach((k) => {
+  ['d', 'Enter', 'ArrowRight', 'Escape', '9', '0', 'Tab', '/'].forEach((k) => {
     assert.equal(actionFor(k), null, `${k} should not be bound`);
   });
 });
@@ -38,4 +38,25 @@ test('team keys map to team actions, any case', () => {
   assert.equal(actionFor('B'), 'teamB');
   assert.equal(actionFor('c'), 'teamC');
   assert.equal(actionFor('Backspace'), 'undo');
+});
+
+test('1 to 8 reveal an answer, X strikes, and nothing else numeric is bound', () => {
+  for (let n = 1; n <= 8; n += 1) { assert.equal(actionFor(String(n)), 'reveal' + n); }
+  assert.equal(actionFor('9'), null);
+  assert.equal(actionFor('0'), null);
+  assert.equal(actionFor('x'), 'strike');
+  assert.equal(actionFor('X'), 'strike');
+});
+
+test('a modifier key turns the board keys off, so Cmd+1 and Cmd+X stay the browser\'s', () => {
+  const { actionForEvent } = globalThis.BibleGames.controls;
+  assert.equal(actionForEvent({ key: '3' }), 'reveal3');
+  assert.equal(actionForEvent({ key: 'x' }), 'strike');
+  ['metaKey', 'ctrlKey', 'altKey'].forEach((m) => {
+    assert.equal(actionForEvent({ key: '3', [m]: true }), null, m + ' with 3');
+    assert.equal(actionForEvent({ key: 'x', [m]: true }), null, m + ' with x');
+  });
+  // The existing keys are exactly as they were: this task does not touch them.
+  assert.equal(actionForEvent({ key: 'a', metaKey: true }), 'teamA');
+  assert.equal(actionForEvent({ key: ' ' }), 'advance');
 });

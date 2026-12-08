@@ -85,6 +85,14 @@
     // that is what the Game Master compares the last person's version against.
     if (variant.type === 'whisper') { return variant.quote || null; }
 
+    // A board row's working is every answer with its points: the Game Master
+    // is asked "is that on the board?", and the whole board answers it.
+    if (variant.type === 'board') {
+      return (variant.answers || []).map(function (a) {
+        return a.text + ' ' + a.points;
+      }).join(' \u00b7 ') || null;
+    }
+
     // A charades row's working is what the team is looking at.
     if (variant.type === 'charades') {
       return (variant.category ? variant.category + ': ' : '') + (answer || '');

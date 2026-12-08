@@ -281,6 +281,37 @@
         body.appendChild(el('div', 'pd-verse ' + verseSize(view.quote),
           '\u201c' + view.quote + '\u201d'));
       }
+    } else if (view.kind === 'board') {
+      // Top Answers. A hidden slot is its number and nothing else: its answer
+      // is never put in the page, not hidden by CSS, so a projector, a
+      // screenshot or a curious person's inspector cannot show it early.
+      body.className = 'body body-board';
+      body.appendChild(el('div', 'ta-prompt', view.prompt));
+      var slots = el('div', 'ta-slots ' + (view.slots.length > 4
+        ? 'ta-rows-' + Math.ceil(view.slots.length / 2) : 'ta-one'));
+      view.slots.forEach(function (slot) {
+        var cell = el('div', 'ta-slot' + (slot.shown ? ' shown' : ''));
+        cell.appendChild(el('span', 'ta-number', String(slot.number)));
+        if (slot.shown) {
+          cell.appendChild(el('span', 'ta-text', slot.text));
+          cell.appendChild(el('span', 'ta-points', String(slot.points)));
+        }
+        slots.appendChild(cell);
+      });
+      body.appendChild(slots);
+      var status = el('div', 'ta-status');
+      var strikes = el('div', 'ta-strikes');
+      for (var s = 0; s < 3; s++) {
+        var struck = s < (view.strikes || 0);
+        strikes.appendChild(el('span', 'ta-strike' + (struck ? ' struck' : ''), struck ? 'X' : ''));
+      }
+      status.appendChild(strikes);
+      if ((view.strikes || 0) >= 3) { status.appendChild(el('div', 'ta-steal', 'STEAL!')); }
+      var total = el('div', 'ta-total');
+      total.appendChild(el('span', 'ta-total-label', view.awarded ? 'SCORED' : 'POINTS'));
+      total.appendChild(el('span', 'ta-total-number', String(view.total || 0)));
+      status.appendChild(total);
+      body.appendChild(status);
     } else if (view.kind === 'challenge') {
       if (view.go) { body.appendChild(el('div', 'tg-go', 'GO!')); }
       body.appendChild(el('div', 'tg-challenge', view.challenge));

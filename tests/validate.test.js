@@ -350,3 +350,24 @@ test('a whisper variant needs its verse text and its reference', () => {
     assert.match(errs(withV({ quote: 'Jesus wept.', verse: r })), /verse/, JSON.stringify(r));
   });
 });
+
+test('a board needs a prompt and four to eight answers, each with text and whole positive points, no text twice', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ text: 'Answer ' + (i + 1), points: 10 - i }));
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'Disciples', variants: [Object.assign({ type: 'board', prompt: 'Name one' }, extra)] }] });
+  [4, 5, 8].forEach((n) => assert.deepEqual(validate(withV({ answers: mk(n) })).errors, [], n + ' answers'));
+  [undefined, null, 'x', {}, mk(3), mk(9), []].forEach((a) => {
+    assert.match(errs(withV({ answers: a })), /answers/, JSON.stringify(a) && JSON.stringify(a).slice(0, 30));
+  });
+  assert.match(errs(Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'D', variants: [{ type: 'board', answers: mk(5) }] }] })), /prompt/);
+  const bad = (i, change) => { const a = mk(5); Object.assign(a[i], change); return a; };
+  [['', 'text'], ['  ', 'text'], [7, 'text'], [null, 'text']].forEach(([t]) => {
+    assert.match(errs(withV({ answers: bad(1, { text: t }) })), /text/, JSON.stringify(t));
+  });
+  [0, -3, 2.5, '10', null, undefined, NaN].forEach((pts) => {
+    assert.match(errs(withV({ answers: bad(2, { points: pts }) })), /points/, String(pts));
+  });
+  assert.match(errs(withV({ answers: bad(3, { text: 'Answer 1' }) })), /twice|same|duplicate/i);
+  assert.match(errs(withV({ answers: [null, ...mk(4)] })), /\{ text, points \}/);
+});

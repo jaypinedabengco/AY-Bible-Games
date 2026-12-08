@@ -1081,6 +1081,7 @@ function probeFor(kind) {
     corners: { variants: [{ type: 'corners', options: ['A', 'B', 'C', 'D'] }] },
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
     whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
+    board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1332,4 +1333,25 @@ test('pass it down is the only screen that advances itself at zero', () => {
   assert.deepEqual(offenders, []);
   const p = probeFor('whisper');
   assert.equal(byType.whisper.view(p, p.variants[0], 1).advanceAtZero, true);
+});
+
+const BOARD_ANSWERS = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+  { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }, { text: 'Matthew', points: 5 }];
+
+test('a board starts with every answer hidden and ends with all of them shown', () => {
+  const p = normalizePuzzle({ id: 'ta-01', answer: 'Disciples',
+    variants: [{ type: 'board', prompt: 'Name one of the twelve disciples', answers: BOARD_ANSWERS }] });
+  const v = p.variants[0];
+  assert.equal(byType.board.stages(v), 1);
+  const play = byType.board.view(p, v, 0);
+  assert.equal(play.kind, 'board');
+  assert.equal(play.prompt, 'Name one of the twelve disciples');
+  assert.equal(play.slots.length, 5);
+  assert.deepEqual(play.slots.map((x) => x.shown), [false, false, false, false, false]);
+  assert.deepEqual(play.slots.map((x) => x.number), [1, 2, 3, 4, 5]);
+  assert.equal(play.slots[2].text, 'Judas', 'the text travels with the view so a key can reveal it');
+  assert.equal(play.slots[2].points, 15);
+  assert.deepEqual(byType.board.view(p, v, 1).slots.map((x) => x.shown),
+                   [true, true, true, true, true]);
+  assert.equal(play.answered, null);
 });

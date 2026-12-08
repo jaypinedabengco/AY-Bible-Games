@@ -348,3 +348,13 @@ test('a whisper row works as the verse and its reference', () => {
   assert.equal(r.working, 'Jesus wept.');
   assert.deepEqual(r.workings, ['Jesus wept.']);
 });
+
+test('a board row lists every answer with its points', () => {
+  const r = rows({ id: 'top-answers', puzzles: [
+    { id: 'ta-01', answer: 'Disciples',
+      variants: [{ type: 'board', prompt: 'Name one of the twelve disciples',
+        answers: [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                  { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }] }] }] })[0];
+  assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10');
+  assert.deepEqual(r.workings, [r.working]);
+});

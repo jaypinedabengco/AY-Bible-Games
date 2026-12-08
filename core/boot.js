@@ -372,6 +372,112 @@
     return out;
   }
 
+  // Top Answers. The state of a board - what has been said, the wrong guesses,
+  // whether its points have been given out - lives HERE, per puzzle id, outside
+  // the stage machine, so going back to an earlier board finds it as it was
+  // left. Every function is pure and returns a new state.
+  var MAX_STRIKES = 3;
+
+  function copyBoard(s) {
+    return { revealed: s.revealed.slice(), strikes: s.strikes, awarded: s.awarded };
+  }
+
+  function freshBoard(size) {
+    var revealed = [];
+    for (var i = 0; i < size; i++) { revealed.push(false); }
+    return { revealed: revealed, strikes: 0, awarded: false };
+  }
+
+  // 0-based. A key with no answer behind it (7 on a five-answer board), or one
+  // already showing, changes nothing. A board that has been awarded is closed:
+  // its points were given for what was showing then, and a late reveal or
+  // strike would leave the screen saying a total nobody was given. Backspace
+  // reopens it.
+  function revealSlot(state, index) {
+    var next = copyBoard(state);
+    if (next.awarded) { return next; }
+    if (typeof index === 'number' && index % 1 === 0
+        && index >= 0 && index < next.revealed.length) {
+      next.revealed[index] = true;
+    }
+    return next;
+  }
+
+  function strikeBoard(state) {
+    var next = copyBoard(state);
+    if (next.awarded) { return next; }
+    next.strikes = Math.min(MAX_STRIKES, next.strikes + 1);
+    return next;
+  }
+
+  function revealAllSlots(state) {
+    var next = copyBoard(state);
+    next.revealed = next.revealed.map(function () { return true; });
+    return next;
+  }
+
+  function setBoardAwarded(state, flag) {
+    var next = copyBoard(state);
+    next.awarded = flag === true;
+    return next;
+  }
+
+  // What the team is owed: the points of the answers that were SAID.
+  function boardTotal(state, answers) {
+    var sum = 0;
+    for (var i = 0; i < answers.length; i++) {
+      if (state.revealed[i]) { sum += answers[i].points; }
+    }
+    return sum;
+  }
+
+  // The state laid over the view, for painting. A copy: the view comes fresh
+  // from views.js every time and the renderer must not be able to change it.
+  function mergeBoard(view, state) {
+    if (!view || view.kind !== 'board') { return view; }
+    var merged = Object.assign({}, view);
+    merged.slots = view.slots.map(function (slot, i) {
+      return Object.assign({}, slot, { shown: slot.shown || state.revealed[i] === true });
+    });
+    merged.strikes = state.strikes;
+    merged.awarded = state.awarded;
+    merged.total = boardTotal(state, view.slots);
+    return merged;
+  }
+
+  // A team key. On a board it gives the board's revealed total, once; anywhere
+  // else it is the plain point it always was. A board with nothing revealed is
+  // owed nothing, so it is not marked awarded - a stray keypress must not lock
+  // the board before anything has been said.
+  function awardBoard(night, team, id, state, answers) {
+    var total = boardTotal(state, answers);
+    if (state.awarded || total === 0) { return { night: night, state: state }; }
+    return { night: awardPoints(night, team, total, id),
+             state: setBoardAwarded(state, true) };
+  }
+
+  function teamAward(night, team, view, states) {
+    if (!view || view.kind !== 'board') {
+      return { night: awardPoints(night, team, 1, null), states: states };
+    }
+    var state = states[view.id] || freshBoard(view.slots.length);
+    var done = awardBoard(night, team, view.id, state, view.slots);
+    var next = Object.assign({}, states);
+    next[view.id] = done.state;
+    return { night: done.night, states: next };
+  }
+
+  // Backspace. It takes back the last score change, whatever board it was on,
+  // and frees THAT board to be awarded again - the tag says which.
+  function undoBoard(night, states) {
+    var u = undoAward(night);
+    var next = Object.assign({}, states);
+    if (u.undone && u.undone.tag && next[u.undone.tag]) {
+      next[u.undone.tag] = setBoardAwarded(next[u.undone.tag], false);
+    }
+    return { night: u.night, states: next, undone: u.undone };
+  }
+
   // The last night a write could NOT save. A browser that refuses storage still
   // plays, and the night must survive going back to the start screen and into
   // another game - each of which builds a new store and reads again. So when a
@@ -440,16 +546,32 @@
       board.textContent = scoreText(night, playCount, 'Team ');
     }
 
+    // Top Answers: what each board has had done to it, by puzzle id. Reset by a
+    // new round, a reshuffle, the original order and a restart; kept across
+    // ArrowLeft and across every redraw. currentView() and redraw() are filled
+    // in once the session exists - until then there is no screen to ask.
+    var boardStates = {};
+    var currentView = function () { return null; };
+    var redraw = function () {};
+
     function onAward(team) {
-      night = awardPoints(night, team, 1, null);
+      var view = currentView();
+      var done = teamAward(night, team, view, boardStates);
+      night = done.night;
+      boardStates = done.states;
       store.write(night);
       drawBoard();
+      if (view && view.kind === 'board') { redraw(); }
     }
 
     function onUndo() {
-      night = undoAward(night).night;
+      var done = undoBoard(night, boardStates);
+      night = done.night;
+      boardStates = done.states;
       store.write(night);
       drawBoard();
+      var view = currentView();
+      if (view && view.kind === 'board') { redraw(); }
     }
 
     if (playCount > 0) {
@@ -471,6 +593,14 @@
     // wondering whether the game has frozen in front of everyone.
     var finished = false;
     var deckEmpty = false;
+
+    // The board on screen, or null. Asked at stage 0, where the slots carry
+    // their text and points whether or not they are shown.
+    currentView = function () {
+      if (finished) { return null; }
+      var v = BG.views.viewForItem(machine.state().item, 0);
+      return v && v.kind === 'board' ? v : null;
+    };
 
     // The only timer in this project. It belongs to whichever screen is up,
     // and dies with it: a timer that outlives its screen fires into a room
@@ -555,6 +685,7 @@
       // round after the first is the length the host asked for - not the
       // deck's own default, which is what round 2 quietly reverted to.
       clearAuto();
+      boardStates = {};
       return dealing().then(function (next) {
         if (!next.items.length) { drawDone(0); return; }
         round++;
@@ -584,6 +715,11 @@
       }
 
       var view = BG.views.viewForItem(s.item, s.stage);
+      if (view.kind === 'board') {
+        var id = view.id;
+        if (!boardStates[id]) { boardStates[id] = freshBoard(view.slots.length); }
+        view = mergeBoard(view, boardStates[id]);
+      }
       BG.paint.render(host, view, session.srcFor, {
         position: s.index + 1,
         total: items.length,
@@ -634,6 +770,8 @@
       }
     }
 
+    redraw = draw;
+
     function rebuild(shuffle) {
       var d = Object.assign({}, deck, { shuffle: shuffle });
       // R draws a different set from whatever is still unasked. It does not
@@ -641,6 +779,7 @@
       // recorded - the ones this round had not reached were never marked.
       deckEmpty = false;
       clearAuto();
+      boardStates = {};
       return dealing(d).then(function (next) {
         // Nothing left to deal. Say so instead of building a round out of an
         // empty list - which crashed on the next keypress, and was reached by
@@ -722,6 +861,25 @@
     }
     showLegend(0);
 
+    // 1-8 and X. Each acts only when a board is on screen and then redraws; on
+    // any other screen they do nothing at all.
+    function onBoard(change) {
+      return function () {
+        var view = currentView();
+        if (!view) { return; }
+        var state = boardStates[view.id] || freshBoard(view.slots.length);
+        boardStates[view.id] = change(state);
+        draw();
+      };
+    }
+    function boardActions() {
+      var out = { strike: onBoard(strikeBoard) };
+      [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
+        out['reveal' + n] = onBoard(function (state) { return revealSlot(state, n - 1); });
+      });
+      return out;
+    }
+
     BG.controls.attach(host, Object.assign({
       help: function () {
         if (legend.classList.contains('faded')) { showLegend(0); }
@@ -741,7 +899,7 @@
         draw();
       },
       back: function () { machine.back(); draw(); },
-      restart: function () { machine.restart(); draw(); },
+      restart: function () { boardStates = {}; machine.restart(); draw(); },
       reshuffle: function () { rebuild(true); },
       originalOrder: function () { rebuild(false); },
       fullscreen: function () { BG.controls.toggleFullscreen(document.body); },
@@ -756,7 +914,7 @@
         if (board) { board.remove(); }
         toStart();
       },
-    }, teamActions(playCount, onAward, onUndo)));
+    }, boardActions(), teamActions(playCount, onAward, onUndo)));
 
     draw();
     });
@@ -1065,6 +1223,18 @@
       applyChoice: applyChoice
     },
     teamActions: teamActions,
+    boards: {
+      fresh: freshBoard,
+      reveal: revealSlot,
+      strike: strikeBoard,
+      revealAll: revealAllSlots,
+      total: boardTotal,
+      setAwarded: setBoardAwarded,
+      merge: mergeBoard,
+      award: awardBoard,
+      teamAward: teamAward,
+      undo: undoBoard
+    },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,
     countdownPlan: countdownPlan,

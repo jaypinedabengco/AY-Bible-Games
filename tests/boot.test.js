@@ -775,3 +775,135 @@ test('the round-done card reads roundDoneHint from the raw deck', () => {
   const last = body.slice(body.indexOf('} else {'));
   assert.ok(!/roundDoneHint/.test(last), 'the all-played card keeps its own wording');
 });
+
+// ---- Top Answers: the board state, outside the stage machine ----
+const B = () => globalThis.BibleGames.boot.boards;
+const ANSWERS = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                 { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 },
+                 { text: 'Matthew', points: 5 }];
+
+test('a board reveals what was said, and nothing beyond the board', () => {
+  let s = B().fresh(5);
+  s = B().reveal(s, 2);
+  assert.deepEqual(s.revealed, [false, false, true, false, false]);
+  assert.equal(B().total(s, ANSWERS), 15);
+  assert.deepEqual(B().reveal(s, 6), s, 'key 7 on a five-answer board');
+  assert.deepEqual(B().reveal(s, 5), s, 'one past the end');
+  assert.deepEqual(B().reveal(s, -1), s);
+  assert.deepEqual(B().reveal(s, 2), s, 'already showing');
+});
+
+test('three strikes and no more', () => {
+  let s = B().fresh(5);
+  for (let i = 0; i < 5; i += 1) { s = B().strike(s); }
+  assert.equal(s.strikes, 3);
+});
+
+test('the board total counts only what has been revealed', () => {
+  const s = B().reveal(B().reveal(B().fresh(5), 0), 4);
+  assert.equal(B().total(s, ANSWERS), 35, 'Peter and Matthew, not the whole board');
+  assert.equal(B().total(B().revealAll(s), ANSWERS), 80);
+  assert.equal(B().total(B().fresh(5), ANSWERS), 0);
+});
+
+test('the pure board functions do not mutate', () => {
+  const s = B().fresh(5);
+  B().reveal(s, 0); B().strike(s); B().revealAll(s); B().setAwarded(s, true);
+  assert.deepEqual(s, B().fresh(5));
+  assert.equal(B().setAwarded(s, true).awarded, true);
+  assert.equal(B().setAwarded(B().setAwarded(s, true), false).awarded, false);
+});
+
+const NIGHT0 = () => T().setCount(T().fresh(NOW), 2);
+const revealed = (...idx) => idx.reduce((s, i) => B().reveal(s, i), B().fresh(5));
+
+test('awarding a board gives its revealed total to the team, tagged with the board, once', () => {
+  const s = revealed(1, 2, 4);                       // 20 + 15 + 5
+  const a = B().award(NIGHT0(), 1, 'ta-07', s, ANSWERS);
+  assert.deepEqual(a.night.scores, [0, 40, 0]);
+  assert.deepEqual(a.night.log, [{ team: 1, points: 40, tag: 'ta-07' }]);
+  assert.equal(a.state.awarded, true);
+  const again = B().award(a.night, 0, 'ta-07', a.state, ANSWERS);
+  assert.deepEqual(again.night.scores, [0, 40, 0], 'a second award is ignored, whoever asks');
+  assert.equal(again.night.log.length, 1);
+  assert.equal(again.state.awarded, true);
+});
+
+test('a board with nothing revealed awards nothing and stays awardable', () => {
+  const a = B().award(NIGHT0(), 0, 'ta-07', B().fresh(5), ANSWERS);
+  assert.deepEqual(a.night.scores, [0, 0, 0]);
+  assert.equal(a.night.log.length, 0);
+  assert.equal(a.state.awarded, false);
+});
+
+test('undo frees the board it undid, and only that board', () => {
+  const s1 = revealed(0);                            // 30
+  const s2 = revealed(1);                            // 20
+  let night = NIGHT0();
+  const a1 = B().award(night, 0, 'ta-01', s1, ANSWERS);
+  const a2 = B().award(a1.night, 1, 'ta-02', s2, ANSWERS);
+  const states = { 'ta-01': a1.state, 'ta-02': a2.state };
+  const u = B().undo(a2.night, states);
+  assert.deepEqual(u.night.scores, [30, 0, 0]);
+  assert.equal(u.states['ta-02'].awarded, false, 'the board that was undone can be awarded again');
+  assert.equal(u.states['ta-01'].awarded, true, 'another board stays awarded');
+  assert.deepEqual(u.undone, { team: 1, points: 20, tag: 'ta-02' });
+  const re = B().award(u.night, 0, 'ta-02', u.states['ta-02'], ANSWERS);
+  assert.deepEqual(re.night.scores, [50, 0, 0]);
+  // Undoing a plain +1 (no tag) frees nobody.
+  const plain = T().award(NIGHT0(), 0, 1, null);
+  const up = B().undo(plain, { 'ta-01': a1.state });
+  assert.equal(up.states['ta-01'].awarded, true);
+  assert.deepEqual(up.night.scores, [0, 0, 0]);
+  assert.equal(B().undo(NIGHT0(), states).undone, null, 'nothing to undo');
+});
+
+test('merging a board into its view adds the live state and puts nothing else in', () => {
+  const view = { kind: 'board', prompt: 'P', slots: ANSWERS.map((a, i) => ({
+    number: i + 1, text: a.text, points: a.points, shown: false })) };
+  const s = B().setAwarded(B().strike(revealed(0, 3)), true);
+  const m = B().merge(view, s);
+  assert.deepEqual(m.slots.map((x) => x.shown), [true, false, false, true, false]);
+  assert.equal(m.strikes, 1);
+  assert.equal(m.awarded, true);
+  assert.equal(m.total, 40);
+  assert.equal(view.slots[0].shown, false, 'the view it was given is untouched');
+  // At the reveal-everything stage every slot is already shown and stays so.
+  const all = B().merge({ kind: 'board', slots: view.slots.map((x) => Object.assign({}, x, { shown: true })) }, B().fresh(5));
+  assert.deepEqual(all.slots.map((x) => x.shown), [true, true, true, true, true]);
+  assert.equal(all.total, 0, 'the points are for what was said, not the whole board');
+  // Anything that is not a board passes through unchanged.
+  const other = { kind: 'text', prompt: 'x' };
+  assert.equal(B().merge(other, s), other);
+});
+
+test('the team keys award a whole board on a board and a single point on anything else', () => {
+  const view = { kind: 'board', id: 'ta-05', slots: ANSWERS.map((a, i) => ({
+    number: i + 1, text: a.text, points: a.points, shown: false })) };
+  const states = { 'ta-05': revealed(0, 1) };       // 50
+  const onBoard = B().teamAward(NIGHT0(), 2, view, states);
+  assert.deepEqual(onBoard.night.scores, [0, 0, 50]);
+  assert.equal(onBoard.night.log[0].tag, 'ta-05');
+  assert.equal(onBoard.states['ta-05'].awarded, true);
+  assert.equal(states['ta-05'].awarded, false, 'the map it was given is untouched');
+  const twice = B().teamAward(onBoard.night, 0, view, onBoard.states);
+  assert.deepEqual(twice.night.scores, [0, 0, 50]);
+  // Not a board: the old behaviour, one point, no tag, no board state touched.
+  const plain = B().teamAward(NIGHT0(), 1, { kind: 'quote', id: 'wq-01' }, states);
+  assert.deepEqual(plain.night.scores, [0, 1, 0]);
+  assert.deepEqual(plain.night.log, [{ team: 1, points: 1, tag: null }]);
+  assert.equal(plain.states, states);
+  const plainAgain = B().teamAward(plain.night, 1, { kind: 'quote', id: 'wq-01' }, states);
+  assert.deepEqual(plainAgain.night.scores, [0, 2, 0], 'plain points are not once-only');
+});
+
+test('a board that has been awarded takes no more reveals or strikes until it is undone', () => {
+  const s = B().setAwarded(revealed(0), true);
+  assert.deepEqual(B().reveal(s, 3), s);
+  assert.deepEqual(B().strike(s), s);
+  assert.equal(B().total(B().reveal(s, 3), ANSWERS), 30, 'the total still says what was given');
+  const open = B().setAwarded(s, false);
+  assert.equal(B().reveal(open, 3).revealed[3], true);
+  assert.equal(B().strike(open).strikes, 1);
+  assert.equal(B().revealAll(s).revealed.every(Boolean), true, 'Space still shows the rest');
+});

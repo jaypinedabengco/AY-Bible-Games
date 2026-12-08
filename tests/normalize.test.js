@@ -205,3 +205,15 @@ test('a challenge check survives both the variants path and the bare path', () =
   assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].check, null);
   assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].check, null);
 });
+
+test('board answers survive both the variants path and the bare path, and default to null', () => {
+  const answers = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 }];
+  const v = normalizePuzzle({ answer: 'Disciples', variants: [
+    { type: 'board', prompt: 'Name one', answers }] }).variants[0];
+  assert.deepEqual(v.answers, answers);
+  const b = normalizePuzzle({ answer: 'Disciples', type: 'board', prompt: 'Name one',
+    answers }).variants[0];
+  assert.deepEqual(b.answers, answers);
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].answers, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].answers, null);
+});

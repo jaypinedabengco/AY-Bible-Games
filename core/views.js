@@ -472,6 +472,24 @@
         return v;
       },
     },
+    // Top Answers. Two screens: the board in play, then every answer shown. The
+    // view ALWAYS carries each answer's text and points, so a key can reveal one
+    // without another trip to the deck; `shown` says whether the renderer may
+    // draw them. boot.js merges the live state (what was revealed, the strikes,
+    // whether it was awarded) into the view before painting at stage 0, and
+    // paint.js puts text in the page ONLY for a shown slot.
+    board: {
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('board', puzzle, variant);
+        v.answered = null;
+        v.prompt = variant.prompt;
+        v.slots = (variant.answers || []).map(function (a, i) {
+          return { number: i + 1, text: a.text, points: a.points, shown: stage >= 1 };
+        });
+        return v;
+      },
+    },
     // Together. Three screens: read the challenge (no clock - nobody starts
     // until GO), GO! with the clock, then how to tell whether the room did it.
     // advanceAtZero is deliberately not set: the driver moves on when the room
