@@ -11,14 +11,15 @@
   --potato: #c0794a;
   --heat: #f2833a;
   --potato-dark: #6e4723;
-  /* Four Corners. Chosen to part from one another by lightness as well as hue,
-     so they survive a washed-out projector and the common colour blindnesses:
-     a deep vermilion, a mid blue, a bluish green and a pale yellow. The name is
-     always printed in the box, so colour is never the only signal. */
-  --corner-red: #c8321e;
-  --corner-blue: #2a63d6;
-  --corner-green: #0f8a5f;
-  --corner-yellow: #e6c619;
+  /* Four Corners. Relative luminance, darkest to lightest: blue 0.046, red 0.164,
+     green 0.331, yellow 0.736, so no two are close in lightness as well as
+     hue. White text on red 4.9:1 and on blue 10.9:1; dark text on green 6.7:1
+     and on yellow 13.9:1. The name is always printed in the box, so colour is
+     never the only signal. */
+  --corner-red: #cf3a26;
+  --corner-blue: #17309a;
+  --corner-green: #2fb07a;
+  --corner-yellow: #f7e04a;
 }
 
 * { box-sizing: border-box; }
@@ -637,7 +638,7 @@ html, body {
           background: var(--corner-red); }
 .corner-red { background: var(--corner-red); }
 .corner-blue { background: var(--corner-blue); }
-.corner-green { background: var(--corner-green); }
+.corner-green { background: var(--corner-green); color: var(--bg); }
 .corner-yellow { background: var(--corner-yellow); color: var(--bg); }
 .corner-name { font-size: 2.6vmin;
                font-size: min(2.6vmin, 2vw); font-weight: 800;
