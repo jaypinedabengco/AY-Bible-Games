@@ -1183,6 +1183,11 @@ test('charades never shows the word before the guesser has turned around', () =>
   const first = byType.charades.view(p, v, 0);
   assert.equal(first.turnAround, true);
   assert.equal(first.word, undefined, 'the word must not be on screen yet');
+  // Under ANY key, not just `word`: nothing about the word may be in the view.
+  const secret = normalizePuzzle({ id: 'rc-09', answer: 'Zorbazzle',
+    variants: [{ type: 'charades', category: 'Character' }] });
+  const leak = JSON.stringify(byType.charades.view(secret, secret.variants[0], 0));
+  assert.equal(leak.indexOf('Zorbazzle'), -1, 'the word leaked into the stage-0 view: ' + leak);
   const act = byType.charades.view(p, v, 1);
   assert.equal(act.word, 'Noah');
   assert.equal(act.category, 'Character');
