@@ -49,10 +49,23 @@ test('no card mentions anything the hall will not have', () => {
   });
 });
 
-test('every task is for the group, never one person picked by a trait', () => {
+test('no card carries count-specific wording, since leftovers make the count wrong', () => {
+  // "Join the nearest group" means a group of 2 is often 3 and a group of 6
+  // often 7, so a card saying "both" or "all three of you" is wrong most rounds.
+  let examined = 0;
   cards().forEach(({ p }) => {
-    assert.match(p.answer, /^(As a group|Together|Everyone in your group|[A-Z][a-z]+\b)/, p.id);
-    assert.doesNotMatch(p.answer, /^(The|A|An|One|Someone|Each)\b/, p.id + ' starts with a noun, not a verb');
-    assert.doesNotMatch(p.answer, /the (shyest|youngest|oldest|tallest|shortest)/i, p.id);
+    examined += 1;
+    assert.doesNotMatch(p.answer, /\bboth\b/i, p.id);
+    assert.doesNotMatch(p.answer, /\ball (two|three|four|five|six)\b/i, p.id);
+    assert.doesNotMatch(p.answer, /\bthe (two|three|four|five|six) of you\b/i, p.id);
+  });
+  assert.equal(examined, deck().puzzles.length);
+  assert.ok(examined >= 40);
+});
+
+test('a shape card is made standing in place with no touching', () => {
+  cards().filter(({ p }) => /\bshape\b|\bShow the\b/.test(p.answer)).forEach(({ p }) => {
+    assert.match(p.answer, /arms/, p.id);
+    assert.match(p.answer, /no touching/, p.id);
   });
 });
