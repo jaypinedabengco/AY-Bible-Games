@@ -106,7 +106,7 @@
       // Two walls, two options: a third has nowhere to stand, and a blank or
       // repeated one is a wall with nothing on it.
       var sideOpts = v.options;
-      if (!sideOpts || sideOpts.length !== 2) {
+      if (!Array.isArray(sideOpts) || sideOpts.length !== 2) {
         errors.push(where + ': sides needs exactly 2 options');
       } else if (sideOpts.some(function (o) {
         return typeof o !== 'string' || !o.trim();

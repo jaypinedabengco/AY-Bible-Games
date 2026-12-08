@@ -284,3 +284,13 @@ test('a sides variant needs exactly two non-empty options', () => {
     assert.match(errs(withOpts(o)), /sides|options/i, JSON.stringify(o));
   });
 });
+
+test('sides options that are not an array are reported, not thrown on', () => {
+  const withOpts = (o) => Object.assign(ok(), { puzzles: [
+    { id: 'ps-01', answer: 'A or B', variants: [{ type: 'sides', options: o }] }] });
+  ['AB', { 0: 'A', 1: 'B', length: 2 }, 42].forEach((o) => {
+    let r;
+    assert.doesNotThrow(() => { r = validate(withOpts(o)); }, JSON.stringify(o));
+    assert.match(r.errors.join(' | '), /sides needs exactly 2 options/, JSON.stringify(o));
+  });
+});
