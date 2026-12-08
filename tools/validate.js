@@ -11,7 +11,7 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades'];
+               'map', 'card', 'sides', 'charades', 'corners'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -116,6 +116,29 @@
       } else if (sideOpts[0].trim() === sideOpts[1].trim()) {
         errors.push(where + ': sides options are the same (' + sideOpts[0] + ')');
       }
+    }
+    if (v.type === 'corners') {
+      // Four corners of the hall, four options: a fifth has nowhere to stand.
+      // The answer is one of them (a corner must light) and the ref is how the
+      // Game Master settles an argument, so it is required here.
+      var cOpts = v.options;
+      if (!Array.isArray(cOpts) || cOpts.length !== 4) {
+        errors.push(where + ': corners needs exactly 4 options');
+      } else if (cOpts.some(function (o) {
+        return typeof o !== 'string' || !o.trim();
+      })) {
+        errors.push(where + ': corners options must be non-empty text');
+      } else {
+        var cAns = v.answer || p.answer;
+        if (cOpts.indexOf(cAns) === -1) {
+          errors.push(where + ': answer "' + cAns + '" is not one of its options');
+        }
+        var cDupes = cOpts.filter(function (o, i) { return cOpts.indexOf(o) !== i; });
+        if (cDupes.length) {
+          errors.push(where + ': the same option twice (' + cDupes[0] + ')');
+        }
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': corners needs a ref'); }
     }
     if (v.type === 'charades') {
       if (CHARADES_CATEGORIES.indexOf(v.category) === -1) {

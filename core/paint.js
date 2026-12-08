@@ -234,6 +234,23 @@
       if (view.why) {
         body.appendChild(el('div', 'side-why', 'One person from each side: why?'));
       }
+    } else if (view.kind === 'corners') {
+      if (view.prompt) { body.appendChild(el('div', 'prompt', view.prompt)); }
+      var grid = el('div', 'corners' + (view.sitDown ? ' revealed' : ''));
+      view.corners.forEach(function (c) {
+        var cls = 'corner corner-' + c.colour
+          + (c.right === true ? ' right' : '') + (c.right === false ? ' wrong' : '');
+        var box = el('div', cls);
+        // The colour is always NAMED: colour must never be the only signal, for
+        // a colour-blind player or a washed-out projector.
+        box.appendChild(el('div', 'corner-name', c.colour.toUpperCase()));
+        box.appendChild(el('div', 'corner-text', c.text));
+        grid.appendChild(box);
+      });
+      body.appendChild(grid);
+      if (view.sitDown) {
+        body.appendChild(el('div', 'sit-down', 'WRONG CORNERS: SIT DOWN'));
+      }
     } else if (view.kind === 'charades') {
       if (view.turnAround) {
         body.appendChild(el('div', 'rc-turn', 'GUESSER: TURN AROUND'));
@@ -347,7 +364,10 @@
     // and counts it down.
     if (view.countdown) { body.appendChild(el('div', 'countdown', String(view.countdown))); }
 
-    if (view.answered && view.kind !== 'binary') {
+    // Binary and corners already show the right answer in place, lit, so only the
+    // reference is added underneath: a second, 12vmin copy of it would not fit.
+    var inPlace = view.kind === 'binary' || view.kind === 'corners';
+    if (view.answered && !inPlace) {
       // A list card's answer is sized in CSS off these classes; .answer itself
       // is shared by every other game and is left alone. Two sizes, because
       // two different things arrive here: a handful of NAMES, and a whole
@@ -373,7 +393,7 @@
         });
         body.appendChild(sources);
       }
-    } else if (view.answered && view.kind === 'binary') {
+    } else if (view.answered && inPlace) {
       if (view.answered.ref) { body.appendChild(el('div', 'ref', view.answered.ref)); }
     }
 

@@ -138,6 +138,9 @@
     return !!variant && (variant.kind === 'knowledge' || variant.kind === 'list');
   }
 
+  // Front left, front right, back left, back right: the order of the room.
+  var CORNER_COLOURS = ['red', 'blue', 'green', 'yellow'];
+
   var byType = {
     rebus: {
       stages: function () { return 2; },
@@ -390,6 +393,32 @@
           v.why = true;
         }
         v.answered = null;
+        return v;
+      },
+    },
+    // Four Corners. Two screens: everyone walks to the corner they believe, then
+    // the right corner lights. The corner order is the ROOM's, fixed: front
+    // left, front right, back left, back right. A silent clock for the walk;
+    // advanceAtZero is deliberately NOT set - the driver waits for stragglers.
+    corners: {
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('corners', puzzle, variant);
+        v.prompt = variant.prompt || null;
+        var right = (variant.answer || puzzle.answer);
+        v.corners = variant.options.map(function (text, i) {
+          var c = { colour: CORNER_COLOURS[i], text: text };
+          // Said only at the reveal, so nothing before it can be read off the
+          // view - including by a renderer that mistakes absent for false.
+          if (stage >= 1) { c.right = text === right; }
+          return c;
+        });
+        if (stage === 0) {
+          v.countdown = 10;
+        } else {
+          v.sitDown = true;
+        }
+        v.answered = answered(puzzle, stage, 1, variant);
         return v;
       },
     },

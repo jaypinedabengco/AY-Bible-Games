@@ -763,3 +763,15 @@ test('refused storage keeps the night across a return to the start screen', () =
   assert.equal(teamStore(good).write(again), true);
   assert.deepEqual(teamStore(good).read(NOW + 1000).scores, [2, 5, 0]);
 });
+
+test('the round-done card reads roundDoneHint from the raw deck', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const done = src.slice(src.indexOf('function drawDone('));
+  const body = done.slice(0, done.indexOf('\n    }'));
+  assert.ok(/deck\.roundDoneHint/.test(body), 'drawDone must read deck.roundDoneHint');
+  // It replaces the count line only while more rounds remain.
+  const more = body.slice(body.indexOf('if (nextCount > 0)'), body.indexOf('} else {'));
+  assert.ok(/roundDoneHint/.test(more), 'the hint belongs to the more-rounds branch');
+  const last = body.slice(body.indexOf('} else {'));
+  assert.ok(!/roundDoneHint/.test(last), 'the all-played card keeps its own wording');
+});

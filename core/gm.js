@@ -69,6 +69,14 @@
         ? variant.options[0] + ' / ' + variant.options[1] : null;
     }
 
+    // A corners row's working is the colour of the right corner and its answer,
+    // because that is where the room is about to be standing.
+    if (variant.type === 'corners') {
+      var at = (variant.options || []).indexOf(variant.answer || answer);
+      return at === -1 ? null
+        : ['RED', 'BLUE', 'GREEN', 'YELLOW'][at] + ': ' + (variant.answer || answer);
+    }
+
     // A charades row's working is what the team is looking at.
     if (variant.type === 'charades') {
       return (variant.category ? variant.category + ': ' : '') + (answer || '');

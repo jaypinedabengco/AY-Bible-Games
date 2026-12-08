@@ -320,3 +320,15 @@ test('a charades row works as "<category>: <word>"', () => {
   assert.equal(r.working, 'Character: Noah');
   assert.deepEqual(r.workings, ['Character: Noah']);
 });
+
+test('a corners row shows the colour and the answer', () => {
+  const mk = (opts, answer) => rows({ id: 'four-corners', puzzles: [
+    { id: 'fc-01', answer, ref: 'Daniel 5:1-5',
+      variants: [{ type: 'corners', prompt: 'Q?', options: opts }] }] })[0];
+  const r = mk(['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus'], 'Belshazzar');
+  assert.equal(r.working, 'BLUE: Belshazzar');
+  assert.deepEqual(r.workings, ['BLUE: Belshazzar']);
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'A').working, 'RED: A');
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'C').working, 'GREEN: C');
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'D').working, 'YELLOW: D');
+});

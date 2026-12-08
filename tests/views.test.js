@@ -1078,6 +1078,7 @@ function probeFor(kind) {
     card: { variants: [{ type: 'card', kind: 'task' }] },
     sides: { variants: [{ type: 'sides', options: ['A', 'B'] }] },
     charades: { variants: [{ type: 'charades', category: 'Character' }] },
+    corners: { variants: [{ type: 'corners', options: ['A', 'B', 'C', 'D'] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1202,4 +1203,40 @@ test('a charades card can set its own time', () => {
   const p = normalizePuzzle({ id: 'rc-02', answer: 'The Exodus',
     variants: [{ type: 'charades', category: 'Story', seconds: 90 }] });
   assert.equal(byType.charades.view(p, p.variants[0], 1).countdown, 90);
+});
+
+test('four corners: walk first, then the right corner lights', () => {
+  const p = normalizePuzzle({ id: 'fc-01', answer: 'Belshazzar', ref: 'Daniel 5:1-5',
+    variants: [{ type: 'corners', prompt: 'Which king saw the writing on the wall?',
+      options: ['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus'] }] });
+  const v = p.variants[0];
+  assert.equal(byType.corners.stages(v), 1);
+  const walk = byType.corners.view(p, v, 0);
+  assert.equal(walk.kind, 'corners');
+  assert.equal(walk.prompt, 'Which king saw the writing on the wall?');
+  assert.deepEqual(walk.corners.map((c) => c.colour), ['red', 'blue', 'green', 'yellow']);
+  assert.deepEqual(walk.corners.map((c) => c.text),
+    ['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus']);
+  assert.equal(walk.countdown, 10);
+  assert.equal(walk.advanceAtZero, undefined, 'the driver decides when to move on');
+  assert.ok(walk.corners.every((c) => c.right === undefined), 'nothing is marked before the reveal');
+  assert.equal(walk.sitDown, undefined);
+  assert.equal(walk.answered, null);
+  const reveal = byType.corners.view(p, v, 1);
+  assert.deepEqual(reveal.corners.map((c) => c.right), [false, true, false, false]);
+  assert.deepEqual(reveal.corners.map((c) => c.text), walk.corners.map((c) => c.text));
+  assert.equal(reveal.sitDown, true);
+  assert.equal(reveal.answered.answer, 'Belshazzar');
+  assert.equal(reveal.answered.ref, 'Daniel 5:1-5');
+  assert.equal(reveal.countdown, undefined, 'nobody is walking any more');
+});
+
+test('four corners: the right corner follows the answer wherever it sits', () => {
+  [0, 1, 2, 3].forEach((at) => {
+    const opts = ['A', 'B', 'C', 'D'];
+    const p = normalizePuzzle({ id: 'fc-02', answer: opts[at], ref: 'X 1:1',
+      variants: [{ type: 'corners', prompt: 'Q?', options: opts }] });
+    const r = byType.corners.view(p, p.variants[0], 1);
+    assert.deepEqual(r.corners.map((c) => c.right), [0, 1, 2, 3].map((i) => i === at));
+  });
 });

@@ -115,4 +115,12 @@ window.GAMES = [
     meta: '104 cards · English',
     status: 'ready',
   },
+  {
+    // Everyone walks to the corner they believe; the wrong corners sit down.
+    title: 'Four Corners',
+    href: 'games/four-corners/index.html',
+    blurb: 'A question, four answers, four corners of the hall. Walk to the one you believe.',
+    meta: '48 questions · English',
+    status: 'ready',
+  },
 ];

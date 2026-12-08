@@ -506,6 +506,10 @@
         // could still be drawn - which includes a person who has another line
         // the room has not heard.
         n.textContent = nextCount + ' more still to come';
+        // A deck can say what the next round needs instead of the count: Four
+        // Corners has everyone seated by now. Read off the RAW deck, as
+        // `remembers` is - normalizeDeck does not carry it.
+        if (deck && deck.roundDoneHint) { n.textContent = deck.roundDoneHint; }
         hint.textContent = 'Space for round ' + (round + 1);
       } else {
         deckEmpty = true;

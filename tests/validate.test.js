@@ -309,3 +309,17 @@ test('a charades variant needs one of the four categories and a sensible time', 
     assert.match(errs(withV({ category: 'Story', seconds: s })), /seconds/, String(s));
   });
 });
+
+test('a corners variant needs four distinct options, one of them the answer, and a ref', () => {
+  const withC = (o, extra) => Object.assign(ok(), { puzzles: [Object.assign(
+    { id: 'fc-01', answer: 'A', ref: 'Genesis 1:1',
+      variants: [{ type: 'corners', prompt: 'Q?', options: o }] }, extra || {})] });
+  assert.deepEqual(validate(withC(['A', 'B', 'C', 'D'])).errors, []);
+  [undefined, [], ['A', 'B', 'C'], ['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', ''],
+    'ABCD'].forEach((o) => {
+    assert.match(errs(withC(o)), /corners|options/i, JSON.stringify(o));
+  });
+  assert.match(errs(withC(['A', 'B', 'B', 'C'])), /twice|same/i);
+  assert.match(errs(withC(['X', 'B', 'C', 'D'])), /answer.*not one of/i);
+  assert.match(errs(withC(['A', 'B', 'C', 'D'], { ref: undefined })), /ref/i);
+});
