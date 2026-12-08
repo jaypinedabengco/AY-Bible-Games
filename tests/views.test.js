@@ -1114,3 +1114,18 @@ test('NO OTHER TYPE advances itself', () => {
     'probed ' + probed + ' of ' + (others.length * 5) + ' renderer/stage pairs');
   assert.deepEqual(offenders, [], offenders.join('\n'));
 });
+
+test('no existing type asks for a countdown', () => {
+  // Countdowns arrive with the new games. Every type that existed before them
+  // must keep painting exactly what it painted.
+  const existing = ['rebus', 'image', 'text', 'quote', 'binary', 'trail', 'order', 'map', 'card'];
+  const offenders = [];
+  existing.forEach((kind) => {
+    for (let stage = 0; stage < 5; stage += 1) {
+      const p = probeFor(kind);
+      const v = byType[kind].view(p, p.variants[0], stage);
+      if (v && v.countdown) { offenders.push(kind + ' at stage ' + stage); }
+    }
+  });
+  assert.deepEqual(offenders, [], offenders.join('\n'));
+});

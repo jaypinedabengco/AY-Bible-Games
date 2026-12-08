@@ -566,3 +566,13 @@ html, body {
   .hp-wisp { animation: none; opacity: 0.5; }
   .hp-stop { animation: none; }
 }
+
+/* The room's clock. Capped on BOTH axes, like .masked, with the bare vmin as
+   the fallback for a browser that does not understand min(). No animation on
+   either state: a number that flashes at a youth group is a hazard, and the
+   change to TIME! in the accent colour is signal enough. */
+.countdown { font-size: 22vmin;
+             font-size: min(22vmin, 18vw);
+             font-weight: 800; letter-spacing: 0.04em;
+             text-align: center; font-variant-numeric: tabular-nums; }
+.countdown.done { color: var(--accent); }

@@ -147,13 +147,17 @@ function fakeAudio(failAt) {
     const n = node('oscillator');
     n.type = 'sine';
     n.frequency = param(440); // what a real oscillator starts at
-    n.start = function () {
+    n.starts = [];
+    n.stops = [];
+    n.start = function (t) {
       op();
       n.started = true;
+      n.starts.push(t);
     };
-    n.stop = function () {
+    n.stop = function (t) {
       if (!n.started) { throw new Error('stop() before start()'); }
       n.stopped = true;
+      n.stops.push(t);
     };
     return n;
   };
@@ -545,5 +549,85 @@ test('a successful play() then stop() tears down every oscillator it started', (
     sound.stop();
     assert.equal(runningOscillators(fake.log).length, 0);
     assert.equal(fake.log.intervals.size, 0);
+  } finally { restoreGlobals(saved); }
+});
+
+test('beep returns false and throws nothing without an AudioContext', () => {
+  const saved = saveGlobals();
+  try {
+    delete globalThis.AudioContext;
+    delete globalThis.webkitAudioContext;
+    const sound = freshSound();
+    assert.equal(sound.beep(), false);
+  } finally { restoreGlobals(saved); }
+});
+
+test('beep returns false and throws nothing when the context constructor throws', () => {
+  const saved = saveGlobals();
+  try {
+    globalThis.AudioContext = function () { throw new Error('blocked'); };
+    const sound = freshSound();
+    assert.equal(sound.beep(), false);
+  } finally { restoreGlobals(saved); }
+});
+
+test('beep returns false and throws nothing when building the tone fails, at every step', () => {
+  const saved = saveGlobals();
+  try {
+    const probe = fakeAudio(-1);
+    globalThis.AudioContext = probe.FakeAudioContext;
+    assert.equal(freshSound().beep(), true);
+    const total = probe.log.ops;
+    assert.ok(total >= 2, 'a tone is at least an oscillator and a start');
+    for (let k = 1; k <= total; k += 1) {
+      const fake = fakeAudio(k);
+      globalThis.AudioContext = fake.FakeAudioContext;
+      const sound = freshSound();
+      assert.equal(sound.beep(), false, 'a failure at operation ' + k + ' must report no tone');
+    }
+  } finally { restoreGlobals(saved); }
+});
+
+test('beep starts exactly one oscillator and schedules its own stop', () => {
+  const saved = saveGlobals();
+  try {
+    const fake = fakeAudio(-1);
+    globalThis.AudioContext = fake.FakeAudioContext;
+    const sound = freshSound();
+    assert.equal(sound.beep(), true);
+    const oscs = fake.log.nodes.filter((n) => n.kind === 'oscillator');
+    assert.equal(oscs.length, 1);
+    assert.equal(oscs[0].starts.length, 1);
+    assert.equal(oscs[0].stops.length, 1, 'a tone that never stops is a drone');
+    const at = oscs[0].starts[0] === undefined ? 0 : oscs[0].starts[0];
+    const end = oscs[0].stops[0];
+    assert.equal(typeof end, 'number', 'the stop must be scheduled at a time');
+    assert.ok(end > at, 'stop (' + end + ') must come after start (' + at + ')');
+    assert.ok(end - at <= 0.5, 'a beep is short, not ' + (end - at) + 's');
+  } finally { restoreGlobals(saved); }
+});
+
+test('beep does not disturb a playing loop', () => {
+  const saved = saveGlobals();
+  try {
+    const fake = fakeAudio(-1);
+    globalThis.AudioContext = fake.FakeAudioContext;
+    fakeTimers(fake.log);
+    const sound = freshSound();
+    assert.equal(sound.play(), true);
+    const before = fake.log.nodes.length;
+    assert.equal(sound.beep(), true);
+    const beepNodes = fake.log.nodes.slice(before);
+    assert.ok(beepNodes.some((n) => n.kind === 'oscillator'));
+    sound.stop();
+    assert.equal(runningOscillators(fake.log).filter((n) => !beepNodes.includes(n)).length, 0,
+      'stop() must tear down the loop as before');
+    assert.equal(fake.log.intervals.size, 0);
+    beepNodes.forEach((n) => {
+      assert.equal(n.disconnected, false, 'the loop teardown reached the beep\'s ' + n.kind);
+      if (n.kind === 'oscillator') {
+        assert.equal(n.stops.length, 1, 'the beep\'s oscillator was stopped by someone else too');
+      }
+    });
   } finally { restoreGlobals(saved); }
 });

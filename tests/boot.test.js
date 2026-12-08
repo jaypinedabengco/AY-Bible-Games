@@ -524,3 +524,29 @@ test('a deck that does not remember is dealt again instead of running out', () =
     .test(rebuild.slice(0, rebuild.indexOf('\n    }'))),
     'rebuild() must show the done card rather than deal an empty round');
 });
+
+test('countdownPlan reads only a view that asks for a countdown', () => {
+  const { countdownPlan } = globalThis.BibleGames.boot;
+  assert.equal(countdownPlan(null), null);
+  assert.equal(countdownPlan({ kind: 'quote' }), null);
+  assert.deepEqual(countdownPlan({ countdown: 10 }), { seconds: 10, advanceAtZero: false });
+  assert.deepEqual(countdownPlan({ countdown: 15, advanceAtZero: true }),
+                   { seconds: 15, advanceAtZero: true });
+  // Only a literal true advances: a truthy string from a typo must not.
+  assert.equal(countdownPlan({ countdown: 15, advanceAtZero: 'yes' }).advanceAtZero, false);
+});
+
+test('countdownPlan refuses a countdown that cannot be shown', () => {
+  const { countdownPlan } = globalThis.BibleGames.boot;
+  [0, -5, NaN, '10', Infinity, 601].forEach((bad) => {
+    assert.equal(countdownPlan({ countdown: bad }), null, 'accepted ' + bad);
+  });
+  assert.deepEqual(countdownPlan({ countdown: 600 }), { seconds: 600, advanceAtZero: false });
+});
+
+test('every redraw clears the countdown before it paints', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const clear = src.slice(src.indexOf('function clearAuto()'));
+  assert.ok(/clearInterval\(/.test(clear.slice(0, clear.indexOf('\n    }'))),
+    'clearAuto must clear the countdown interval as well as the music timer');
+});

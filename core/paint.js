@@ -316,6 +316,10 @@
       }
     }
 
+    // A view that wants a clock gets its number here; boot.js finds it by class
+    // and counts it down.
+    if (view.countdown) { body.appendChild(el('div', 'countdown', String(view.countdown))); }
+
     if (view.answered && view.kind !== 'binary') {
       // A list card's answer is sized in CSS off these classes; .answer itself
       // is shared by every other game and is left alone. Two sizes, because

@@ -251,6 +251,20 @@
     return snd ? snd.delayMs(deck && deck.musicSeconds) : 12000;
   }
 
+  // A fixed time for the room to do something, shown as a number and counted
+  // down. Separate from autoAdvance, which means music and an unpredictable
+  // stop. Pure and outside draw() for the same reason autoDelayMs is. Anything
+  // that is not a finite number from 1 to 600 is no countdown at all, and only
+  // a literal true for advanceAtZero moves the screen on.
+  var COUNTDOWN_MAX = 600;
+
+  function countdownPlan(view) {
+    if (!view) { return null; }
+    var n = view.countdown;
+    if (typeof n !== 'number' || !isFinite(n) || n < 1 || n > COUNTDOWN_MAX) { return null; }
+    return { seconds: n, advanceAtZero: view.advanceAtZero === true };
+  }
+
   // Playing one evening: the rounds, the painting, the keys. Split out of
   // start() because start() now has a job before this one - showing the start
   // screen and asking how long the round should be and in which language.
@@ -276,12 +290,14 @@
     // and dies with it: a timer that outlives its screen fires into a room
     // that has already moved on.
     var autoTimer = null;
+    var countdownTimer = null;
 
     function clearAuto() {
       if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
       // Guarded because core/sound.js is loaded by ONE page. Every other game
       // would throw on its first draw if this reached for it unconditionally.
       if (BG.sound) { BG.sound.stop(); }
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
     }
 
     function drawDone(nextCount) {
@@ -401,6 +417,32 @@
           machine.advance();
           draw();
         }, wait);
+      }
+
+      // A silent clock for the screens that ask for one. Measured against
+      // Date.now() from the moment the screen was drawn, not by counting
+      // ticks: browser timers drift, and a tab in the background runs them late.
+      var plan = countdownPlan(view);
+      var readout = plan ? host.querySelector('.countdown') : null;
+      if (plan && readout) {
+        var startedAt = Date.now();
+        var endsAt = startedAt + plan.seconds * 1000;
+        countdownTimer = setInterval(function () {
+          var left = endsAt - Date.now();
+          if (left > 0) {
+            readout.textContent = String(Math.ceil(left / 1000));
+            return;
+          }
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          readout.textContent = 'TIME!';
+          readout.className = 'countdown done';
+          if (BG.sound) { BG.sound.beep(); }
+          if (plan.advanceAtZero) {
+            machine.advance();
+            draw();
+          }
+        }, 250);
       }
     }
 
@@ -773,6 +815,7 @@
   BG.boot = {
     buildSession: buildSession,
     autoDelayMs: autoDelayMs,
+    countdownPlan: countdownPlan,
     sizeOptions: sizeOptions,
     langOptions: langOptions,
     start: start,
