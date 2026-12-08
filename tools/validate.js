@@ -11,7 +11,7 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -149,6 +149,19 @@
           && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
                && v.seconds >= 1 && v.seconds <= 600)) {
         errors.push(where + ': charades seconds must be a whole number from 1 to 600');
+      }
+    }
+    if (v.type === 'challenge') {
+      // The check is how the Game Master tells whether the room did it; a
+      // challenge with none cannot be judged. Guarded for type: a number or an
+      // array here must report, not throw on .trim().
+      if (typeof v.check !== 'string' || !v.check.trim()) {
+        errors.push(where + ': a challenge needs a check (non-empty text)');
+      }
+      if (v.seconds !== undefined && v.seconds !== null
+          && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
+               && v.seconds >= 10 && v.seconds <= 300)) {
+        errors.push(where + ': challenge seconds must be a whole number from 10 to 300');
       }
     }
     if (v.type === 'quote') {

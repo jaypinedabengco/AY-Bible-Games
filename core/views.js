@@ -441,6 +441,25 @@
         return v;
       },
     },
+    // Together. Three screens: read the challenge (no clock - nobody starts
+    // until GO), GO! with the clock, then how to tell whether the room did it.
+    // advanceAtZero is deliberately not set: the driver moves on when the room
+    // is ready, not when a timer says so.
+    challenge: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('challenge', puzzle, variant);
+        v.answered = null;
+        v.challenge = puzzle.answer;
+        if (stage === 1) {
+          v.go = true;
+          v.countdown = variant.seconds || 60;
+        } else if (stage >= 2) {
+          v.check = variant.check;
+        }
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

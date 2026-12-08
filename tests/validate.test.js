@@ -323,3 +323,18 @@ test('a corners variant needs four distinct options, one of them the answer, and
   assert.match(errs(withC(['X', 'B', 'C', 'D'])), /answer.*not one of/i);
   assert.match(errs(withC(['A', 'B', 'C', 'D'], { ref: undefined })), /ref/i);
 });
+
+test('a challenge variant needs a check, and a sensible time when it has one', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'tg-01', answer: 'Count to twenty', variants: [Object.assign({ type: 'challenge' }, extra)] }] });
+  assert.deepEqual(validate(withV({ check: 'Twenty reached.' })).errors, []);
+  assert.deepEqual(validate(withV({ check: 'Twenty reached.', seconds: 90 })).errors, []);
+  [undefined, '', '   ', 5, ['x'], {}].forEach((c) => {
+    assert.match(errs(withV({ check: c })), /check/, JSON.stringify(c));
+  });
+  [9, 301, -5, 'ninety', 2.5, [], {}].forEach((s) => {
+    assert.match(errs(withV({ check: 'Ok.', seconds: s })), /seconds/, JSON.stringify(s));
+  });
+  assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 10 })).errors, []);
+  assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 300 })).errors, []);
+});

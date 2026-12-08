@@ -260,6 +260,13 @@
         body.appendChild(el('div', 'rc-category', view.category));
         body.appendChild(el('div', 'rc-word', view.word));
       }
+    } else if (view.kind === 'challenge') {
+      if (view.go) { body.appendChild(el('div', 'tg-go', 'GO!')); }
+      body.appendChild(el('div', 'tg-challenge', view.challenge));
+      if (view.check) {
+        body.appendChild(el('div', 'tg-check-label', 'Check it:'));
+        body.appendChild(el('div', 'tg-check', view.check));
+      }
     } else if (view.kind === 'trail') {
       // The count drives the size, the same way the rebus row does it: one step
       // can fill a projector, four have to share it with the answer and the

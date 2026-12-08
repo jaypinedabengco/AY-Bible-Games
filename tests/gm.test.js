@@ -321,6 +321,14 @@ test('a charades row works as "<category>: <word>"', () => {
   assert.deepEqual(r.workings, ['Character: Noah']);
 });
 
+test('a challenge row works as its check', () => {
+  const r = rows({ id: 'together', puzzles: [
+    { id: 'tg-01', answer: 'Count to twenty',
+      variants: [{ type: 'challenge', check: 'Twenty reached with no repeats.' }] }] })[0];
+  assert.equal(r.working, 'Twenty reached with no repeats.');
+  assert.deepEqual(r.workings, ['Twenty reached with no repeats.']);
+});
+
 test('a corners row shows the colour and the answer', () => {
   const mk = (opts, answer) => rows({ id: 'four-corners', puzzles: [
     { id: 'fc-01', answer, ref: 'Daniel 5:1-5',

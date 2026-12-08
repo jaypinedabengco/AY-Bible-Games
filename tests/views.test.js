@@ -1079,6 +1079,7 @@ function probeFor(kind) {
     sides: { variants: [{ type: 'sides', options: ['A', 'B'] }] },
     charades: { variants: [{ type: 'charades', category: 'Character' }] },
     corners: { variants: [{ type: 'corners', options: ['A', 'B', 'C', 'D'] }] },
+    challenge: { variants: [{ type: 'challenge', check: 'A' }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1239,4 +1240,34 @@ test('four corners: the right corner follows the answer wherever it sits', () =>
     const r = byType.corners.view(p, p.variants[0], 1);
     assert.deepEqual(r.corners.map((c) => c.right), [0, 1, 2, 3].map((i) => i === at));
   });
+});
+
+test('together: read it, go, then check it', () => {
+  const p = normalizePuzzle({ id: 'tg-01', answer: 'Line up by birthday, January to December, without talking',
+    variants: [{ type: 'challenge', seconds: 90,
+                 check: 'Start at one end and say your birthdays out loud.' }] });
+  const v = p.variants[0];
+  assert.equal(byType.challenge.stages(v), 2);
+  const read = byType.challenge.view(p, v, 0);
+  assert.equal(read.kind, 'challenge');
+  assert.equal(read.challenge, 'Line up by birthday, January to December, without talking');
+  assert.equal(read.countdown, undefined, 'nobody starts until GO');
+  assert.equal(read.go, undefined);
+  assert.equal(read.check, undefined, 'the check is not shown before the room has tried');
+  const go = byType.challenge.view(p, v, 1);
+  assert.equal(go.go, true);
+  assert.equal(go.countdown, 90);
+  assert.equal(go.check, undefined);
+  assert.equal(go.autoAdvance, undefined, 'the driver moves on when the room is ready');
+  assert.equal(go.advanceAtZero, undefined);
+  const done = byType.challenge.view(p, v, 2);
+  assert.equal(done.check, 'Start at one end and say your birthdays out loud.');
+  assert.equal(done.challenge, read.challenge);
+  assert.equal(done.countdown, undefined);
+});
+
+test('together: a challenge with no seconds gets a minute', () => {
+  const p = normalizePuzzle({ id: 'tg-02', answer: 'Count to twenty',
+    variants: [{ type: 'challenge', check: 'Twenty reached.' }] });
+  assert.equal(byType.challenge.view(p, p.variants[0], 1).countdown, 60);
 });

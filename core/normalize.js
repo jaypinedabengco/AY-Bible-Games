@@ -12,7 +12,7 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds'];
+                      'category', 'seconds', 'check'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -38,6 +38,10 @@
       // quietly becomes sixty seconds - the same silent failure `kind` had.
       category: v.category || null,
       seconds: v.seconds === undefined ? null : v.seconds,
+      // Together: how the room can tell it did the challenge. Dropped here,
+      // the last screen of every challenge is blank - the same silent failure
+      // `kind` had.
+      check: v.check || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

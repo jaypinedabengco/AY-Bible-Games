@@ -77,6 +77,10 @@
         : ['RED', 'BLUE', 'GREEN', 'YELLOW'][at] + ': ' + (variant.answer || answer);
     }
 
+    // A challenge row's working is how to tell the room did it: that is what
+    // the Game Master is asked to judge.
+    if (variant.type === 'challenge') { return variant.check || null; }
+
     // A charades row's working is what the team is looking at.
     if (variant.type === 'charades') {
       return (variant.category ? variant.category + ': ' : '') + (answer || '');

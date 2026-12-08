@@ -194,3 +194,14 @@ test('category and seconds default to null', () => {
   assert.equal(w.category, null);
   assert.equal(w.seconds, null);
 });
+
+test('a challenge check survives both the variants path and the bare path', () => {
+  const v = normalizePuzzle({ answer: 'Count to twenty', variants: [
+    { type: 'challenge', check: 'Twenty reached.' }] }).variants[0];
+  assert.equal(v.check, 'Twenty reached.');
+  const b = normalizePuzzle({ answer: 'Count to twenty', type: 'challenge',
+    check: 'Twenty reached.' }).variants[0];
+  assert.equal(b.check, 'Twenty reached.');
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].check, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].check, null);
+});

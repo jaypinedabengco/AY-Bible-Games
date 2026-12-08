@@ -123,4 +123,12 @@ window.GAMES = [
     meta: '48 questions · English',
     status: 'ready',
   },
+  {
+    // The whole room against the clock: line up silently, count with no pattern.
+    title: 'Together',
+    href: 'games/together/index.html',
+    blurb: 'One challenge for the whole room, against the clock. No talking, no touching.',
+    meta: '36 challenges · English',
+    status: 'ready',
+  },
 ];
