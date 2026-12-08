@@ -98,4 +98,13 @@ window.GAMES = [
     meta: '45 tasks · English',
     status: 'ready',
   },
+  {
+    // No right answer: two choices, the room walks to a wall, one person from
+    // each side says why.
+    title: 'Pick a Side',
+    href: 'games/pick-a-side/index.html',
+    blurb: 'Two choices. Walk to the left wall or the right. Then say why.',
+    meta: '51 pairs · English',
+    status: 'ready',
+  },
 ];

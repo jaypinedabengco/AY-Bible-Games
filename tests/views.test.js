@@ -1076,6 +1076,7 @@ function probeFor(kind) {
                        { label: 'C', when: '3' }] }] },
     map: { variants: [{ type: 'map', at: [35, 32], extent: 'holyland' }] },
     card: { variants: [{ type: 'card', kind: 'task' }] },
+    sides: { variants: [{ type: 'sides', options: ['A', 'B'] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1149,4 +1150,26 @@ test('a card without a group still says STOP', () => {
   const stop = byType.card.view(p, p.variants[0], 1);
   assert.equal(stop.phase, 'stop');
   assert.equal(stop.countdown, undefined);
+});
+
+test('pick a side: move first, then say why', () => {
+  const p = normalizePuzzle({ id: 'ps-01', answer: 'Lions or fire',
+    variants: [{ type: 'sides', prompt: 'Would you rather face…',
+                 options: ["the lions' den", 'the fiery furnace'] }] });
+  const v = p.variants[0];
+  assert.equal(byType.sides.stages(v), 1);
+  const move = byType.sides.view(p, v, 0);
+  assert.equal(move.kind, 'sides');
+  assert.equal(move.prompt, 'Would you rather face…');
+  assert.equal(move.left, "the lions' den");
+  assert.equal(move.right, 'the fiery furnace');
+  assert.equal(move.countdown, 10);
+  assert.equal(move.advanceAtZero, undefined, 'the driver decides when to move on');
+  assert.equal(move.why, undefined);
+  const why = byType.sides.view(p, v, 1);
+  assert.equal(why.why, true);
+  assert.equal(why.left, "the lions' den");
+  assert.equal(why.right, 'the fiery furnace');
+  assert.equal(why.countdown, undefined, 'nobody is moving any more');
+  assert.equal(why.answered, null, 'there is no right side');
 });

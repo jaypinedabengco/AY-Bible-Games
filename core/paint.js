@@ -219,6 +219,21 @@
       } else {
         body.appendChild(el('div', 'hp-card', view.prompt));
       }
+    } else if (view.kind === 'sides') {
+      if (view.prompt) { body.appendChild(el('div', 'prompt', view.prompt)); }
+      var sides = el('div', 'sides' + (view.why ? ' sides-why' : ''));
+      var leftPanel = el('div', 'side');
+      leftPanel.appendChild(el('div', 'side-wall', '\u2190 LEFT WALL'));
+      leftPanel.appendChild(el('div', 'side-option', view.left));
+      var rightPanel = el('div', 'side');
+      rightPanel.appendChild(el('div', 'side-wall', 'RIGHT WALL \u2192'));
+      rightPanel.appendChild(el('div', 'side-option', view.right));
+      sides.appendChild(leftPanel);
+      sides.appendChild(rightPanel);
+      body.appendChild(sides);
+      if (view.why) {
+        body.appendChild(el('div', 'side-why', 'One person from each side: why?'));
+      }
     } else if (view.kind === 'trail') {
       // The count drives the size, the same way the rebus row does it: one step
       // can fill a projector, four have to share it with the answer and the

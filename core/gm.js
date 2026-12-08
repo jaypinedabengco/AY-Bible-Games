@@ -62,6 +62,13 @@
     // A binary puzzle's working is the question, because that is what the room
     // is staring at. The answer itself is the row's own answer line.
     if (variant.type === 'binary') { return variant.prompt || null; }
+    // A sides row's working is the two options, because that is what the room
+    // is staring at; there is no answer to check them against.
+    if (variant.type === 'sides') {
+      return variant.options && variant.options.length === 2
+        ? variant.options[0] + ' / ' + variant.options[1] : null;
+    }
+
     // An ordering puzzle's working is the SEQUENCE. The game master is being
     // asked "was the room right?", and the only way to answer that is to see
     // the order, so a row showing anything else is useless here.

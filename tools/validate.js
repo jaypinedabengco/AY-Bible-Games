@@ -11,7 +11,7 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card'];
+               'map', 'card', 'sides'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
   // list  - a recall challenge, then the valid answers; four screens
@@ -100,6 +100,20 @@
         if (dupes.length) {
           errors.push(where + ': the same option twice (' + dupes[0] + ')');
         }
+      }
+    }
+    if (v.type === 'sides') {
+      // Two walls, two options: a third has nowhere to stand, and a blank or
+      // repeated one is a wall with nothing on it.
+      var sideOpts = v.options;
+      if (!sideOpts || sideOpts.length !== 2) {
+        errors.push(where + ': sides needs exactly 2 options');
+      } else if (sideOpts.some(function (o) {
+        return typeof o !== 'string' || !o.trim();
+      })) {
+        errors.push(where + ': sides options must be non-empty text');
+      } else if (sideOpts[0].trim() === sideOpts[1].trim()) {
+        errors.push(where + ': sides options are the same (' + sideOpts[0] + ')');
       }
     }
     if (v.type === 'quote') {

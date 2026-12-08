@@ -275,3 +275,12 @@ test('a card group size must be an integer from 2 to 6', () => {
   assert.deepEqual(validate(withGroup(6)).errors, []);
   [1, 7, 2.5, '4'].forEach((g) => assert.match(errs(withGroup(g)), /group/, String(g)));
 });
+
+test('a sides variant needs exactly two non-empty options', () => {
+  const withOpts = (o) => Object.assign(ok(), { puzzles: [
+    { id: 'ps-01', answer: 'A or B', variants: [{ type: 'sides', options: o }] }] });
+  assert.deepEqual(validate(withOpts(['A', 'B'])).errors, []);
+  [undefined, [], ['A'], ['A', 'B', 'C'], ['A', ''], ['A', '  '], ['A', 'A']].forEach((o) => {
+    assert.match(errs(withOpts(o)), /sides|options/i, JSON.stringify(o));
+  });
+});

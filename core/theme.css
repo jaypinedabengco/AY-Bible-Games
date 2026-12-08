@@ -573,6 +573,30 @@ html, body {
                font-size: min(4vmin, 3vw); text-align: center;
                max-width: 86vw; overflow-wrap: break-word; }
 
+/* Pick a Side: two panels, left and right, each labelled with the wall to walk
+   to. Every size is a bare vmin followed by the min() pair, for the reason
+   .masked carries one. The panels share the width and stay at one row; the
+   option wraps inside its panel. */
+.sides { display: flex; gap: 3vw; justify-content: center;
+         align-items: stretch; width: 94vw; }
+.side { flex: 1 1 0; min-width: 0; text-align: center;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 1.5vmin; padding: 2vmin 2vw;
+        border: 0.5vmin solid var(--dim); border-radius: 2vmin;
+        background: var(--card); }
+.side-wall { font-size: 3vmin;
+             font-size: min(3vmin, 2.2vw); font-weight: 800;
+             letter-spacing: 0.1em; color: var(--accent); }
+.side-option { font-size: 6vmin;
+               font-size: min(6vmin, 4vw); font-weight: 700; line-height: 1.2;
+               overflow-wrap: break-word; text-wrap: balance; }
+/* Once everyone has walked, both are put down together: the same on both
+   sides, so neither looks like the one to be on. */
+.sides-why .side { opacity: 0.55; }
+.side-why { font-size: 5vmin;
+            font-size: min(5vmin, 3.6vw); text-align: center;
+            max-width: 90vw; overflow-wrap: break-word; }
+
 /* A list card's answer: several names, comma-separated, and it wraps. .answer is
    12vmin and shared by every other game, where one word is all it ever holds, so
    a list has its own size and the shared rule is left alone. Capped on BOTH axes

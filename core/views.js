@@ -371,6 +371,28 @@
         return v;
       },
     },
+    sides: {
+      // Two screens: everyone walks to a wall, then one person from each side
+      // says why. There is no right side, so nothing is ever revealed and
+      // `answered` stays null - the puzzle's `answer` ('<left> or <right>') is
+      // only its identity.
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('sides', puzzle, variant);
+        v.prompt = variant.prompt || null;
+        v.left = variant.options[0];
+        v.right = variant.options[1];
+        if (stage === 0) {
+          // A silent clock for the walk. advanceAtZero is deliberately NOT set:
+          // the driver waits for stragglers and presses the key.
+          v.countdown = 10;
+        } else {
+          v.why = true;
+        }
+        v.answered = null;
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

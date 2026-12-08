@@ -304,3 +304,11 @@ test('gm reads BibleGames when it is used, not when the file loads', () => {
     'gm.js must not depend on being loaded last');
   assert.deepEqual(early(deck()).map((r) => r.id), rows(deck()).map((r) => r.id));
 });
+
+test('a sides row works as "<left> / <right>"', () => {
+  const r = rows({ id: 'pick-a-side', puzzles: [
+    { id: 'ps-01', answer: "Lions' den or fiery furnace",
+      variants: [{ type: 'sides', options: ["Lions' den", 'Fiery furnace'] }] }] })[0];
+  assert.equal(r.working, "Lions' den / Fiery furnace");
+  assert.deepEqual(r.workings, ["Lions' den / Fiery furnace"]);
+});
