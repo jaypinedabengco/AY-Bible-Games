@@ -714,3 +714,52 @@ test('storage that throws still lets teams play', () => {
   assert.ok('teams:night' in mem, 'stored under the agreed key');
   assert.deepEqual(ok.read(NOW + 1000).scores, [0, 3, 0]);
 });
+
+// ---- Task 2 fix round 1 ----
+test('load rejects a night that is wrong in exactly one way', () => {
+  const good = () => ({ count: 2, scores: [1, 2, 3], log: [], began: NOW });
+  const load = (o) => T().load(JSON.stringify(o), NOW);
+  assert.deepEqual(load(good()), good(), 'the control night must load as itself');
+  const bad = {
+    'count 7': Object.assign(good(), { count: 7 }),
+    'count 1': Object.assign(good(), { count: 1 }),
+    'began missing': (() => { const n = good(); delete n.began; return n; })(),
+    'began a string': Object.assign(good(), { began: String(NOW) }),
+    'scores length 2': Object.assign(good(), { scores: [1, 2] }),
+    'a string in scores': Object.assign(good(), { scores: [1, 'x', 3] }),
+    'log not an array': Object.assign(good(), { log: 'nope' }),
+  };
+  Object.keys(bad).forEach((why) => {
+    assert.deepEqual(load(bad[why]), T().fresh(NOW), 'accepted: ' + why);
+  });
+});
+
+test('the night lasts exactly twelve hours', () => {
+  assert.equal(T().NIGHT_MS, 43200000);
+  const raw = JSON.stringify(T().award(T().setCount(T().fresh(NOW), 2), 0, 3, null));
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS).scores, [3, 0, 0], 'at the limit is tonight');
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS + 1).scores, [0, 0, 0], 'a millisecond later is not');
+});
+
+test('refused storage keeps the night across a return to the start screen', () => {
+  const { teamStore, teams } = globalThis.BibleGames.boot;
+  const night = teams.award(teams.setCount(teams.fresh(NOW), 2), 1, 5, null);
+  const refuse = () => { throw new Error('SecurityError'); };
+  // Neither read nor write works.
+  const dead = { getItem: refuse, setItem: refuse };
+  assert.equal(teamStore(dead).write(night), false);
+  assert.deepEqual(teamStore(dead).read(NOW + 1000).scores, [0, 5, 0],
+    'a store built afresh, as drawStart does, still finds the night');
+  // Only writing is refused, and an older night is already stored.
+  const stale = JSON.stringify(teams.award(teams.setCount(teams.fresh(NOW), 2), 0, 1, null));
+  const readOnly = { getItem: () => stale, setItem: refuse };
+  assert.equal(teamStore(readOnly).write(night), false);
+  assert.deepEqual(teamStore(readOnly).read(NOW + 1000).scores, [0, 5, 0],
+    'the newer in-memory night beats the stale stored one');
+  // Storage that works again becomes the truth, and the memory is let go.
+  const mem = {};
+  const good = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
+  const again = teams.award(night, 0, 2, null);
+  assert.equal(teamStore(good).write(again), true);
+  assert.deepEqual(teamStore(good).read(NOW + 1000).scores, [2, 5, 0]);
+});

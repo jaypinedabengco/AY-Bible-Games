@@ -372,16 +372,30 @@
     return out;
   }
 
-  // A browser that refuses storage still plays; the night just is not kept.
+  // The last night a write could NOT save. A browser that refuses storage still
+  // plays, and the night must survive going back to the start screen and into
+  // another game - each of which builds a new store and reads again. So when a
+  // write fails the night is kept here, shared by every store, and read in
+  // preference to whatever storage holds (which would be stale, or nothing).
+  // A write that succeeds makes storage the truth again and clears it.
+  var unsaved = null;
+
   function teamStore(storage) {
     return {
       read: function (nowMs) {
+        if (unsaved && nowMs - unsaved.began <= NIGHT_MS) { return cloneNight(unsaved); }
         try { return loadNight(storage.getItem(TEAMS_KEY), nowMs); }
         catch (e) { return freshNight(nowMs); }
       },
       write: function (night) {
-        try { storage.setItem(TEAMS_KEY, JSON.stringify(night)); return true; }
-        catch (e) { return false; }
+        try {
+          storage.setItem(TEAMS_KEY, JSON.stringify(night));
+          unsaved = null;
+          return true;
+        } catch (e) {
+          unsaved = cloneNight(night);
+          return false;
+        }
       }
     };
   }

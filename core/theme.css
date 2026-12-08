@@ -253,8 +253,18 @@ html, body {
 
 /* The standing scores under the Teams row on the start screen. */
 .start-teams { display: flex; align-items: center; gap: 1.6vmin;
-               font-size: 2.2vmin; color: var(--dim); letter-spacing: 0.08em; }
+               font-size: 2.2vmin;
+               font-size: min(2.2vmin, 1.4vw);
+               color: var(--dim); letter-spacing: 0.08em; }
 .start-teams-scores { color: var(--fg); font-weight: 700; }
+/* New night: the same look as the dropdowns beside it. */
+.start-teams .start-clear { font-size: 1.8vmin;
+                            font-size: min(1.8vmin, 1.2vw);
+                            letter-spacing: 0.12em; text-transform: uppercase;
+                            padding: 0.6vmin 1.4vmin; border-radius: 0.8vmin;
+                            border: 0.2vmin solid var(--card); }
+.start-teams .start-clear:hover,
+.start-teams .start-clear:focus { color: var(--accent); }
 
 /* Back to the front page. Outside the click-to-advance area, and as faint as
    the id stamp so the room does not read it. */
