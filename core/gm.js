@@ -46,7 +46,7 @@
     return credentials(user, pass) === hash;
   }
 
-  function workingOf(variant) {
+  function workingOf(variant, answer) {
     // A quote puzzle's working IS the line on screen: it is what the game
     // master needs to match against what the room is staring at.
     if (variant.type === 'quote') { return variant.quote || null; }
@@ -67,6 +67,11 @@
     if (variant.type === 'sides') {
       return variant.options && variant.options.length === 2
         ? variant.options[0] + ' / ' + variant.options[1] : null;
+    }
+
+    // A charades row's working is what the team is looking at.
+    if (variant.type === 'charades') {
+      return (variant.category ? variant.category + ': ' : '') + (answer || '');
     }
 
     // An ordering puzzle's working is the SEQUENCE. The game master is being
@@ -96,7 +101,9 @@
       });
       // The projector draws ONE variant and the GM cannot know which, so carry
       // every working a puzzle might ask.
-      var workings = p.variants.map(workingOf).filter(Boolean);
+      var workings = p.variants.map(function (v) {
+        return workingOf(v, p.answer);
+      }).filter(Boolean);
       return {
         id: p.id,
         answer: p.answer,

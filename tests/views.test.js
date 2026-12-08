@@ -1077,6 +1077,7 @@ function probeFor(kind) {
     map: { variants: [{ type: 'map', at: [35, 32], extent: 'holyland' }] },
     card: { variants: [{ type: 'card', kind: 'task' }] },
     sides: { variants: [{ type: 'sides', options: ['A', 'B'] }] },
+    charades: { variants: [{ type: 'charades', category: 'Character' }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1172,4 +1173,28 @@ test('pick a side: move first, then say why', () => {
   assert.equal(why.right, 'the fiery furnace');
   assert.equal(why.countdown, undefined, 'nobody is moving any more');
   assert.equal(why.answered, null, 'there is no right side');
+});
+
+test('charades never shows the word before the guesser has turned around', () => {
+  const p = normalizePuzzle({ id: 'rc-01', answer: 'Noah',
+    variants: [{ type: 'charades', category: 'Character' }] });
+  const v = p.variants[0];
+  assert.equal(byType.charades.stages(v), 2);
+  const first = byType.charades.view(p, v, 0);
+  assert.equal(first.turnAround, true);
+  assert.equal(first.word, undefined, 'the word must not be on screen yet');
+  const act = byType.charades.view(p, v, 1);
+  assert.equal(act.word, 'Noah');
+  assert.equal(act.category, 'Character');
+  assert.equal(act.countdown, 60);
+  assert.equal(act.advanceAtZero, undefined);
+  const last = byType.charades.view(p, v, 2);
+  assert.equal(last.word, 'Noah');
+  assert.equal(last.countdown, undefined);
+});
+
+test('a charades card can set its own time', () => {
+  const p = normalizePuzzle({ id: 'rc-02', answer: 'The Exodus',
+    variants: [{ type: 'charades', category: 'Story', seconds: 90 }] });
+  assert.equal(byType.charades.view(p, p.variants[0], 1).countdown, 90);
 });

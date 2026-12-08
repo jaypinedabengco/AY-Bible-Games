@@ -597,6 +597,25 @@ html, body {
             font-size: min(5vmin, 3.6vw); text-align: center;
             max-width: 90vw; overflow-wrap: break-word; }
 
+/* Reverse Charades. TURN AROUND is the loud one; the word is large and can be
+   a long phrase, so it wraps and balances. The countdown (drawn by the generic
+   code) sits below. Every size is a bare vmin then the min() pair. */
+.rc-turn { font-size: 12vmin;
+           font-size: min(12vmin, 8vw); font-weight: 800;
+           letter-spacing: 0.04em; color: var(--accent); text-align: center;
+           max-width: 92vw; overflow-wrap: break-word; text-wrap: balance; }
+.rc-rule { font-size: 4vmin;
+           font-size: min(4vmin, 3vw); text-align: center;
+           max-width: 86vw; overflow-wrap: break-word; }
+.rc-category { font-size: 4vmin;
+               font-size: min(4vmin, 3vw); font-weight: 800;
+               letter-spacing: 0.12em; text-transform: uppercase;
+               color: var(--accent); text-align: center; }
+.rc-word { font-size: 11vmin;
+           font-size: min(11vmin, 8vw); font-weight: 800; line-height: 1.1;
+           text-align: center; max-width: 92vw;
+           overflow-wrap: break-word; text-wrap: balance; }
+
 /* A list card's answer: several names, comma-separated, and it wraps. .answer is
    12vmin and shared by every other game, where one word is all it ever holds, so
    a list has its own size and the shared rule is left alone. Capped on BOTH axes

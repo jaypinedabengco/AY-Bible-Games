@@ -107,4 +107,12 @@ window.GAMES = [
     meta: '51 pairs · English',
     status: 'ready',
   },
+  {
+    // Teams: the guesser faces away, the team acts the word out, A/B/C score.
+    title: 'Reverse Charades',
+    href: 'games/charades/index.html',
+    blurb: 'One guesser turns their back. Their team acts out the Bible word.',
+    meta: '104 cards · English',
+    status: 'ready',
+  },
 ];

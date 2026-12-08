@@ -234,6 +234,15 @@
       if (view.why) {
         body.appendChild(el('div', 'side-why', 'One person from each side: why?'));
       }
+    } else if (view.kind === 'charades') {
+      if (view.turnAround) {
+        body.appendChild(el('div', 'rc-turn', 'GUESSER: TURN AROUND'));
+        body.appendChild(el('div', 'rc-rule',
+          'Your team acts it out \u2014 no words, no pointing at letters'));
+      } else {
+        body.appendChild(el('div', 'rc-category', view.category));
+        body.appendChild(el('div', 'rc-word', view.word));
+      }
     } else if (view.kind === 'trail') {
       // The count drives the size, the same way the rebus row does it: one step
       // can fill a projector, four have to share it with the answer and the

@@ -11,7 +11,8 @@
   var VARIANT_KEYS = ['type', 'clues', 'img', 'prompt', 'options', 'items',
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
-                      'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty'];
+                      'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
+                      'category', 'seconds'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -32,6 +33,11 @@
       // Group Up: how many to a group. Dropped here, every group card quietly
       // becomes a plain STOP card - the same silent failure `kind` once had.
       group: v.group || null,
+      // Reverse Charades: the kind of thing to act, and an optional clock for
+      // this card. Dropped here, every card loses its category and every clock
+      // quietly becomes sixty seconds - the same silent failure `kind` had.
+      category: v.category || null,
+      seconds: v.seconds === undefined ? null : v.seconds,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

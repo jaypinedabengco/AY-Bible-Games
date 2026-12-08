@@ -393,6 +393,25 @@
         return v;
       },
     },
+    // Reverse Charades. Three screens: the guesser turns round (and the word is
+    // NOT in the view - this is the screen they may still be facing), the team
+    // acts it out against the clock, then the word for the guesser.
+    // advanceAtZero is deliberately not set: the driver scores and presses on.
+    charades: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('charades', puzzle, variant);
+        v.answered = null;
+        if (stage === 0) {
+          v.turnAround = true;
+          return v;
+        }
+        v.word = puzzle.answer;
+        v.category = variant.category;
+        if (stage === 1) { v.countdown = variant.seconds || 60; }
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

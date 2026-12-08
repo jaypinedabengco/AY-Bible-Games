@@ -174,3 +174,23 @@ test('a card variant keeps its group size, written either way', () => {
   const none = normalizePuzzle({ id: 'x-01', answer: 'A', variants: [{ type: 'card', kind: 'task' }] });
   assert.equal(none.variants[0].group, null);
 });
+
+test('charades category and seconds survive both the variants path and the bare path', () => {
+  const v = normalizePuzzle({ answer: 'Noah', variants: [
+    { type: 'charades', category: 'Character', seconds: 90 }] }).variants[0];
+  assert.equal(v.category, 'Character');
+  assert.equal(v.seconds, 90);
+  const b = normalizePuzzle({ answer: 'Noah', type: 'charades',
+    category: 'Character', seconds: 90 }).variants[0];
+  assert.equal(b.category, 'Character');
+  assert.equal(b.seconds, 90);
+});
+
+test('category and seconds default to null', () => {
+  const v = normalizePuzzle({ answer: 'ACTS' }).variants[0];
+  assert.equal(v.category, null);
+  assert.equal(v.seconds, null);
+  const w = normalizePuzzle({ answer: 'ACTS', variants: [{ type: 'text' }] }).variants[0];
+  assert.equal(w.category, null);
+  assert.equal(w.seconds, null);
+});

@@ -312,3 +312,11 @@ test('a sides row works as "<left> / <right>"', () => {
   assert.equal(r.working, "Lions' den / Fiery furnace");
   assert.deepEqual(r.workings, ["Lions' den / Fiery furnace"]);
 });
+
+test('a charades row works as "<category>: <word>"', () => {
+  const r = rows({ id: 'charades', puzzles: [
+    { id: 'rc-01', answer: 'Noah',
+      variants: [{ type: 'charades', category: 'Character' }] }] })[0];
+  assert.equal(r.working, 'Character: Noah');
+  assert.deepEqual(r.workings, ['Character: Noah']);
+});

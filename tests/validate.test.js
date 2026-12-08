@@ -294,3 +294,18 @@ test('sides options that are not an array are reported, not thrown on', () => {
     assert.match(r.errors.join(' | '), /sides needs exactly 2 options/, JSON.stringify(o));
   });
 });
+
+test('a charades variant needs one of the four categories and a sensible time', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'rc-01', answer: 'Noah', variants: [Object.assign({ type: 'charades' }, extra)] }] });
+  ['Character', 'Story', 'Object', 'Place'].forEach((c) => {
+    assert.deepEqual(validate(withV({ category: c })).errors, [], c);
+  });
+  [undefined, 'Animal', 'character', ''].forEach((c) => {
+    assert.match(errs(withV({ category: c })), /category/, String(c));
+  });
+  assert.deepEqual(validate(withV({ category: 'Story', seconds: 90 })).errors, []);
+  [0, -5, 'ninety', 2.5, 601].forEach((s) => {
+    assert.match(errs(withV({ category: 'Story', seconds: s })), /seconds/, String(s));
+  });
+});

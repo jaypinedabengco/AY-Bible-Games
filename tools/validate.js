@@ -11,7 +11,8 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides'];
+               'map', 'card', 'sides', 'charades'];
+  var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
   // list  - a recall challenge, then the valid answers; four screens
@@ -114,6 +115,17 @@
         errors.push(where + ': sides options must be non-empty text');
       } else if (sideOpts[0].trim() === sideOpts[1].trim()) {
         errors.push(where + ': sides options are the same (' + sideOpts[0] + ')');
+      }
+    }
+    if (v.type === 'charades') {
+      if (CHARADES_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': charades category must be one of '
+          + CHARADES_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      if (v.seconds !== undefined && v.seconds !== null
+          && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
+               && v.seconds >= 1 && v.seconds <= 600)) {
+        errors.push(where + ': charades seconds must be a whole number from 1 to 600');
       }
     }
     if (v.type === 'quote') {
