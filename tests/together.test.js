@@ -66,7 +66,7 @@ test('nothing needs running, lifting, props or touching', () => {
 });
 
 test('nothing lines people up by their body, or by anything private', () => {
-  const bad = /\b(siblings?|brothers? and sisters?|brothers?|sisters?|minutes?|hours?|walking|jeepney|tricycle|bus|car|cars|woke|wake|waking|commute|commuting|travel|travelled|traveled|distance|barangay|address|home|house|allowance|rich|poor|height|tall|tallest|shortest|weight|heavy|age|older|oldest|youngest|grade|grades|marks|money|allowance|savings|pray|prayer|prays|read(s)? the bible|bible reading)\b/i;
+  const bad = /\b(siblings?|brothers? and sisters?|brothers?|sisters?|minutes?|hours?|walking|jeepney|tricycle|bus|car|cars|woke|wake|waking|commute|commuting|travel|travelled|traveled|distance|barangay|address|home|house|allowance|rich|poor|school|schools|subject|subjects|class|classmate|classmates|height|tall|tallest|shortest|weight|heavy|age|older|oldest|youngest|grade|grades|marks|money|allowance|savings|pray|prayer|prays|read(s)? the bible|bible reading)\b/i;
   cards().forEach(({ p, v }) => {
     assert.ok(!bad.test(p.answer + ' ' + v.check), p.id + ': ' + p.answer);
   });
