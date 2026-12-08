@@ -23,7 +23,7 @@ test('letter keys are case-insensitive', () => {
 
 test('undocumented keys map to nothing', () => {
   // Escape is deliberately unbound: browsers already leave fullscreen on it.
-  ['a', 'Enter', 'ArrowRight', 'Escape', '1', 'Tab', '/'].forEach((k) => {
+  ['d', 'Enter', 'ArrowRight', 'Escape', '1', 'Tab', '/'].forEach((k) => {
     assert.equal(actionFor(k), null, `${k} should not be bound`);
   });
 });
@@ -31,4 +31,11 @@ test('undocumented keys map to nothing', () => {
 test('S opens the start screen, and case does not matter', () => {
   assert.equal(actionFor('s'), 'setup');
   assert.equal(actionFor('S'), 'setup');
+});
+
+test('team keys map to team actions, any case', () => {
+  assert.equal(actionFor('a'), 'teamA');
+  assert.equal(actionFor('B'), 'teamB');
+  assert.equal(actionFor('c'), 'teamC');
+  assert.equal(actionFor('Backspace'), 'undo');
 });

@@ -209,6 +209,12 @@
     var notices = [];
     var seen = {};
 
+    // Deck-level, and read from the raw deck: normalizeDeck does not carry it.
+    // false turns teams off for this game; 'required' makes them part of it.
+    if (deck.teams !== undefined && deck.teams !== false && deck.teams !== 'required') {
+      errors.push('teams must be false or "required" (got ' + JSON.stringify(deck.teams) + ')');
+    }
+
     // Structural checks run over EVERY puzzle; playability checks run over the
     // ones this session would actually play.
     //

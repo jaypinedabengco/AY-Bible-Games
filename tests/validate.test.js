@@ -257,3 +257,12 @@ test('a green report says when the atlas was not there to check against', () => 
     globalThis.BibleGames.atlas = saved;
   }
 });
+
+test('a deck-level teams field must be false or "required"', () => {
+  const withTeams = (t) => Object.assign(ok(), { teams: t });
+  assert.deepEqual(validate(withTeams('required')).errors, []);
+  assert.deepEqual(validate(withTeams(false)).errors, []);
+  assert.deepEqual(validate(ok()).errors, []);
+  assert.match(errs(withTeams(true)), /teams/);
+  assert.match(errs(withTeams('yes')), /teams/);
+});

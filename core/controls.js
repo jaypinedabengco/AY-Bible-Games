@@ -5,6 +5,10 @@
  * F fullscreen - Home restart - ? show the key legend again - S back to the
  * start screen to change the round length or the language.
  *
+ * A, B and C score a point for that team and Backspace takes the last one
+ * back - but only in a game that has teams switched on, which is the only one
+ * that passes those actions in.
+ *
  * Nothing else is bound. Every extra binding is a chance to derail a service
  * by leaning on the keyboard. Escape is deliberately absent: browsers already
  * leave fullscreen on it, and binding it would only fight them.
@@ -24,6 +28,10 @@
     'home': 'restart',
     '?': 'help',
     's': 'setup',
+    'a': 'teamA',
+    'b': 'teamB',
+    'c': 'teamC',
+    'backspace': 'undo',
   };
 
   function actionFor(key) {

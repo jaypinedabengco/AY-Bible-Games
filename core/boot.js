@@ -282,6 +282,126 @@
     };
   }
 
+  // Teams. Two or three groups in the room score against each other over the
+  // evening, across every game: the night is stored once, under one key, and
+  // forgotten twelve hours after it began so next week starts at nothing.
+  // Everything here is pure and returns a NEW night - the time is an argument,
+  // never read from a clock, which is what makes the expiry testable.
+  var NIGHT_MS = 43200000;
+  var TEAM_NAMES = ['A', 'B', 'C'];
+  var TEAMS_KEY = 'teams:night';
+
+  function cloneNight(n) {
+    return {
+      count: n.count,
+      scores: n.scores.slice(),
+      log: n.log.slice(),
+      began: n.began
+    };
+  }
+
+  function freshNight(nowMs) {
+    return { count: 0, scores: [0, 0, 0], log: [], began: nowMs };
+  }
+
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+
+  // Anything that is not exactly a night - or that began too long ago - is a
+  // fresh one. Storage is shared with whatever else wrote to this origin, so
+  // it is checked rather than trusted.
+  function loadNight(raw, nowMs) {
+    var n;
+    try { n = raw ? JSON.parse(raw) : null; } catch (e) { return freshNight(nowMs); }
+    if (!n || typeof n !== 'object' || !isNum(n.began)) { return freshNight(nowMs); }
+    if (!Array.isArray(n.scores) || n.scores.length !== 3 || !n.scores.every(isNum)) {
+      return freshNight(nowMs);
+    }
+    if (n.count !== 0 && n.count !== 2 && n.count !== 3) { return freshNight(nowMs); }
+    if (!Array.isArray(n.log)) { return freshNight(nowMs); }
+    if (nowMs - n.began > NIGHT_MS) { return freshNight(nowMs); }
+    return { count: n.count, scores: n.scores.slice(), log: n.log.slice(), began: n.began };
+  }
+
+  function setTeamCount(night, count) {
+    var next = cloneNight(night);
+    next.count = count >= 3 ? 3 : (count === 2 ? 2 : 0);
+    return next;
+  }
+
+  // `tag` is null for a plain point; a board's id when a whole board is awarded.
+  function awardPoints(night, team, points, tag) {
+    var next = cloneNight(night);
+    next.scores[team] += points;
+    next.log.push({ team: team, points: points, tag: tag });
+    return next;
+  }
+
+  function undoAward(night) {
+    var next = cloneNight(night);
+    var undone = next.log.pop() || null;
+    if (undone) { next.scores[undone.team] -= undone.points; }
+    return { night: next, undone: undone };
+  }
+
+  // What this game plays with, given the deck's own say and the start screen's.
+  // A deck that forbids teams plays without and leaves the night alone. One
+  // that requires them plays with at least two, but only an already-chosen
+  // count is saved: forcing a game must not turn tomorrow's Off into 2 teams.
+  function applyChoice(night, deckTeams, chosen) {
+    if (deckTeams === false) { return { night: night, playCount: 0 }; }
+    if (deckTeams === 'required') {
+      var count = (chosen === 2 || chosen === 3) ? chosen : 2;
+      return {
+        night: night.count !== 0 ? setTeamCount(night, count) : night,
+        playCount: count
+      };
+    }
+    return { night: setTeamCount(night, chosen), playCount: setTeamCount(night, chosen).count };
+  }
+
+  // The keys a game with teams adds. With none, no actions at all: attach()
+  // ignores a key whose action is missing, so A and Backspace do nothing.
+  function teamActions(playCount, onAward, onUndo) {
+    var out = {};
+    if (!playCount) { return out; }
+    function award(team) { return function () { onAward(team); }; }
+    out.teamA = award(0);
+    out.teamB = award(1);
+    if (playCount === 3) { out.teamC = award(2); }
+    out.undo = function () { onUndo(); };
+    return out;
+  }
+
+  // A browser that refuses storage still plays; the night just is not kept.
+  function teamStore(storage) {
+    return {
+      read: function (nowMs) {
+        try { return loadNight(storage.getItem(TEAMS_KEY), nowMs); }
+        catch (e) { return freshNight(nowMs); }
+      },
+      write: function (night) {
+        try { storage.setItem(TEAMS_KEY, JSON.stringify(night)); return true; }
+        catch (e) { return false; }
+      }
+    };
+  }
+
+  // localStorage itself may be undefined, or throw on the first touch.
+  function browserStore() {
+    try { return teamStore(localStorage); }
+    catch (e) { return teamStore({ getItem: function () { return null; },
+                                   setItem: function () { throw e; } }); }
+  }
+
+  // "A 3 · B 5", for the start screen and the scoreboard.
+  function scoreText(night, count, prefix) {
+    var parts = [];
+    for (var i = 0; i < count; i++) {
+      parts.push(prefix + TEAM_NAMES[i] + ' ' + night.scores[i]);
+    }
+    return parts.join(' · ');
+  }
+
   // Playing one evening: the rounds, the painting, the keys. Split out of
   // start() because start() now has a job before this one - showing the start
   // screen and asking how long the round should be and in which language.
@@ -289,6 +409,41 @@
     var deckId = (deck && deck.id) || 'deck';
     var seen = remembers(deck) ? loadAsked(deckId) : new Set();
     var round = 0;
+
+    // Teams: what the start screen chose, bent by what the deck allows. The
+    // deck's own field is read from the RAW deck - normalizeDeck does not
+    // carry it, as it does not carry `remembers`.
+    var store = browserStore();
+    var applied = applyChoice(
+      store.read(Date.now()), deck && deck.teams, choice.teams || 0);
+    var night = applied.night;
+    var playCount = applied.playCount;
+    store.write(night);
+    var board = null;
+
+    function drawBoard() {
+      if (!board) { return; }
+      board.textContent = scoreText(night, playCount, 'Team ');
+    }
+
+    function onAward(team) {
+      night = awardPoints(night, team, 1, null);
+      store.write(night);
+      drawBoard();
+    }
+
+    function onUndo() {
+      night = undoAward(night).night;
+      store.write(night);
+      drawBoard();
+    }
+
+    if (playCount > 0) {
+      board = document.createElement('div');
+      board.className = 'scoreboard';
+      document.body.appendChild(board);
+      drawBoard();
+    }
 
     return buildSession(deck, resolver, rng, {
       seen: seen, sessionSize: choice.size, lang: choice.lang,
@@ -517,6 +672,7 @@
       hideLegend();
       legend.remove();
       back.remove();
+      if (board) { board.remove(); }
       toStart();
     });
     back.appendChild(toSetup);
@@ -548,7 +704,7 @@
     }
     showLegend(0);
 
-    BG.controls.attach(host, {
+    BG.controls.attach(host, Object.assign({
       help: function () {
         if (legend.classList.contains('faded')) { showLegend(0); }
         else { hideLegend(); }
@@ -579,9 +735,10 @@
         hideLegend();
         legend.remove();
         back.remove();
+        if (board) { board.remove(); }
         toStart();
       },
-    });
+    }, teamActions(playCount, onAward, onUndo)));
 
     draw();
     });
@@ -754,6 +911,53 @@
       srow.appendChild(sizeSel);
       card.appendChild(srow);
 
+      // Teams. Absent from a deck that says `teams: false`. Preselected from
+      // the night, so the choice survives a reload and a change of game.
+      var teamSel = null;
+      var deckTeams = deck && deck.teams;
+      var tnight = browserStore().read(Date.now());
+      if (deckTeams !== false) {
+        var trow = el('div', 'start-row');
+        trow.appendChild(el('label', 'start-label', 'Teams'));
+        teamSel = document.createElement('select');
+        teamSel.className = 'start-pick';
+        var topts = deckTeams === 'required' ? [] : [{ value: 0, label: 'Off' }];
+        topts.push({ value: 2, label: '2 teams' });
+        topts.push({ value: 3, label: '3 teams' });
+        var tpre = tnight.count;
+        if (deckTeams === 'required' && tpre === 0) { tpre = 2; }
+        topts.forEach(function (o) {
+          var node = document.createElement('option');
+          node.value = String(o.value);
+          node.textContent = o.label;
+          if (o.value === tpre) { node.selected = true; }
+          teamSel.appendChild(node);
+        });
+        teamSel.addEventListener('click', function (e) { e.stopPropagation(); });
+        trow.appendChild(teamSel);
+        card.appendChild(trow);
+
+        if (tnight.scores.some(function (n) { return n !== 0; })) {
+          var standing = el('div', 'start-teams');
+          var since = new Date(tnight.began).toLocaleTimeString([],
+            { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+          standing.appendChild(el('span', 'start-teams-scores',
+            scoreText(tnight, tnight.count || 3, '')));
+          standing.appendChild(el('span', 'start-teams-since', 'since ' + since));
+          var fresher = document.createElement('button');
+          fresher.type = 'button';
+          fresher.className = 'start-clear';
+          fresher.textContent = 'New night';
+          fresher.addEventListener('click', function (e) {
+            e.stopPropagation();
+            browserStore().write(freshNight(Date.now()));
+            chosen = drawStart(counts);
+          });
+          standing.appendChild(fresher);
+          card.appendChild(standing);
+        }
+      }
+
       // A button, not the whole screen. The host element advances the game on
       // click, and inheriting that here meant a stray tap on a projector
       // started the round before anyone was ready.
@@ -790,6 +994,7 @@
         return {
           size: Number(sizeSel.value),
           lang: langSel ? langSel.value : (normalized.languages.length > 1 ? lang : null),
+          teams: teamSel ? Number(teamSel.value) : 0,
         };
       };
     }
@@ -831,6 +1036,18 @@
 
   BG.boot = {
     buildSession: buildSession,
+    teams: {
+      NIGHT_MS: NIGHT_MS,
+      NAMES: TEAM_NAMES,
+      fresh: freshNight,
+      load: loadNight,
+      setCount: setTeamCount,
+      award: awardPoints,
+      undo: undoAward,
+      applyChoice: applyChoice
+    },
+    teamActions: teamActions,
+    teamStore: teamStore,
     autoDelayMs: autoDelayMs,
     countdownPlan: countdownPlan,
     countdownState: countdownState,

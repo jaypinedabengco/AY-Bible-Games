@@ -229,6 +229,33 @@ html, body {
   text-transform: uppercase;
 }
 
+/* Team scores. Top centre: the badge is top-right, the back link top-left and
+   the stamp bottom-right, so the middle of the top edge is the free spot.
+   Capped on both axes (the bare vmin is the fallback; see .masked). Static. */
+.scoreboard {
+  position: fixed;
+  top: 2vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.4vmin;
+  font-size: min(3.4vmin, 2.4vw);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  max-width: 50vw;
+  color: var(--fg);
+  background: var(--card);
+  padding: 0.6vmin 2.4vmin;
+  border-radius: 10vmin;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* The standing scores under the Teams row on the start screen. */
+.start-teams { display: flex; align-items: center; gap: 1.6vmin;
+               font-size: 2.2vmin; color: var(--dim); letter-spacing: 0.08em; }
+.start-teams-scores { color: var(--fg); font-weight: 700; }
+
 /* Back to the front page. Outside the click-to-advance area, and as faint as
    the id stamp so the room does not read it. */
 .back-link {

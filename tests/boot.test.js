@@ -610,3 +610,107 @@ test('every route out of a screen clears its timers: toStart() and dealing() fol
   });
   assert.deepEqual(bad, [], 'called without clearAuto() first in the same function: ' + bad.join(' | '));
 });
+
+// ---- Task 2: teams and the scoreboard ----
+const T = () => globalThis.BibleGames.boot.teams;
+const NOW = Date.UTC(2026, 11, 6, 19, 0, 0);
+
+test('a fresh night has no teams and no scores', () => {
+  assert.deepEqual(T().fresh(NOW), { count: 0, scores: [0, 0, 0], log: [], began: NOW });
+});
+
+test('a stored night survives, and last week does not', () => {
+  const night = T().award(T().setCount(T().fresh(NOW), 2), 1, 4, null);
+  const raw = JSON.stringify(night);
+  assert.deepEqual(T().load(raw, NOW + 60000).scores, [0, 4, 0]);
+  // Eleven hours later is still tonight; thirteen is next time.
+  assert.deepEqual(T().load(raw, NOW + 11 * 3600000).scores, [0, 4, 0]);
+  assert.deepEqual(T().load(raw, NOW + 13 * 3600000).scores, [0, 0, 0]);
+});
+
+test('anything unreadable in storage starts a fresh night', () => {
+  [null, '', 'not json', '{}', '{"count":2}', '{"scores":"x","began":1}'].forEach((raw) => {
+    assert.deepEqual(T().load(raw, NOW), T().fresh(NOW), 'accepted ' + raw);
+  });
+});
+
+test('award adds to one team and undo takes exactly that back', () => {
+  let n = T().setCount(T().fresh(NOW), 3);
+  n = T().award(n, 0, 1, null);
+  n = T().award(n, 2, 7, 'ta-03');
+  assert.deepEqual(n.scores, [1, 0, 7]);
+  const u = T().undo(n);
+  assert.deepEqual(u.night.scores, [1, 0, 0]);
+  assert.deepEqual(u.undone, { team: 2, points: 7, tag: 'ta-03' });
+  assert.equal(T().undo(T().fresh(NOW)).undone, null);
+});
+
+test('award does not mutate the night it was given', () => {
+  const n = T().fresh(NOW);
+  T().award(n, 0, 5, null);
+  assert.deepEqual(n.scores, [0, 0, 0]);
+  assert.deepEqual(n.log, []);
+});
+
+test('undo does not mutate the night it was given', () => {
+  const n = T().award(T().fresh(NOW), 1, 2, null);
+  T().undo(n);
+  assert.deepEqual(n.scores, [0, 2, 0]);
+  assert.equal(n.log.length, 1);
+});
+
+test('changing the team count keeps the scores', () => {
+  let n = T().award(T().setCount(T().fresh(NOW), 3), 2, 6, null);
+  n = T().setCount(n, 2);
+  assert.equal(n.count, 2);
+  assert.deepEqual(n.scores, [0, 0, 6], 'team C keeps its score in case it comes back');
+  assert.equal(T().setCount(n, 5).count, 3);
+  assert.equal(T().setCount(n, 1).count, 0);
+});
+
+test('a required deck plays with teams without overwriting an Off night', () => {
+  const off = T().fresh(NOW);
+  const r = T().applyChoice(off, 'required', 0);
+  assert.equal(r.playCount, 2);
+  assert.equal(r.night.count, 0, 'the saved choice stays Off');
+  const three = T().setCount(off, 3);
+  assert.equal(T().applyChoice(three, 'required', 3).playCount, 3);
+  assert.equal(T().applyChoice(three, false, 3).playCount, 0);
+  assert.equal(T().applyChoice(off, undefined, 2).night.count, 2);
+});
+
+test('with teams off, the team keys do nothing at all', () => {
+  // controls.attach ignores a key whose action is missing, so returning no
+  // actions is how "A in a game without teams" stays a no-op.
+  const { teamActions } = globalThis.BibleGames.boot;
+  const calls = [];
+  const award = (t) => calls.push(['award', t]);
+  const undo = () => calls.push(['undo']);
+  assert.deepEqual(Object.keys(teamActions(0, award, undo)), []);
+  assert.deepEqual(Object.keys(teamActions(2, award, undo)).sort(), ['teamA', 'teamB', 'undo']);
+  assert.deepEqual(Object.keys(teamActions(3, award, undo)).sort(),
+                   ['teamA', 'teamB', 'teamC', 'undo']);
+  const three = teamActions(3, award, undo);
+  three.teamC(); three.teamA(); three.undo();
+  assert.deepEqual(calls, [['award', 2], ['award', 0], ['undo']],
+    'C is team index 2 and A is 0 - not the same index');
+});
+
+test('storage that throws still lets teams play', () => {
+  const { teamStore, teams } = globalThis.BibleGames.boot;
+  const broken = {
+    getItem() { throw new Error('SecurityError'); },
+    setItem() { throw new Error('QuotaExceededError'); },
+  };
+  const store = teamStore(broken);
+  assert.deepEqual(store.read(NOW), teams.fresh(NOW));
+  assert.equal(store.write(teams.fresh(NOW)), false);
+
+  const mem = {};
+  const ok = teamStore({ getItem: (k) => (k in mem ? mem[k] : null),
+                         setItem: (k, v) => { mem[k] = String(v); } });
+  const night = teams.award(teams.setCount(teams.fresh(NOW), 2), 1, 3, null);
+  assert.equal(ok.write(night), true);
+  assert.ok('teams:night' in mem, 'stored under the agreed key');
+  assert.deepEqual(ok.read(NOW + 1000).scores, [0, 3, 0]);
+});
