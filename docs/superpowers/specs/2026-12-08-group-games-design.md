@@ -126,10 +126,31 @@ teams are on, a slim scoreboard sits along the top of every screen: **Team A**,
 - **Off by default, everywhere.** It is available on every game's start screen
   — including the existing ones, without editing their decks — and a deck that
   makes no sense with teams says `teams: false` to hide the choice. A deck that
-  cannot be played without them says `teams: 'required'`.
+  cannot be played without them says `teams: 'required'`: its choice offers
+  only *2 teams* and *3 teams*, defaulting to 2.
 
-The scoring logic lives in a new pure module, `core/teams.js`, so it can be
-tested by running it rather than by reading `boot.js` as text.
+**Storage.** One global key, `teams:night`, holds the night: the team count,
+the scores, an undo log, and when the night began. The team count belongs to
+the night, not to a game, because a tournament uses the same teams in every
+game. Changing the count keeps existing scores; a team dropped from view keeps
+its score in case it comes back. A required deck reached while the night is
+*Off* plays with 2 teams **without** changing the saved choice.
+
+**The evening ends by itself.** A night older than twelve hours is replaced by a
+fresh one when a start screen is drawn, so last week's scores never greet this
+week's group. **New night** on the start screen does the same on demand. The
+start screen shows the standing scores and when the night began.
+
+The scoring logic lives **inside `core/boot.js`**, as pure functions exported
+on `BibleGames.boot.teams`, not in a new file. Every game page already loads
+`boot.js`, so teams reach every game — Object Trail included — without editing
+a single existing page; a separate `core/teams.js` would have needed a script
+tag in each, including Object Trail's. The functions are pure and are tested by
+running them, the way `autoDelayMs` and `buildSession` already are.
+
+The scoreboard is a body-level element owned by `boot.js`, like the back link
+and the key legend, so it survives `paint.render` clearing the host on every
+screen.
 
 ## The games
 
@@ -145,8 +166,10 @@ short task for each group to do together: *"Find one thing all of you have in
 common."* *"Agree on the best Bible story — one of you says why."*
 
 - Built on the Hot Potato `card` engine: same music, same unpredictable stop.
-  A variant with `group: N` turns the STOP screen into **GROUPS OF N** plus the
-  countdown.
+  A variant with `group: N` turns the STOP screen into **GROUPS OF N** plus a
+  ten-second countdown. Three stages, as in Hot Potato: music; **GROUPS OF N**
+  with the countdown, which beeps and shows **TIME!** at zero but does not move
+  on by itself, so the driver can wait for stragglers; then the group task.
 - Group sizes 2 to 6, which all work for 20 to 30 people. Whoever is left over
   joins the nearest group; the screen says so. **No elimination** — mixing is
   the point, and knocking people out sidelines the shy ones first.
@@ -161,7 +184,17 @@ tells the wrong corners to sit down.
 
 - A new `corners` screen type: the four answers in a 2×2 grid laid out like the
   room, a countdown to walk, then the reveal.
-- Elimination lasts one **round**. The next round, everyone stands again.
+- Elimination lasts one **round**, and a round here is short: the deck's
+  default is **5 questions**, so nobody sits for more than four. Wrong corners
+  sit down at each reveal; the last people standing win the round. The
+  round-done screen tells everyone to stand up again, through a new optional
+  deck field, `roundDoneHint`, that replaces the default line on that card.
+- Stages: the question, the four corners and a ten-second countdown to walk;
+  then the reveal.
+- **Distractors.** The right answer is fetched and referenced. Each wrong
+  answer is checked against the same passage to confirm it is *not* also right,
+  and all four are the same kind of thing — four kings, four places — so the
+  question cannot be answered by spotting the odd one out.
 - The questions are facts, so every one is fetched and referenced.
 - Individual, not teams: `teams: false`.
 
@@ -171,8 +204,8 @@ tells the wrong corners to sit down.
 everyone plays, including people who know no Bible trivia at all. After the
 move, one person from each side says why.
 
-- A new `sides` screen type: two large options, left and right, a countdown to
-  move, then the *why?* prompt.
+- A new `sides` screen type, two stages: the two options with a ten-second
+  countdown to move; then *why?* with the options still shown, dimmed.
 - A mix of Bible and everyday choices. Bible choices are premises, not quiz
   facts, but the premise must still be right — no "Jonah's whale" if the deck's
   verification says "great fish".
@@ -185,8 +218,10 @@ Group challenges against the clock, with the whole room cooperating.
 how many siblings you have."* *"As one group, count to twenty out loud, one
 person at a time, no pattern — if two people speak at once, start again."*
 
-- A new `challenge` screen type: read the challenge; **GO!** and a countdown;
-  **TIME!** with how to check the result.
+- A new `challenge` screen type, three stages: read the challenge with no
+  clock; **GO!** with the countdown running; how to check the result. At zero
+  the countdown shows **TIME!** and beeps, and the driver moves on when the room
+  is ready.
 - Small-hall safe: nothing that needs running, lifting or props.
 - Evergreen. Teams allowed: any line-up can be raced team against team.
 
@@ -198,8 +233,10 @@ verse for fifteen seconds, then hides it **by itself**. It is whispered down the
 line; the last person says it out loud; the screen reveals what it really was.
 
 - A new `whisper` screen type: instructions; the verse with a fifteen-second
-  silent countdown that advances at zero; *Whisper it down the line*; *Last
-  person: say it out loud*; the reveal with its reference.
+  countdown that **advances at zero** and plays **no music** — it does beep, so
+  the front of each line knows time is up; *Whisper it down the line*; *Last
+  person: say it out loud*; the reveal with its reference. This is the only
+  screen in the suite that advances itself at zero.
 - Verse text fetched from the KJV, so it cannot be misquoted. The 1905 Tagalog
   Bible is public domain on the same source; if it fetches cleanly, the deck is
   bilingual. Difficulty follows length.
@@ -212,8 +249,10 @@ character, story or object; the guesser's team acts it out without words
 against a sixty-second clock. The guesser shouts; the driver presses **A** or
 **B** to score.
 
-- A new `charades` screen type: *Guesser, turn around*; the word, its category
-  and the countdown; **TIME!** with the word.
+- A new `charades` screen type, three stages: *Guesser, turn around*; the word,
+  its category and a sixty-second countdown; then the word again for the
+  guesser to see. The driver scores with **A**, **B** or **C** whenever a
+  guess lands.
 - Names and well-known stories only. Obscurity sets the difficulty.
 - Teams on by default: `teams: 'required'`.
 
@@ -228,11 +267,40 @@ steal; the driver awards the board's points with **A** or **B**.
 - A new `board` screen type. **1** to **8** reveal that answer, **X** adds a
   strike, **A**/**B**/**C** award the revealed points to a team. Space moves to
   the next board.
+- **Board state lives outside the stage machine.** Revealed answers, strikes
+  and whether the board has been awarded are kept per board, by puzzle id, in a
+  pure object exported from `boot.js` and tested by running it. ArrowLeft back
+  to an earlier board finds it as it was left; a new round, reshuffle, restart
+  or start screen begins clean.
+- **Two stages:** the board in play; then every remaining answer revealed. The
+  first Space reveals the rest, the second moves on.
+- **Award once.** A board's points go to one team. A second award is ignored;
+  **Backspace** undoes the award like any other score change, and that frees
+  the board to be awarded again.
+- **The screen does not run turns.** It shows the strikes, and at three it
+  shows **STEAL!** as a cue. Whose turn it is, and who steals, is the host's
+  call, said out loud.
 - **The points are points, never "people surveyed".** There is no survey, and
   presenting invented numbers as one would be a fabricated record. Points
   reflect how well known an answer is — a designer's call, labelled as points.
 - Where an answer is a fact (the disciples, the plagues), it is verified.
 - `teams: 'required'`.
+
+## The Game Master page
+
+`gm.html` lists every deck. For each new type, its row shows what the person
+running the game needs and nothing more:
+
+| Type | The Game Master sees |
+| --- | --- |
+| `corners` | the right corner's colour, the answer and its reference |
+| `sides` | the two options |
+| `challenge` | how to check the result |
+| `whisper` | the full verse and its reference |
+| `charades` | the word and its category |
+| `board` | every answer with its points |
+
+Group Up rides on `card`, which the page already handles.
 
 ## Content accuracy
 
