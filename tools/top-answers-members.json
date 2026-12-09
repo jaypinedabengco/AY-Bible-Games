@@ -1,5 +1,5 @@
 {
- "note": "Which verse shows each Bible-fact answer a board uses. Needles are matched, ignoring case, in the fetched verse text plus the book name. bookRange, where present, is the span of book numbers the whole list lives in (Genesis-Deuteronomy 1-5, Job-Song of Solomon 18-22, Isaiah-Daniel 23-27, Hosea-Malachi 28-39, Romans-Philemon 45-57): every answer's book must sit inside it. alsoRight, where present, lists true members of the list that are NOT on the board, so the Game Master does not mark a right answer wrong; each is proved the same way. A proof with no t is the KJV; t names another getBible translation (web, ylt) and shows the second form of a two-form answer, as Lice (Gnats).",
+ "note": "Which verse shows each Bible-fact answer a board uses. Needles are matched, ignoring case, in the fetched verse text plus the book name. bookRange, where present, is the span of book numbers the whole list lives in (Genesis-Deuteronomy 1-5, Job-Song of Solomon 18-22, Isaiah-Daniel 23-27, Hosea-Malachi 28-39, Romans-Philemon 45-57): every answer's book must sit inside it. alsoRight, where present, lists true members of the list that are NOT on the board, so the Game Master does not mark a right answer wrong; each is proved the same way. A proof with no t is the KJV; t names another getBible translation (web, ylt) and shows the second form of a two-form answer, as Lice (Gnats). held, on an alsoRight entry, marks an answer no verse can show that the church accepts anyway; it says why and cites no proofs (only Hebrews on the letters of Paul: no verse names its writer, and the church counts it as Paul's).",
  "boards": [
   {
    "id": "ta-001",
@@ -2233,6 +2233,11 @@
        ]
       }
      ]
+    },
+    {
+     "text": "Hebrews",
+     "held": "No verse names the writer of Hebrews; the church counts it as Paul's (Jay's ruling, 2026-12-09).",
+     "proofs": []
     }
    ]
   },
