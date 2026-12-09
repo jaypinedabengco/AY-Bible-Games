@@ -282,6 +282,13 @@
 
   main.addEventListener('click', function () { go('space'); });
   window.addEventListener('pagehide', leave);
+  // Back/forward cache restores the page as it was left: still 'playing',
+  // with the music and the stop already gone. Start again from ready.
+  window.addEventListener('pageshow', function () {
+    clearTimer();
+    if (state === 'playing') { state = 'ready'; }
+    draw();
+  });
   tool.onKeys({
     space: function () { go('space'); },
     s: function () { leave(); window.location.href = '../../index.html'; }

@@ -39,6 +39,27 @@ test('no repeats: a permutation, then wrapped on the sixth', () => {
   assert.deepEqual(sixth.memory.used, [sixth.item]);
 });
 
+test('a new cycle never starts with the item that ended the last one', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const rng = seeded(seed);
+    const items = ['Ann', 'Bo', 'Cy'];
+    let memory = null;
+    let last = null;
+    for (let i = 0; i < 3; i++) {
+      const r = P.pick(memory, items, true, rng, 0);
+      memory = r.memory;
+      last = r.item;
+    }
+    const next = P.pick(memory, items, true, rng, 0);
+    assert.equal(next.wrapped, true);
+    assert.notEqual(next.item, last, 'seed ' + seed);
+    assert.deepEqual(next.memory.used, [next.item]);
+  }
+  const one = P.pick({ key: P.keyOf(['Ann']), used: ['Ann'], began: 0 }, ['Ann'], true, seeded(1), 0);
+  assert.equal(one.item, 'Ann', 'a list of one still picks its one');
+  assert.equal(one.wrapped, true);
+});
+
 test('a changed list keeps the used names that remain; removed names never come up', () => {
   const rng = seeded(3);
   const a = ['Ann', 'Bo', 'Cy', 'Di'];

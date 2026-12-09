@@ -45,8 +45,12 @@
     if (noRepeat) {
       pool = list.filter(function (x) { return m.used.indexOf(x) === -1; });
       if (!pool.length) {
+        // A new cycle: anyone but the one picked last, or the same person
+        // would be called twice running.
+        var last = m.used[m.used.length - 1];
         m.used = [];
-        pool = list;
+        pool = list.filter(function (x) { return x !== last; });
+        if (!pool.length) { pool = list; }
         wrapped = true;
       }
     }
@@ -96,6 +100,7 @@
   var memory = memStore.read();
   var timer = null;
   var buttons = {};
+  var badNote = false;   // the note is saying what is missing
 
   var namesBox = document.getElementById('names');
   var namesPane = document.getElementById('names-pane');
@@ -133,6 +138,7 @@
   }
 
   function setNote(text, big) {
+    badNote = false;
     note.textContent = text;
     note.className = 'pk-note' + (big ? ' pk-wrap' : '');
   }
@@ -159,6 +165,10 @@
     if (bad && timer === null) {
       show('', false);
       setNote(onNames ? 'Add at least ' + MIN_NAMES + ' names' : 'From 1 to a number between ' + MIN_N + ' and ' + MAX_N, false);
+      badNote = true;
+    } else if (!bad && badNote) {
+      // Fixed: the note stops saying what is missing straight away.
+      setNote('Press Space or click to pick', false);
     }
   }
 
@@ -212,7 +222,13 @@
     render();
   }
 
-  function leave() { stopFlicker(); }
+  // Leaving mid-flicker leaves a name on screen nobody picked: remembered so
+  // that coming back (back/forward cache) clears it.
+  var interrupted = false;
+  function leave() {
+    if (timer !== null) { interrupted = true; }
+    stopFlicker();
+  }
 
   var tabs = document.getElementById('tabs');
   buttons.numbers = tool.button('Numbers', function () { setMode('numbers'); });
@@ -245,6 +261,10 @@
     tool.names.write(names());
     render();
   });
+  // Enter hands the keys back to the page, so Space picks straight away.
+  nInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); nInput.blur(); }
+  });
   nInput.value = p.n;
   nInput.addEventListener('input', function () {
     var s = nInput.value.trim();
@@ -259,6 +279,17 @@
     s: function () { leave(); root.location.href = '../../index.html'; }
   });
   window.addEventListener('pagehide', leave);
+  // Back/forward cache restores the page as it was left, timers gone.
+  window.addEventListener('pageshow', function () {
+    stopFlicker();
+    if (interrupted) {
+      interrupted = false;
+      show('', false);
+      setNote('Press Space or click to pick', false);
+    }
+    buttons.pick.disabled = false;
+    render();
+  });
   tool.legend(document.getElementById('legend'), [
     ['Space', 'pick'], ['S', 'home'], ['F', 'fullscreen']
   ]);

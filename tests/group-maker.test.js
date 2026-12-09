@@ -17,6 +17,33 @@ test('bySize spreads the extras over the groups', () => {
   assert.deepEqual(G.bySize(12, 6), { sizes: [6, 6] });
 });
 
+test('bySize lands as close to the size asked as it can (one group more when that is closer)', () => {
+  assert.deepEqual(G.bySize(23, 8), { sizes: [8, 8, 7] });
+  assert.equal(G.summary(G.bySize(23, 8).sizes), '3 groups: 2 of 8 and 1 of 7');
+  assert.deepEqual(G.bySize(17, 6), { sizes: [6, 6, 5] });
+  assert.deepEqual(G.bySize(22, 8), { sizes: [8, 7, 7] });
+  assert.deepEqual(G.bySize(26, 4), { sizes: [5, 5, 4, 4, 4, 4] }, 'a tie keeps the fewer groups');
+});
+
+test('bySize never picks the group count further from the size asked', () => {
+  const far = (sizes, size) => Math.max(...sizes.map((x) => Math.abs(x - size)));
+  const spread = (p, g) => Array.from({ length: g }, (_, i) =>
+    Math.floor(p / g) + (i < p % g ? 1 : 0));
+  let n = 0;
+  for (let p = 2; p <= 99; p++) {
+    for (let size = 2; size <= 12; size++) {
+      const r = G.bySize(p, size);
+      if (r.error) { continue; }
+      [Math.floor(p / size), Math.ceil(p / size)].forEach((g) => {
+        if (g < 2 || g > Math.floor(p / 2)) { return; }
+        assert.ok(far(r.sizes, size) <= far(spread(p, g), size), p + '/' + size + ' vs ' + g + ' groups');
+        n++;
+      });
+    }
+  }
+  assert.ok(n > 500);
+});
+
 test('byCount and maxGroups', () => {
   assert.deepEqual(G.byCount(26, 4), { sizes: [7, 7, 6, 6] });
   assert.equal(G.maxGroups(9), 4);

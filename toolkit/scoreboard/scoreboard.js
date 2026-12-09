@@ -47,7 +47,20 @@
     return out;
   }
 
-  BG.scoreboard = { countButtons: countButtons, tiles: tiles };
+  // An Off night nobody has scored on: the page asks "How many teams?".
+  function asking(night) {
+    return night.count === 0 && T.minCount(night) === 2 &&
+      night.scores.every(function (s) { return s === 0; });
+  }
+
+  // A point to a team, or nothing: not while the page is asking how many
+  // teams there are, and not to a team that is not on the board.
+  function addPoints(night, team, pts) {
+    if (asking(night) || team >= T.shown(night)) { return night; }
+    return T.award(night, team, pts, null);
+  }
+
+  BG.scoreboard = { countButtons: countButtons, tiles: tiles, asking: asking, addPoints: addPoints };
 
   if (typeof document === 'undefined') { return; }
 
@@ -72,11 +85,8 @@
     draw();
   }
 
-  function addPoints(team, pts) {
-    change(function (n) {
-      if (team >= T.shown(n)) { return n; }
-      return T.award(n, team, pts, null);
-    });
+  function give(team, pts) {
+    change(function (n) { return addPoints(n, team, pts); });
   }
 
   function undoLast() {
@@ -135,7 +145,7 @@
     d.appendChild(el('div', 'sb-score', String(tile.score)));
     var pts = el('div', 'sb-pts');
     [['+1', 1], ['+5', 5], ['−1', -1]].forEach(function (p) {
-      pts.appendChild(tool.button(p[0], function () { addPoints(tile.team, p[1]); }));
+      pts.appendChild(tool.button(p[0], function () { give(tile.team, p[1]); }));
     });
     d.appendChild(pts);
     return d;
@@ -177,7 +187,7 @@
   function draw() {
     var night = store.read(now());
     board.textContent = '';
-    if (night.count === 0 && T.minCount(night) === 2 && night.scores.every(function (s) { return s === 0; })) {
+    if (asking(night)) {
       drawAsk();
       return;
     }
@@ -200,7 +210,7 @@
     backspace: undoLast
   };
   T.LETTERS.forEach(function (L, i) {
-    keys[L.toLowerCase()] = function () { addPoints(i, 1); };
+    keys[L.toLowerCase()] = function () { give(i, 1); };
   });
   tool.onKeys(keys);
   tool.legend(document.getElementById('legend'), [
@@ -211,5 +221,7 @@
     if (!e || e.key === null || e.key === T.KEY) { if (editing === -1) { draw(); } }
   });
   root.addEventListener('focus', function () { if (editing === -1) { draw(); } });
+  // Back/forward cache restores the page as it was left: read the night again.
+  root.addEventListener('pageshow', function () { if (editing === -1) { draw(); } });
   draw();
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -41,7 +41,21 @@
     }
     var g = Math.floor(people / size);
     if (g < 2) { return { error: 'Too few people for groups of ' + size }; }
+    // One group more can land closer to the size asked (23 in groups of 8:
+    // 8, 8, 7 rather than 12, 11). The closer wins; a tie keeps fewer groups.
+    var more = g + 1;
+    if (people % size !== 0 && more <= maxGroups(people) &&
+        far(spread(people, more).sizes, size) < far(spread(people, g).sizes, size)) {
+      g = more;
+    }
     return spread(people, g);
+  }
+
+  // How far the group furthest from the size asked is from it.
+  function far(sizes, size) {
+    var most = 0;
+    for (var i = 0; i < sizes.length; i++) { most = Math.max(most, Math.abs(sizes[i] - size)); }
+    return most;
   }
 
   function byCount(people, groups) {
@@ -310,6 +324,17 @@
   valueInput.value = p.value;
   peopleInput.addEventListener('input', onPeople);
   valueInput.addEventListener('input', onValue);
+  // Enter hands the keys back to the page, so Space shuffles straight away.
+  [peopleInput, valueInput].forEach(function (input) {
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+    });
+  });
+  // The columns were fitted to the window they were drawn in: fit them again
+  // when it changes size, or goes in or out of fullscreen.
+  function refit() { if (shown && p.tab === 'names') { renderGroups(); } }
+  window.addEventListener('resize', refit);
+  document.addEventListener('fullscreenchange', refit);
 
   tool.onKeys({ space: shuffle });
   tool.legend(document.getElementById('legend'), [

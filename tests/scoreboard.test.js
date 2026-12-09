@@ -63,3 +63,19 @@ test('every write goes through teams.change: no .write( in scoreboard.js', () =>
   const src = fs.readFileSync(path.join(__dirname, '..', 'toolkit/scoreboard/scoreboard.js'), 'utf8');
   assert.equal(src.indexOf('.write('), -1);
 });
+
+test('while it asks "How many teams?", team keys score nothing', () => {
+  const S = globalThis.BibleGames.scoreboard;
+  const T = globalThis.BibleGames.teams;
+  const off = T.fresh(1000);
+  assert.equal(S.asking(off), true);
+  assert.deepEqual(S.addPoints(off, 0, 1).scores, [0, 0, 0, 0, 0], 'A on the prompt');
+  assert.deepEqual(S.addPoints(off, 1, 5).log, [], 'B on the prompt');
+  const two = T.setCount(off, 2);
+  assert.equal(S.asking(two), false);
+  assert.deepEqual(S.addPoints(two, 1, 5).scores, [0, 5, 0, 0, 0]);
+  assert.deepEqual(S.addPoints(two, 2, 1).scores, [0, 0, 0, 0, 0], 'no team C on a two-team night');
+  const parked = T.award(off, 2, 3, null);   // a required game scored on an Off night
+  assert.equal(S.asking(parked), false);
+  assert.deepEqual(S.addPoints(parked, 0, 1).scores, [1, 0, 3, 0, 0]);
+});
