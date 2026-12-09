@@ -28,6 +28,22 @@ test('load of anything that is not a night is a fresh one', () => {
   bad.forEach((raw) => assert.deepEqual(T.load(raw, now), T.fresh(now), raw));
 });
 
+test('load drops malformed log entries, so undo never makes NaN or a sixth score', () => {
+  const ok1 = { team: 0, points: 2, tag: null };
+  const ok2 = { team: 4, points: -1, tag: 'ta-01' };
+  const raw = JSON.stringify({ count: 2, scores: [2, 0, 0, 0, -1], began: NOW, log: [
+    ok1, null, 7, 'x', { team: 5, points: 1 }, { team: 1.5, points: 1 }, { team: -1, points: 1 },
+    { team: '1', points: 1 }, { team: 1, points: 'a' }, { team: 1 }, { team: 1, points: null },
+    ok2] });
+  const n = T.load(raw, NOW + 1);
+  assert.deepEqual(n.log, [ok1, ok2]);
+  let u = T.undo(n).night;
+  u = T.undo(u).night;
+  u = T.undo(u).night;
+  assert.deepEqual(u.scores, [0, 0, 0, 0, 0]);
+  assert.equal(u.scores.length, 5);
+});
+
 test('load cleans stored names', () => {
   const raw = JSON.stringify({ count: 2, scores: [0, 0, 0, 0, 0], names: ['  Lions ', 7, '', 'x'.repeat(30)], log: [], began: NOW });
   assert.deepEqual(T.load(raw, NOW).names, ['Lions', 'B', 'C', 'x'.repeat(16), 'E']);

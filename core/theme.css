@@ -250,8 +250,12 @@ html, body {
   font-size: min(3.4vmin, 2.4vw);
   font-weight: 700;
   letter-spacing: 0.08em;
-  white-space: nowrap;
-  max-width: 50vw;
+  /* One line for two or three teams, as always. Four or five named teams wrap
+     onto a second line, between teams, rather than run off the screen. The
+     cap keeps clear of the back link and the badge in the corners. */
+  width: max-content;
+  max-width: 60vw;
+  text-align: center;
   color: var(--fg);
   background: var(--card);
   padding: 0.6vmin 2.4vmin;
@@ -259,6 +263,8 @@ html, body {
   z-index: 4;
   pointer-events: none;
 }
+
+.scoreboard-team { white-space: nowrap; }
 
 /* The standing scores under the Teams row on the start screen. */
 .start-teams { display: flex; align-items: center; gap: 1.6vmin;

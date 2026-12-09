@@ -283,6 +283,26 @@
     return { night: setTeamCount(night, chosen), playCount: setTeamCount(night, chosen).count };
   }
 
+  // The in-game scoreboard's line. "Team A 3 · Team B 5" for two or three
+  // teams under their letters, as it always was; with four or five teams, or
+  // any team renamed, the names stand alone ("Lions 3 · B 5") so the line
+  // stays short enough to fit the top of the screen.
+  function boardParts(night, count) {
+    var renamed = false;
+    var i;
+    for (i = 0; i < count; i++) {
+      if (T.nameOf(night, i) !== T.LETTERS[i]) { renamed = true; }
+    }
+    var prefix = count > 3 || renamed ? '' : 'Team ';
+    var out = [];
+    for (i = 0; i < count; i++) { out.push(prefix + T.nameOf(night, i) + ' ' + night.scores[i]); }
+    return out;
+  }
+
+  function boardText(night, count) {
+    return boardParts(night, count).join(' \u00b7 ');
+  }
+
   // What the start screen's Teams menu offers, and what it starts on. A deck
   // that requires teams has no Off. The night's count wins; a required deck on
   // an Off night starts on the count the scoreboard would show, so a team that
@@ -483,7 +503,17 @@
 
     function drawBoard() {
       if (!board) { return; }
-      board.textContent = scoreText(night, Math.max(playCount, T.shown(night)), 'Team ');
+      // One span per team, so a long line wraps between teams, never
+      // between a team and its score.
+      var parts = boardParts(night, Math.max(playCount, T.shown(night)));
+      board.textContent = '';
+      parts.forEach(function (part, i) {
+        if (i > 0) { board.appendChild(document.createTextNode(' \u00b7 ')); }
+        var span = document.createElement('span');
+        span.className = 'scoreboard-team';
+        span.textContent = part;
+        board.appendChild(span);
+      });
     }
 
     // Top Answers: what each board has had done to it, by puzzle id. Reset by a
@@ -501,30 +531,46 @@
       if (stopped) { return; }
       var view = currentView();
       if (boardDeck && !view) { return; }
-      var done = teamAward(night, team, view, boardStates);
-      night = done.night;
-      boardStates = done.states;
-      store.write(night);
+      // Read the night as it is NOW, not as it was when the game began: the
+      // Scoreboard tool in another tab may have given points or names since.
+      night = T.change(store, Date.now(), function (current) {
+        var done = teamAward(current, team, view, boardStates);
+        boardStates = done.states;
+        return done.night;
+      });
       drawBoard();
       if (view && view.kind === 'board') { redraw(); }
     }
 
     function onUndo() {
       if (stopped) { return; }
-      var done = undoBoard(night, boardStates);
-      night = done.night;
-      boardStates = done.states;
-      store.write(night);
+      // One log for the night: Backspace takes back its latest entry, wherever
+      // it was given. A board is reopened only when that entry was its own.
+      night = T.change(store, Date.now(), function (current) {
+        var done = undoBoard(current, boardStates);
+        boardStates = done.states;
+        return done.night;
+      });
       drawBoard();
       var view = currentView();
       if (view && view.kind === 'board') { redraw(); }
     }
+
+    // Points given in another tab (the Scoreboard tool) show here as they land.
+    function onStorage(e) {
+      if (stopped) { return; }
+      if (e && e.key && e.key !== T.KEY) { return; }
+      night = store.read(Date.now());
+      drawBoard();
+    }
+    var listens = typeof root.addEventListener === 'function';
 
     if (playCount > 0) {
       board = document.createElement('div');
       board.className = 'scoreboard';
       document.body.appendChild(board);
       drawBoard();
+      if (listens) { root.addEventListener('storage', onStorage); }
     }
 
     return buildSession(deck, resolver, rng, {
@@ -823,6 +869,7 @@
       legend.remove();
       back.remove();
       if (board) { board.remove(); }
+      if (listens) { root.removeEventListener('storage', onStorage); }
       toStart();
     }
 
@@ -1183,6 +1230,7 @@
     teamOptions: teamOptions,
     teamPreselect: teamPreselect,
     legendItems: legendItems,
+    boardText: boardText,
     boards: {
       fresh: freshBoard,
       reveal: revealSlot,

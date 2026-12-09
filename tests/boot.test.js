@@ -968,6 +968,17 @@ test('up to five teams: actions, choices and the preselect', () => {
   assert.equal(items.some((p) => p[0] === 'A B'), false);
 });
 
+test('the in-game scoreboard line: Team A for 2-3 default teams, names alone otherwise', () => {
+  const { boardText } = globalThis.BibleGames.boot;
+  const TT = globalThis.BibleGames.teams;
+  const f = () => TT.fresh(NOW);
+  const n = TT.award(f(), 1, 5, null);
+  assert.equal(boardText(n, 2), 'Team A 0 · Team B 5', 'two default teams as today');
+  assert.equal(boardText(n, 3), 'Team A 0 · Team B 5 · Team C 0', 'three default teams as today');
+  assert.equal(boardText(n, 4), 'A 0 · B 5 · C 0 · D 0', 'four teams: no prefix');
+  assert.equal(boardText(TT.rename(n, 1, 'Lions'), 2), 'A 0 · Lions 5', 'a name stands alone');
+});
+
 test('a board total goes to team E when E is pressed', () => {
   const view = { kind: 'board', id: 'ta-05', slots: ANSWERS.map((a, i) => ({
     number: i + 1, text: a.text, points: a.points, shown: false })) };

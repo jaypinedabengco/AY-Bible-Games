@@ -63,7 +63,14 @@
     for (var i = 0; i < MAX; i++) {
       names.push(cleanName(Array.isArray(n.names) ? n.names[i] : null, i));
     }
-    return { count: n.count, scores: scores, names: names, log: n.log.slice(), began: n.began };
+    return { count: n.count, scores: scores, names: names, log: n.log.filter(isEntry), began: n.began };
+  }
+
+  // A log entry undo can take back: a team 0-4 and a number of points. Any
+  // other entry is dropped, or undoing it would make NaN or a sixth score.
+  function isEntry(e) {
+    return !!e && typeof e === 'object' && isNum(e.team) && e.team % 1 === 0 &&
+      e.team >= 0 && e.team < MAX && isNum(e.points);
   }
 
   function setCount(night, count) {
