@@ -233,4 +233,15 @@ window.GAMES = [
     meta: '45 boards · English',
     status: 'ready',
   },
+  // ---- Two Truths and a Lie + Bible Taboo ----
+  {
+    // A Bible person, three statements, one of them false. Teams vote with
+    // their fingers; every team that found the lie scores, once.
+    title: 'Two Truths and a Lie',
+    group: 'teams',
+    href: 'games/two-truths/index.html',
+    blurb: 'A Bible person and three things about them. Two are true. Which one is the lie?',
+    meta: '45 people · English',
+    status: 'ready',
+  },
 ];

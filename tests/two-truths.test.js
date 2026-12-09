@@ -159,3 +159,161 @@ test('the validator keeps the lie from sitting in one place too often', () => {
   // Too few cards to speak of a balance.
   assert.deepEqual(errorsOf(at([1, 1, 2])), []);
 });
+
+// ---- The deck ---------------------------------------------------------------
+
+const source = JSON.parse(read('tools', 'two-truths-source.json'));
+function deck() {
+  const g = { window: {} };
+  g.window = g;
+  new Function('window', read('games', 'two-truths', 'deck.js'))(g);
+  return g.DECK;
+}
+const cards = () => deck().puzzles.map((p) => ({ p, v: p.variants[0] }));
+
+test('the deck validates and is set up as a team game that remembers what was asked', () => {
+  const d = deck();
+  assert.deepEqual(BG.validate.validate(d).errors, []);
+  assert.equal(d.id, 'two-truths');
+  assert.equal(d.idPrefix, 'tt');
+  assert.equal(d.teams, undefined, 'teams allowed, not required');
+  assert.equal(d.remembers, undefined, 'a card answered is used up');
+  assert.deepEqual(d.languages, ['en']);
+  assert.equal(d.sessionSize, 10);
+  assert.match(d.howToPlay.join(' '), /presses A, B or C for every team/);
+});
+
+test('about forty people, each once, each a truths card of three statements', () => {
+  assert.ok(cards().length >= 40, 'only ' + cards().length);
+  const ids = cards().map(({ p }) => p.id);
+  assert.deepEqual(ids, ids.map((_, i) => 'tt-' + String(i + 1).padStart(3, '0')));
+  cards().forEach(({ p, v }) => {
+    assert.equal(p.variants.length, 1, p.id);
+    assert.equal(v.type, 'truths', p.id);
+    assert.equal(v.statements.length, 3, p.id);
+    assert.ok(p.answer.length <= 30, p.id + ' name is long');
+    v.statements.forEach((s) => {
+      assert.ok(s.text.length <= 80, p.id + ': "' + s.text + '" is ' + s.text.length + ' long');
+      assert.doesNotMatch(s.text, /\.$/, p.id + ': a statement on a projector needs no full stop');
+    });
+  });
+  const people = cards().map(({ p }) => p.answer.toLowerCase());
+  assert.equal(new Set(people).size, people.length);
+});
+
+test('every difficulty is used, and the lie sits in each place on no more than 40% of the cards', () => {
+  const diff = {};
+  const at = { 1: 0, 2: 0, 3: 0 };
+  cards().forEach(({ p, v }) => {
+    diff[p.difficulty] = (diff[p.difficulty] || 0) + 1;
+    at[v.lie] += 1;
+  });
+  assert.deepEqual(Object.keys(diff).sort(), ['1', '2', '3']);
+  const n = cards().length;
+  [1, 2, 3].forEach((k) => assert.ok(at[k] <= 0.4 * n, 'the lie is ' + k + ' on ' + at[k] + ' of ' + n));
+  [1, 2, 3].forEach((k) => assert.ok(at[k] >= 0.25 * n, 'the lie is ' + k + ' on only ' + at[k] + ' of ' + n));
+});
+
+test('every lie says what is true instead, for the Game Master, and no truth does', () => {
+  cards().forEach(({ p, v }) => v.statements.forEach((s, i) => {
+    if (i + 1 === v.lie) {
+      assert.ok(typeof s.fix === 'string' && s.fix.trim().length > 5, p.id + ' lie has no fix');
+    } else {
+      assert.equal(s.fix, undefined, p.id + ' statement ' + (i + 1) + ' is true but has a fix');
+    }
+  }));
+});
+
+// Matching is on the fetched text, ignoring case, with curly apostrophes read
+// as straight ones and the KJV's dashed names (Bath–sheba) read as hyphens.
+const plain = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, '-');
+const tr = (pr) => pr.t || 'kjv';
+const verseOf = (pr) => source.verses.filter((x) =>
+  x.t === tr(pr) && x.b === pr.b && x.c === pr.c && x.v === pr.v)[0];
+
+test('every statement, true or false, is settled by the fetched verses it cites', () => {
+  let needles = 0;
+  cards().forEach(({ p, v }) => v.statements.forEach((s, i) => {
+    const where = p.id + ' statement ' + (i + 1);
+    assert.ok(Array.isArray(s.proofs) && s.proofs.length >= 1, where + ' cites nothing');
+    s.proofs.forEach((pr) => {
+      const verse = verseOf(pr);
+      assert.ok(verse, where + ': ' + tr(pr) + ' ' + pr.b + ' ' + pr.c + ':' + pr.v + ' was not fetched');
+      assert.ok(pr.needles.length >= 1, where);
+      pr.needles.forEach((n) => {
+        needles += 1;
+        assert.ok(plain(verse.text).includes(plain(n)),
+          where + ': "' + n + '" is not in ' + verse.book + ' ' + verse.c + ':' + verse.v + ' (' + verse.text + ')');
+      });
+    });
+  }));
+  assert.ok(needles >= 200, 'only ' + needles + ' needles');
+});
+
+// The API's names for two books differ from the ones a room says.
+const BOOK_SAYS = { Psalms: 'Psalm', 'Revelation of John': 'Revelation' };
+
+test('every reference on screen names exactly the verses that were checked', () => {
+  cards().forEach(({ p, v }) => v.statements.forEach((s, i) => {
+    const where = p.id + ' statement ' + (i + 1) + ' (' + s.ref + ')';
+    const m = s.ref.match(/^(.+) (\d+):(\d+)(?:-(\d+))?$/);
+    assert.ok(m, where + ' is not "Book C:V" or "Book C:V-W"');
+    const verses = s.proofs.map((pr) => pr.v);
+    s.proofs.forEach((pr) => {
+      const verse = verseOf(pr);
+      assert.equal(BOOK_SAYS[verse.book] || verse.book, m[1], where + ': the verse is in ' + verse.book);
+      assert.equal(pr.c, Number(m[2]), where);
+    });
+    assert.equal(Number(m[3]), Math.min(...verses), where + ' starts at the wrong verse');
+    assert.equal(m[4] === undefined ? Number(m[3]) : Number(m[4]), Math.max(...verses), where + ' ends at the wrong verse');
+    if (m[4] !== undefined) { assert.ok(Number(m[4]) > Number(m[3]), where); }
+  }));
+});
+
+test('the fetched source is exactly the verses cited, each with the address it came from', () => {
+  const cited = [];
+  cards().forEach(({ v }) => v.statements.forEach((s) => s.proofs.forEach((pr) => {
+    const k = tr(pr) + ':' + pr.b + ':' + pr.c + ':' + pr.v;
+    if (cited.indexOf(k) === -1) { cited.push(k); }
+  })));
+  assert.deepEqual(source.verses.map((x) => x.t + ':' + x.b + ':' + x.c + ':' + x.v), cited);
+  source.verses.forEach((x) => {
+    assert.ok(['kjv', 'web'].indexOf(x.t) !== -1, x.t);
+    assert.equal(x.url, 'https://api.getbible.net/v2/' + x.t + '/' + x.b + '/' + x.c + '.json');
+    assert.ok(x.text.trim() && x.book.trim());
+  });
+});
+
+test('the reveal on a real card marks its lie and gives every reference', () => {
+  const norm = BG.normalize.normalizeDeck(deck()).puzzles;
+  const aaron = norm.filter((p) => p.id === 'tt-016')[0];
+  const shown = byType.truths.view(aaron, aaron.variants[0], 2);
+  assert.equal(shown.person, 'Aaron');
+  assert.deepEqual(shown.statements.map((s) => s.lie), [false, true, false]);
+  assert.deepEqual(shown.statements.map((s) => s.ref), ['Exodus 7:2', 'Exodus 15:20', 'Numbers 17:8']);
+});
+
+test('the Game Master sees which is the lie, the verse against it, and where each truth is', () => {
+  const rows = BG.gm.rows(deck());
+  assert.equal(rows.length, cards().length);
+  const aaron = rows.filter((r) => r.id === 'tt-016')[0];
+  assert.equal(aaron.answer, 'Aaron');
+  assert.equal(aaron.working, 'LIE is 2: His sister’s name was Deborah — His sister was Miriam '
+    + 'the prophetess (Exodus 15:20) · true: 1 Exodus 7:2, 3 Numbers 17:8');
+  rows.forEach((r) => assert.match(r.working, /^LIE is [123]: .+ \(.+\) · true: [123] .+, [123] .+$/, r.id));
+});
+
+test('the game is on the front page under Team games, and on the Game Master page', () => {
+  globalThis.window = globalThis;
+  delete require.cache[require.resolve('../games.js')];
+  require('../games.js');
+  const g = globalThis.GAMES.filter((x) => x.href === 'games/two-truths/index.html')[0];
+  assert.ok(g, 'not in games.js');
+  assert.equal(g.group, 'teams');
+  assert.equal(g.status, 'ready');
+  assert.match(g.meta, new RegExp('^' + cards().length + ' people · English$'));
+  assert.match(read('gm.html'), /games\/two-truths\/deck\.js/);
+  assert.match(read('gm.html'), /slug: 'two-truths'/);
+  const page = read('games', 'two-truths', 'index.html');
+  ['teams.js', 'countdown.js', 'boot.js'].forEach((f) => assert.match(page, new RegExp('core/' + f.replace('.', '\\.'))));
+});

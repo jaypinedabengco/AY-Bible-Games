@@ -447,7 +447,7 @@
       });
       body.appendChild(ttList);
       if (view.vote) {
-        body.appendChild(el('div', 'tt-vote', 'Vote — hold up 1, 2 or 3 fingers'));
+        body.appendChild(el('div', 'tt-vote', 'Vote \u2014 hold up 1, 2 or 3 fingers'));
       }
     } else if (view.kind === 'taboo') {
       body.className = 'body body-taboo';
@@ -460,12 +460,12 @@
         body.appendChild(el('div', 'tb-category', view.category));
         if (view.word) {
           body.appendChild(el('div', 'tb-word', view.word));
-          body.appendChild(el('div', 'tb-label', 'Don’t say'));
+          body.appendChild(el('div', 'tb-label', 'Don\u2019t say'));
           var tbBanned = el('div', 'tb-banned');
           view.banned.forEach(function (w) { tbBanned.appendChild(el('span', 'tb-ban', w)); });
           body.appendChild(tbBanned);
           body.appendChild(el('div', 'tb-rule tb-rule-dim',
-            '…nor the word itself, or any part of it'));
+            '\u2026nor the word itself, or any part of it'));
         }
       }
     }
