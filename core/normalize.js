@@ -12,7 +12,9 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Disappearing Verse + Sword Drill ----
+                      'book', 'bookPlace'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -49,6 +51,13 @@
       // only, so a right answer is not marked wrong. Dropped here, the Game
       // Master page quietly loses them - the same silent failure `kind` had.
       alsoRight: v.alsoRight || null,
+      // ---- Disappearing Verse + Sword Drill ----
+      // Sword Drill: a book card's book, in the language of the card, and where
+      // it sits ({ testament, position, previous, next }). Dropped here, every
+      // book card turns into a verse card with no verse - the same silent
+      // failure `kind` had.
+      book: v.book || null,
+      bookPlace: v.bookPlace || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

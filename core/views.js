@@ -511,7 +511,213 @@
         return v;
       },
     },
+    // ---- Disappearing Verse + Sword Drill ----
+    // Disappearing Verse. Six screens: the whole verse, read together; then a
+    // quarter, half, three quarters and all of its words gone, the room saying
+    // it again each time; then the whole verse back. A hidden word is a blank
+    // the width of the word and its punctuation stays, so the shape of the line
+    // is still there to remember by. WHICH words go is fixed per puzzle (see
+    // fadeOrder), so going back and forward shows the same blanks, and each
+    // screen hides everything the last one did and more. A hidden word is not
+    // in the view at all - only its length - so nothing can show it early.
+    fade: {
+      stages: function () { return FADE_STEPS + 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('fade', puzzle, variant);
+        v.answered = null;
+        var tokens = fadeTokens(variant.quote);
+        var step = stage >= 1 && stage <= FADE_STEPS ? stage : 0;
+        var hidden = fadeHidden(puzzle.id, tokens, step);
+        v.phase = stage === 0 ? 'read' : (stage > FADE_STEPS ? 'check'
+          : (stage === FADE_STEPS ? 'heart' : 'again'));
+        v.step = step;
+        v.steps = FADE_STEPS;
+        v.words = tokens.map(function (t, i) {
+          if (!hidden[i]) { return { lead: t.lead, word: t.word, trail: t.trail }; }
+          return { lead: t.lead, blank: fadeLetters(t.word), trail: t.trail };
+        });
+        // The reference is not a secret: the room read the whole verse on the
+        // first screen. It stays, because it is part of what is learned.
+        v.ref = variant.verse || variant.answer || puzzle.answer;
+        return v;
+      },
+    },
+    // Sword Drill. Three screens: ATTENTION, Bibles closed and held high (and
+    // nothing to look up yet - the reference is not in the view); CHARGE!, the
+    // reference big under a thirty-second clock that beeps and says TIME! but
+    // does not move on, because the driver waits for the reader; then the text,
+    // so the room can check the one who read it. A book card asks for a book
+    // and ends with where that book sits instead of a verse.
+    drill: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('drill', puzzle, variant);
+        v.answered = null;
+        var isBook = !!variant.book;
+        v.card = isBook ? 'book' : 'verse';
+        if (stage === 0) {
+          v.attention = true;
+          return v;
+        }
+        if (isBook) { v.book = variant.book; } else { v.ref = variant.verse; }
+        // The same book in the OTHER language, under it and smaller: a Tagalog
+        // round still has youth holding English Bibles, and "Mangangaral" is no
+        // help to someone thumbing for Ecclesiastes. Null when the two read
+        // the same, as "Daniel 12:3" does.
+        var other = drillSibling(puzzle, variant);
+        v.alt = other ? differs(isBook ? other.book : other.verse, isBook ? v.book : v.ref) : null;
+        if (stage === 1) {
+          v.charge = true;
+          v.countdown = DRILL_SECONDS;
+          return v;
+        }
+        if (isBook) {
+          v.place = drillPlace(variant.bookPlace, other && other.bookPlace);
+        } else {
+          v.quote = variant.quote;
+          v.differs = true;
+        }
+        return v;
+      },
+    },
   };
+
+  // ---- Disappearing Verse + Sword Drill ----
+  var FADE_STEPS = 4;
+  var DRILL_SECONDS = 30;
+
+  function isLetter(ch) {
+    return ch.toLowerCase() !== ch.toUpperCase() || (ch >= '0' && ch <= '9');
+  }
+
+  // A verse as words, each split into what comes before its first letter, the
+  // word itself, and what comes after its last: `“so”:` is “ + so + ”:. Only
+  // the middle part is ever hidden, so punctuation always stays on screen. A
+  // "word" with no letter in it (a dash on its own) is all lead and never hides.
+  function fadeTokens(text) {
+    return String(text || '').split(/\s+/).filter(Boolean).map(function (w) {
+      var first = -1;
+      var last = -1;
+      for (var i = 0; i < w.length; i++) {
+        if (isLetter(w.charAt(i))) {
+          if (first === -1) { first = i; }
+          last = i;
+        }
+      }
+      if (first === -1) { return { lead: w, word: '', trail: '' }; }
+      return { lead: w.slice(0, first), word: w.slice(first, last + 1),
+               trail: w.slice(last + 1) };
+    });
+  }
+
+  // How wide the blank is: the word's length in characters, which the renderer
+  // turns into the same number of `ch`, so the line keeps its shape.
+  function fadeLetters(word) { return String(word).length; }
+
+  // 32-bit multiply without Math.imul, which is newer than ES5.
+  function mul32(a, b) {
+    var ah = (a >>> 16) & 0xffff;
+    var al = a & 0xffff;
+    var bh = (b >>> 16) & 0xffff;
+    var bl = b & 0xffff;
+    return ((al * bl) + (((ah * bl + al * bh) << 16) >>> 0)) | 0;
+  }
+
+  // FNV-1a over the puzzle id, then mulberry32. Not random at all, on purpose:
+  // the same verse loses its words in the same order every night, and going
+  // back a screen shows exactly the blanks the room just saw.
+  function seedOf(id) {
+    var s = String(id == null ? '' : id);
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = mul32(h, 0x01000193) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function seededRandom(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = mul32(t ^ (t >>> 15), t | 1);
+      t ^= t + mul32(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // The order the words disappear in: every token that has a word, shuffled by
+  // the puzzle id. Each screen hides a PREFIX of this one list, which is what
+  // makes every screen a superset of the one before it.
+  function fadeOrder(id, tokens) {
+    var order = [];
+    tokens.forEach(function (t, i) { if (t.word) { order.push(i); } });
+    var rnd = seededRandom(seedOf(id));
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    return order;
+  }
+
+  // Which tokens are hidden at a step: none at 0, a quarter (rounded up) at 1,
+  // a half at 2, three quarters at 3, every word at 4.
+  function fadeHidden(id, tokens, step) {
+    var hidden = tokens.map(function () { return false; });
+    var order = fadeOrder(id, tokens);
+    var n = Math.ceil(order.length * Math.max(0, Math.min(step, FADE_STEPS)) / FADE_STEPS);
+    for (var i = 0; i < n; i++) { hidden[order[i]] = true; }
+    return hidden;
+  }
+
+  // Where a book sits, as the lines the last screen of a book card prints:
+  // its testament, the books either side of it, and its number of 66.
+  // `other` is the same place in the other language, for the neighbours'
+  // second names; it may be absent.
+  function drillPlace(place, other) {
+    if (!place) { return null; }
+    var near = [];
+    if (place.previous) { near.push('after ' + place.previous); }
+    if (place.next) { near.push('before ' + place.next); }
+    return {
+      testament: place.testament === 'New' ? 'New Testament' : 'Old Testament',
+      neighbours: near.join(', '),
+      position: 'book ' + place.position + ' of ' + BOOKS_IN_BIBLE,
+      previous: place.previous || null,
+      next: place.next || null,
+      previousAlt: other ? differs(other.previous, place.previous) : null,
+      nextAlt: other ? differs(other.next, place.next) : null,
+    };
+  }
+
+  // The card's sibling in the other language - the same card, the way
+  // otherName() pairs PEDRO with PETER. Only a sibling of the same kind counts:
+  // a book card's partner is a book card.
+  function drillSibling(puzzle, variant) {
+    var lang = variant.lang || puzzle.lang || 'en';
+    var found = null;
+    (puzzle.variants || []).forEach(function (o) {
+      if (found || o === variant || o.type !== 'drill') { return; }
+      if ((o.lang || puzzle.lang || 'en') === lang) { return; }
+      if (!!o.book !== !!variant.book) { return; }
+      found = o;
+    });
+    return found;
+  }
+
+  // The other language's form, or null when there is none or it reads the same.
+  function differs(otherForm, form) {
+    return otherForm && otherForm !== form ? otherForm : null;
+  }
+
+  function drillPlaceText(place) {
+    var p = drillPlace(place);
+    if (!p) { return null; }
+    return [p.testament, p.neighbours, p.position].filter(Boolean).join(' \u00b7 ');
+  }
 
   // An ordered item is a label and, usually, a date. A plain string is still
   // accepted: it is an item with no date, not a crash.
@@ -540,5 +746,9 @@
     maskAnswer: maskAnswer,
     stagesForItem: stagesForItem,
     viewForItem: viewForItem,
+    // ---- Disappearing Verse + Sword Drill ----
+    fadeTokens: fadeTokens,
+    fadeHidden: fadeHidden,
+    drillPlaceText: drillPlaceText,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

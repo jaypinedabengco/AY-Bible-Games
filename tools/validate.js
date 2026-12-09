@@ -11,7 +11,9 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
+               // ---- Disappearing Verse + Sword Drill ----
+               'fade', 'drill'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -326,6 +328,74 @@
           return i > 0 && a[i - 1] === w;
         })) {
           errors.push(where + ': two items show the same date');
+        }
+      }
+    }
+
+    // ---- Disappearing Verse + Sword Drill ----
+    if (v.type === 'fade') {
+      // The verse is the whole game and its reference stays on every screen.
+      // Guarded for type: a number or an array must report, not throw.
+      if (typeof v.quote !== 'string' || !v.quote.trim()) {
+        errors.push(where + ': a fade needs its quote (the verse text)');
+      } else {
+        // Four screens hide a quarter, a half, three quarters and all of the
+        // words. Under four words with a letter in them, two of those screens
+        // are the same screen, and a quote of punctuation alone hides nothing.
+        var hideable = v.quote.split(/\s+/).filter(function (w) {
+          for (var c = 0; c < w.length; c++) {
+            var ch = w.charAt(c);
+            if (ch.toLowerCase() !== ch.toUpperCase() || (ch >= '0' && ch <= '9')) { return true; }
+          }
+          return false;
+        }).length;
+        if (hideable < 4) {
+          errors.push(where + ': a fade needs at least four words to hide (got '
+            + hideable + ')');
+        }
+      }
+      if (typeof v.verse !== 'string' || !v.verse.trim()) {
+        errors.push(where + ': a fade needs its verse (the reference)');
+      }
+    }
+    if (v.type === 'drill') {
+      // A verse card is a reference and the text to check the reader against.
+      // A book card is a book and where it sits. Never both: the screen would
+      // ask for one and reveal the other.
+      var hasBook = v.book !== null && v.book !== undefined;
+      if (hasBook) {
+        var bp = v.bookPlace;
+        if (typeof v.book !== 'string' || !v.book.trim()) {
+          errors.push(where + ': a book card needs its book (non-empty text)');
+        }
+        if (v.verse || v.quote) {
+          errors.push(where + ': a drill is a book card or a verse card, not both');
+        }
+        if (!bp || typeof bp !== 'object') {
+          errors.push(where + ': a book card needs bookPlace { testament, position, previous, next }');
+        } else {
+          if (bp.testament !== 'Old' && bp.testament !== 'New') {
+            errors.push(where + ': bookPlace testament must be Old or New');
+          }
+          if (!(typeof bp.position === 'number' && bp.position % 1 === 0
+                && bp.position >= 1 && bp.position <= 66)) {
+            errors.push(where + ': bookPlace position must be a whole number from 1 to 66');
+          } else if ((bp.testament === 'Old' || bp.testament === 'New')
+              && (bp.position <= 39) !== (bp.testament === 'Old')) {
+            // Books 1-39 are the Old Testament (Malachi is 39, Matthew 40).
+            errors.push(where + ': bookPlace says book ' + bp.position + ' is in the '
+              + bp.testament + ' Testament');
+          }
+          if (!bp.previous && !bp.next) {
+            errors.push(where + ': bookPlace needs at least one neighbouring book');
+          }
+        }
+      } else {
+        if (typeof v.verse !== 'string' || !v.verse.trim()) {
+          errors.push(where + ': a drill needs its verse (the reference) or a book');
+        }
+        if (typeof v.quote !== 'string' || !v.quote.trim()) {
+          errors.push(where + ': a verse card needs its quote (the verse text)');
         }
       }
     }

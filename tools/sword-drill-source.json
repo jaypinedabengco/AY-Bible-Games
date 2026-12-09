@@ -1,0 +1,756 @@
+{
+ "sources": {
+  "en": "King James Version (getBible: kjv)",
+  "fil": "Ang Dating Biblia (1905) (getBible: tagalog)"
+ },
+ "verses": [
+  {
+   "ref": "Genesis 1:27",
+   "en": {
+    "ref": "Genesis 1:27",
+    "text": "So God created man in his own image, in the image of God created he him; male and female created he them."
+   },
+   "fil": {
+    "ref": "Genesis 1:27",
+    "text": "At nilalang ng Dios ang tao ayon sa kaniyang sariling larawan, ayon sa larawan ng Dios siya nilalang; nilalang niya sila na lalake at babae."
+   }
+  },
+  {
+   "ref": "Exodus 14:14",
+   "en": {
+    "ref": "Exodus 14:14",
+    "text": "The Lord shall fight for you, and ye shall hold your peace."
+   },
+   "fil": {
+    "ref": "Exodo 14:14",
+    "text": "Ipakikipaglaban kayo ng Panginoon, at kayo'y tatahimik."
+   }
+  },
+  {
+   "ref": "Leviticus 19:18",
+   "en": {
+    "ref": "Leviticus 19:18",
+    "text": "Thou shalt not avenge, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the Lord."
+   },
+   "fil": {
+    "ref": "Levitico 19:18",
+    "text": "Huwag kayong manghihiganti o magtatanim laban sa mga anak ng inyong bayan, kungdi iibigin ninyo ang inyong kapuwa na gaya ng sa inyong sarili: ako ang Panginoon."
+   }
+  },
+  {
+   "ref": "Numbers 23:19",
+   "en": {
+    "ref": "Numbers 23:19",
+    "text": "God is not a man, that he should lie; neither the son of man, that he should repent: hath he said, and shall he not do it? or hath he spoken, and shall he not make it good?"
+   },
+   "fil": {
+    "ref": "Mga Bilang 23:19",
+    "text": "Ang Dios ay hindi tao na magsisinungaling, Ni anak ng tao na magsisisi; Sinabi ba niya, at hindi niya gagawin? O sinalita ba niya, at hindi niya isasagawa?"
+   }
+  },
+  {
+   "ref": "Deuteronomy 6:5",
+   "en": {
+    "ref": "Deuteronomy 6:5",
+    "text": "And thou shalt love the Lord thy God with all thine heart, and with all thy soul, and with all thy might."
+   },
+   "fil": {
+    "ref": "Deuteronomio 6:5",
+    "text": "At iyong iibigin ang Panginoon mong Dios ng iyong buong puso, at ng iyong buong kaluluwa, at ng iyong buong lakas."
+   }
+  },
+  {
+   "ref": "Joshua 24:15",
+   "en": {
+    "ref": "Joshua 24:15",
+    "text": "And if it seem evil unto you to serve the Lord, choose you this day whom ye will serve; whether the gods which your fathers served that were on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the Lord."
+   },
+   "fil": {
+    "ref": "Josue 24:15",
+    "text": "At kung inaakala ninyong masama na maglingkod sa Panginoon, ay piliin ninyo sa araw na ito kung sino ang inyong paglilingkuran; kung ang mga dios ng inyong mga magulang na pinaglingkuran sa dako roon ng Ilog, o ang dios ng mga Amorrheo na ang lupain nila ay inyong tinatahanan: nguni't sa ganang akin at ng aking sangbahayan ay maglilingkod kami sa Panginoon."
+   }
+  },
+  {
+   "ref": "Judges 6:12",
+   "en": {
+    "ref": "Judges 6:12",
+    "text": "And the angel of the Lord appeared unto him, and said unto him, The Lord is with thee, thou mighty man of valour."
+   },
+   "fil": {
+    "ref": "Mga Hukom 6:12",
+    "text": "At napakita ang anghel ng Panginoon sa kaniya, at sinabi sa kaniya, Ang Panginoo'y sumasaiyo, ikaw lalaking makapangyarihang may tapang."
+   }
+  },
+  {
+   "ref": "Ruth 2:12",
+   "en": {
+    "ref": "Ruth 2:12",
+    "text": "The Lord recompense thy work, and a full reward be given thee of the Lord God of Israel, under whose wings thou art come to trust."
+   },
+   "fil": {
+    "ref": "Ruth 2:12",
+    "text": "Gantihin nawa ng Panginoon ang iyong gawa, at bigyan ka nawa ng lubos na ganting pala ng Panginoon, ng Dios ng Israel, sa ilalim ng mga pakpak niyaong iyong kakanlungan."
+   }
+  },
+  {
+   "ref": "1 Samuel 16:7",
+   "en": {
+    "ref": "1 Samuel 16:7",
+    "text": "But the Lord said unto Samuel, Look not on his countenance, or on the height of his stature; because I have refused him: for the Lord seeth not as man seeth; for man looketh on the outward appearance, but the Lord looketh on the heart."
+   },
+   "fil": {
+    "ref": "1 Samuel 16:7",
+    "text": "Nguni't sinabi ng Panginoon kay Samuel, Huwag mong tingnan ang kaniyang mukha, o ang taas ng kaniyang kataasan; sapagka't aking itinakuwil siya: sapagka't hindi tumitingin ang Panginoon na gaya ng pagtingin ng tao: sapagka't ang tao ay tumitingin sa mukha, nguni't ang Panginoon ay tumitingin sa puso."
+   }
+  },
+  {
+   "ref": "1 Kings 18:21",
+   "en": {
+    "ref": "1 Kings 18:21",
+    "text": "And Elijah came unto all the people, and said, How long halt ye between two opinions? if the Lord be God, follow him: but if Baal, then follow him. And the people answered him not a word."
+   },
+   "fil": {
+    "ref": "1 Mga Hari 18:21",
+    "text": "At si Elias ay lumapit sa buong bayan, at nagsabi, Hanggang kaylan kayo mangagaalinlangan sa dalawang isipan? kung ang Panginoon ay Dios, sumunod kayo sa kaniya: nguni't kung si Baal, sumunod nga kayo sa kaniya. At ang bayan ay hindi sumagot sa kaniya kahit isang salita."
+   }
+  },
+  {
+   "ref": "2 Kings 6:16",
+   "en": {
+    "ref": "2 Kings 6:16",
+    "text": "And he answered, Fear not: for they that be with us are more than they that be with them."
+   },
+   "fil": {
+    "ref": "2 Mga Hari 6:16",
+    "text": "At siya'y sumagot, Huwag kang matakot: sapagka't ang sumasaatin ay higit kay sa sumasa kanila."
+   }
+  },
+  {
+   "ref": "1 Chronicles 16:34",
+   "en": {
+    "ref": "1 Chronicles 16:34",
+    "text": "O give thanks unto the Lord; for he is good; for his mercy endureth for ever."
+   },
+   "fil": {
+    "ref": "1 Mga Cronica 16:34",
+    "text": "Oh mangagpasalamat kayo sa Panginoon; sapagka't siya'y mabuti: Sapagka't ang kaniyang kaawaan ay magpakailan man."
+   }
+  },
+  {
+   "ref": "2 Chronicles 7:14",
+   "en": {
+    "ref": "2 Chronicles 7:14",
+    "text": "If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land."
+   },
+   "fil": {
+    "ref": "2 Mga Cronica 7:14",
+    "text": "Kung ang aking bayan na tinatawag sa pamamagitan ng aking pangalan ay magpakumbaba at dumalangin, at hanapin ang aking mukha, at talikuran ang kanilang masamang mga lakad; akin ngang didinggin sa langit, at ipatatawad ko ang kanilang kasalanan, at pagagalingin ko ang kanilang lupain."
+   }
+  },
+  {
+   "ref": "Esther 4:14",
+   "en": {
+    "ref": "Esther 4:14",
+    "text": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?"
+   },
+   "fil": {
+    "ref": "Ester 4:14",
+    "text": "Sapagka't kung ikaw ay lubos na tumahimik sa panahong ito, ay magtataglay nga ng katiwasayan at kaligtasan ang mga Judio sa ibang dako, nguni't ikaw at ang sangbahayan ng iyong magulang ay mapapahamak: at sinong nakakaalam na kung kaya ka pinasapit sa kaharian ay dahil sa bagay na ito?"
+   }
+  },
+  {
+   "ref": "Job 1:21",
+   "en": {
+    "ref": "Job 1:21",
+    "text": "And said, Naked came I out of my mother’s womb, and naked shall I return thither: the Lord gave, and the Lord hath taken away; blessed be the name of the Lord."
+   },
+   "fil": {
+    "ref": "Job 1:21",
+    "text": "At sinabi niya, Hubad akong lumabas sa bahay-bata ng aking ina, at hubad na babalik ako roon: ang Panginoon ang nagbigay, at ang Panginoon ang nagalis; purihin ang pangalan ng Panginoon."
+   }
+  },
+  {
+   "ref": "Psalm 46:10",
+   "en": {
+    "ref": "Psalm 46:10",
+    "text": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth."
+   },
+   "fil": {
+    "ref": "Mga Awit 46:10",
+    "text": "Kayo ay magsitigil at kilalanin ninyo na ako ang Dios: ako'y mabubunyi sa gitna ng mga bansa, ako'y mabubunyi sa lupa."
+   }
+  },
+  {
+   "ref": "Psalm 139:14",
+   "en": {
+    "ref": "Psalm 139:14",
+    "text": "I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well."
+   },
+   "fil": {
+    "ref": "Mga Awit 139:14",
+    "text": "Ako'y magpapasalamat sa iyo; sapagka't nilalang ako na kakilakilabot at kagilagilalas: kagilagilalas ang iyong mga gawa; at nalalamang mabuti ng aking kaluluwa."
+   }
+  },
+  {
+   "ref": "Proverbs 22:6",
+   "en": {
+    "ref": "Proverbs 22:6",
+    "text": "Train up a child in the way he should go: and when he is old, he will not depart from it."
+   },
+   "fil": {
+    "ref": "Mga Kawikaan 22:6",
+    "text": "Turuan mo ang bata sa daan na dapat niyang lakaran, at pagka tumanda man siya ay hindi niya hihiwalayan."
+   }
+  },
+  {
+   "ref": "Ecclesiastes 9:10",
+   "en": {
+    "ref": "Ecclesiastes 9:10",
+    "text": "Whatsoever thy hand findeth to do, do it with thy might; for there is no work, nor device, nor knowledge, nor wisdom, in the grave, whither thou goest."
+   },
+   "fil": {
+    "ref": "Mangangaral 9:10",
+    "text": "Anomang masumpungang gawain ng iyong kamay, gawin mo ng iyong kapangyarihan; sapagka't walang gawa, ni katha man, ni kaalaman man, ni karunungan man, sa Sheol, na iyong pinaparunan."
+   }
+  },
+  {
+   "ref": "Isaiah 41:10",
+   "en": {
+    "ref": "Isaiah 41:10",
+    "text": "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."
+   },
+   "fil": {
+    "ref": "Isaias 41:10",
+    "text": "Huwag kang matakot, sapagka't ako'y sumasaiyo; huwag kang manglupaypay, sapagka't ako'y iyong Dios; aking palalakasin ka; oo, aking tutulungan ka; oo, aking aalalayan ka ng kanang kamay ng aking katuwiran."
+   }
+  },
+  {
+   "ref": "Isaiah 53:5",
+   "en": {
+    "ref": "Isaiah 53:5",
+    "text": "But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed."
+   },
+   "fil": {
+    "ref": "Isaias 53:5",
+    "text": "Nguni't siya'y nasugatan dahil sa ating mga pagsalangsang, siya'y nabugbog dahil sa ating mga kasamaan, ang parusa ng tungkol sa ating kapayapaan ay nasa kaniya; at sa pamamagitan ng kaniyang mga latay ay nagsigaling tayo."
+   }
+  },
+  {
+   "ref": "Jeremiah 33:3",
+   "en": {
+    "ref": "Jeremiah 33:3",
+    "text": "Call unto me, and I will answer thee, and shew thee great and mighty things, which thou knowest not."
+   },
+   "fil": {
+    "ref": "Jeremias 33:3",
+    "text": "Tumawag ka sa akin, at ako'y sasagot sa iyo, at ako'y magpapakita sa iyo ng mga dakilang bagay, at mahihirap na hindi mo nangalalaman."
+   }
+  },
+  {
+   "ref": "Lamentations 3:22",
+   "en": {
+    "ref": "Lamentations 3:22",
+    "text": "It is of the Lord’s mercies that we are not consumed, because his compassions fail not."
+   },
+   "fil": {
+    "ref": "Mga Panaghoy 3:22",
+    "text": "Sa mga kaawaan nga ng Panginoon ay hindi tayo nalipol, sapagka't ang kaniyang mga habag ay hindi nauubos."
+   }
+  },
+  {
+   "ref": "Ezekiel 36:26",
+   "en": {
+    "ref": "Ezekiel 36:26",
+    "text": "A new heart also will I give you, and a new spirit will I put within you: and I will take away the stony heart out of your flesh, and I will give you an heart of flesh."
+   },
+   "fil": {
+    "ref": "Ezekiel 36:26",
+    "text": "Bibigyan ko rin naman kayo ng bagong puso, at lalagyan ko ang loob ninyo ng bagong diwa; at aking aalisin ang batong puso sa inyong katawan, at aking bibigyan kayo ng pusong laman."
+   }
+  },
+  {
+   "ref": "Daniel 12:3",
+   "en": {
+    "ref": "Daniel 12:3",
+    "text": "And they that be wise shall shine as the brightness of the firmament; and they that turn many to righteousness as the stars for ever and ever."
+   },
+   "fil": {
+    "ref": "Daniel 12:3",
+    "text": "At silang pantas ay sisilang na parang ningning ng langit; at silang mangagbabalik ng marami sa katuwiran ay parang mga bituin magpakailan man."
+   }
+  },
+  {
+   "ref": "Hosea 6:6",
+   "en": {
+    "ref": "Hosea 6:6",
+    "text": "For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings."
+   },
+   "fil": {
+    "ref": "Oseas 6:6",
+    "text": "Sapagka't ako'y nagnanasa ng kaawaan, at hindi hain; at ng pagkakilala sa Dios higit kay sa mga handog na susunugin."
+   }
+  },
+  {
+   "ref": "Joel 2:13",
+   "en": {
+    "ref": "Joel 2:13",
+    "text": "And rend your heart, and not your garments, and turn unto the Lord your God: for he is gracious and merciful, slow to anger, and of great kindness, and repenteth him of the evil."
+   },
+   "fil": {
+    "ref": "Joel 2:13",
+    "text": "At papagdalamhatiin ninyo ang inyong puso, at hindi ang mga damit ang inyong hapakin, at kayo'y magsipanumbalik sa Panginoon ninyong Dios; sapagka't siya'y maawain at puspos ng kahabagan, banayad sa pagkagalit, at sagana sa kagandahang-loob, at nagsisisi siya sa kasamaan."
+   }
+  },
+  {
+   "ref": "Amos 5:24",
+   "en": {
+    "ref": "Amos 5:24",
+    "text": "But let judgment run down as waters, and righteousness as a mighty stream."
+   },
+   "fil": {
+    "ref": "Amos 5:24",
+    "text": "Kundi bumugso ang katarungan na parang tubig, at ang katuwiran na parang malakas na agos."
+   }
+  },
+  {
+   "ref": "Obadiah 1:15",
+   "en": {
+    "ref": "Obadiah 1:15",
+    "text": "For the day of the Lord is near upon all the heathen: as thou hast done, it shall be done unto thee: thy reward shall return upon thine own head."
+   },
+   "fil": {
+    "ref": "Obadias 1:15",
+    "text": "Sapagka't ang kaarawan ng Panginoon ay malapit na, laban sa lahat ng bansa: kung ano ang iyong gawin, ay siyang gagawin sa iyo; ang iyong gawa ay babalik sa iyong sariling ulo."
+   }
+  },
+  {
+   "ref": "Jonah 1:17",
+   "en": {
+    "ref": "Jonah 1:17",
+    "text": "Now the Lord had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights. "
+   },
+   "fil": {
+    "ref": "Jonas 1:17",
+    "text": "At inihanda ng Panginoon ang isang malaking isda upang lamunin si Jonas; at si Jonas ay napasa tiyan ng isda na tatlong araw at tatlong gabi."
+   }
+  },
+  {
+   "ref": "Micah 7:18",
+   "en": {
+    "ref": "Micah 7:18",
+    "text": "Who is a God like unto thee, that pardoneth iniquity, and passeth by the transgression of the remnant of his heritage? he retaineth not his anger for ever, because he delighteth in mercy."
+   },
+   "fil": {
+    "ref": "Mikas 7:18",
+    "text": "Sino ang Dios na gaya mo, na nagpapatawad ng kasamaan, at pinalalagpas ang pagsalansang ng nalabi sa kaniyang mana? hindi niya pinipigil ang kaniyang galit ng magpakailan man, sapagka't siya'y nalulugod sa kagandahang-loob."
+   }
+  },
+  {
+   "ref": "Nahum 1:7",
+   "en": {
+    "ref": "Nahum 1:7",
+    "text": "The Lord is good, a strong hold in the day of trouble; and he knoweth them that trust in him."
+   },
+   "fil": {
+    "ref": "Nahum 1:7",
+    "text": "Ang Panginoo'y mabuti, katibayan sa kaarawan ng kabagabagan; at nakikilala niya yaong nangaglalagak ng kanilang tiwala sa kaniya."
+   }
+  },
+  {
+   "ref": "Habakkuk 3:18",
+   "en": {
+    "ref": "Habakkuk 3:18",
+    "text": "Yet I will rejoice in the Lord, I will joy in the God of my salvation."
+   },
+   "fil": {
+    "ref": "Habacuc 3:18",
+    "text": "Gayon ma'y magagalak ako sa Panginoon, Ako'y magagalak sa Dios ng aking kaligtasan."
+   }
+  },
+  {
+   "ref": "Zephaniah 3:17",
+   "en": {
+    "ref": "Zephaniah 3:17",
+    "text": "The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing."
+   },
+   "fil": {
+    "ref": "Zefanias 3:17",
+    "text": "Ang Panginoon mong Dios ay nasa gitna mo, na makapangyarihan na magliligtas; siya'y magagalak dahil sa iyo na may kagalakan; siya'y magpapahinga sa kaniyang pagibig; siya'y magagalak sa iyo na may pagawit."
+   }
+  },
+  {
+   "ref": "Haggai 2:8",
+   "en": {
+    "ref": "Haggai 2:8",
+    "text": "The silver is mine, and the gold is mine, saith the Lord of hosts."
+   },
+   "fil": {
+    "ref": "Hagai 2:8",
+    "text": "Ang pilak ay akin, at ang ginto ay akin, sabi ng Panginoon ng mga hukbo."
+   }
+  },
+  {
+   "ref": "Zechariah 4:6",
+   "en": {
+    "ref": "Zechariah 4:6",
+    "text": "Then he answered and spake unto me, saying, This is the word of the Lord unto Zerubbabel, saying, Not by might, nor by power, but by my spirit, saith the Lord of hosts."
+   },
+   "fil": {
+    "ref": "Zacarias 4:6",
+    "text": "Nang magkagayo'y siya'y sumagot at nagsalita sa akin, na nagsasabi, Ito ang salita ng Panginoon kay Zorobabel, na sinasabi, Hindi sa pamamagitan ng kalakasan, ni ng kapangyarihan, kundi sa pamamagitan ng aking Espiritu, sabi ng Panginoon ng mga hukbo."
+   }
+  },
+  {
+   "ref": "Malachi 3:6",
+   "en": {
+    "ref": "Malachi 3:6",
+    "text": "For I am the Lord, I change not; therefore ye sons of Jacob are not consumed."
+   },
+   "fil": {
+    "ref": "Malachias 3:6",
+    "text": "Sapagka't ako, ang Panginoon, ay hindi nababago, kaya't kayo, Oh mga anak na lalake ni Jacob ay hindi nangauubos."
+   }
+  },
+  {
+   "ref": "Matthew 5:14",
+   "en": {
+    "ref": "Matthew 5:14",
+    "text": "Ye are the light of the world. A city that is set on an hill cannot be hid."
+   },
+   "fil": {
+    "ref": "Mateo 5:14",
+    "text": "Kayo ang ilaw ng sanglibutan. Ang isang bayan na natatayo sa ibabaw ng isang bundok ay hindi maitatago."
+   }
+  },
+  {
+   "ref": "Matthew 24:14",
+   "en": {
+    "ref": "Matthew 24:14",
+    "text": "And this gospel of the kingdom shall be preached in all the world for a witness unto all nations; and then shall the end come."
+   },
+   "fil": {
+    "ref": "Mateo 24:14",
+    "text": "At ipangangaral ang evangeliong ito ng kaharian sa buong sanglibutan sa pagpapatotoo sa lahat ng mga bansa; at kung magkagayo'y darating ang wakas."
+   }
+  },
+  {
+   "ref": "Mark 16:15",
+   "en": {
+    "ref": "Mark 16:15",
+    "text": "And he said unto them, Go ye into all the world, and preach the gospel to every creature."
+   },
+   "fil": {
+    "ref": "Marcos 16:15",
+    "text": "At sinabi niya sa kanila, Magsiyaon kayo sa buong sanglibutan, at inyong ipangaral ang evangelio sa lahat ng kinapal."
+   }
+  },
+  {
+   "ref": "Luke 2:52",
+   "en": {
+    "ref": "Luke 2:52",
+    "text": "And Jesus increased in wisdom and stature, and in favour with God and man. "
+   },
+   "fil": {
+    "ref": "Lucas 2:52",
+    "text": "At lumalaki si Jesus sa karunungan at sa pangangatawan, at sa pagbibigay lugod sa Dios at sa mga tao."
+   }
+  },
+  {
+   "ref": "John 3:16",
+   "en": {
+    "ref": "John 3:16",
+    "text": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."
+   },
+   "fil": {
+    "ref": "Juan 3:16",
+    "text": "Sapagka't gayon na lamang ang pagsinta ng Dios sa sanglibutan, na ibinigay niya ang kaniyang bugtong na Anak, upang ang sinomang sa kaniya'y sumampalataya ay huwag mapahamak, kundi magkaroon ng buhay na walang hanggan."
+   }
+  },
+  {
+   "ref": "John 15:13",
+   "en": {
+    "ref": "John 15:13",
+    "text": "Greater love hath no man than this, that a man lay down his life for his friends."
+   },
+   "fil": {
+    "ref": "Juan 15:13",
+    "text": "Walang may lalong dakilang pagibig kay sa rito, na ibigay ng isang tao ang kaniyang buhay dahil sa kaniyang mga kaibigan."
+   }
+  },
+  {
+   "ref": "Acts 1:8",
+   "en": {
+    "ref": "Acts 1:8",
+    "text": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judea, and in Samaria, and unto the uttermost part of the earth."
+   },
+   "fil": {
+    "ref": "Mga Gawa 1:8",
+    "text": "Datapuwa't tatanggapin ninyo ang kapangyarihan, pagdating sa inyo ng Espiritu Santo: at kayo'y magiging mga saksi ko sa Jerusalem, at sa buong Judea at Samaria, at hanggang sa kahulihulihang hangganan ng lupa."
+   }
+  },
+  {
+   "ref": "Acts 4:12",
+   "en": {
+    "ref": "Acts 4:12",
+    "text": "Neither is there salvation in any other: for there is none other name under heaven given among men, whereby we must be saved."
+   },
+   "fil": {
+    "ref": "Mga Gawa 4:12",
+    "text": "At sa kanino mang iba ay walang kaligtasan: sapagka't walang ibang pangalan sa silong ng langit, na ibinigay sa mga tao, na sukat nating ikaligtas."
+   }
+  },
+  {
+   "ref": "Romans 12:2",
+   "en": {
+    "ref": "Romans 12:2",
+    "text": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God."
+   },
+   "fil": {
+    "ref": "Mga Romano 12:2",
+    "text": "At huwag kayong magsiayon sa sanglibutang ito: kundi magiba kayo sa pamamagitan ng pagbabago ng inyong pagiisip, upang mapatunayan ninyo kung alin ang mabuti at kaayaaya at lubos na kalooban ng Dios."
+   }
+  },
+  {
+   "ref": "1 Corinthians 13:13",
+   "en": {
+    "ref": "1 Corinthians 13:13",
+    "text": "And now abideth faith, hope, charity, these three; but the greatest of these is charity. "
+   },
+   "fil": {
+    "ref": "1 Mga Corinto 13:13",
+    "text": "Datapuwa't ngayo'y nanatili ang tatlong ito: ang pananampalataya, ang pagasa, at ang pagibig; nguni't ang pinakadakila sa mga ito ay ang pagibig."
+   }
+  },
+  {
+   "ref": "2 Corinthians 5:17",
+   "en": {
+    "ref": "2 Corinthians 5:17",
+    "text": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new."
+   },
+   "fil": {
+    "ref": "2 Mga Corinto 5:17",
+    "text": "Kaya't kung ang sinoman ay na kay Cristo, siya'y bagong nilalang: ang mga dating bagay ay nagsilipas na; narito, sila'y pawang naging mga bago."
+   }
+  },
+  {
+   "ref": "Galatians 6:9",
+   "en": {
+    "ref": "Galatians 6:9",
+    "text": "And let us not be weary in well doing: for in due season we shall reap, if we faint not."
+   },
+   "fil": {
+    "ref": "Mga Taga-Galacia 6:9",
+    "text": "At huwag tayong mangapagod sa paggawa ng mabuti: sapagka't sa kapanahunan ay magsisipagani tayo, kung hindi tayo manganghihimagod."
+   }
+  },
+  {
+   "ref": "Ephesians 6:11",
+   "en": {
+    "ref": "Ephesians 6:11",
+    "text": "Put on the whole armour of God, that ye may be able to stand against the wiles of the devil."
+   },
+   "fil": {
+    "ref": "Mga Efeso 6:11",
+    "text": "Mangagbihis kayo ng buong kagayakan ng Dios, upang kayo'y magsitibay laban sa mga lalang ng diablo."
+   }
+  },
+  {
+   "ref": "Philippians 4:4",
+   "en": {
+    "ref": "Philippians 4:4",
+    "text": "Rejoice in the Lord alway: and again I say, Rejoice."
+   },
+   "fil": {
+    "ref": "Mga Taga-Filipos 4:4",
+    "text": "Mangagalak kayong lagi sa Panginoon: muli kong sasabihin, Mangagalak kayo."
+   }
+  },
+  {
+   "ref": "Colossians 3:2",
+   "en": {
+    "ref": "Colossians 3:2",
+    "text": "Set your affection on things above, not on things on the earth."
+   },
+   "fil": {
+    "ref": "Mga Taga-Colosas 3:2",
+    "text": "Ilagak ninyo ang inyong pagiisip sa mga bagay na nangasa itaas, huwag sa mga bagay na nangasa ibabaw ng lupa."
+   }
+  },
+  {
+   "ref": "1 Thessalonians 5:18",
+   "en": {
+    "ref": "1 Thessalonians 5:18",
+    "text": "In every thing give thanks: for this is the will of God in Christ Jesus concerning you."
+   },
+   "fil": {
+    "ref": "1 Mga Taga-Tesalonica 5:18",
+    "text": "Sa lahat ng mga bagay ay magpasalamat kayo; sapagka't ito ang kalooban ng Dios kay Cristo tungkol sa inyo."
+   }
+  },
+  {
+   "ref": "2 Thessalonians 3:13",
+   "en": {
+    "ref": "2 Thessalonians 3:13",
+    "text": "But ye, brethren, be not weary in well doing."
+   },
+   "fil": {
+    "ref": "2 Mga Taga-Tesalonica 3:13",
+    "text": "Nguni't kayo, mga kapatid, huwag kayong mangapagod sa paggawa ng mabuti."
+   }
+  },
+  {
+   "ref": "1 Timothy 6:12",
+   "en": {
+    "ref": "1 Timothy 6:12",
+    "text": "Fight the good fight of faith, lay hold on eternal life, whereunto thou art also called, and hast professed a good profession before many witnesses."
+   },
+   "fil": {
+    "ref": "1 Timoteo 6:12",
+    "text": "Makipagbaka ka ng mabuting pakikipagbaka ng pananampalataya, manangan ka sa buhay na walang hanggan, na dito'y tinawag ka, at ipinahayag mo ang mabuting pagpapahayag sa harapan ng maraming mga saksi."
+   }
+  },
+  {
+   "ref": "2 Timothy 1:7",
+   "en": {
+    "ref": "2 Timothy 1:7",
+    "text": "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."
+   },
+   "fil": {
+    "ref": "2 Timoteo 1:7",
+    "text": "Sapagka't hindi tayo binigyan ng Dios ng espiritu ng katakutan; kundi ng kapangyarihan at ng pagibig at ng kahusayan."
+   }
+  },
+  {
+   "ref": "Titus 2:14",
+   "en": {
+    "ref": "Titus 2:14",
+    "text": "Who gave himself for us, that he might redeem us from all iniquity, and purify unto himself a peculiar people, zealous of good works."
+   },
+   "fil": {
+    "ref": "Tito 2:14",
+    "text": "Na siyang nagbigay ng kaniyang sarili dahil sa atin, upang tayo'y matubos niya sa lahat ng mga kasamaan, at malinis niya sa kaniyang sarili ang bayang masikap sa mabubuting gawa, upang maging kaniyang sariling pag-aari."
+   }
+  },
+  {
+   "ref": "Philemon 1:7",
+   "en": {
+    "ref": "Philemon 1:7",
+    "text": "For we have great joy and consolation in thy love, because the bowels of the saints are refreshed by thee, brother."
+   },
+   "fil": {
+    "ref": "Filemon 1:7",
+    "text": "Sapagka't ako'y totoong nagalak at naaliw sa iyong pagibig, sapagka't ang mga puso ng mga banal ay naginhawahan sa pamamagitan mo, kapatid."
+   }
+  },
+  {
+   "ref": "Hebrews 4:12",
+   "en": {
+    "ref": "Hebrews 4:12",
+    "text": "For the word of God is quick, and powerful, and sharper than any twoedged sword, piercing even to the dividing asunder of soul and spirit, and of the joints and marrow, and is a discerner of the thoughts and intents of the heart."
+   },
+   "fil": {
+    "ref": "Mga Hebreo 4:12",
+    "text": "Sapagka't ang salita ng Dios ay buhay, at mabisa, at matalas kay sa alin mang tabak na may dalawang talim, at bumabaon hanggang sa paghihiwalay ng kaluluwa at espiritu, ng mga kasukasuan at ng utak, at madaling kumilala ng mga pagiisip at mga haka ng puso."
+   }
+  },
+  {
+   "ref": "James 4:7",
+   "en": {
+    "ref": "James 4:7",
+    "text": "Submit yourselves therefore to God. Resist the devil, and he will flee from you."
+   },
+   "fil": {
+    "ref": "Santiago 4:7",
+    "text": "Pasakop nga kayo sa Dios; datapuwa't magsisalangsang kayo sa diablo, at tatakas siya sa inyo."
+   }
+  },
+  {
+   "ref": "1 Peter 5:7",
+   "en": {
+    "ref": "1 Peter 5:7",
+    "text": "Casting all your care upon him; for he careth for you."
+   },
+   "fil": {
+    "ref": "1 Pedro 5:7",
+    "text": "Na inyong ilagak sa kaniya ang lahat ng inyong kabalisahan, sapagka't kayo'y ipinagmamalasakit niya."
+   }
+  },
+  {
+   "ref": "2 Peter 3:9",
+   "en": {
+    "ref": "2 Peter 3:9",
+    "text": "The Lord is not slack concerning his promise, as some men count slackness; but is longsuffering to us-ward, not willing that any should perish, but that all should come to repentance."
+   },
+   "fil": {
+    "ref": "2 Pedro 3:9",
+    "text": "Hindi mapagpaliban ang Panginoon tungkol sa kaniyang pangako, na gaya ng pagpapalibang ipinalalagay ng iba; kundi mapagpahinuhod sa inyo, na hindi niya ibig na sinoman ay mapahamak, kundi ang lahat ay magsipagsisi."
+   }
+  },
+  {
+   "ref": "1 John 4:19",
+   "en": {
+    "ref": "1 John 4:19",
+    "text": "We love him, because he first loved us."
+   },
+   "fil": {
+    "ref": "1 Juan 4:19",
+    "text": "Tayo'y nagsisiibig, sapagka't siya'y unang umibig sa atin."
+   }
+  },
+  {
+   "ref": "2 John 1:6",
+   "en": {
+    "ref": "2 John 1:6",
+    "text": "And this is love, that we walk after his commandments. This is the commandment, That, as ye have heard from the beginning, ye should walk in it."
+   },
+   "fil": {
+    "ref": "2 Juan 1:6",
+    "text": "At ito ang pagibig, na tayo'y mangagsilakad ayon sa kaniyang mga utos. Ito ang utos, na tayo'y mangagsilakad sa kaniya, gaya ng inyong narinig nang pasimula."
+   }
+  },
+  {
+   "ref": "3 John 1:4",
+   "en": {
+    "ref": "3 John 1:4",
+    "text": "I have no greater joy than to hear that my children walk in truth."
+   },
+   "fil": {
+    "ref": "3 Juan 1:4",
+    "text": "Wala nang dakilang kagalakan sa ganang akin na gaya nito, na marinig na ang aking mga anak ay nagsisilakad sa katotohanan."
+   }
+  },
+  {
+   "ref": "Jude 1:21",
+   "en": {
+    "ref": "Jude 1:21",
+    "text": "Keep yourselves in the love of God, looking for the mercy of our Lord Jesus Christ unto eternal life."
+   },
+   "fil": {
+    "ref": "Judas 1:21",
+    "text": "Na magsipanatili kayo sa pagibig sa Dios, na inyong asahan ang awa ng ating Panginoong Jesucristo sa ikabubuhay na walang hanggan."
+   }
+  },
+  {
+   "ref": "Revelation 3:20",
+   "en": {
+    "ref": "Revelation 3:20",
+    "text": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me."
+   },
+   "fil": {
+    "ref": "Pahayag 3:20",
+    "text": "Narito ako'y nakatayo sa pintuan at tumutuktok: kung ang sinoman ay duminig ng aking tinig at magbukas ng pinto, ako'y papasok sa kaniya, at hahapong kasalo niya, at siya'y kasalo ko."
+   }
+  },
+  {
+   "ref": "Revelation 21:4",
+   "en": {
+    "ref": "Revelation 21:4",
+    "text": "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away."
+   },
+   "fil": {
+    "ref": "Pahayag 21:4",
+    "text": "At papahirin niya ang bawa't luha sa kanilang mga mata; at hindi na magkakaroon ng kamatayan; hindi na magkakaroon pa ng dalamhati, o ng pananambitan man, o ng hirap pa man: ang mga bagay nang una ay naparam na."
+   }
+  }
+ ]
+}
