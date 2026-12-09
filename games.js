@@ -60,6 +60,14 @@ window.GAMES = [
     status: 'ready',
   },
   {
+    title: 'Countdown',
+    group: 'tools',
+    href: 'toolkit/countdown/index.html',
+    blurb: 'Big timer for the whole room. Beeps at zero.',
+    meta: 'Tool',
+    status: 'ready',
+  },
+  {
     title: 'Bible Book Names',
     group: 'guess',
     href: 'games/book-names/index.html',

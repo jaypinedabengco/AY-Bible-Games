@@ -237,7 +237,7 @@ test('a page whose deck has cards loads the sound module', () => {
   assert.deepEqual(problems, [], problems.join('\n'));
 });
 
-test('every page that loads boot.js loads teams.js before it', () => {
+test('every page that loads boot.js loads teams.js and countdown.js before it', () => {
   const dirs = [];
   ['games', 'toolkit'].forEach((d) => {
     const base = path.join(ROOT, d);
@@ -253,7 +253,10 @@ test('every page that loads boot.js loads teams.js before it', () => {
     const html = fs.readFileSync(p, 'utf8');
     const boot = html.indexOf('core/boot.js');
     const teams = html.indexOf('core/teams.js');
-    if (boot !== -1 && (teams === -1 || teams > boot)) { wrong.push(path.relative(ROOT, p)); }
+    const countdown = html.indexOf('core/countdown.js');
+    if (boot !== -1 && (teams === -1 || teams > boot || countdown === -1 || countdown > boot)) {
+      wrong.push(path.relative(ROOT, p));
+    }
   });
   assert.deepEqual(wrong, []);
 });

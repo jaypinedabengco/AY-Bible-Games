@@ -14,6 +14,8 @@
   var BG = root.BibleGames;
   if (!BG.teams && typeof require === 'function') { require('./teams.js'); }
   if (!BG.teams) { throw new Error('core/teams.js must load before core/boot.js'); }
+  if (!BG.countdown && typeof require === 'function') { require('./countdown.js'); }
+  if (!BG.countdown) { throw new Error('core/countdown.js must load before core/boot.js'); }
 
   function imageNames(variant) {
     if (variant.clues) {
@@ -254,35 +256,9 @@
   }
 
   // A fixed time for the room to do something, shown as a number and counted
-  // down. Separate from autoAdvance, which means music and an unpredictable
-  // stop. Pure and outside draw() for the same reason autoDelayMs is. Anything
-  // that is not a finite number from 1 to 600 is no countdown at all, and only
-  // a literal true for advanceAtZero moves the screen on.
-  var COUNTDOWN_MAX = 600;
-
-  function countdownPlan(view) {
-    if (!view) { return null; }
-    var n = view.countdown;
-    if (typeof n !== 'number' || !isFinite(n) || n < 1 || n > COUNTDOWN_MAX) { return null; }
-    return { seconds: n, advanceAtZero: view.advanceAtZero === true };
-  }
-
-  // What a countdown shows at a moment in time. Pure, so the end of a countdown
-  // (TIME!, the beep, advancing) can be asserted by running it. Rounds UP: a
-  // 10 second countdown shows 10 the instant it starts and 1 through its last
-  // second, and reads TIME! exactly when the time is up. Rounding down would
-  // show 9 at the start and a 0 for a whole second before anything happened.
-  function countdownState(plan, startedMs, nowMs) {
-    var left = plan.seconds * 1000 - (nowMs - startedMs);
-    var remaining = left > 0 ? Math.ceil(left / 1000) : 0;
-    var done = remaining === 0;
-    return {
-      remaining: remaining,
-      text: done ? 'TIME!' : String(remaining),
-      done: done,
-      advance: done && plan.advanceAtZero === true
-    };
-  }
+  // down, lives in core/countdown.js (shared with the Countdown tool).
+  var countdownPlan = BG.countdown.plan;
+  var countdownState = BG.countdown.state;
 
   // The night's teams live in core/teams.js. These are the local names.
   var T = BG.teams;
