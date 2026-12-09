@@ -40,9 +40,24 @@
     };
   }
 
+  // Ignored while running. Before starting (or after a reset, or when done) it
+  // changes the total. Paused part-way it keeps the total and moves what is
+  // left, never below 1 s or above MAX.
   function adjust(t, deltaSeconds) {
     if (running(t)) { return t; }
+    if (t.leftMs > 0 && t.leftMs < t.total * 1000) {
+      var left = Math.min(MAX * 1000, Math.max(1000, t.leftMs + deltaSeconds * 1000));
+      return { total: t.total, startedAt: null, leftMs: left };
+    }
     return create(t.total + deltaSeconds);
+  }
+
+  // Beep only if zero is noticed close to when it was due. A page that was
+  // hidden when zero came shows TIME! when next seen, silently.
+  var BEEP_WINDOW_MS = 1000;
+  function shouldBeep(t, nowMs) {
+    if (!running(t)) { return false; }
+    return nowMs - (t.startedAt + t.leftMs) <= BEEP_WINDOW_MS;
   }
 
   function reset(t) { return create(t.total); }
@@ -70,7 +85,7 @@
 
   BG.countdownTool = {
     PRESETS: PRESETS, MIN: MIN, MAX: MAX,
-    create: create, start: start, pause: pause, adjust: adjust, reset: reset,
+    shouldBeep: shouldBeep, create: create, start: start, pause: pause, adjust: adjust, reset: reset,
     view: view, cleanPrefs: cleanPrefs, presetLabel: presetLabel
   };
 
@@ -112,13 +127,21 @@
     hint.textContent = v.done ? 'Space to reset'
       : run ? 'Space to pause'
       : t.leftMs < t.total * 1000 ? 'Space to resume' : 'Space to start';
+    if (run) { buttons.go.textContent = 'Pause'; }
+    else if (v.done) { buttons.go.textContent = 'Reset'; }
+    else { buttons.go.textContent = t.leftMs < t.total * 1000 ? 'Resume' : 'Start'; }
+    buttons.minus.disabled = run;
+    buttons.plus.disabled = run;
     if (v.done && !beeped) {
       beeped = true;
       stopTicking();
+      var loud = shouldBeep(t, Date.now());
       t = pause(t, Date.now());
-      [0, 400, 800].forEach(function (ms) {
-        beeps.push(setTimeout(function () { sound.beep(); }, ms));
-      });
+      if (loud) {
+        [0, 400, 800].forEach(function (ms) {
+          beeps.push(setTimeout(function () { sound.beep(); }, ms));
+        });
+      }
     }
   }
 
@@ -165,6 +188,16 @@
     render();
   }
 
+  var controlBar = document.getElementById('controls');
+  buttons.minus = tool.button('−10 s', function () { nudge(-10); });
+  buttons.go = tool.button('Start', space);
+  buttons.plus = tool.button('+10 s', function () { nudge(10); });
+  buttons.reset = tool.button('Reset', home);
+  [buttons.minus, buttons.go, buttons.plus, buttons.reset].forEach(function (b) {
+    controlBar.appendChild(b);
+  });
+  digits.addEventListener('click', space);
+
   var presetBar = document.getElementById('presets');
   PRESETS.forEach(function (p) {
     buttons[p] = tool.button(presetLabel(p), function () { pick(p); });
@@ -180,6 +213,12 @@
   PRESETS.forEach(function (p, i) { keys[String(i + 1)] = function () { pick(p); }; });
   tool.onKeys(keys);
   window.addEventListener('pagehide', leave);
+  // Back/forward cache restores a page with its timers cleared: pick up again.
+  window.addEventListener('pageshow', function () {
+    stopTicking();
+    if (running(t)) { interval = setInterval(tick, 200); }
+    render();
+  });
   tool.legend(document.getElementById('legend'), [
     ['Space', 'start / pause'], ['↑ ↓', '±10 s'], ['1–5', 'presets'],
     ['Home', 'reset'], ['S', 'home'], ['F', 'fullscreen']

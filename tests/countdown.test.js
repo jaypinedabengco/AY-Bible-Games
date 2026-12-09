@@ -72,6 +72,24 @@ test('adjust clamps, and is ignored while running', () => {
   assert.equal(T.adjust(r, 10).total, 60);
 });
 
+test('adjust while paused part-way moves what is left, not the total', () => {
+  let t = T.pause(T.start(T.create(60), 0), 40000);
+  assert.equal(T.view(t, 99999).text, '0:20');
+  t = T.adjust(t, 10);
+  assert.equal(T.view(t, 99999).text, '0:30');
+  assert.equal(t.total, 60);
+  t = T.pause(T.start(T.create(60), 0), 55000);
+  assert.equal(T.view(T.adjust(t, -10), 0).text, '0:01');
+});
+
+test('shouldBeep: on time yes, 5 s late no, not running no', () => {
+  const t = T.start(T.create(30), 1000);
+  assert.equal(T.shouldBeep(t, 31000), true);
+  assert.equal(T.shouldBeep(t, 31900), true);
+  assert.equal(T.shouldBeep(t, 36000), false);
+  assert.equal(T.shouldBeep(T.create(30), 31000), false);
+});
+
 test('start on a finished timer restarts from the total; reset', () => {
   let t = T.start(T.create(30), 0);
   t = T.pause(t, 40000);
