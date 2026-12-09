@@ -298,13 +298,28 @@
   function applyChoice(night, deckTeams, chosen) {
     if (deckTeams === false) { return { night: night, playCount: 0 }; }
     if (deckTeams === 'required') {
-      var count = (chosen === 2 || chosen === 3) ? chosen : 2;
+      var count = (chosen >= 2 && chosen <= T.MAX) ? chosen : 2;
       return {
         night: night.count !== 0 ? setTeamCount(night, count) : night,
         playCount: count
       };
     }
     return { night: setTeamCount(night, chosen), playCount: setTeamCount(night, chosen).count };
+  }
+
+  // What the start screen's Teams menu offers, and what it starts on. A deck
+  // that requires teams has no Off. The night's count wins; a required deck on
+  // an Off night starts on the count the scoreboard would show, so a team that
+  // already has points is not hidden.
+  function teamOptions(deckTeams) {
+    var out = deckTeams === 'required' ? [] : [{ value: 0, label: 'Off' }];
+    for (var n = 2; n <= T.MAX; n++) { out.push({ value: n, label: n + ' teams' }); }
+    return out;
+  }
+
+  function teamPreselect(night, deckTeams) {
+    if (deckTeams === 'required' && night.count === 0) { return T.shown(night); }
+    return night.count;
   }
 
   // The keys a game with teams adds. With none, no actions at all: attach()
@@ -315,7 +330,9 @@
     function award(team) { return function () { onAward(team); }; }
     out.teamA = award(0);
     out.teamB = award(1);
-    if (playCount === 3) { out.teamC = award(2); }
+    if (playCount >= 3) { out.teamC = award(2); }
+    if (playCount >= 4) { out.teamD = award(3); }
+    if (playCount >= 5) { out.teamE = award(4); }
     out.undo = function () { onUndo(); };
     return out;
   }
@@ -432,7 +449,7 @@
   // What the key legend lists, as [key, meaning] pairs. The board keys only in
   // a game with a board and the team keys only with teams on - a key the
   // legend names must do something - and C only when there is a team C.
-  function legendItems(playCount, hasBoard) {
+  function legendItems(playCount, hasBoard, night) {
     var out = [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
                ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
                ['S', 'start screen']];
@@ -441,7 +458,15 @@
       out.push(['X', 'not on board']);
     }
     if (playCount > 0) {
-      out.push([playCount === 3 ? 'A B C' : 'A B', 'score']);
+      var letters = T.LETTERS.slice(0, playCount);
+      var renamed = night && letters.some(function (l, i) {
+        return T.nameOf(night, i) !== l;
+      });
+      if (renamed) {
+        letters.forEach(function (l, i) { out.push([l, T.nameOf(night, i)]); });
+      } else {
+        out.push([letters.join(' '), 'score']);
+      }
       out.push(['\u232b', 'undo']);
     }
     out.push(['?', 'this']);
@@ -482,7 +507,7 @@
 
     function drawBoard() {
       if (!board) { return; }
-      board.textContent = scoreText(night, playCount, 'Team ');
+      board.textContent = scoreText(night, Math.max(playCount, T.shown(night)), 'Team ');
     }
 
     // Top Answers: what each board has had done to it, by puzzle id. Reset by a
@@ -750,7 +775,7 @@
     // the start, fade it out, and let "?" bring it back.
     var legend = document.createElement('div');
     legend.className = 'legend';
-    legendItems(playCount, boardDeck).forEach(function (pair) {
+    legendItems(playCount, boardDeck, night).forEach(function (pair) {
       var item = document.createElement('span');
       var k = document.createElement('kbd');
       k.textContent = pair[0];
@@ -1055,11 +1080,8 @@
         trow.appendChild(el('label', 'start-label', 'Teams'));
         teamSel = document.createElement('select');
         teamSel.className = 'start-pick';
-        var topts = deckTeams === 'required' ? [] : [{ value: 0, label: 'Off' }];
-        topts.push({ value: 2, label: '2 teams' });
-        topts.push({ value: 3, label: '3 teams' });
-        var tpre = tnight.count;
-        if (deckTeams === 'required' && tpre === 0) { tpre = 2; }
+        var topts = teamOptions(deckTeams);
+        var tpre = teamPreselect(tnight, deckTeams);
         topts.forEach(function (o) {
           var node = document.createElement('option');
           node.value = String(o.value);
@@ -1182,6 +1204,8 @@
       shown: T.shown
     },
     teamActions: teamActions,
+    teamOptions: teamOptions,
+    teamPreselect: teamPreselect,
     legendItems: legendItems,
     boards: {
       fresh: freshBoard,

@@ -927,3 +927,51 @@ test('the start screen names the teams the night used, and never invents one at 
   assert.equal(shown(2, [5, 3, 7]), 3, 'a C kept from a three-team game earlier is not hidden');
   assert.equal(shown(2, [0, 0, 0]), 2);
 });
+
+test('up to five teams: actions, choices and the preselect', () => {
+  const { teamActions, teamPreselect, teamOptions, legendItems } = globalThis.BibleGames.boot;
+  const f = () => T().fresh(NOW);
+  const noop = () => {};
+  assert.deepEqual(Object.keys(teamActions(5, noop, noop)).sort(),
+    ['teamA', 'teamB', 'teamC', 'teamD', 'teamE', 'undo']);
+  assert.equal('teamD' in teamActions(3, noop, noop), false);
+  assert.equal('teamC' in teamActions(2, noop, noop), false);
+  const calls = [];
+  const five = teamActions(5, (t) => calls.push(t), noop);
+  five.teamD(); five.teamE();
+  assert.deepEqual(calls, [3, 4]);
+
+  assert.equal(T().applyChoice(f(), true, 4).playCount, 4);
+  assert.equal(T().applyChoice(f(), 'required', 5).playCount, 5);
+  assert.equal(T().applyChoice(f(), 'required', 7).playCount, 2);
+
+  const parked = Object.assign(f(), { scores: [1, 0, 2, 0, 0] });
+  assert.equal(teamPreselect(parked, 'required'), 3, 'team C is not hidden');
+  assert.equal(teamPreselect(T().setCount(parked, 4), 'required'), 4);
+  assert.equal(teamPreselect(f(), true), 0, 'an optional deck keeps Off');
+
+  assert.deepEqual(teamOptions(true).map((o) => o.label),
+    ['Off', '2 teams', '3 teams', '4 teams', '5 teams']);
+  assert.deepEqual(teamOptions('required').map((o) => o.value), [2, 3, 4, 5]);
+
+  const base = [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
+    ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
+    ['S', 'start screen'], ['A B', 'score'], ['\u232b', 'undo'], ['?', 'this']];
+  assert.deepEqual(legendItems(2, false, f()), base);
+  assert.deepEqual(legendItems(2, false), base, 'no night means default names');
+  assert.deepEqual(legendItems(4, false, f()).filter((p) => p[1] === 'score'), [['A B C D', 'score']]);
+  assert.deepEqual(legendItems(5, false, f()).filter((p) => p[1] === 'score'), [['A B C D E', 'score']]);
+  const named = globalThis.BibleGames.teams.rename(f(), 1, 'Lions');
+  const items = legendItems(2, false, named);
+  assert.ok(items.some((p) => p[0] === 'A' && p[1] === 'A'));
+  assert.ok(items.some((p) => p[0] === 'B' && p[1] === 'Lions'));
+  assert.equal(items.some((p) => p[0] === 'A B'), false);
+});
+
+test('a board total goes to team E when E is pressed', () => {
+  const view = { kind: 'board', id: 'ta-05', slots: ANSWERS.map((a, i) => ({
+    number: i + 1, text: a.text, points: a.points, shown: false })) };
+  const night = T().setCount(T().fresh(NOW), 5);
+  const r = B().teamAward(night, 4, view, { 'ta-05': revealed(0, 1) });
+  assert.deepEqual(r.night.scores, [0, 0, 0, 0, 50]);
+});

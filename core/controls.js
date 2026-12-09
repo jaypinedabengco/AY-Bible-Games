@@ -7,7 +7,7 @@
  *
  * 1-8 reveal an answer on a Top Answers board and X marks a wrong guess.
  *
- * A, B and C score a point for that team and Backspace takes the last one
+ * A to E score a point for that team and Backspace takes the last one
  * back - but only in a game that has teams switched on, which is the only one
  * that passes those actions in.
  *
@@ -33,6 +33,8 @@
     'a': 'teamA',
     'b': 'teamB',
     'c': 'teamC',
+    'd': 'teamD',
+    'e': 'teamE',
     'backspace': 'undo',
     // Top Answers: a number reveals that answer, X is a wrong guess. Only a
     // board does anything with them; every other game does not provide them.
@@ -52,7 +54,7 @@
   // (switch tab), Cmd+X (cut), Cmd+A (select all), Cmd+C (copy) and
   // Alt+Backspace stay the browser's and never score. The keys that were here
   // before teams and boards are deliberately left as they were.
-  var STEP_ASIDE = { strike: true, teamA: true, teamB: true, teamC: true, undo: true };
+  var STEP_ASIDE = { strike: true, teamA: true, teamB: true, teamC: true, teamD: true, teamE: true, undo: true };
 
   function actionForEvent(e) {
     var name = actionFor(e.key);

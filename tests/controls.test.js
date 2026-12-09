@@ -23,7 +23,7 @@ test('letter keys are case-insensitive', () => {
 
 test('undocumented keys map to nothing', () => {
   // Escape is deliberately unbound: browsers already leave fullscreen on it.
-  ['d', 'Enter', 'ArrowRight', 'Escape', '9', '0', 'Tab', '/'].forEach((k) => {
+  ['g', 'Enter', 'ArrowRight', 'Escape', '9', '0', 'Tab', '/'].forEach((k) => {
     assert.equal(actionFor(k), null, `${k} should not be bound`);
   });
 });
@@ -126,4 +126,14 @@ test('detach() takes the keys and the click off again, and only this game\'s', (
   } finally {
     delete globalThis.document;
   }
+});
+
+test('D and E score for teams four and five, and step aside for a modifier', () => {
+  const { actionFor, actionForEvent } = globalThis.BibleGames.controls;
+  assert.equal(actionFor('d'), 'teamD');
+  assert.equal(actionFor('E'), 'teamE');
+  ['metaKey', 'ctrlKey', 'altKey'].forEach((m) => {
+    assert.equal(actionForEvent({ key: 'd', [m]: true }), null, m + ' with d');
+    assert.equal(actionForEvent({ key: 'e', [m]: true }), null, m + ' with e');
+  });
 });
