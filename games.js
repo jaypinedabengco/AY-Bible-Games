@@ -76,6 +76,14 @@ window.GAMES = [
     status: 'ready',
   },
   {
+    title: 'Random Picker',
+    group: 'tools',
+    href: 'toolkit/picker/index.html',
+    blurb: 'Pick a number or a name. Nobody twice until everyone has had a turn.',
+    meta: 'Tool',
+    status: 'ready',
+  },
+  {
     title: 'Bible Book Names',
     group: 'guess',
     href: 'games/book-names/index.html',
