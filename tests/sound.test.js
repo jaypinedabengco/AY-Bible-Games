@@ -360,11 +360,37 @@ test('every voice starts silent, so nothing sounds before its first note', () =>
   } finally { restoreGlobals(saved); }
 });
 
-test('each tick advances the tune: no note is repeated and none is skipped', () => {
-  // Time is moved by hand. The first play() schedules a little way ahead of the
-  // clock; ticks then schedule only what the clock has caught up to. A first
-  // note that played twice would show as a repeated time, and a skipped note as
-  // a lead frequency missing from the song's own order.
+// Every tune the module offers, read from the module itself, so a tune added
+// later is held to the same rules without anyone remembering to add it here.
+// The first test below pins the list, so an empty or missing SONGS cannot make
+// the loops silently run nothing.
+const TUNE_KEYS = (globalThis.BibleGames.sound.SONGS || []).map((s) => s.key);
+
+test('the tunes on offer: bounce first, then march and island', () => {
+  const sound = freshSound();
+  assert.ok(Array.isArray(sound.SONGS), 'SONGS is missing');
+  assert.deepEqual(sound.SONGS.map((s) => s.key), ['bounce', 'march', 'island']);
+  assert.deepEqual(sound.SONGS.map((s) => s.title), ['Bounce', 'March', 'Island']);
+  assert.deepEqual(TUNE_KEYS, ['bounce', 'march', 'island']);
+});
+
+test('songFor: song is bounce, and anything unknown is bounce', () => {
+  const sound = freshSound();
+  assert.equal(sound.song, sound.songFor('bounce'), 'song must stay the bounce tune');
+  assert.equal(sound.songFor('nope'), sound.songFor('bounce'));
+  assert.equal(sound.songFor(undefined), sound.songFor('bounce'));
+  assert.equal(sound.songFor('toString'), sound.songFor('bounce'));
+  assert.notEqual(sound.songFor('march'), sound.songFor('bounce'));
+  assert.notEqual(sound.songFor('island'), sound.songFor('march'));
+  TUNE_KEYS.forEach((key) => assert.equal(sound.songFor(key).key, key));
+});
+
+// Time is moved by hand. The first play() schedules a little way ahead of the
+// clock; ticks then schedule only what the clock has caught up to. A first
+// note that played twice would show as a repeated time, and a skipped note as
+// a lead frequency missing from the song's own order. Run for every tune, and
+// for an unknown key, which must play bounce.
+TUNE_KEYS.concat(['nope']).forEach((key) => test(key + ': each tick advances the tune: no note is repeated and none is skipped', () => {
   const saved = saveGlobals();
   try {
     const fake = fakeAudio(-1);
@@ -372,9 +398,9 @@ test('each tick advances the tune: no note is repeated and none is skipped', () 
     fakeTimers(fake.log);
     const sound = freshSound();
     try {
-      assert.equal(sound.play(), true);
+      assert.equal(sound.play(key), true);
       const [tick] = [...fake.log.intervals.values()];
-      const song = sound.song;
+      const song = sound.songFor(key);
       const stepS = song.stepMs / 1000;
       const lead = voices(fake.log).lead;
 
@@ -411,7 +437,7 @@ test('each tick advances the tune: no note is repeated and none is skipped', () 
       });
     } finally { sound.stop(); }
   } finally { restoreGlobals(saved); }
-});
+}));
 
 test('a timer that was held up does not answer with a burst of notes in the past', () => {
   const saved = saveGlobals();
@@ -452,57 +478,113 @@ test('a failure inside a tick stops the music and does not throw into the page',
   } finally { restoreGlobals(saved); }
 });
 
-// What the owner asked for, pinned as structure. These do not prove the tune
-// sounds good; they prove it cannot quietly go back to eight identical notes.
-test('the tune is a long phrase with real rhythm: varied lengths, rests, no overlaps', () => {
-  const { song } = freshSound();
-  const loopSeconds = song.steps * song.stepMs / 1000;
-  assert.ok(loopSeconds >= 12, 'the loop repeats after ' + loopSeconds + ' s; it should outlast most rounds');
-  assert.ok(song.lead.length >= 40, 'too few lead notes for a phrase this long');
+// What the owner asked for, pinned as structure. These do not prove a tune
+// sounds good; they prove none can quietly go back to eight identical notes.
+// Every tune in SONGS is held to the same rules.
+TUNE_KEYS.forEach((tune) => {
+  test(tune + ': a long phrase with real rhythm: varied lengths, rests, no overlaps', () => {
+    const song = freshSound().songFor(tune);
+    const loopSeconds = song.steps * song.stepMs / 1000;
+    assert.ok(loopSeconds >= 12, 'the loop repeats after ' + loopSeconds + ' s; it should outlast most rounds');
+    assert.ok(song.lead.length >= 40, 'too few lead notes for a phrase this long');
 
-  const lengths = new Set(song.lead.map((n) => n.len));
-  assert.ok(lengths.size >= 4, 'only ' + lengths.size + ' distinct note lengths: it is a stream again');
+    const lengths = new Set(song.lead.map((n) => n.len));
+    assert.ok(lengths.size >= 4, 'only ' + lengths.size + ' distinct note lengths: it is a stream again');
 
-  const pitches = new Set(song.lead.map((n) => n.midi));
-  assert.ok(pitches.size >= 8, 'too few distinct pitches');
+    const pitches = new Set(song.lead.map((n) => n.midi));
+    assert.ok(pitches.size >= 8, 'too few distinct pitches');
 
-  let rests = 0;
-  song.lead.forEach((n, i) => {
-    const next = song.lead[(i + 1) % song.lead.length];
-    const nextStart = next.step + (i + 1 === song.lead.length ? song.steps : 0);
-    assert.ok(n.step + n.len <= nextStart, 'note at step ' + n.step + ' runs into the next');
-    if (n.step + n.len < nextStart) { rests += 1; }
+    let rests = 0;
+    song.lead.forEach((n, i) => {
+      const next = song.lead[(i + 1) % song.lead.length];
+      const nextStart = next.step + (i + 1 === song.lead.length ? song.steps : 0);
+      assert.ok(n.step + n.len <= nextStart, 'note at step ' + n.step + ' runs into the next');
+      if (n.step + n.len < nextStart) { rests += 1; }
+    });
+    assert.ok(rests >= 6, 'only ' + rests + ' rests');
   });
-  assert.ok(rests >= 6, 'only ' + rests + ' rests');
+
+  test(tune + ': bright and in key: major scale only, chord tones on beats 1 and 3', () => {
+    const song = freshSound().songFor(tune);
+    const C_MAJOR = [0, 2, 4, 5, 7, 9, 11];
+    song.lead.forEach((n) => {
+      assert.ok(C_MAJOR.includes(n.midi % 12), 'MIDI ' + n.midi + ' at step ' + n.step + ' is out of C major');
+      assert.ok(n.midi >= 67 && n.midi <= 84, 'MIDI ' + n.midi + ' is outside a comfortable range');
+      const inBar = n.step % song.barSteps;
+      if (inBar === 0 || inBar === 8) {
+        const chord = song.chords[Math.floor(n.step / song.barSteps)];
+        assert.ok(chord.pitchClasses.includes(n.midi % 12),
+          'step ' + n.step + ' (' + chord.name + ') lands on a note that is not in the chord');
+      }
+    });
+    const key = (c) => c.name;
+    assert.equal(song.chords.length * song.barSteps, song.steps);
+    assert.ok(new Set(song.chords.map(key)).size >= 5, 'the harmony barely moves');
+    assert.ok(song.chords.some((c) => c.name === 'C') && song.chords.some((c) => c.name === 'G'));
+  });
+
+  test(tune + ': the bass and arpeggio follow the chords, and the bass has a bar-length pattern', () => {
+    const song = freshSound().songFor(tune);
+    song.chords.forEach((c, b) => {
+      assert.equal(c.bass % 12, c.pitchClasses[0], 'bar ' + (b + 1) + ' bass is not the chord root');
+      assert.ok(c.bass >= 38 && c.bass <= 57, 'bar ' + (b + 1) + ' bass is out of range');
+      c.arp.forEach((m) => assert.ok(c.pitchClasses.includes(m % 12),
+        'bar ' + (b + 1) + ' arpeggio plays a note outside ' + c.name));
+    });
+    assert.ok(song.bassPattern.length >= 3, 'the bass pattern is too thin');
+    song.bassPattern.forEach((n) => {
+      assert.ok(n[0] >= 0 && n[0] + n[2] <= song.barSteps, 'a bass note leaves its bar');
+    });
+    assert.equal(song.arpPattern.length, song.barSteps / 2, 'one arpeggio entry per eighth note');
+  });
 });
 
-test('the tune is bright and in key: major scale only, chord tones on beats 1 and 3', () => {
-  const { song } = freshSound();
-  const C_MAJOR = [0, 2, 4, 5, 7, 9, 11];
-  song.lead.forEach((n) => {
-    assert.ok(C_MAJOR.includes(n.midi % 12), 'MIDI ' + n.midi + ' at step ' + n.step + ' is out of C major');
-    assert.ok(n.midi >= 67 && n.midi <= 84, 'MIDI ' + n.midi + ' is outside a comfortable range');
-    const inBar = n.step % song.barSteps;
-    if (inBar === 0 || inBar === 8) {
-      const chord = song.chords[Math.floor(n.step / song.barSteps)];
-      assert.ok(chord.pitchClasses.includes(n.midi % 12),
-        'step ' + n.step + ' (' + chord.name + ') lands on a note that is not in the chord');
-    }
+// The two tunes added for Music & Stop. Each is 8 bars of 16 steps like bounce,
+// with its own lead line, its own chords and its own bass and arpeggio, and a
+// feel of its own.
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+test('march and island: eight bars of sixteen steps, each with its own lead, chords, bass and arpeggio', () => {
+  const sound = freshSound();
+  const bounce = sound.songFor('bounce');
+  const march = sound.songFor('march');
+  const island = sound.songFor('island');
+  [march, island].forEach((song) => {
+    assert.equal(song.barSteps, 16, song.key);
+    assert.equal(song.chords.length, 8, song.key);
+    assert.equal(song.steps, 128, song.key);
   });
-  const key = (c) => c.name;
-  assert.equal(song.chords.length * song.barSteps, song.steps);
-  assert.ok(new Set(song.chords.map(key)).size >= 5, 'the harmony barely moves');
-  assert.ok(song.chords.some((c) => c.name === 'C') && song.chords.some((c) => c.name === 'G'));
+  assert.ok(!same(march.lead, bounce.lead), 'march has bounce\'s lead line');
+  assert.ok(!same(island.lead, bounce.lead), 'island has bounce\'s lead line');
+  assert.ok(!same(island.lead, march.lead), 'island and march share a lead line');
+  const names = (s) => s.chords.map((c) => c.name);
+  assert.ok(!same(names(march), names(bounce)), 'march has bounce\'s chords');
+  assert.ok(!same(names(island), names(bounce)), 'island has bounce\'s chords');
+  assert.ok(!same(names(island), names(march)), 'island and march share chords');
+  [march, island].forEach((song) => {
+    assert.ok(!same(song.bassPattern, bounce.bassPattern), song.key + ' has bounce\'s bass pattern');
+    assert.ok(!same(song.arpPattern, bounce.arpPattern), song.key + ' has bounce\'s arpeggio');
+  });
+  assert.ok(!same(march.bassPattern, island.bassPattern));
+  assert.ok(!same(march.arpPattern, island.arpPattern));
 });
 
-test('the bass and arpeggio follow the chords, and the bass has a bar-length pattern', () => {
-  const { song } = freshSound();
-  song.chords.forEach((c, b) => {
-    assert.equal(c.bass % 12, c.pitchClasses[0], 'bar ' + (b + 1) + ' bass is not the chord root');
-    assert.ok(c.bass >= 38 && c.bass <= 57, 'bar ' + (b + 1) + ' bass is out of range');
-    c.arp.forEach((m) => assert.ok(c.pitchClasses.includes(m % 12),
-      'bar ' + (b + 1) + ' arpeggio plays a note outside ' + c.name));
-  });
+test('march is straight: a little slower, bass on the beats, the lead on the eighths', () => {
+  const sound = freshSound();
+  const march = sound.songFor('march');
+  assert.ok(march.stepMs > sound.songFor('bounce').stepMs, 'march should step a little slower');
+  assert.ok(march.stepMs <= 140, 'march is a march, not a dirge: ' + march.stepMs + ' ms');
+  march.bassPattern.forEach((n) => assert.equal(n[0] % 4, 0, 'a march bass note off the beat at ' + n[0]));
+  march.lead.forEach((n) => assert.equal(n.step % 2, 0, 'a syncopated march note at step ' + n.step));
+});
+
+test('island is syncopated: bass and lead both land off the beat', () => {
+  const island = freshSound().songFor('island');
+  assert.ok(island.bassPattern.some((n) => n[0] % 4 !== 0), 'the island bass never leaves the beat');
+  assert.ok(island.lead.some((n) => n.step % 2 === 1), 'the island lead never pushes off the eighth');
+  // A lead note that sounds over beat 3 without starting on it: the push.
+  assert.ok(island.lead.some((n) => n.step % 16 < 8 && n.step % 16 + n.len > 8),
+    'no lead note is tied over the middle of a bar');
 });
 
 test('a graph that fails at any point while being built leaves nothing running', () => {

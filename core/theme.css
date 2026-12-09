@@ -545,6 +545,21 @@ html, body {
 .hp-wisp { opacity: 0; animation: hp-steam 2.4s ease-in-out infinite; }
 .hp-wisp-1 { animation-delay: -0.8s; }
 .hp-wisp-2 { animation-delay: -1.6s; }
+/* Music & Stop passes other things round the same ring. An emoji sits centred
+   in the hop box at about the potato's size; a typed word is a rounded chip,
+   wider than the potato when the word is long, centred on the same hands. */
+.hp-emoji, .hp-chip { position: absolute; left: 50%; top: 50%;
+                      transform: translate(-50%, -50%); line-height: 1;
+                      white-space: nowrap; }
+.hp-emoji { font-size: 0.17em; }
+.hp-chip { font-size: 0.055em; font-weight: 700; color: var(--bg);
+           background: var(--accent); border-radius: 1em;
+           padding: 0.3em 0.6em; }
+/* The ring held still: Music & Stop before the music and when it stops. Paused,
+   not removed, so taking the class off carries on from exactly where it froze
+   and putting it back catches whoever has the item. */
+.hp-frozen .hp-orbit, .hp-frozen .hp-turn, .hp-frozen .hp-hop,
+.hp-frozen .hp-wisp { animation-play-state: paused; }
 @keyframes hp-pass { from { transform: rotate(0deg); }
                      to   { transform: rotate(360deg); } }
 /* The potato is carried round by the container; this turns it back the other
