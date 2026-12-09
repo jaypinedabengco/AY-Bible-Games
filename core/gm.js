@@ -86,11 +86,18 @@
     if (variant.type === 'whisper') { return variant.quote || null; }
 
     // A board row's working is every answer with its points: the Game Master
-    // is asked "is that on the board?", and the whole board answers it.
+    // is asked "is that on the board?", and the whole board answers it. A fact
+    // board is shorter than its list, so the true answers it leaves off follow:
+    // a guess that is right but not on the board must not be marked wrong.
     if (variant.type === 'board') {
-      return (variant.answers || []).map(function (a) {
+      var onBoard = (variant.answers || []).map(function (a) {
         return a.text + ' ' + a.points;
-      }).join(' \u00b7 ') || null;
+      }).join(' \u00b7 ');
+      if (!onBoard) { return null; }
+      var also = variant.alsoRight || [];
+      return also.length
+        ? onBoard + ' \u2014 also right, not on the board: ' + also.join(', ')
+        : onBoard;
     }
 
     // A charades row's working is what the team is looking at.

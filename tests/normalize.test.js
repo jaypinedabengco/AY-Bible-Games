@@ -217,3 +217,16 @@ test('board answers survive both the variants path and the bare path, and defaul
   assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].answers, null);
   assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].answers, null);
 });
+
+test('a board\'s alsoRight survives both the variants path and the bare path, and defaults to null', () => {
+  const answers = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 }];
+  const alsoRight = ['Bartholomew', 'Thaddeus (Lebbeus)'];
+  const v = normalizePuzzle({ answer: 'Disciples', variants: [
+    { type: 'board', prompt: 'Name one', answers, alsoRight }] }).variants[0];
+  assert.deepEqual(v.alsoRight, alsoRight);
+  const b = normalizePuzzle({ answer: 'Disciples', type: 'board', prompt: 'Name one',
+    answers, alsoRight }).variants[0];
+  assert.deepEqual(b.alsoRight, alsoRight);
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].alsoRight, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'board' }] }).variants[0].alsoRight, null);
+});

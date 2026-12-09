@@ -99,7 +99,12 @@ test('there is a mix of Bible-fact boards and church-life boards', () => {
 
 // ---- Bible-fact boards: every answer a genuine member, against fetched text ----
 
-const verseOf = (p) => source.verses.filter((v) => v.b === p.b && v.c === p.c && v.v === p.v)[0];
+const tr = (p) => p.t || 'kjv';
+const verseOf = (p) => source.verses.filter((v) =>
+  v.t === tr(p) && v.b === p.b && v.c === p.c && v.v === p.v)[0];
+// Every answer the members file proves: those on the board and the true ones
+// it leaves off (alsoRight).
+const proved = (m) => m.answers.concat(m.alsoRight || []);
 const textOf = (v) => (v.book + ' ' + v.text).toLowerCase();
 
 test('a board carries a ref exactly when it is a Bible-fact board, and the ref is the one that was checked', () => {
@@ -119,24 +124,24 @@ test('every answer on a Bible-fact board is in the checked list, and the list ho
 
 test('every answer is shown by the fetched verses it cites', () => {
   let proofs = 0;
-  members.boards.forEach((m) => m.answers.forEach((a) => {
+  members.boards.forEach((m) => proved(m).forEach((a) => {
     assert.ok(a.proofs.length >= 1, m.id + ' ' + a.text + ' cites nothing');
     a.proofs.forEach((p) => {
       proofs += 1;
       const v = verseOf(p);
-      assert.ok(v, m.id + ' ' + a.text + ': verse ' + p.b + ':' + p.c + ':' + p.v + ' was not fetched');
+      assert.ok(v, m.id + ' ' + a.text + ': ' + tr(p) + ' verse ' + p.b + ':' + p.c + ':' + p.v + ' was not fetched');
       assert.ok(p.needles.length >= 1);
       p.needles.forEach((n) => assert.ok(textOf(v).includes(n.toLowerCase()),
         m.id + ' ' + a.text + ': "' + n + '" is not in ' + v.book + ' ' + v.c + ':' + v.v + ' (' + v.text + ')'));
     });
   }));
-  assert.ok(proofs >= 80, 'only ' + proofs + ' proofs');
+  assert.ok(proofs >= 170, 'only ' + proofs + ' proofs');
 });
 
 test('a list that is a run of whole books keeps every answer inside that run of the Bible', () => {
   const ranged = members.boards.filter((m) => m.bookRange);
   assert.deepEqual(ranged.map((m) => m.id), ['ta-004', 'ta-008', 'ta-012']);
-  ranged.forEach((m) => m.answers.forEach((a) => a.proofs.forEach((p) => {
+  ranged.forEach((m) => proved(m).forEach((a) => a.proofs.forEach((p) => {
     assert.ok(p.b >= m.bookRange[0] && p.b <= m.bookRange[1],
       m.id + ' ' + a.text + ' is book ' + p.b + ', outside ' + m.bookRange);
   })));
@@ -144,13 +149,14 @@ test('a list that is a run of whole books keeps every answer inside that run of 
 
 test('the fetched source is exactly the verses cited, each with the address it came from', () => {
   const cited = [];
-  members.boards.forEach((m) => m.answers.forEach((a) => a.proofs.forEach((p) => {
-    const k = p.b + ':' + p.c + ':' + p.v;
+  members.boards.forEach((m) => proved(m).forEach((a) => a.proofs.forEach((p) => {
+    const k = tr(p) + ':' + p.b + ':' + p.c + ':' + p.v;
     if (cited.indexOf(k) === -1) { cited.push(k); }
   })));
-  assert.deepEqual(source.verses.map((v) => v.b + ':' + v.c + ':' + v.v), cited);
+  assert.deepEqual(source.verses.map((v) => v.t + ':' + v.b + ':' + v.c + ':' + v.v), cited);
   source.verses.forEach((v) => {
-    assert.equal(v.url, 'https://api.getbible.net/v2/kjv/' + v.b + '/' + v.c + '.json');
+    assert.ok(['kjv', 'web', 'ylt'].indexOf(v.t) !== -1, v.t);
+    assert.equal(v.url, 'https://api.getbible.net/v2/' + v.t + '/' + v.b + '/' + v.c + '.json');
     assert.ok(v.text.trim() && v.book.trim());
   });
 });
@@ -168,6 +174,68 @@ test('every Bible-fact board reads as plain points on the Game Master page', () 
   const first = rows[0];
   assert.equal(first.ref, 'Matthew 10:2-4');
   assert.match(first.working, /^Peter 30 · Judas Iscariot 24 /);
+});
+
+// ---- The true answers a fact board leaves off ----
+
+test('a fact board lists, for the Game Master, exactly the proved true answers it leaves off', () => {
+  members.boards.forEach((m) => {
+    const b = boards().filter((x) => x.id === m.id)[0];
+    assert.deepEqual(b.alsoRight || [], (m.alsoRight || []).map((a) => a.text), m.id);
+    const on = b.answers.map((a) => a.text.toLowerCase());
+    (b.alsoRight || []).forEach((t) => assert.ok(on.indexOf(t.toLowerCase()) === -1, m.id + ': ' + t + ' is on the board'));
+  });
+  boards().filter((b) => !b.ref).forEach((b) => assert.equal(b.alsoRight, undefined, b.id + ' is not a fact board'));
+  // The closed lists, counted against the verses: twelve disciples (James is
+  // two of them), ten plagues, twelve sons, nine fruit, the twelve minor prophets.
+  const size = (id) => { const b = boards().filter((x) => x.id === id)[0]; return b.answers.length + (b.alsoRight || []).length; };
+  assert.equal(size('ta-001'), 11);
+  assert.equal(size('ta-002'), 10);
+  assert.equal(size('ta-003'), 12);
+  assert.equal(size('ta-005'), 9);
+  assert.equal(size('ta-008'), 12);
+  assert.equal(size('ta-013'), 10);
+});
+
+test('where the KJV and a modern translation name an answer differently, it carries both, each proved', () => {
+  const forms = { 'ta-002': ['Lice (Gnats)', 'ylt'], 'ta-010': ['Sower (Farmer)', 'web'],
+    'ta-013': ['Do not kill (Murder)', 'web'] };
+  Object.keys(forms).forEach((id) => {
+    const m = members.boards.filter((x) => x.id === id)[0];
+    const a = m.answers.filter((x) => x.text === forms[id][0])[0];
+    assert.ok(a, id + ' ' + forms[id][0]);
+    assert.ok(a.proofs.some((p) => tr(p) === 'kjv'), id + ': the KJV form');
+    assert.ok(a.proofs.some((p) => tr(p) === forms[id][1]), id + ': the ' + forms[id][1] + ' form');
+  });
+  assert.ok(boards().filter((b) => b.id === 'ta-013')[0].answers.some((a) => a.text === 'No idols (Graven images)'));
+});
+
+test('the Game Master row names the true answers that are not on the board', () => {
+  require('../core/gm.js');
+  const rows = BG.gm.rows(deck());
+  const plagues = rows.filter((r) => r.id === 'ta-002')[0];
+  assert.match(plagues.working, /^Frogs 28 · .* · Lice \(Gnats\) 3 — also right, not on the board: Livestock disease \(Murrain\), Boils$/);
+  const life = rows.filter((r) => r.id === 'ta-014')[0];
+  assert.doesNotMatch(life.working, /also right/);
+});
+
+test('the reference shows with the whole board and not before; a church-life board shows none', () => {
+  require('../core/boot.js');
+  const norm = BG.normalize.normalizeDeck(deck()).puzzles;
+  const fact = norm.filter((p) => p.id === 'ta-001')[0];
+  const item = { puzzle: fact, variant: fact.variants[0] };
+  const fresh = BG.boot.boards.fresh(8);
+  const playing = everything(paintBoard(BG.boot.boards.merge(BG.views.viewForItem(item, 0), fresh)));
+  assert.ok(!playing.includes('Matthew 10:2-4'), 'the ref is on the board while it is played');
+  const reveal = paintBoard(BG.boot.boards.merge(BG.views.viewForItem(item, 1), fresh));
+  assert.ok(everything(reveal).includes('Matthew 10:2-4'), 'the ref at the reveal');
+  assert.match(classes(reveal), /\bref\b/);
+  assert.ok(!everything(reveal).includes('The twelve disciples'), 'the board is the answer; no second copy');
+  assert.ok(!everything(reveal).includes('Bartholomew'), 'also-right answers never reach the projector');
+  const life = norm.filter((p) => p.id === 'ta-014')[0];
+  const lifeReveal = paintBoard(BG.boot.boards.merge(
+    BG.views.viewForItem({ puzzle: life, variant: life.variants[0] }, 1), fresh));
+  assert.doesNotMatch(classes(lifeReveal), /\bref\b/);
 });
 
 // ---- Painting: a hidden answer is not in the page at all ----

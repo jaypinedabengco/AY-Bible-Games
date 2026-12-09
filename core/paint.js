@@ -425,7 +425,8 @@
 
     // Binary and corners already show the right answer in place, lit, so only the
     // reference is added underneath: a second, 12vmin copy of it would not fit.
-    var inPlace = view.kind === 'binary' || view.kind === 'corners';
+    // A board is the same: its answers are the board itself.
+    var inPlace = view.kind === 'binary' || view.kind === 'corners' || view.kind === 'board';
     if (view.answered && !inPlace) {
       // A list card's answer is sized in CSS off these classes; .answer itself
       // is shared by every other game and is left alone. Two sizes, because

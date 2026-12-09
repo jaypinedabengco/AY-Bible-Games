@@ -371,3 +371,17 @@ test('a board needs a prompt and four to eight answers, each with text and whole
   assert.match(errs(withV({ answers: bad(3, { text: 'Answer 1' }) })), /twice|same|duplicate/i);
   assert.match(errs(withV({ answers: [null, ...mk(4)] })), /\{ text, points \}/);
 });
+
+test('a board\'s alsoRight is optional, a list of names, and never one that is on the board', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ text: 'Answer ' + (i + 1), points: 10 - i }));
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'Disciples', variants: [Object.assign({ type: 'board', prompt: 'Name one', answers: mk(5) }, extra)] }] });
+  assert.deepEqual(validate(withV({})).errors, []);
+  assert.deepEqual(validate(withV({ alsoRight: ['Bartholomew', 'Thaddeus (Lebbeus)'] })).errors, []);
+  [[], 'Bartholomew', {}].forEach((bad) => {
+    assert.match(errs(withV({ alsoRight: bad })), /alsoRight/, JSON.stringify(bad));
+  });
+  assert.match(errs(withV({ alsoRight: ['Bartholomew', ''] })), /alsoRight 2/);
+  assert.match(errs(withV({ alsoRight: ['Bartholomew', 7] })), /alsoRight 2/);
+  assert.match(errs(withV({ alsoRight: ['answer 3'] })), /alsoRight 1: answer 3 is on the board/);
+});

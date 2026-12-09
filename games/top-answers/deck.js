@@ -17,7 +17,13 @@
  *    checked against verses fetched from the KJV (tools/top-answers-members.json
  *    says which verse shows each answer; tools/top-answers-source.json is what
  *    was fetched; tests/top-answers.test.js compares the two). Where the KJV and
- *    the common name differ, the answer carries both: Patience (Longsuffering).
+ *    a modern translation differ, the answer carries both: Patience
+ *    (Longsuffering), Lice (Gnats) - the second form proved from the WEB or YLT.
+ *  - A fact list is longer than eight, so a right answer can be missing from
+ *    the board. `alsoRight` names the true members that are NOT on it, proved
+ *    the same way, and the Game Master page shows them, so a driver does not
+ *    mark a right answer wrong. The projector never shows them. The ref shows
+ *    on the projector when the whole board is revealed.
  *  - A board about church life carries no `ref` and is for Filipino Adventist
  *    youth: nothing with pork, shellfish, coffee, alcohol, films, magic, betting,
  *    bodies, looks, wealth or romance.
@@ -35,12 +41,13 @@ window.DECK = {
   sessionSize: 6,
   languages: ['en'],
   howToPlay: [
-    'Teams take turns calling out an answer. The driver presses its number to reveal it, or X for a wrong guess.',
+    'Teams take turns calling out an answer. The driver presses its number to reveal it, or X if it is not on the board (a right answer can be missing).',
     'Three wrong guesses and the other team can steal. The driver gives the revealed points to a team with A, B or C.',
   ],
   puzzles: [
     { id: 'ta-001', answer: 'The twelve disciples',
       ref: 'Matthew 10:2-4',
+      alsoRight: ['Bartholomew', 'Thaddeus (Lebbeus)', 'Simon the Canaanite (Zealot)'],
       type: 'board', prompt: 'Name one of the twelve disciples',
       answers: [
         { text: 'Peter', points: 30 },
@@ -54,6 +61,7 @@ window.DECK = {
       ] },
     { id: 'ta-002', answer: 'Plagues of Egypt',
       ref: 'Exodus 7-12',
+      alsoRight: ['Livestock disease (Murrain)', 'Boils'],
       type: 'board', prompt: 'Name one of the plagues of Egypt',
       answers: [
         { text: 'Frogs', points: 28 },
@@ -63,10 +71,11 @@ window.DECK = {
         { text: 'Locusts', points: 10 },
         { text: 'Hail', points: 8 },
         { text: 'Flies', points: 5 },
-        { text: 'Lice', points: 3 },
+        { text: 'Lice (Gnats)', points: 3 },
       ] },
     { id: 'ta-003', answer: 'Sons of Jacob',
       ref: 'Genesis 35:22-26',
+      alsoRight: ['Issachar', 'Zebulun', 'Naphtali', 'Asher'],
       type: 'board', prompt: 'Name one of Jacob’s twelve sons',
       answers: [
         { text: 'Joseph', points: 28 },
@@ -90,6 +99,7 @@ window.DECK = {
       ] },
     { id: 'ta-005', answer: 'Fruit of the Spirit',
       ref: 'Galatians 5:22-23',
+      alsoRight: ['Meekness'],
       type: 'board', prompt: 'Name one fruit of the Spirit',
       answers: [
         { text: 'Love', points: 30 },
@@ -103,6 +113,7 @@ window.DECK = {
       ] },
     { id: 'ta-006', answer: 'Jesus says “I am”',
       ref: 'John 6-15',
+      alsoRight: ['Truth', 'Life'],
       type: 'board', prompt: 'Jesus said “I am the …”. Finish it',
       answers: [
         { text: 'Good shepherd', points: 28 },
@@ -126,6 +137,7 @@ window.DECK = {
       ] },
     { id: 'ta-008', answer: 'Minor prophets',
       ref: 'Hosea to Malachi',
+      alsoRight: ['Obadiah', 'Zephaniah', 'Haggai', 'Zechariah'],
       type: 'board', prompt: 'Name one of the minor prophets',
       answers: [
         { text: 'Jonah', points: 30 },
@@ -139,6 +151,7 @@ window.DECK = {
       ] },
     { id: 'ta-009', answer: 'Judges of Israel',
       ref: 'Judges 3-16',
+      alsoRight: ['Tola', 'Jair', 'Ibzan', 'Abdon', 'Eli', 'Samuel'],
       type: 'board', prompt: 'Name one of the judges of Israel',
       answers: [
         { text: 'Samson', points: 30 },
@@ -152,11 +165,16 @@ window.DECK = {
       ] },
     { id: 'ta-010', answer: 'Parables of Jesus',
       ref: 'Matthew 13 and 25, Luke 10 and 15',
+      alsoRight: ['Wise and foolish builders', 'Wheat and tares (Weeds)', 'Leaven (Yeast)',
+        'Hidden treasure', 'Pearl of great price', 'The net', 'Unforgiving servant',
+        'Labourers in the vineyard', 'Two sons', 'Husbandmen (Farmers)', 'Marriage feast',
+        'Rich fool', 'Great supper', 'Rich man and Lazarus', 'Widow and the judge',
+        'Pharisee and publican (Tax collector)', 'Ten pounds (Minas)'],
       type: 'board', prompt: 'Name one of the parables Jesus told',
       answers: [
         { text: 'Good Samaritan', points: 28 },
         { text: 'Prodigal son', points: 26 },
-        { text: 'Sower', points: 18 },
+        { text: 'Sower (Farmer)', points: 18 },
         { text: 'Lost sheep', points: 14 },
         { text: 'Talents', points: 10 },
         { text: 'Ten virgins', points: 8 },
@@ -165,6 +183,10 @@ window.DECK = {
       ] },
     { id: 'ta-011', answer: 'Miracles of Jesus',
       ref: 'Matthew 8 and 14, Mark 10, Luke 17, John 11',
+      alsoRight: ['Water into wine', 'Healing the man sick of the palsy (Paralytic)',
+        'Feeding the 4,000', 'Raising Jairus’s daughter', 'Raising the widow’s son',
+        'Great catch of fish', 'Healing a leper', 'Healing the centurion’s servant',
+        'Healing Peter’s mother-in-law', 'Healing the woman who touched his robe'],
       type: 'board', prompt: 'Name one miracle Jesus did',
       answers: [
         { text: 'Feeding the 5,000', points: 28 },
@@ -176,6 +198,7 @@ window.DECK = {
       ] },
     { id: 'ta-012', answer: 'Letters of Paul',
       ref: 'Romans to Philemon',
+      alsoRight: ['Thessalonians', 'Timothy'],
       type: 'board', prompt: 'Name one of the letters Paul wrote',
       answers: [
         { text: 'Romans', points: 28 },
@@ -189,15 +212,16 @@ window.DECK = {
       ] },
     { id: 'ta-013', answer: 'The Ten Commandments',
       ref: 'Exodus 20:3-17',
+      alsoRight: ['Do not take God’s name in vain', 'Do not commit adultery'],
       type: 'board', prompt: 'Name one of the Ten Commandments',
       answers: [
         { text: 'Sabbath', points: 30 },
         { text: 'Honor parents', points: 24 },
-        { text: 'Do not kill', points: 20 },
+        { text: 'Do not kill (Murder)', points: 20 },
         { text: 'Do not steal', points: 16 },
         { text: 'No other gods', points: 12 },
-        { text: 'Do not lie', points: 8 },
-        { text: 'No idols', points: 6 },
+        { text: 'Do not lie (False witness)', points: 8 },
+        { text: 'No idols (Graven images)', points: 6 },
         { text: 'Do not covet', points: 4 },
       ] },
     { id: 'ta-014', answer: 'Pathfinder camp',

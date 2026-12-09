@@ -12,7 +12,7 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -45,6 +45,10 @@
       // Top Answers: the board's numbered answers, each { text, points }.
       // Dropped here, every board is empty - the same silent failure `kind` had.
       answers: v.answers || null,
+      // Top Answers: true answers a fact board leaves off, for the Game Master
+      // only, so a right answer is not marked wrong. Dropped here, the Game
+      // Master page quietly loses them - the same silent failure `kind` had.
+      alsoRight: v.alsoRight || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

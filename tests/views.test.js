@@ -1355,3 +1355,14 @@ test('a board starts with every answer hidden and ends with all of them shown', 
                    [true, true, true, true, true]);
   assert.equal(play.answered, null);
 });
+
+test('a board gives its reference with the whole board, and nothing at stage 0', () => {
+  const p = normalizePuzzle({ id: 'ta-01', answer: 'Disciples', ref: 'Matthew 10:2-4',
+    type: 'board', prompt: 'Name one of the twelve disciples', answers: BOARD_ANSWERS });
+  const v = p.variants[0];
+  assert.equal(byType.board.view(p, v, 0).answered, null);
+  assert.equal(byType.board.view(p, v, 1).answered.ref, 'Matthew 10:2-4');
+  const life = normalizePuzzle({ id: 'ta-02', answer: 'Camp', type: 'board', prompt: 'P',
+    answers: BOARD_ANSWERS });
+  assert.equal(byType.board.view(life, life.variants[0], 1).answered.ref, null);
+});

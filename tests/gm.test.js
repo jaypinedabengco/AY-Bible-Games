@@ -358,3 +358,14 @@ test('a board row lists every answer with its points', () => {
   assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10');
   assert.deepEqual(r.workings, [r.working]);
 });
+
+test('a fact board row adds the true answers it leaves off, so a right answer is not marked wrong', () => {
+  const r = rows({ id: 'top-answers', puzzles: [
+    { id: 'ta-01', answer: 'Disciples', ref: 'Matthew 10:2-4', type: 'board',
+      prompt: 'Name one of the twelve disciples',
+      answers: [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }],
+      alsoRight: ['Bartholomew', 'Thaddeus (Lebbeus)'] }] })[0];
+  assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10'
+    + ' \u2014 also right, not on the board: Bartholomew, Thaddeus (Lebbeus)');
+});

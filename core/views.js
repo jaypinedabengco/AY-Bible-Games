@@ -477,12 +477,14 @@
     // without another trip to the deck; `shown` says whether the renderer may
     // draw them. boot.js merges the live state (what was revealed, the strikes,
     // whether it was awarded) into the view before painting at stage 0, and
-    // paint.js puts text in the page ONLY for a shown slot.
+    // paint.js puts text in the page ONLY for a shown slot. The reference shows
+    // with the whole board, the way every other Bible game shows its reference
+    // at the reveal; a church-life board has none, so shows nothing more.
     board: {
       stages: function () { return 1; },
       view: function (puzzle, variant, stage) {
         var v = base('board', puzzle, variant);
-        v.answered = null;
+        v.answered = answered(puzzle, stage, 1, variant);
         v.prompt = variant.prompt;
         v.slots = (variant.answers || []).map(function (a, i) {
           return { number: i + 1, text: a.text, points: a.points, shown: stage >= 1 };

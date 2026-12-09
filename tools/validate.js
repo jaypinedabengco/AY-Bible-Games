@@ -207,6 +207,25 @@
           }
         });
       }
+      // The true answers a fact board leaves off, for the Game Master. Each a
+      // name, and never one that IS on the board - that would tell the Game
+      // Master a revealed answer is missing.
+      if (v.alsoRight !== null && v.alsoRight !== undefined) {
+        if (!Array.isArray(v.alsoRight) || !v.alsoRight.length) {
+          errors.push(where + ': alsoRight must be a list of answers');
+        } else {
+          v.alsoRight.forEach(function (t, n) {
+            if (typeof t !== 'string' || !t.trim()) {
+              errors.push(where + ' alsoRight ' + (n + 1) + ': must be non-empty text');
+            } else if (Array.isArray(boardAnswers) && boardAnswers.some(function (a) {
+              return a && typeof a.text === 'string'
+                && a.text.trim().toLowerCase() === t.trim().toLowerCase();
+            })) {
+              errors.push(where + ' alsoRight ' + (n + 1) + ': ' + t + ' is on the board');
+            }
+          });
+        }
+      }
     }
     if (v.type === 'quote') {
       // A quote with no text is DORMANT, not broken - it is a scaffold waiting
