@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music &amp; Stop — AY Bible Games</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link rel="stylesheet" href="../../toolkit/toolkit.css">
+<style>
+  /* The ring on the left, the words beside it: a projector is wide, and the
+     choices below need the height. Wraps under the ring in a tall window. */
+  .ms-main { flex: 1; width: 100%; min-height: 0; display: flex; flex-wrap: wrap;
+             align-items: center; justify-content: center; gap: 2vmin 6vmin;
+             cursor: pointer; }
+  .ms .hp-ring { font-size: 50vmin; font-size: min(50vmin, 44vw); margin: 0; }
+  .ms-text { display: flex; flex-direction: column; align-items: center; gap: 2vmin;
+             max-width: 90vmin; }
+  .ms-line { font-size: 6vmin; color: var(--dim); }
+  .ms-pass { font-size: 11vmin; font-weight: 700; color: var(--fg); }
+  .ms-stop { font-size: 26vmin; font-size: min(26vmin, 15vw); font-weight: 700;
+             line-height: 1; color: var(--accent); }
+  .ms-small { font-size: 3vmin; color: var(--dim); }
+  .ms-note { font-size: 2.6vmin; color: var(--dim); }
+  .ms-controls { display: flex; flex-direction: column; align-items: center; gap: 1.4vmin; }
+  .ms-controls .tool-row { gap: 1.4vmin; }
+  .ms-controls .tool-btn { font-size: 2.6vmin; padding: 1vmin 2vmin; }
+  .ms-label { font-size: 2.2vmin; color: var(--dim); letter-spacing: 0.08em;
+              text-transform: uppercase; min-width: 10vmin; text-align: right; }
+  .ms-word { font: inherit; font-size: 2.6vmin; width: 20vmin; padding: 1vmin 1.4vmin;
+             color: var(--fg); background: var(--card); border: 1px solid var(--accent);
+             border-radius: 1vmin; }
+  .ms-word[hidden] { display: none; }
+  .tool-btn[disabled], .ms-word[disabled] { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<main class="tool-page ms">
+  <h1 class="tool-title">Music &amp; Stop</h1>
+  <div id="main" class="ms-main"></div>
+  <div class="ms-controls">
+    <div id="length" class="tool-row"></div>
+    <div id="item" class="tool-row"></div>
+    <div id="tune" class="tool-row"></div>
+  </div>
+  <div id="legend"></div>
+</main>
+<script src="../../core/sound.js"></script>
+<script src="../../core/tool.js"></script>
+<script src="../../core/paint.js"></script>
+<script src="music-stop.js"></script>
+</body>
+</html>

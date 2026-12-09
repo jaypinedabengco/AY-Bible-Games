@@ -71,7 +71,10 @@
     return svg;
   }
 
-  function passingRing() {
+  // `item` is an element to pass round instead of the potato (Music & Stop's
+  // ball, Bible, typed word...). Absent, it is the potato with its steam, so
+  // the Hot Potato game draws exactly what it always has.
+  function passingRing(item) {
     var ring = el('div', 'hp-ring');
     var i, angle, person;
     for (i = 0; i < PEOPLE; i++) {
@@ -91,8 +94,12 @@
     var hand = el('div', 'hp-hand');
     var turn = el('div', 'hp-turn');
     var hop = el('div', 'hp-hop');
-    hop.appendChild(steamSvg());
-    hop.appendChild(potatoSvg());
+    if (item) {
+      hop.appendChild(item);
+    } else {
+      hop.appendChild(steamSvg());
+      hop.appendChild(potatoSvg());
+    }
     turn.appendChild(hop);
     hand.appendChild(turn);
     orbit.appendChild(hand);
@@ -462,5 +469,5 @@
   }
 
   root.BibleGames = root.BibleGames || {};
-  root.BibleGames.paint = { render: render };
+  root.BibleGames.paint = { render: render, passingRing: passingRing };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -1,0 +1,100 @@
+/* Shared by every tool page. Load after ../../core/theme.css (or
+   ../core/theme.css one level down): it uses that file's colour variables.
+   Sizes in vmin like the games. */
+.tool-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vmin;
+  padding: 3vmin;
+  text-align: center;
+}
+
+.tool-title {
+  margin: 0;
+  font-size: 5vmin;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tool-big {
+  font-size: 30vmin;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2vmin;
+}
+
+.tool-btn {
+  font: inherit;
+  font-size: 3vmin;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid #2c3444;
+  border-radius: 1vmin;
+  padding: 1.4vmin 3vmin;
+  cursor: pointer;
+}
+
+.tool-btn:hover { border-color: var(--accent); }
+
+.tool-btn[aria-pressed="true"],
+.tool-btn.on {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Never hide where the keyboard is. */
+.tool-btn:focus-visible,
+.tool-page a:focus-visible,
+.tool-page input:focus-visible,
+.tool-page textarea:focus-visible,
+.tool-page select:focus-visible {
+  outline: 0.5vmin solid var(--accent);
+  outline-offset: 0.4vmin;
+}
+
+/* Bottom-left like the games' legend. The "? keys" hint is always there; the
+   keys themselves appear under body.show-keys. */
+.tool-legend {
+  position: fixed;
+  bottom: 2vmin;
+  left: 2vmin;
+  display: flex;
+  gap: 1.6vmin;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 1.7vmin;
+  color: var(--dim);
+  pointer-events: none;
+}
+
+.tool-legend-keys {
+  display: none;
+  gap: 1.6vmin;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+body.show-keys .tool-legend-keys { display: flex; }
+
+.tool-legend kbd {
+  font: inherit;
+  background: var(--card);
+  border: 1px solid #2c3444;
+  border-radius: 0.4vmin;
+  padding: 0.2vmin 0.8vmin;
+  margin-right: 0.4vmin;
+  color: var(--fg);
+}

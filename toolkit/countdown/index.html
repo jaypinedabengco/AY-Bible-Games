@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown — AY Bible Games</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link rel="stylesheet" href="../../toolkit/toolkit.css">
+<style>
+  .cd-digits { font-size: 30vmin; font-size: min(30vmin, 22vw); color: var(--fg); cursor: pointer; }
+  .cd-warn { color: var(--accent); }
+  .cd-done { color: var(--accent); }
+  .cd-hint { font-size: 3vmin; color: var(--dim); }
+  .tool-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<main class="tool-page">
+  <h1 class="tool-title">Countdown</h1>
+  <div id="digits" class="tool-big cd-digits" role="timer"></div>
+  <div id="hint" class="cd-hint"></div>
+  <div id="controls" class="tool-row"></div>
+  <div id="presets" class="tool-row"></div>
+  <div id="legend"></div>
+</main>
+<script src="../../core/countdown.js"></script>
+<script src="../../core/sound.js"></script>
+<script src="../../core/tool.js"></script>
+<script src="countdown-tool.js"></script>
+</body>
+</html>

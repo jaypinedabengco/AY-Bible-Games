@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Maker — AY Bible Games</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link rel="stylesheet" href="../../toolkit/toolkit.css">
+<style>
+  .tool-page { justify-content: flex-start; gap: 2vmin; overflow: hidden; }
+  .gm-controls { gap: 2vmin 3vmin; }
+  .gm-field { display: flex; align-items: center; gap: 1.2vmin; font-size: 2.6vmin; color: var(--dim); }
+  .gm-field input { font: inherit; font-size: 3vmin; width: 9vmin; text-align: center; color: var(--fg);
+    background: var(--card); border: 1px solid #2c3444; border-radius: 1vmin; padding: 1vmin; }
+  .gm-result { font-size: 9vmin; font-size: min(9vmin, 7vw); line-height: 1.1; font-weight: 700; }
+  .gm-error { color: var(--accent); }
+  .gm-sub { font-size: 5vmin; color: var(--dim); }
+  .gm-main { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 2vmin; }
+  #names-pane { display: flex; flex-direction: column; align-items: center; gap: 1.2vmin; width: 60vw; }
+  #names-pane.gm-hidden { display: none !important; }
+  #names { font: inherit; font-size: 3vmin; width: 100%; height: 26vmin; resize: none; color: var(--fg);
+    background: var(--card); border: 1px solid #2c3444; border-radius: 1vmin; padding: 1vmin; }
+  .gm-tally { font-size: 2.2vmin; color: var(--dim); }
+  .gm-groups { display: grid; width: 100%; flex: 1; min-height: 0; gap: 1.5vmin; align-content: start; text-align: center; overflow: hidden; }
+  .gm-head { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4em; }
+  .gm-name { line-height: 1.3; overflow-wrap: anywhere; }
+  .tool-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<main class="tool-page">
+  <h1 class="tool-title">Group Maker</h1>
+  <div id="tabs" class="tool-row"></div>
+  <div class="tool-row gm-controls">
+    <label id="people-field" class="gm-field">People <input id="people" type="number" min="2" max="99" inputmode="numeric"></label>
+    <div id="modes" class="tool-row"></div>
+    <label class="gm-field"><span id="value-label">Group size</span> <input id="value" type="number" min="2" max="12" inputmode="numeric"></label>
+    <div id="actions" class="tool-row"></div>
+  </div>
+  <div class="gm-main">
+    <div id="result" class="tool-big gm-result" role="status"></div>
+    <div id="sub" class="gm-sub"></div>
+    <div id="names-pane">
+      <textarea id="names" rows="6" aria-label="Names, one per line" placeholder="One name per line"></textarea>
+      <div class="tool-row"><span id="tally" class="gm-tally"></span><span id="clear-slot"></span></div>
+    </div>
+    <div id="groups" class="gm-groups"></div>
+  </div>
+  <div id="legend"></div>
+</main>
+<script src="../../core/tool.js"></script>
+<script src="groups.js"></script>
+</body>
+</html>

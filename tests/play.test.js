@@ -280,7 +280,7 @@ test('teams Off after a teams game: A, B, C and Backspace do nothing and the nig
     press(' ');
     await flush();
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [1, 0, 0]);
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [1, 0, 0, 0, 0]);
     press('s');
     await flush();
     teamSelect().value = '0';
@@ -299,14 +299,14 @@ test('Top Answers: A on the round-done card gives nothing; on a board it gives t
     await flush();
     press('1');
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0], 'the board is awarded');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0, 0, 0], 'the board is awarded');
     press(' ');                 // every answer shown
     press(' ');                 // past the last board
     await flush();
     assert.ok(host.querySelector('.done'), 'the round-done card is up');
     press('b');
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0], 'a stray +1 off the board');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0, 0, 0], 'a stray +1 off the board');
   });
 });
 
@@ -340,5 +340,80 @@ test('after a two-team game on an Off night the start screen shows two teams, no
     press('s');
     await flush();
     assert.equal(host.querySelector('.start-teams-scores').textContent, 'A 30 · B 0');
+  });
+});
+
+// The Scoreboard tool open in a second tab writes the same night. Its writes
+// are made here straight into the shared storage, as the browser would.
+function otherTab(mem, now, fn) {
+  const s = BG.teams.store({
+    getItem: (k) => (Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null),
+    setItem: (k, v) => { mem[k] = String(v); },
+  });
+  return BG.teams.change(s, now, fn);
+}
+
+test('a game in one tab keeps the points and names the Scoreboard tab gave', async () => {
+  await page(whisperDeck(3), async ({ press, mem, teamSelect, clock }) => {
+    teamSelect().value = '2';
+    press(' ');
+    await flush();
+    press('a');
+    otherTab(mem, clock.now(), (n) => BG.teams.rename(BG.teams.award(n, 1, 5, null), 1, 'Lions'));
+    press('a');
+    const night = JSON.parse(mem['teams:night']);
+    assert.deepEqual(night.scores, [2, 5, 0, 0, 0], 'the other tab\'s 5 was overwritten');
+    assert.equal(night.names[1], 'Lions', 'the other tab\'s name was overwritten');
+  });
+});
+
+test('Backspace in a game takes back the latest point, even one given in the other tab', async () => {
+  await page(whisperDeck(3), async ({ press, mem, teamSelect, clock }) => {
+    teamSelect().value = '2';
+    press(' ');
+    await flush();
+    press('a');
+    otherTab(mem, clock.now(), (n) => BG.teams.award(n, 1, 5, null));
+    press('Backspace');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [1, 0, 0, 0, 0]);
+  });
+});
+
+test('a board game keeps its board closed when the other tab\'s point is undone', async () => {
+  await page(boardDeck(), async ({ press, mem, clock }) => {
+    press(' ');
+    await flush();
+    press('1');
+    press('a');
+    otherTab(mem, clock.now(), (n) => BG.teams.award(n, 1, 5, null));
+    press('Backspace');                 // takes back the other tab's 5
+    press('b');                         // the board was awarded: B gets nothing
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0, 0, 0]);
+    press('Backspace');                 // takes back the board's 30, reopening it
+    press('b');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [0, 30, 0, 0, 0]);
+  });
+});
+
+test('points given in the other tab appear on the game\'s scoreboard', async () => {
+  await page(whisperDeck(3), async ({ press, mem, teamSelect, clock, doc }) => {
+    globalThis.addEventListener = (t, f) => { (doc.on['w:' + t] = doc.on['w:' + t] || []).push(f); };
+    globalThis.removeEventListener = (t, f) => {
+      doc.on['w:' + t] = (doc.on['w:' + t] || []).filter((x) => x !== f);
+    };
+    try {
+      teamSelect().value = '2';
+      press(' ');
+      await flush();
+      otherTab(mem, clock.now(), (n) => BG.teams.rename(BG.teams.award(n, 1, 5, null), 1, 'Lions'));
+      (doc.on['w:storage'] || []).forEach((f) => f({ key: 'teams:night' }));
+      assert.equal(doc.body.querySelector('.scoreboard').textContent, 'A 0 · Lions 5');
+      press('s');
+      await flush();
+      assert.equal((doc.on['w:storage'] || []).length, 0, 'a game that has gone still listens');
+    } finally {
+      delete globalThis.addEventListener;
+      delete globalThis.removeEventListener;
+    }
   });
 });

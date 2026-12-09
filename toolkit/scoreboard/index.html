@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard — AY Bible Games</title>
+<link rel="stylesheet" href="../../core/theme.css">
+<link rel="stylesheet" href="../../toolkit/toolkit.css">
+<style>
+  .sb-board { flex: 1; width: 100%; min-height: 0; display: flex; flex-direction: column;
+              align-items: center; justify-content: center; gap: 3vmin; }
+  .sb-tiles { display: flex; gap: 2vmin; width: 100%; flex: 1; min-height: 0; justify-content: center; }
+  .sb-tile { flex: 1 1 0; max-width: 40vmin; min-width: 0; display: flex; flex-direction: column;
+             align-items: center; justify-content: center; gap: 1.5vmin; padding: 2vmin 1vmin;
+             background: var(--card); border: 0.8vmin solid var(--tile, #2c3444);
+             border-top-width: 2vmin; border-radius: 2vmin; }
+  .sb-tile.leader { border-color: var(--accent); background: #262a1c; }
+  .sb-lead { height: 3.4vmin; font-size: 2.8vmin; font-weight: 700; letter-spacing: 0.12em;
+             text-transform: uppercase; color: var(--accent); }
+  .sb-letter { font-size: 3vmin; color: var(--tile, var(--dim)); font-weight: 700; }
+  .sb-name { font: inherit; font-size: 4vmin; font-weight: 700; color: var(--fg); background: none;
+             border: 0; border-bottom: 0.3vmin dashed var(--dim); cursor: text; max-width: 100%;
+             overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 0.5vmin; }
+  input.sb-name { background: var(--bg); width: 100%; text-align: center; border: 0.3vmin solid var(--accent); }
+  .sb-score { font-size: 17vmin; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .sb-pts { display: flex; gap: 1vmin; flex-wrap: wrap; justify-content: center; }
+  .sb-pts .tool-btn { font-size: 3.4vmin; padding: 1.2vmin 2vmin; }
+  .sb-bar { display: flex; flex-wrap: wrap; gap: 2vmin; align-items: center; justify-content: center; }
+  .sb-bar .label { font-size: 2.6vmin; color: var(--dim); }
+  .tool-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .sb-counts .tool-btn { font-size: 7vmin; padding: 2vmin 4vmin; }
+  .sb-why { font-size: 2.4vmin; color: var(--dim); }
+  .sb-ask { font-size: 5vmin; }
+  .sb-confirm { font-size: 3.4vmin; }
+</style>
+</head>
+<body>
+<main class="tool-page sb">
+  <h1 class="tool-title">Scoreboard</h1>
+  <div id="board" class="sb-board"></div>
+  <div id="legend"></div>
+</main>
+<script src="../../core/teams.js"></script>
+<script src="../../core/tool.js"></script>
+<script src="scoreboard.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /*
- * The music for Hot Potato, and the one random number in this project that is
- * deliberately NOT reproducible.
+ * The music for Hot Potato, Group Up and Music & Stop, and the one random
+ * number in this project that is deliberately NOT reproducible.
  *
  * Everywhere else here, randomness is seeded so a rebuild produces an
  * identical deck: a mistyped fact is only wrong once, on a projector, in front
@@ -49,14 +49,28 @@
   }
 
   // ---------------------------------------------------------------------
-  // The tune. Original, in C major, 134 BPM, eight bars of 4/4 that last about
-  // fourteen seconds before they repeat. Rounds run 6 to 20 seconds, so most
-  // rounds end before the tune comes round again.
+  // The tunes. Each is data: a lead line, a chord per bar, a bass pattern and
+  // an arpeggio pattern that every bar repeats over its own chord, and a drum
+  // pattern. They are built once at load into one lookup per step; play(key)
+  // picks one and the scheduler below is shared.
   //
   // The grid is sixteenth notes (one STEP). A note is [start step in the bar,
   // MIDI pitch, length in steps]; a gap between notes is a rest. Every lead
   // note ends before the next begins, which is what lets each one be a plain
-  // envelope with no cancelling of earlier automation.
+  // envelope with no cancelling of earlier automation. Every tune is original,
+  // written for this project, in C major, eight bars of 4/4, and every note on
+  // beats 1 and 3 is a tone of that bar's chord, so nothing sours however the
+  // bars are joined. tests/sound.test.js holds every tune to the same rules.
+  //
+  // A bass note is [start step, semitones above the bar's root, length]. An
+  // arpeggio entry says which chord tone plays on each eighth note of a bar;
+  // null is a rest.
+  // ---------------------------------------------------------------------
+  var BAR_STEPS = 16;
+
+  // Bounce: the Hot Potato and Group Up tune. 134 BPM, about fourteen seconds
+  // before it repeats. Rounds run 6 to 20 seconds, so most end before it comes
+  // round again.
   //
   //   bar  1    2    3    4    5    6    7    8
   //        C    G    Am   F    C    Em   F    G7      I V vi IV I iii IV V7
@@ -65,100 +79,201 @@
   // (C G A F). Bars 5-8 are the answer: the lead repeats a note and then leaps,
   // the bass climbs (C E F G) so the second half lifts, and the last bar runs
   // down the scale with a snare roll, which is the tension that pushes into the
-  // repeat. Every note is in C major, and the notes on beats 1 and 3 are chord
-  // tones, so nothing sours however the bars are joined.
-  // ---------------------------------------------------------------------
-  var STEP_MS = 112;                 // one sixteenth note
-  var STEP_S = STEP_MS / 1000;
-  var BAR_STEPS = 16;
+  // repeat.
+  var BOUNCE = {
+    key: 'bounce',
+    title: 'Bounce',
+    stepMs: 112,
+    lead: [
+      [[0, 72, 2], [2, 76, 2], [4, 79, 3], [7, 76, 1], [8, 79, 2], [10, 84, 5]],
+      [[0, 83, 2], [2, 79, 2], [4, 74, 3], [7, 79, 1], [8, 83, 4], [12, 81, 2], [14, 79, 1]],
+      [[2, 76, 2], [4, 81, 2], [6, 84, 2], [8, 84, 3], [11, 83, 1], [12, 81, 4]],
+      [[0, 77, 2], [2, 81, 2], [4, 84, 3], [7, 81, 1], [8, 77, 2], [10, 76, 2], [12, 74, 2]],
+      [[0, 79, 1], [1, 79, 1], [2, 79, 2], [4, 84, 3], [7, 79, 1], [8, 76, 2], [10, 79, 2], [12, 72, 3]],
+      [[0, 76, 1], [1, 76, 1], [2, 76, 2], [4, 83, 3], [7, 79, 1], [8, 76, 2], [10, 79, 2], [12, 83, 3]],
+      [[0, 77, 1], [1, 77, 1], [2, 77, 2], [4, 84, 3], [7, 81, 1], [8, 77, 2], [10, 81, 2], [12, 84, 3]],
+      [[0, 83, 2], [2, 81, 2], [4, 79, 2], [6, 77, 2], [8, 74, 4], [12, 71, 2], [14, 74, 2]]
+    ],
+    // One entry per bar. bass is the root; arp is the voicing the arpeggio
+    // walks through; pitchClasses (0 = C) is what counts as a chord tone.
+    chords: [
+      { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
+      { name: 'G',  pitchClasses: [7, 11, 2],    bass: 43, arp: [59, 62, 67] },
+      { name: 'Am', pitchClasses: [9, 0, 4],     bass: 45, arp: [60, 64, 69] },
+      { name: 'F',  pitchClasses: [5, 9, 0],     bass: 41, arp: [60, 65, 69] },
+      { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
+      { name: 'Em', pitchClasses: [4, 7, 11],    bass: 52, arp: [59, 64, 67] },
+      { name: 'F',  pitchClasses: [5, 9, 0],     bass: 53, arp: [60, 65, 69] },
+      { name: 'G7', pitchClasses: [7, 11, 2, 5], bass: 55, arp: [59, 62, 65] }
+    ],
+    // Root, root, fifth, root, root, fifth: x..x..x.x..x..x. is a syncopated
+    // bounce rather than a march.
+    bassPattern: [[0, 0, 2], [3, 0, 2], [6, 7, 2], [8, 0, 2], [11, 0, 2], [14, 7, 2]],
+    arpPattern: [0, 2, 1, 2, 0, 2, 1, 2],
+    drums: function (s, i, b, bars) {
+      var lifted = b >= bars / 2;
+      var last = b === bars - 1;
+      // Kick: beats 1 and 3, a pickup on odd bars; the second half goes to
+      // four on the floor.
+      if (lifted ? i % 4 === 0 : (i === 0 || i === 8 || (i === 10 && b % 2 === 1))) { s.kick = 1; }
+      // Snare on 2 and 4; the last bar rolls into the repeat.
+      if (last && i >= 12) { s.snare = 0.5 + (i - 12) * 0.2; }
+      else if (i === 4 || i === 12) { s.snare = 0.8; }
+      // Hat on every eighth, the off-beats stronger; ghost sixteenths in the
+      // second half.
+      if (i % 2 === 0) { s.hat = i % 4 === 2 ? 1 : 0.55; }
+      else if (lifted) { s.hat = 0.3; }
+    }
+  };
 
-  var LEAD_BARS = [
-    [[0, 72, 2], [2, 76, 2], [4, 79, 3], [7, 76, 1], [8, 79, 2], [10, 84, 5]],
-    [[0, 83, 2], [2, 79, 2], [4, 74, 3], [7, 79, 1], [8, 83, 4], [12, 81, 2], [14, 79, 1]],
-    [[2, 76, 2], [4, 81, 2], [6, 84, 2], [8, 84, 3], [11, 83, 1], [12, 81, 4]],
-    [[0, 77, 2], [2, 81, 2], [4, 84, 3], [7, 81, 1], [8, 77, 2], [10, 76, 2], [12, 74, 2]],
-    [[0, 79, 1], [1, 79, 1], [2, 79, 2], [4, 84, 3], [7, 79, 1], [8, 76, 2], [10, 79, 2], [12, 72, 3]],
-    [[0, 76, 1], [1, 76, 1], [2, 76, 2], [4, 83, 3], [7, 79, 1], [8, 76, 2], [10, 79, 2], [12, 83, 3]],
-    [[0, 77, 1], [1, 77, 1], [2, 77, 2], [4, 84, 3], [7, 81, 1], [8, 77, 2], [10, 81, 2], [12, 84, 3]],
-    [[0, 83, 2], [2, 81, 2], [4, 79, 2], [6, 77, 2], [8, 74, 4], [12, 71, 2], [14, 74, 2]]
-  ];
+  // March: straight and steady, about 115 BPM, seventeen seconds round. The
+  // lead moves only on the eighths, the bass is root and fifth on the four
+  // beats, the kick is on every beat. Bars 1-4 step up from C to a high C;
+  // bars 5-8 come down through the relative minor and home.
+  //
+  //   bar  1    2    3    4    5    6    7    8
+  //        C    F    G    C    Am   Dm   G7   C       I IV V I vi ii V7 I
+  var MARCH = {
+    key: 'march',
+    title: 'March',
+    stepMs: 130,
+    lead: [
+      [[0, 72, 2], [2, 74, 2], [4, 76, 3], [8, 79, 2], [10, 76, 2], [12, 79, 4]],
+      [[0, 77, 4], [4, 81, 2], [6, 79, 2], [8, 77, 2], [10, 76, 2], [12, 74, 3]],
+      [[0, 79, 3], [4, 83, 2], [6, 81, 2], [8, 74, 4], [12, 79, 2], [14, 77, 2]],
+      [[0, 76, 2], [2, 72, 2], [4, 76, 2], [6, 79, 2], [8, 84, 6]],
+      [[0, 81, 3], [4, 79, 2], [6, 77, 2], [8, 76, 4], [12, 72, 2], [14, 76, 2]],
+      [[0, 77, 4], [4, 74, 2], [6, 77, 2], [8, 81, 3], [12, 79, 2], [14, 77, 2]],
+      [[0, 79, 2], [2, 83, 2], [4, 74, 3], [8, 77, 4], [12, 83, 2], [14, 74, 2]],
+      [[0, 72, 6], [8, 76, 2], [10, 79, 2], [12, 67, 3]]
+    ],
+    chords: [
+      { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
+      { name: 'F',  pitchClasses: [5, 9, 0],     bass: 41, arp: [60, 65, 69] },
+      { name: 'G',  pitchClasses: [7, 11, 2],    bass: 43, arp: [59, 62, 67] },
+      { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
+      { name: 'Am', pitchClasses: [9, 0, 4],     bass: 45, arp: [60, 64, 69] },
+      { name: 'Dm', pitchClasses: [2, 5, 9],     bass: 50, arp: [62, 65, 69] },
+      { name: 'G7', pitchClasses: [7, 11, 2, 5], bass: 43, arp: [59, 62, 65] },
+      { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] }
+    ],
+    // Root, fifth, root, fifth: one on each beat.
+    bassPattern: [[0, 0, 3], [4, 7, 3], [8, 0, 3], [12, 7, 3]],
+    arpPattern: [0, 1, 2, 1, 0, 1, 2, 1],
+    drums: function (s, i, b, bars) {
+      if (i % 4 === 0) { s.kick = i % 8 === 0 ? 1 : 0.7; }
+      // Snare on 2 and 4, and a short roll out of the last bar.
+      if (b === bars - 1 && i >= 13) { s.snare = 0.5 + (i - 13) * 0.15; }
+      else if (i === 4 || i === 12) { s.snare = 0.75; }
+      if (i % 2 === 0) { s.hat = 0.6; }
+    }
+  };
 
-  // One entry per bar. bass is the root; arp is the voicing the arpeggio walks
-  // through; pitchClasses (0 = C) is what counts as a chord tone in that bar.
-  var CHORDS = [
-    { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
-    { name: 'G',  pitchClasses: [7, 11, 2],    bass: 43, arp: [59, 62, 67] },
-    { name: 'Am', pitchClasses: [9, 0, 4],     bass: 45, arp: [60, 64, 69] },
-    { name: 'F',  pitchClasses: [5, 9, 0],     bass: 41, arp: [60, 65, 69] },
-    { name: 'C',  pitchClasses: [0, 4, 7],     bass: 48, arp: [60, 64, 67] },
-    { name: 'Em', pitchClasses: [4, 7, 11],    bass: 52, arp: [59, 64, 67] },
-    { name: 'F',  pitchClasses: [5, 9, 0],     bass: 53, arp: [60, 65, 69] },
-    { name: 'G7', pitchClasses: [7, 11, 2, 5], bass: 55, arp: [59, 62, 65] }
-  ];
+  // Island: lighter and syncopated, about 125 BPM, fifteen seconds round. The
+  // lead pushes ahead of the beat and ties over it; the bass skips the middle
+  // of the bar; the arpeggio only chops the off-beats, and the kit is a soft
+  // kick and a rim on the and-of-2 and beat 4.
+  //
+  //   bar  1    2    3    4    5    6    7    8
+  //        C    F    Dm   G    Em   Am   F    G       I IV ii V iii vi IV V
+  var ISLAND = {
+    key: 'island',
+    title: 'Island',
+    stepMs: 120,
+    lead: [
+      [[0, 79, 2], [3, 81, 2], [6, 79, 2], [8, 76, 1], [10, 72, 3], [14, 74, 1]],
+      [[0, 77, 2], [3, 81, 2], [6, 84, 3], [10, 81, 2], [12, 79, 1], [13, 77, 3]],
+      [[0, 74, 2], [3, 77, 2], [6, 81, 2], [8, 81, 1], [10, 79, 2], [12, 77, 2], [14, 76, 1]],
+      [[0, 74, 3], [3, 71, 2], [6, 74, 2], [8, 79, 6]],
+      [[2, 76, 2], [4, 79, 2], [6, 83, 3], [10, 79, 2], [12, 76, 1], [14, 79, 2]],
+      [[0, 81, 2], [3, 84, 2], [6, 81, 2], [8, 76, 3], [11, 74, 1], [12, 72, 4]],
+      [[0, 77, 2], [3, 81, 1], [4, 84, 2], [8, 77, 3], [11, 76, 1], [12, 74, 2], [14, 72, 1]],
+      [[0, 71, 2], [3, 74, 2], [6, 79, 2], [8, 83, 4], [12, 81, 1], [13, 79, 2]]
+    ],
+    chords: [
+      { name: 'C',  pitchClasses: [0, 4, 7],  bass: 48, arp: [64, 67, 72] },
+      { name: 'F',  pitchClasses: [5, 9, 0],  bass: 41, arp: [65, 69, 72] },
+      { name: 'Dm', pitchClasses: [2, 5, 9],  bass: 50, arp: [62, 65, 69] },
+      { name: 'G',  pitchClasses: [7, 11, 2], bass: 43, arp: [62, 67, 71] },
+      { name: 'Em', pitchClasses: [4, 7, 11], bass: 52, arp: [64, 67, 71] },
+      { name: 'Am', pitchClasses: [9, 0, 4],  bass: 45, arp: [64, 69, 72] },
+      { name: 'F',  pitchClasses: [5, 9, 0],  bass: 53, arp: [65, 69, 72] },
+      { name: 'G',  pitchClasses: [7, 11, 2], bass: 55, arp: [62, 67, 71] }
+    ],
+    // x.....x...x.x.x. : root, then the fifth pushed ahead of beat 3, a short
+    // octave and the root, and the fifth again on the last off-beat.
+    bassPattern: [[0, 0, 3], [6, 7, 2], [10, 12, 1], [12, 0, 2], [14, 7, 1]],
+    arpPattern: [null, 2, null, 1, null, 2, 0, 1],
+    drums: function (s, i) {
+      if (i === 0 || i === 10) { s.kick = 0.7; }
+      if (i === 6 || i === 12) { s.snare = 0.45; }
+      if (i % 4 === 2) { s.hat = 0.9; }
+      else if (i % 2 === 1) { s.hat = 0.3; }
+    }
+  };
 
-  // [start step, semitones above the root, length]. Root, root, fifth, root,
-  // root, fifth: x..x..x.x..x..x. is a syncopated bounce rather than a march.
-  var BASS_PATTERN = [[0, 0, 2], [3, 0, 2], [6, 7, 2], [8, 0, 2], [11, 0, 2], [14, 7, 2]];
-  // Which chord tone the arpeggio plays on each eighth note of a bar.
-  var ARP_PATTERN = [0, 2, 1, 2, 0, 2, 1, 2];
-
-  var BARS = LEAD_BARS.length;
-  var LOOP_STEPS = BARS * BAR_STEPS;
-
-  // The song flattened to one lookup per step, built once at load, so playing
-  // a step is an array read.
-  function buildSteps() {
+  // A tune flattened to one lookup per step, built once at load, so playing a
+  // step is an array read. `info` is the read-only description the tests and
+  // anyone without a speaker to hand can check.
+  function buildTune(t) {
+    var bars = t.lead.length;
+    var total = bars * BAR_STEPS;
     var steps = [];
     var lead = [];
     var i;
-    for (i = 0; i < LOOP_STEPS; i += 1) { steps.push({}); }
-    LEAD_BARS.forEach(function (bar, b) {
-      var chord = CHORDS[b];
+    for (i = 0; i < total; i += 1) { steps.push({}); }
+    t.lead.forEach(function (bar, b) {
+      var chord = t.chords[b];
       bar.forEach(function (n) {
         var at = b * BAR_STEPS + n[0];
         steps[at].lead = { midi: n[1], len: n[2] };
         lead.push({ step: at, midi: n[1], len: n[2] });
       });
-      BASS_PATTERN.forEach(function (n) {
+      t.bassPattern.forEach(function (n) {
         steps[b * BAR_STEPS + n[0]].bass = { midi: chord.bass + n[1], len: n[2] };
       });
       for (i = 0; i < BAR_STEPS; i += 2) {
+        var tone = t.arpPattern[i / 2];
+        if (tone === null || tone === undefined) { continue; }
         steps[b * BAR_STEPS + i].arp = {
-          midi: chord.arp[ARP_PATTERN[i / 2]],
+          midi: chord.arp[tone],
           accent: i % 4 === 2   // the off-beat eighths carry the bounce
         };
       }
-      for (i = 0; i < BAR_STEPS; i += 1) {
-        var s = steps[b * BAR_STEPS + i];
-        var lifted = b >= 4;
-        var last = b === BARS - 1;
-        // Kick: beats 1 and 3, a pickup on odd bars; the second half goes to
-        // four on the floor.
-        if (lifted ? i % 4 === 0 : (i === 0 || i === 8 || (i === 10 && b % 2 === 1))) { s.kick = 1; }
-        // Snare on 2 and 4; the last bar rolls into the repeat.
-        if (last && i >= 12) { s.snare = 0.5 + (i - 12) * 0.2; }
-        else if (i === 4 || i === 12) { s.snare = 0.8; }
-        // Hat on every eighth, the off-beats stronger; ghost sixteenths in the
-        // second half.
-        if (i % 2 === 0) { s.hat = i % 4 === 2 ? 1 : 0.55; }
-        else if (lifted) { s.hat = 0.3; }
-      }
+      for (i = 0; i < BAR_STEPS; i += 1) { t.drums(steps[b * BAR_STEPS + i], i, b, bars); }
     });
-    return { steps: steps, lead: lead };
+    return {
+      steps: steps,
+      stepS: t.stepMs / 1000,
+      info: {
+        key: t.key,
+        title: t.title,
+        stepMs: t.stepMs,
+        barSteps: BAR_STEPS,
+        steps: total,
+        chords: t.chords,
+        lead: lead,
+        bassPattern: t.bassPattern,
+        arpPattern: t.arpPattern
+      }
+    };
   }
 
-  var BUILT = buildSteps();
-  var STEPS = BUILT.steps;
+  var TUNES = [BOUNCE, MARCH, ISLAND].map(buildTune);   // the first is the default
+  var SONGS = TUNES.map(function (t) { return { key: t.info.key, title: t.info.title }; });
 
-  // Read-only description of the tune, for the tests and for anyone checking it
-  // without a speaker to hand.
-  var SONG = {
-    stepMs: STEP_MS,
-    barSteps: BAR_STEPS,
-    steps: LOOP_STEPS,
-    chords: CHORDS,
-    lead: BUILT.lead
-  };
+  function tuneFor(key) {
+    for (var i = 0; i < TUNES.length; i += 1) {
+      if (TUNES[i].info.key === key) { return TUNES[i]; }
+    }
+    return TUNES[0];
+  }
+
+  // The description of a tune; anything unknown is bounce.
+  function songFor(key) { return tuneFor(key).info; }
+
+  // Bounce, under the name every caller before Music & Stop used.
+  var SONG = TUNES[0].info;
 
   // ---------------------------------------------------------------------
   // Playing it. Five voices, all made of oscillators and one looping noise
@@ -255,12 +370,13 @@
   }
 
   // Everything that sounds at one step, starting at audio time t.
-  function playStep(g, step, t) {
-    var s = STEPS[step % LOOP_STEPS];
+  function playStep(g, tune, step, t) {
+    var s = tune.steps[step % tune.steps.length];
+    var stepS = tune.stepS;
     var e;
     if (s.lead) {
       e = s.lead;
-      var len = e.len * STEP_S;
+      var len = e.len * stepS;
       g.lead.osc.frequency.setValueAtTime(hz(e.midi), t);
       // Bright at the pluck, mellower as it dies: a marimba-ish tone, not a buzz.
       g.lead.filter.frequency.setValueAtTime(3800, t);
@@ -269,11 +385,11 @@
     }
     if (s.arp) {
       g.arp.osc.frequency.setValueAtTime(hz(s.arp.midi), t);
-      envelope(g.arp.amp.gain, t, s.arp.accent ? 0.2 : 0.1, STEP_S * 1.6);
+      envelope(g.arp.amp.gain, t, s.arp.accent ? 0.2 : 0.1, stepS * 1.6);
     }
     if (s.bass) {
       g.bass.osc.frequency.setValueAtTime(hz(s.bass.midi), t);
-      envelope(g.bass.amp.gain, t, 0.55, s.bass.len * STEP_S * 0.95);
+      envelope(g.bass.amp.gain, t, 0.55, s.bass.len * stepS * 0.95);
     }
     if (s.kick) {
       g.kick.osc.frequency.setValueAtTime(150, t);
@@ -284,8 +400,10 @@
     if (s.hat) { envelope(g.hat.gain, t, 0.1 * s.hat, 0.045); }
   }
 
-  function play() {
+  // Plays the tune named by key; unknown or absent is bounce.
+  function play(key) {
     stop();
+    var tune = tuneFor(key);
     var c = context();
     if (!c) { return false; }
     var graph = { nodes: [] };
@@ -322,9 +440,9 @@
         // notes in the past.
         if (next < c.currentTime) { next = c.currentTime; }
         while (next < limit) {
-          playStep(graph, step, next);
+          playStep(graph, tune, step, next);
           step += 1;
-          next += STEP_S;
+          next += tune.stepS;
         }
       };
       // Called once synchronously, before the interval is armed, so the first
@@ -390,5 +508,8 @@
   }
 
   root.BibleGames = root.BibleGames || {};
-  root.BibleGames.sound = { delayMs: delayMs, play: play, stop: stop, beep: beep, song: SONG };
+  root.BibleGames.sound = {
+    delayMs: delayMs, play: play, stop: stop, beep: beep,
+    song: SONG, SONGS: SONGS, songFor: songFor
+  };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

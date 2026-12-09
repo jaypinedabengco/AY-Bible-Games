@@ -12,6 +12,10 @@
   'use strict';
 
   var BG = root.BibleGames;
+  if (!BG.teams && typeof require === 'function') { require('./teams.js'); }
+  if (!BG.teams) { throw new Error('core/teams.js must load before core/boot.js'); }
+  if (!BG.countdown && typeof require === 'function') { require('./countdown.js'); }
+  if (!BG.countdown) { throw new Error('core/countdown.js must load before core/boot.js'); }
 
   function imageNames(variant) {
     if (variant.clues) {
@@ -252,96 +256,16 @@
   }
 
   // A fixed time for the room to do something, shown as a number and counted
-  // down. Separate from autoAdvance, which means music and an unpredictable
-  // stop. Pure and outside draw() for the same reason autoDelayMs is. Anything
-  // that is not a finite number from 1 to 600 is no countdown at all, and only
-  // a literal true for advanceAtZero moves the screen on.
-  var COUNTDOWN_MAX = 600;
+  // down, lives in core/countdown.js (shared with the Countdown tool).
+  var countdownPlan = BG.countdown.plan;
+  var countdownState = BG.countdown.state;
 
-  function countdownPlan(view) {
-    if (!view) { return null; }
-    var n = view.countdown;
-    if (typeof n !== 'number' || !isFinite(n) || n < 1 || n > COUNTDOWN_MAX) { return null; }
-    return { seconds: n, advanceAtZero: view.advanceAtZero === true };
-  }
-
-  // What a countdown shows at a moment in time. Pure, so the end of a countdown
-  // (TIME!, the beep, advancing) can be asserted by running it. Rounds UP: a
-  // 10 second countdown shows 10 the instant it starts and 1 through its last
-  // second, and reads TIME! exactly when the time is up. Rounding down would
-  // show 9 at the start and a 0 for a whole second before anything happened.
-  function countdownState(plan, startedMs, nowMs) {
-    var left = plan.seconds * 1000 - (nowMs - startedMs);
-    var remaining = left > 0 ? Math.ceil(left / 1000) : 0;
-    var done = remaining === 0;
-    return {
-      remaining: remaining,
-      text: done ? 'TIME!' : String(remaining),
-      done: done,
-      advance: done && plan.advanceAtZero === true
-    };
-  }
-
-  // Teams. Two or three groups in the room score against each other over the
-  // evening, across every game: the night is stored once, under one key, and
-  // forgotten twelve hours after it began so next week starts at nothing.
-  // Everything here is pure and returns a NEW night - the time is an argument,
-  // never read from a clock, which is what makes the expiry testable.
-  var NIGHT_MS = 43200000;
-  var TEAM_NAMES = ['A', 'B', 'C'];
-  var TEAMS_KEY = 'teams:night';
-
-  function cloneNight(n) {
-    return {
-      count: n.count,
-      scores: n.scores.slice(),
-      log: n.log.slice(),
-      began: n.began
-    };
-  }
-
-  function freshNight(nowMs) {
-    return { count: 0, scores: [0, 0, 0], log: [], began: nowMs };
-  }
-
-  function isNum(v) { return typeof v === 'number' && isFinite(v); }
-
-  // Anything that is not exactly a night - or that began too long ago - is a
-  // fresh one. Storage is shared with whatever else wrote to this origin, so
-  // it is checked rather than trusted.
-  function loadNight(raw, nowMs) {
-    var n;
-    try { n = raw ? JSON.parse(raw) : null; } catch (e) { return freshNight(nowMs); }
-    if (!n || typeof n !== 'object' || !isNum(n.began)) { return freshNight(nowMs); }
-    if (!Array.isArray(n.scores) || n.scores.length !== 3 || !n.scores.every(isNum)) {
-      return freshNight(nowMs);
-    }
-    if (n.count !== 0 && n.count !== 2 && n.count !== 3) { return freshNight(nowMs); }
-    if (!Array.isArray(n.log)) { return freshNight(nowMs); }
-    if (nowMs - n.began > NIGHT_MS) { return freshNight(nowMs); }
-    return { count: n.count, scores: n.scores.slice(), log: n.log.slice(), began: n.began };
-  }
-
-  function setTeamCount(night, count) {
-    var next = cloneNight(night);
-    next.count = count >= 3 ? 3 : (count === 2 ? 2 : 0);
-    return next;
-  }
-
-  // `tag` is null for a plain point; a board's id when a whole board is awarded.
-  function awardPoints(night, team, points, tag) {
-    var next = cloneNight(night);
-    next.scores[team] += points;
-    next.log.push({ team: team, points: points, tag: tag });
-    return next;
-  }
-
-  function undoAward(night) {
-    var next = cloneNight(night);
-    var undone = next.log.pop() || null;
-    if (undone) { next.scores[undone.team] -= undone.points; }
-    return { night: next, undone: undone };
-  }
+  // The night's teams live in core/teams.js. These are the local names.
+  var T = BG.teams;
+  var setTeamCount = T.setCount;
+  var awardPoints = T.award;
+  var undoAward = T.undo;
+  var scoreText = T.scoreText;
 
   // What this game plays with, given the deck's own say and the start screen's.
   // A deck that forbids teams plays without and leaves the night alone. One
@@ -350,13 +274,48 @@
   function applyChoice(night, deckTeams, chosen) {
     if (deckTeams === false) { return { night: night, playCount: 0 }; }
     if (deckTeams === 'required') {
-      var count = (chosen === 2 || chosen === 3) ? chosen : 2;
+      var count = (chosen >= 2 && chosen <= T.MAX) ? chosen : 2;
       return {
         night: night.count !== 0 ? setTeamCount(night, count) : night,
         playCount: count
       };
     }
     return { night: setTeamCount(night, chosen), playCount: setTeamCount(night, chosen).count };
+  }
+
+  // The in-game scoreboard's line. "Team A 3 · Team B 5" for two or three
+  // teams under their letters, as it always was; with four or five teams, or
+  // any team renamed, the names stand alone ("Lions 3 · B 5") so the line
+  // stays short enough to fit the top of the screen.
+  function boardParts(night, count) {
+    var renamed = false;
+    var i;
+    for (i = 0; i < count; i++) {
+      if (T.nameOf(night, i) !== T.LETTERS[i]) { renamed = true; }
+    }
+    var prefix = count > 3 || renamed ? '' : 'Team ';
+    var out = [];
+    for (i = 0; i < count; i++) { out.push(prefix + T.nameOf(night, i) + ' ' + night.scores[i]); }
+    return out;
+  }
+
+  function boardText(night, count) {
+    return boardParts(night, count).join(' \u00b7 ');
+  }
+
+  // What the start screen's Teams menu offers, and what it starts on. A deck
+  // that requires teams has no Off. The night's count wins; a required deck on
+  // an Off night starts on the count the scoreboard would show, so a team that
+  // already has points is not hidden.
+  function teamOptions(deckTeams) {
+    var out = deckTeams === 'required' ? [] : [{ value: 0, label: 'Off' }];
+    for (var n = 2; n <= T.MAX; n++) { out.push({ value: n, label: n + ' teams' }); }
+    return out;
+  }
+
+  function teamPreselect(night, deckTeams) {
+    if (deckTeams === 'required' && night.count === 0) { return T.shown(night); }
+    return night.count;
   }
 
   // The keys a game with teams adds. With none, no actions at all: attach()
@@ -367,7 +326,9 @@
     function award(team) { return function () { onAward(team); }; }
     out.teamA = award(0);
     out.teamB = award(1);
-    if (playCount === 3) { out.teamC = award(2); }
+    if (playCount >= 3) { out.teamC = award(2); }
+    if (playCount >= 4) { out.teamD = award(3); }
+    if (playCount >= 5) { out.teamE = award(4); }
     out.undo = function () { onUndo(); };
     return out;
   }
@@ -478,67 +439,13 @@
     return { night: u.night, states: next, undone: u.undone };
   }
 
-  // The last night a write could NOT save. A browser that refuses storage still
-  // plays, and the night must survive going back to the start screen and into
-  // another game - each of which builds a new store and reads again. So when a
-  // write fails the night is kept here, shared by every store, and read in
-  // preference to whatever storage holds (which would be stale, or nothing).
-  // A write that succeeds makes storage the truth again and clears it.
-  var unsaved = null;
-
-  function teamStore(storage) {
-    return {
-      read: function (nowMs) {
-        if (unsaved && nowMs - unsaved.began <= NIGHT_MS) { return cloneNight(unsaved); }
-        try { return loadNight(storage.getItem(TEAMS_KEY), nowMs); }
-        catch (e) { return freshNight(nowMs); }
-      },
-      write: function (night) {
-        try {
-          storage.setItem(TEAMS_KEY, JSON.stringify(night));
-          unsaved = null;
-          return true;
-        } catch (e) {
-          unsaved = cloneNight(night);
-          return false;
-        }
-      }
-    };
-  }
-
-  // localStorage itself may be undefined, or throw on the first touch.
-  function browserStore() {
-    try { return teamStore(localStorage); }
-    catch (e) { return teamStore({ getItem: function () { return null; },
-                                   setItem: function () { throw e; } }); }
-  }
-
-  // How many teams the start screen's standing names. The night's own count,
-  // unless a required-teams game scored on an Off night - which plays with
-  // teams but leaves the count at 0 - in which case every team that scored,
-  // and never fewer than two. A team that never existed is not shown as 0:
-  // "A 5 · B 3 · C 0" after a two-team game invented a third.
-  function shownTeams(night) {
-    var n = night.count;
-    for (var i = 0; i < night.scores.length; i++) {
-      if (night.scores[i] !== 0 && i + 1 > n) { n = i + 1; }
-    }
-    return n < 2 ? 2 : n;
-  }
-
-  // "A 3 · B 5", for the start screen and the scoreboard.
-  function scoreText(night, count, prefix) {
-    var parts = [];
-    for (var i = 0; i < count; i++) {
-      parts.push(prefix + TEAM_NAMES[i] + ' ' + night.scores[i]);
-    }
-    return parts.join(' · ');
-  }
+  var teamStore = T.store;
+  var browserStore = T.browserStore;
 
   // What the key legend lists, as [key, meaning] pairs. The board keys only in
   // a game with a board and the team keys only with teams on - a key the
   // legend names must do something - and C only when there is a team C.
-  function legendItems(playCount, hasBoard) {
+  function legendItems(playCount, hasBoard, night) {
     var out = [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
                ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
                ['S', 'start screen']];
@@ -547,7 +454,15 @@
       out.push(['X', 'not on board']);
     }
     if (playCount > 0) {
-      out.push([playCount === 3 ? 'A B C' : 'A B', 'score']);
+      var letters = T.LETTERS.slice(0, playCount);
+      var renamed = night && letters.some(function (l, i) {
+        return T.nameOf(night, i) !== l;
+      });
+      if (renamed) {
+        letters.forEach(function (l, i) { out.push([l, T.nameOf(night, i)]); });
+      } else {
+        out.push([letters.join(' '), 'score']);
+      }
       out.push(['\u232b', 'undo']);
     }
     out.push(['?', 'this']);
@@ -588,7 +503,17 @@
 
     function drawBoard() {
       if (!board) { return; }
-      board.textContent = scoreText(night, playCount, 'Team ');
+      // One span per team, so a long line wraps between teams, never
+      // between a team and its score.
+      var parts = boardParts(night, Math.max(playCount, T.shown(night)));
+      board.textContent = '';
+      parts.forEach(function (part, i) {
+        if (i > 0) { board.appendChild(document.createTextNode(' \u00b7 ')); }
+        var span = document.createElement('span');
+        span.className = 'scoreboard-team';
+        span.textContent = part;
+        board.appendChild(span);
+      });
     }
 
     // Top Answers: what each board has had done to it, by puzzle id. Reset by a
@@ -606,30 +531,46 @@
       if (stopped) { return; }
       var view = currentView();
       if (boardDeck && !view) { return; }
-      var done = teamAward(night, team, view, boardStates);
-      night = done.night;
-      boardStates = done.states;
-      store.write(night);
+      // Read the night as it is NOW, not as it was when the game began: the
+      // Scoreboard tool in another tab may have given points or names since.
+      night = T.change(store, Date.now(), function (current) {
+        var done = teamAward(current, team, view, boardStates);
+        boardStates = done.states;
+        return done.night;
+      });
       drawBoard();
       if (view && view.kind === 'board') { redraw(); }
     }
 
     function onUndo() {
       if (stopped) { return; }
-      var done = undoBoard(night, boardStates);
-      night = done.night;
-      boardStates = done.states;
-      store.write(night);
+      // One log for the night: Backspace takes back its latest entry, wherever
+      // it was given. A board is reopened only when that entry was its own.
+      night = T.change(store, Date.now(), function (current) {
+        var done = undoBoard(current, boardStates);
+        boardStates = done.states;
+        return done.night;
+      });
       drawBoard();
       var view = currentView();
       if (view && view.kind === 'board') { redraw(); }
     }
+
+    // Points given in another tab (the Scoreboard tool) show here as they land.
+    function onStorage(e) {
+      if (stopped) { return; }
+      if (e && e.key && e.key !== T.KEY) { return; }
+      night = store.read(Date.now());
+      drawBoard();
+    }
+    var listens = typeof root.addEventListener === 'function';
 
     if (playCount > 0) {
       board = document.createElement('div');
       board.className = 'scoreboard';
       document.body.appendChild(board);
       drawBoard();
+      if (listens) { root.addEventListener('storage', onStorage); }
     }
 
     return buildSession(deck, resolver, rng, {
@@ -856,7 +797,7 @@
     // the start, fade it out, and let "?" bring it back.
     var legend = document.createElement('div');
     legend.className = 'legend';
-    legendItems(playCount, boardDeck).forEach(function (pair) {
+    legendItems(playCount, boardDeck, night).forEach(function (pair) {
       var item = document.createElement('span');
       var k = document.createElement('kbd');
       k.textContent = pair[0];
@@ -928,6 +869,7 @@
       legend.remove();
       back.remove();
       if (board) { board.remove(); }
+      if (listens) { root.removeEventListener('storage', onStorage); }
       toStart();
     }
 
@@ -1161,11 +1103,8 @@
         trow.appendChild(el('label', 'start-label', 'Teams'));
         teamSel = document.createElement('select');
         teamSel.className = 'start-pick';
-        var topts = deckTeams === 'required' ? [] : [{ value: 0, label: 'Off' }];
-        topts.push({ value: 2, label: '2 teams' });
-        topts.push({ value: 3, label: '3 teams' });
-        var tpre = tnight.count;
-        if (deckTeams === 'required' && tpre === 0) { tpre = 2; }
+        var topts = teamOptions(deckTeams);
+        var tpre = teamPreselect(tnight, deckTeams);
         topts.forEach(function (o) {
           var node = document.createElement('option');
           node.value = String(o.value);
@@ -1182,7 +1121,7 @@
           var since = new Date(tnight.began).toLocaleTimeString([],
             { hour: 'numeric', minute: '2-digit' }).toLowerCase();
           standing.appendChild(el('span', 'start-teams-scores',
-            scoreText(tnight, shownTeams(tnight), '')));
+            scoreText(tnight, T.shown(tnight), '')));
           standing.appendChild(el('span', 'start-teams-since', 'since ' + since));
           var fresher = document.createElement('button');
           fresher.type = 'button';
@@ -1190,7 +1129,7 @@
           fresher.textContent = 'New night';
           fresher.addEventListener('click', function (e) {
             e.stopPropagation();
-            browserStore().write(freshNight(Date.now()));
+            browserStore().write(T.fresh(Date.now()));
             chosen = drawStart(counts);
           });
           standing.appendChild(fresher);
@@ -1277,18 +1216,21 @@
   BG.boot = {
     buildSession: buildSession,
     teams: {
-      NIGHT_MS: NIGHT_MS,
-      NAMES: TEAM_NAMES,
-      fresh: freshNight,
-      load: loadNight,
+      NIGHT_MS: T.NIGHT_MS,
+      NAMES: T.LETTERS,
+      fresh: T.fresh,
+      load: T.load,
       setCount: setTeamCount,
       award: awardPoints,
       undo: undoAward,
       applyChoice: applyChoice,
-      shown: shownTeams
+      shown: T.shown
     },
     teamActions: teamActions,
+    teamOptions: teamOptions,
+    teamPreselect: teamPreselect,
     legendItems: legendItems,
+    boardText: boardText,
     boards: {
       fresh: freshBoard,
       reveal: revealSlot,
