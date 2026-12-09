@@ -163,3 +163,70 @@ test('a BARE card puzzle (no variants array) keeps kind and prompt too', () => {
   assert.equal(p.variants[0].kind, 'knowledge');
   assert.equal(p.variants[0].prompt, 'Which king?');
 });
+
+test('a card variant keeps its group size, written either way', () => {
+  const withVariants = normalizePuzzle({ id: 'gu-01', answer: 'Find one thing in common',
+    variants: [{ type: 'card', kind: 'task', group: 4 }] });
+  assert.equal(withVariants.variants[0].group, 4);
+  const bare = normalizePuzzle({ id: 'gu-02', answer: 'Name your group',
+    type: 'card', kind: 'task', group: 3 });
+  assert.equal(bare.variants[0].group, 3);
+  const none = normalizePuzzle({ id: 'x-01', answer: 'A', variants: [{ type: 'card', kind: 'task' }] });
+  assert.equal(none.variants[0].group, null);
+});
+
+test('charades category and seconds survive both the variants path and the bare path', () => {
+  const v = normalizePuzzle({ answer: 'Noah', variants: [
+    { type: 'charades', category: 'Character', seconds: 90 }] }).variants[0];
+  assert.equal(v.category, 'Character');
+  assert.equal(v.seconds, 90);
+  const b = normalizePuzzle({ answer: 'Noah', type: 'charades',
+    category: 'Character', seconds: 90 }).variants[0];
+  assert.equal(b.category, 'Character');
+  assert.equal(b.seconds, 90);
+});
+
+test('category and seconds default to null', () => {
+  const v = normalizePuzzle({ answer: 'ACTS' }).variants[0];
+  assert.equal(v.category, null);
+  assert.equal(v.seconds, null);
+  const w = normalizePuzzle({ answer: 'ACTS', variants: [{ type: 'text' }] }).variants[0];
+  assert.equal(w.category, null);
+  assert.equal(w.seconds, null);
+});
+
+test('a challenge check survives both the variants path and the bare path', () => {
+  const v = normalizePuzzle({ answer: 'Count to twenty', variants: [
+    { type: 'challenge', check: 'Twenty reached.' }] }).variants[0];
+  assert.equal(v.check, 'Twenty reached.');
+  const b = normalizePuzzle({ answer: 'Count to twenty', type: 'challenge',
+    check: 'Twenty reached.' }).variants[0];
+  assert.equal(b.check, 'Twenty reached.');
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].check, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].check, null);
+});
+
+test('board answers survive both the variants path and the bare path, and default to null', () => {
+  const answers = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 }];
+  const v = normalizePuzzle({ answer: 'Disciples', variants: [
+    { type: 'board', prompt: 'Name one', answers }] }).variants[0];
+  assert.deepEqual(v.answers, answers);
+  const b = normalizePuzzle({ answer: 'Disciples', type: 'board', prompt: 'Name one',
+    answers }).variants[0];
+  assert.deepEqual(b.answers, answers);
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].answers, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'text' }] }).variants[0].answers, null);
+});
+
+test('a board\'s alsoRight survives both the variants path and the bare path, and defaults to null', () => {
+  const answers = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 }];
+  const alsoRight = ['Bartholomew', 'Thaddeus (Lebbeus)'];
+  const v = normalizePuzzle({ answer: 'Disciples', variants: [
+    { type: 'board', prompt: 'Name one', answers, alsoRight }] }).variants[0];
+  assert.deepEqual(v.alsoRight, alsoRight);
+  const b = normalizePuzzle({ answer: 'Disciples', type: 'board', prompt: 'Name one',
+    answers, alsoRight }).variants[0];
+  assert.deepEqual(b.alsoRight, alsoRight);
+  assert.equal(normalizePuzzle({ answer: 'A' }).variants[0].alsoRight, null);
+  assert.equal(normalizePuzzle({ answer: 'A', variants: [{ type: 'board' }] }).variants[0].alsoRight, null);
+});

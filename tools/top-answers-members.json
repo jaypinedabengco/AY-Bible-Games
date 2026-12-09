@@ -1,0 +1,2396 @@
+{
+ "note": "Which verse shows each Bible-fact answer a board uses. Needles are matched, ignoring case, in the fetched verse text plus the book name. bookRange, where present, is the span of book numbers the whole list lives in (Genesis-Deuteronomy 1-5, Hosea-Malachi 28-39, Romans-Philemon 45-57): every answer's book must sit inside it. alsoRight, where present, lists true members of the list that are NOT on the board, so the Game Master does not mark a right answer wrong; each is proved the same way. A proof with no t is the KJV; t names another getBible translation (web, ylt) and shows the second form of a two-form answer, as Lice (Gnats).",
+ "boards": [
+  {
+   "id": "ta-001",
+   "ref": "Matthew 10:2-4",
+   "answers": [
+    {
+     "text": "Peter",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 2,
+       "needles": [
+        "Peter"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Judas Iscariot",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 4,
+       "needles": [
+        "Judas Iscariot"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "John",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 2,
+       "needles": [
+        "John"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Thomas",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Thomas"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Matthew",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Matthew"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Andrew",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 2,
+       "needles": [
+        "Andrew"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "James",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 2,
+       "needles": [
+        "James"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Philip",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Philip"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Bartholomew",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Bartholomew"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Thaddeus (Lebbeus)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Lebbeus",
+        "Thaddeus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Simon the Canaanite (Zealot)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 10,
+       "v": 4,
+       "needles": [
+        "Simon the Canaanite"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 6,
+       "v": 15,
+       "needles": [
+        "Zealot"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-002",
+   "ref": "Exodus 7-12",
+   "answers": [
+    {
+     "text": "Frogs",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 8,
+       "v": 2,
+       "needles": [
+        "frogs"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Blood",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 7,
+       "v": 19,
+       "needles": [
+        "blood"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Darkness",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 10,
+       "v": 21,
+       "needles": [
+        "darkness"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Locusts",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 10,
+       "v": 4,
+       "needles": [
+        "locusts"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Hail",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 9,
+       "v": 18,
+       "needles": [
+        "hail"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Flies",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 8,
+       "v": 21,
+       "needles": [
+        "flies"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Lice (Gnats)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 8,
+       "v": 16,
+       "needles": [
+        "lice"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 8,
+       "v": 16,
+       "needles": [
+        "gnats"
+       ],
+       "t": "ylt"
+      }
+     ]
+    },
+    {
+     "text": "Firstborn",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 11,
+       "v": 5,
+       "needles": [
+        "firstborn"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Livestock disease (Murrain)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 9,
+       "v": 3,
+       "needles": [
+        "murrain",
+        "cattle"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 9,
+       "v": 3,
+       "needles": [
+        "livestock",
+        "pestilence"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Boils",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 9,
+       "v": 9,
+       "needles": [
+        "a boil"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 9,
+       "v": 9,
+       "needles": [
+        "boils"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-003",
+   "ref": "Genesis 35:22-26",
+   "answers": [
+    {
+     "text": "Joseph",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 24,
+       "needles": [
+        "Joseph"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Judah",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Judah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Benjamin",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 24,
+       "needles": [
+        "Benjamin"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Levi",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Levi"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Reuben",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Reuben"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Simeon",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Simeon"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Dan",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 25,
+       "needles": [
+        "Dan"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Gad",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 26,
+       "needles": [
+        "Gad"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Issachar",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Issachar"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Zebulun",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 23,
+       "needles": [
+        "Zebulun"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Naphtali",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 25,
+       "needles": [
+        "Naphtali"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Asher",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 35,
+       "v": 26,
+       "needles": [
+        "Asher"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-004",
+   "ref": "Genesis to Deuteronomy",
+   "answers": [
+    {
+     "text": "Genesis",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Genesis"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Exodus",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Exodus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Leviticus",
+     "proofs": [
+      {
+       "b": 3,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Leviticus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Numbers",
+     "proofs": [
+      {
+       "b": 4,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Numbers"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Deuteronomy",
+     "proofs": [
+      {
+       "b": 5,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Deuteronomy"
+       ]
+      }
+     ]
+    }
+   ],
+   "bookRange": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": "ta-005",
+   "ref": "Galatians 5:22-23",
+   "answers": [
+    {
+     "text": "Love",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "love"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Joy",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "joy"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Peace",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "peace"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Patience (Longsuffering)",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "longsuffering"
+       ]
+      },
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "patience"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Kindness (Gentleness)",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "gentleness"
+       ]
+      },
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "kindness"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Goodness",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "goodness"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Faithfulness (Faith)",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "faith"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Self-control (Temperance)",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 23,
+       "needles": [
+        "temperance"
+       ]
+      },
+      {
+       "b": 48,
+       "c": 5,
+       "v": 23,
+       "needles": [
+        "self-control"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Meekness",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 5,
+       "v": 23,
+       "needles": [
+        "Meekness"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-006",
+   "ref": "John 6-15",
+   "answers": [
+    {
+     "text": "Bread of life",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 6,
+       "v": 35,
+       "needles": [
+        "I am the bread of life"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Light of the world",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 8,
+       "v": 12,
+       "needles": [
+        "I am the light of the world"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Good shepherd",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 10,
+       "v": 11,
+       "needles": [
+        "I am the good shepherd"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Way",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 14,
+       "v": 6,
+       "needles": [
+        "I am the way"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Door",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 10,
+       "v": 9,
+       "needles": [
+        "I am the door"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Resurrection",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 11,
+       "v": 25,
+       "needles": [
+        "I am the resurrection"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "True vine",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 15,
+       "v": 1,
+       "needles": [
+        "I am the true vine"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Truth",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 14,
+       "v": 6,
+       "needles": [
+        "I am the way, the truth"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Life",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 14,
+       "v": 6,
+       "needles": [
+        "the truth, and the life"
+       ]
+      },
+      {
+       "b": 43,
+       "c": 11,
+       "v": 25,
+       "needles": [
+        "I am the resurrection, and the life"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-007",
+   "ref": "Ephesians 6:14-17",
+   "answers": [
+    {
+     "text": "Shield of faith",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 16,
+       "needles": [
+        "shield of faith"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Sword of the Spirit",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 17,
+       "needles": [
+        "sword of the Spirit"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Helmet of salvation",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 17,
+       "needles": [
+        "helmet of salvation"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Breastplate",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 14,
+       "needles": [
+        "breastplate of righteousness"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Belt of truth",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 14,
+       "needles": [
+        "girt about with truth"
+       ]
+      },
+      {
+       "b": 49,
+       "c": 6,
+       "v": 14,
+       "needles": [
+        "belt of truth"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Shoes of peace",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 6,
+       "v": 15,
+       "needles": [
+        "gospel of peace"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-008",
+   "ref": "Hosea to Malachi",
+   "answers": [
+    {
+     "text": "Jonah",
+     "proofs": [
+      {
+       "b": 32,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Jonah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Malachi",
+     "proofs": [
+      {
+       "b": 39,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Malachi"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Micah",
+     "proofs": [
+      {
+       "b": 33,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Micah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Hosea",
+     "proofs": [
+      {
+       "b": 28,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Hosea"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Amos",
+     "proofs": [
+      {
+       "b": 30,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Amos"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Joel",
+     "proofs": [
+      {
+       "b": 29,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Joel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Nahum",
+     "proofs": [
+      {
+       "b": 34,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Nahum"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Habakkuk",
+     "proofs": [
+      {
+       "b": 35,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Habakkuk"
+       ]
+      }
+     ]
+    }
+   ],
+   "bookRange": [
+    28,
+    39
+   ],
+   "alsoRight": [
+    {
+     "text": "Obadiah",
+     "proofs": [
+      {
+       "b": 31,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Obadiah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Zephaniah",
+     "proofs": [
+      {
+       "b": 36,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Zephaniah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Haggai",
+     "proofs": [
+      {
+       "b": 37,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Haggai"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Zechariah",
+     "proofs": [
+      {
+       "b": 38,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Zechariah"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-009",
+   "ref": "Judges 3-16",
+   "answers": [
+    {
+     "text": "Samson",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 13,
+       "v": 24,
+       "needles": [
+        "Samson"
+       ]
+      },
+      {
+       "b": 7,
+       "c": 16,
+       "v": 31,
+       "needles": [
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Gideon",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 6,
+       "v": 36,
+       "needles": [
+        "Gideon",
+        "save Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Deborah",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 4,
+       "v": 4,
+       "needles": [
+        "Deborah",
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ehud",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 3,
+       "v": 15,
+       "needles": [
+        "Ehud",
+        "deliverer"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Jephthah",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 12,
+       "v": 7,
+       "needles": [
+        "Jephthah",
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Othniel",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 3,
+       "v": 9,
+       "needles": [
+        "Othniel",
+        "deliverer"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Shamgar",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 3,
+       "v": 31,
+       "needles": [
+        "Shamgar",
+        "delivered Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Elon",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 12,
+       "v": 11,
+       "needles": [
+        "Elon",
+        "judged Israel"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Tola",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 10,
+       "v": 1,
+       "needles": [
+        "Tola"
+       ]
+      },
+      {
+       "b": 7,
+       "c": 10,
+       "v": 2,
+       "needles": [
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Jair",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 10,
+       "v": 3,
+       "needles": [
+        "Jair",
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ibzan",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 12,
+       "v": 8,
+       "needles": [
+        "Ibzan",
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Abdon",
+     "proofs": [
+      {
+       "b": 7,
+       "c": 12,
+       "v": 13,
+       "needles": [
+        "Abdon",
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Eli",
+     "proofs": [
+      {
+       "b": 9,
+       "c": 4,
+       "v": 16,
+       "needles": [
+        "Eli"
+       ]
+      },
+      {
+       "b": 9,
+       "c": 4,
+       "v": 18,
+       "needles": [
+        "judged Israel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Samuel",
+     "proofs": [
+      {
+       "b": 9,
+       "c": 7,
+       "v": 15,
+       "needles": [
+        "Samuel judged Israel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-010",
+   "ref": "Matthew 13 and 25, Luke 10 and 15",
+   "answers": [
+    {
+     "text": "Good Samaritan",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 10,
+       "v": 33,
+       "needles": [
+        "Samaritan"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Prodigal son",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 15,
+       "v": 11,
+       "needles": [
+        "two sons"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 15,
+       "v": 13,
+       "needles": [
+        "riotous living"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Sower (Farmer)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 3,
+       "needles": [
+        "sower",
+        "parables"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 13,
+       "v": 3,
+       "needles": [
+        "farmer"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Lost sheep",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 15,
+       "v": 3,
+       "needles": [
+        "parable"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 15,
+       "v": 4,
+       "needles": [
+        "hundred sheep"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ten virgins",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 25,
+       "v": 1,
+       "needles": [
+        "ten virgins"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Talents",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 25,
+       "v": 15,
+       "needles": [
+        "talents"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Mustard seed",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 31,
+       "needles": [
+        "parable",
+        "mustard"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Lost coin",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 15,
+       "v": 8,
+       "needles": [
+        "pieces of silver"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Wise and foolish builders",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 7,
+       "v": 24,
+       "needles": [
+        "wise man",
+        "upon a rock"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 7,
+       "v": 26,
+       "needles": [
+        "foolish man",
+        "sand"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Wheat and tares (Weeds)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 24,
+       "needles": [
+        "parable"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 13,
+       "v": 25,
+       "needles": [
+        "tares among the wheat"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 13,
+       "v": 25,
+       "needles": [
+        "weeds"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Leaven (Yeast)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 33,
+       "needles": [
+        "parable",
+        "leaven"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 13,
+       "v": 33,
+       "needles": [
+        "yeast"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Hidden treasure",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 44,
+       "needles": [
+        "treasure hid in a field"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Pearl of great price",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 46,
+       "needles": [
+        "pearl of great price"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "The net",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 13,
+       "v": 47,
+       "needles": [
+        "like unto a net"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Unforgiving servant",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 18,
+       "v": 32,
+       "needles": [
+        "wicked servant",
+        "forgave"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Labourers in the vineyard",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 20,
+       "v": 1,
+       "needles": [
+        "labourers into his vineyard"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Two sons",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 21,
+       "v": 28,
+       "needles": [
+        "two sons",
+        "vineyard"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Husbandmen (Farmers)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 21,
+       "v": 33,
+       "needles": [
+        "parable",
+        "husbandmen"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 21,
+       "v": 33,
+       "needles": [
+        "farmers"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Marriage feast",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 22,
+       "v": 2,
+       "needles": [
+        "marriage for his son"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 22,
+       "v": 2,
+       "needles": [
+        "marriage feast"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Rich fool",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 12,
+       "v": 16,
+       "needles": [
+        "parable",
+        "rich man"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Great supper",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 14,
+       "v": 16,
+       "needles": [
+        "great supper"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Rich man and Lazarus",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 16,
+       "v": 19,
+       "needles": [
+        "rich man"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 16,
+       "v": 20,
+       "needles": [
+        "Lazarus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Widow and the judge",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 18,
+       "v": 1,
+       "needles": [
+        "parable"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 18,
+       "v": 2,
+       "needles": [
+        "judge"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 18,
+       "v": 3,
+       "needles": [
+        "widow"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Pharisee and publican (Tax collector)",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 18,
+       "v": 9,
+       "needles": [
+        "parable"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 18,
+       "v": 10,
+       "needles": [
+        "Pharisee",
+        "publican"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 18,
+       "v": 10,
+       "needles": [
+        "tax collector"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Ten pounds (Minas)",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 19,
+       "v": 13,
+       "needles": [
+        "ten pounds"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 19,
+       "v": 13,
+       "needles": [
+        "mina"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-011",
+   "ref": "Matthew 8 and 14, Mark 10, Luke 17, John 11",
+   "answers": [
+    {
+     "text": "Feeding the 5,000",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 14,
+       "v": 21,
+       "needles": [
+        "five thousand"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Walking on water",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 14,
+       "v": 25,
+       "needles": [
+        "walking on the sea"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Calming the storm",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 8,
+       "v": 26,
+       "needles": [
+        "great calm"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing ten lepers",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 17,
+       "v": 12,
+       "needles": [
+        "ten men that were lepers"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Raising Lazarus",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 11,
+       "v": 43,
+       "needles": [
+        "Lazarus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing the blind",
+     "proofs": [
+      {
+       "b": 41,
+       "c": 10,
+       "v": 52,
+       "needles": [
+        "received his sight"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Water into wine",
+     "proofs": [
+      {
+       "b": 43,
+       "c": 2,
+       "v": 9,
+       "needles": [
+        "water that was made wine"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing the man sick of the palsy (Paralytic)",
+     "proofs": [
+      {
+       "b": 41,
+       "c": 2,
+       "v": 4,
+       "needles": [
+        "roof",
+        "sick of the palsy"
+       ]
+      },
+      {
+       "b": 41,
+       "c": 2,
+       "v": 4,
+       "needles": [
+        "paralytic"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Feeding the 4,000",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 15,
+       "v": 38,
+       "needles": [
+        "four thousand"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Raising Jairus’s daughter",
+     "proofs": [
+      {
+       "b": 41,
+       "c": 5,
+       "v": 22,
+       "needles": [
+        "Jairus"
+       ]
+      },
+      {
+       "b": 41,
+       "c": 5,
+       "v": 42,
+       "needles": [
+        "damsel arose"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Raising the widow’s son",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 7,
+       "v": 12,
+       "needles": [
+        "widow",
+        "only son"
+       ]
+      },
+      {
+       "b": 42,
+       "c": 7,
+       "v": 15,
+       "needles": [
+        "he that was dead sat up"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Great catch of fish",
+     "proofs": [
+      {
+       "b": 42,
+       "c": 5,
+       "v": 6,
+       "needles": [
+        "great multitude of fishes"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing a leper",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 8,
+       "v": 3,
+       "needles": [
+        "leprosy was cleansed"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing the centurion’s servant",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 8,
+       "v": 5,
+       "needles": [
+        "centurion"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 8,
+       "v": 13,
+       "needles": [
+        "servant was healed"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing Peter’s mother-in-law",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 8,
+       "v": 14,
+       "needles": [
+        "wife",
+        "mother",
+        "fever"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 8,
+       "v": 15,
+       "needles": [
+        "fever left her"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Healing the woman who touched his robe",
+     "proofs": [
+      {
+       "b": 41,
+       "c": 5,
+       "v": 27,
+       "needles": [
+        "touched his garment"
+       ]
+      },
+      {
+       "b": 41,
+       "c": 5,
+       "v": 29,
+       "needles": [
+        "healed"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-012",
+   "ref": "Romans to Philemon",
+   "answers": [
+    {
+     "text": "Romans",
+     "proofs": [
+      {
+       "b": 45,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Romans",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ephesians",
+     "proofs": [
+      {
+       "b": 49,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Ephesians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Philippians",
+     "proofs": [
+      {
+       "b": 50,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Philippians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Galatians",
+     "proofs": [
+      {
+       "b": 48,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Galatians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Colossians",
+     "proofs": [
+      {
+       "b": 51,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Colossians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Corinthians",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Corinthians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Titus",
+     "proofs": [
+      {
+       "b": 56,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Titus",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Philemon",
+     "proofs": [
+      {
+       "b": 57,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Philemon",
+        "Paul"
+       ]
+      }
+     ]
+    }
+   ],
+   "bookRange": [
+    45,
+    57
+   ],
+   "alsoRight": [
+    {
+     "text": "Thessalonians",
+     "proofs": [
+      {
+       "b": 52,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Thessalonians",
+        "Paul"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Timothy",
+     "proofs": [
+      {
+       "b": 54,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Paul"
+       ]
+      },
+      {
+       "b": 54,
+       "c": 1,
+       "v": 2,
+       "needles": [
+        "Timothy"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-013",
+   "ref": "Exodus 20:3-17",
+   "answers": [
+    {
+     "text": "Sabbath",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 8,
+       "needles": [
+        "sabbath"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Honor parents",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 12,
+       "needles": [
+        "Honour thy father"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Do not steal",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 15,
+       "needles": [
+        "steal"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Do not kill (Murder)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 13,
+       "needles": [
+        "kill"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 20,
+       "v": 13,
+       "needles": [
+        "murder"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "No other gods",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 3,
+       "needles": [
+        "other gods"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "No idols (Graven images)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 4,
+       "needles": [
+        "graven image"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 20,
+       "v": 4,
+       "needles": [
+        "idol"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Do not lie (False witness)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 16,
+       "needles": [
+        "false witness"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Do not covet",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 17,
+       "needles": [
+        "covet"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Do not take God’s name in vain",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 7,
+       "needles": [
+        "name of the Lord thy God in vain"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Do not commit adultery",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 20,
+       "v": 14,
+       "needles": [
+        "commit adultery"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

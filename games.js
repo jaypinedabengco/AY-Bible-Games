@@ -90,4 +90,62 @@ window.GAMES = [
     meta: '162 cards · English',
     status: 'ready',
   },
+  {
+    // The mixer: music, then GROUPS OF N, then a short task for each group.
+    title: 'Group Up',
+    href: 'games/group-up/index.html',
+    blurb: 'Wander while the music plays. When it stops, find your group.',
+    meta: '45 tasks · English',
+    status: 'ready',
+  },
+  {
+    // No right answer: two choices, the room walks to a wall, one person from
+    // each side says why.
+    title: 'Pick a Side',
+    href: 'games/pick-a-side/index.html',
+    blurb: 'Two choices. Walk to the left wall or the right. Then say why.',
+    meta: '51 pairs · English',
+    status: 'ready',
+  },
+  {
+    // Teams: the guesser faces away, the team acts the word out, A/B/C score.
+    title: 'Reverse Charades',
+    href: 'games/charades/index.html',
+    blurb: 'One guesser turns their back. Their team acts out the Bible word.',
+    meta: '104 cards · English',
+    status: 'ready',
+  },
+  {
+    // Everyone walks to the corner they believe; the wrong corners sit down.
+    title: 'Four Corners',
+    href: 'games/four-corners/index.html',
+    blurb: 'A question, four answers, four corners of the hall. Walk to the one you believe.',
+    meta: '48 questions · English',
+    status: 'ready',
+  },
+  {
+    // The whole room against the clock: line up silently, count with no pattern.
+    title: 'Together',
+    href: 'games/together/index.html',
+    blurb: 'One challenge for the whole room, against the clock. No talking, no touching.',
+    meta: '36 challenges · English',
+    status: 'ready',
+  },
+  {
+    // Telephone with scripture: the front of each line sees a verse for fifteen
+    // seconds, then it hides itself and is whispered down the line.
+    title: 'Pass It Down',
+    href: 'games/pass-it-down/index.html',
+    blurb: 'A verse for fifteen seconds, then it hides. Whisper it down the line.',
+    meta: '45 verses · English and Tagalog',
+    status: 'ready',
+  },
+  {
+    // Two or three teams call out answers to a prompt; the driver reveals them.
+    title: 'Top Answers',
+    href: 'games/top-answers/index.html',
+    blurb: 'A prompt, a board of hidden answers worth points. Teams call them out; the driver reveals.',
+    meta: '26 boards · English',
+    status: 'ready',
+  },
 ];

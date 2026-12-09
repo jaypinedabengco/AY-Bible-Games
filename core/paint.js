@@ -153,6 +153,13 @@
     return row;
   }
 
+  // Pass It Down sets its verse by how long it is: "Jesus wept." fills the wall,
+  // John 3:16 in Tagalog has to fit it. The edges are the game's own bands.
+  function verseSize(text) {
+    var n = String(text).length;
+    return n < 60 ? 'pd-short' : (n < 120 ? 'pd-medium' : 'pd-long');
+  }
+
   function answerBlock(a, cls) {
     var block = el('div', 'answer-block' + (cls ? ' ' + cls : ''));
     block.appendChild(el('div', 'answer', a.answer));
@@ -211,10 +218,106 @@
         // hall, a projector at full output and a room full of young people is
         // not a place to put a strobe.
         body.appendChild(passingRing());
+      } else if (view.phase === 'groups') {
+        body.appendChild(el('div', 'gu-groups', 'GROUPS OF ' + view.group));
+        body.appendChild(el('div', 'gu-leftover', 'Left over? Join the nearest group.'));
       } else if (view.phase === 'stop') {
         body.appendChild(el('div', 'hp-stop', 'STOP'));
       } else {
         body.appendChild(el('div', 'hp-card', view.prompt));
+      }
+    } else if (view.kind === 'sides') {
+      if (view.prompt) { body.appendChild(el('div', 'prompt', view.prompt)); }
+      var sides = el('div', 'sides' + (view.why ? ' sides-why' : ''));
+      var leftPanel = el('div', 'side');
+      leftPanel.appendChild(el('div', 'side-wall', '\u2190 LEFT WALL'));
+      leftPanel.appendChild(el('div', 'side-option', view.left));
+      var rightPanel = el('div', 'side');
+      rightPanel.appendChild(el('div', 'side-wall', 'RIGHT WALL \u2192'));
+      rightPanel.appendChild(el('div', 'side-option', view.right));
+      sides.appendChild(leftPanel);
+      sides.appendChild(rightPanel);
+      body.appendChild(sides);
+      if (view.why) {
+        body.appendChild(el('div', 'side-why', 'One person from each side: why?'));
+      }
+    } else if (view.kind === 'corners') {
+      if (view.prompt) { body.appendChild(el('div', 'prompt', view.prompt)); }
+      var grid = el('div', 'corners' + (view.sitDown ? ' revealed' : ''));
+      view.corners.forEach(function (c) {
+        var cls = 'corner corner-' + c.colour
+          + (c.right === true ? ' right' : '') + (c.right === false ? ' wrong' : '');
+        var box = el('div', cls);
+        // The colour is always NAMED: colour must never be the only signal, for
+        // a colour-blind player or a washed-out projector.
+        box.appendChild(el('div', 'corner-name', c.colour.toUpperCase()));
+        box.appendChild(el('div', 'corner-text', c.text));
+        grid.appendChild(box);
+      });
+      body.appendChild(grid);
+      if (view.sitDown) {
+        body.appendChild(el('div', 'sit-down', 'WRONG CORNERS: SIT DOWN'));
+      }
+    } else if (view.kind === 'charades') {
+      if (view.turnAround) {
+        body.appendChild(el('div', 'rc-turn', 'GUESSER: TURN AROUND'));
+        body.appendChild(el('div', 'rc-rule',
+          'Your team acts it out \u2014 no words, no pointing at letters'));
+      } else {
+        body.appendChild(el('div', 'rc-category', view.category));
+        body.appendChild(el('div', 'rc-word', view.word));
+      }
+    } else if (view.kind === 'whisper') {
+      if (view.instructions) {
+        body.appendChild(el('div', 'pd-instructions',
+          'Make two or three lines. Everyone faces away from the screen '
+          + 'except the front of each line.'));
+      } else if (view.phase === 'whisper') {
+        body.appendChild(el('div', 'pd-phase', 'WHISPER IT DOWN THE LINE'));
+      } else if (view.phase === 'say') {
+        body.appendChild(el('div', 'pd-phase', 'LAST IN EACH LINE: SAY IT OUT LOUD'));
+      } else {
+        // Sized by length, in CSS, so a long verse and a short one both fit.
+        body.appendChild(el('div', 'pd-verse ' + verseSize(view.quote),
+          '\u201c' + view.quote + '\u201d'));
+      }
+    } else if (view.kind === 'board') {
+      // Top Answers. A hidden slot is its number and nothing else: its answer
+      // is never put in the page, not hidden by CSS, so a projector, a
+      // screenshot or a curious person's inspector cannot show it early.
+      body.className = 'body body-board';
+      body.appendChild(el('div', 'ta-prompt', view.prompt));
+      var slots = el('div', 'ta-slots ' + (view.slots.length > 4
+        ? 'ta-rows-' + Math.ceil(view.slots.length / 2) : 'ta-one'));
+      view.slots.forEach(function (slot) {
+        var cell = el('div', 'ta-slot' + (slot.shown ? ' shown' : ''));
+        cell.appendChild(el('span', 'ta-number', String(slot.number)));
+        if (slot.shown) {
+          cell.appendChild(el('span', 'ta-text', slot.text));
+          cell.appendChild(el('span', 'ta-points', String(slot.points)));
+        }
+        slots.appendChild(cell);
+      });
+      body.appendChild(slots);
+      var status = el('div', 'ta-status');
+      var strikes = el('div', 'ta-strikes');
+      for (var s = 0; s < 3; s++) {
+        var struck = s < (view.strikes || 0);
+        strikes.appendChild(el('span', 'ta-strike' + (struck ? ' struck' : ''), struck ? 'X' : ''));
+      }
+      status.appendChild(strikes);
+      if ((view.strikes || 0) >= 3) { status.appendChild(el('div', 'ta-steal', 'STEAL!')); }
+      var total = el('div', 'ta-total');
+      total.appendChild(el('span', 'ta-total-label', view.awarded ? 'SCORED' : 'POINTS'));
+      total.appendChild(el('span', 'ta-total-number', String(view.total || 0)));
+      status.appendChild(total);
+      body.appendChild(status);
+    } else if (view.kind === 'challenge') {
+      if (view.go) { body.appendChild(el('div', 'tg-go', 'GO!')); }
+      body.appendChild(el('div', 'tg-challenge', view.challenge));
+      if (view.check) {
+        body.appendChild(el('div', 'tg-check-label', 'Check it:'));
+        body.appendChild(el('div', 'tg-check', view.check));
       }
     } else if (view.kind === 'trail') {
       // The count drives the size, the same way the rebus row does it: one step
@@ -316,7 +419,15 @@
       }
     }
 
-    if (view.answered && view.kind !== 'binary') {
+    // A view that wants a clock gets its number here; boot.js finds it by class
+    // and counts it down.
+    if (view.countdown) { body.appendChild(el('div', 'countdown', String(view.countdown))); }
+
+    // Binary and corners already show the right answer in place, lit, so only the
+    // reference is added underneath: a second, 12vmin copy of it would not fit.
+    // A board is the same: its answers are the board itself.
+    var inPlace = view.kind === 'binary' || view.kind === 'corners' || view.kind === 'board';
+    if (view.answered && !inPlace) {
       // A list card's answer is sized in CSS off these classes; .answer itself
       // is shared by every other game and is left alone. Two sizes, because
       // two different things arrive here: a handful of NAMES, and a whole
@@ -329,6 +440,7 @@
         answerCls = String(view.answered.answer).length > 200
           ? 'answer-passage' : 'answer-list';
       }
+      if (view.kind === 'whisper') { answerCls = 'pd-answer'; }
       body.appendChild(answerBlock(view.answered, answerCls));
       // Where each object came from - after the answer, because the answer is
       // what the room is waiting for and this is the bit they read afterwards.
@@ -342,7 +454,7 @@
         });
         body.appendChild(sources);
       }
-    } else if (view.answered && view.kind === 'binary') {
+    } else if (view.answered && inPlace) {
       if (view.answered.ref) { body.appendChild(el('div', 'ref', view.answered.ref)); }
     }
 

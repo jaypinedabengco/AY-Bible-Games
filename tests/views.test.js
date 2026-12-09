@@ -1076,6 +1076,12 @@ function probeFor(kind) {
                        { label: 'C', when: '3' }] }] },
     map: { variants: [{ type: 'map', at: [35, 32], extent: 'holyland' }] },
     card: { variants: [{ type: 'card', kind: 'task' }] },
+    sides: { variants: [{ type: 'sides', options: ['A', 'B'] }] },
+    charades: { variants: [{ type: 'charades', category: 'Character' }] },
+    corners: { variants: [{ type: 'corners', options: ['A', 'B', 'C', 'D'] }] },
+    challenge: { variants: [{ type: 'challenge', check: 'A' }] },
+    whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
+    board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
@@ -1113,4 +1119,250 @@ test('NO OTHER TYPE advances itself', () => {
   assert.equal(probed, others.length * 5,
     'probed ' + probed + ' of ' + (others.length * 5) + ' renderer/stage pairs');
   assert.deepEqual(offenders, [], offenders.join('\n'));
+});
+
+test('no existing type asks for a countdown', () => {
+  // Countdowns arrive with the new games. Every type that existed before them
+  // must keep painting exactly what it painted.
+  const existing = ['rebus', 'image', 'text', 'quote', 'binary', 'trail', 'order', 'map', 'card'];
+  const offenders = [];
+  existing.forEach((kind) => {
+    for (let stage = 0; stage < 5; stage += 1) {
+      const p = probeFor(kind);
+      const v = byType[kind].view(p, p.variants[0], stage);
+      if (v && v.countdown) { offenders.push(kind + ' at stage ' + stage); }
+    }
+  });
+  assert.deepEqual(offenders, [], offenders.join('\n'));
+});
+
+test('a group card shouts the group size where Hot Potato says STOP', () => {
+  const p = normalizePuzzle({ id: 'gu-01', answer: 'Find one thing in common',
+    variants: [{ type: 'card', kind: 'task', group: 5 }] });
+  const v = p.variants[0];
+  assert.equal(byType.card.stages(v), 2);
+  const stop = byType.card.view(p, v, 1);
+  assert.equal(stop.phase, 'groups');
+  assert.equal(stop.group, 5);
+  assert.equal(stop.countdown, 10);
+  assert.notEqual(stop.advanceAtZero, true, 'the driver waits for stragglers');
+  assert.equal(byType.card.view(p, v, 0).autoAdvance, true, 'the music still stops by itself');
+  assert.equal(byType.card.view(p, v, 2).prompt, 'Find one thing in common');
+});
+
+test('a card without a group still says STOP', () => {
+  const p = normalizePuzzle({ id: 'hp-01', answer: 'Sing', variants: [{ type: 'card', kind: 'task' }] });
+  const stop = byType.card.view(p, p.variants[0], 1);
+  assert.equal(stop.phase, 'stop');
+  assert.equal(stop.countdown, undefined);
+});
+
+test('pick a side: move first, then say why', () => {
+  const p = normalizePuzzle({ id: 'ps-01', answer: 'Lions or fire',
+    variants: [{ type: 'sides', prompt: 'Would you rather face…',
+                 options: ["the lions' den", 'the fiery furnace'] }] });
+  const v = p.variants[0];
+  assert.equal(byType.sides.stages(v), 1);
+  const move = byType.sides.view(p, v, 0);
+  assert.equal(move.kind, 'sides');
+  assert.equal(move.prompt, 'Would you rather face…');
+  assert.equal(move.left, "the lions' den");
+  assert.equal(move.right, 'the fiery furnace');
+  assert.equal(move.countdown, 10);
+  assert.equal(move.advanceAtZero, undefined, 'the driver decides when to move on');
+  assert.equal(move.why, undefined);
+  const why = byType.sides.view(p, v, 1);
+  assert.equal(why.why, true);
+  assert.equal(why.left, "the lions' den");
+  assert.equal(why.right, 'the fiery furnace');
+  assert.equal(why.countdown, undefined, 'nobody is moving any more');
+  assert.equal(why.answered, null, 'there is no right side');
+});
+
+test('charades never shows the word before the guesser has turned around', () => {
+  const p = normalizePuzzle({ id: 'rc-01', answer: 'Noah',
+    variants: [{ type: 'charades', category: 'Character' }] });
+  const v = p.variants[0];
+  assert.equal(byType.charades.stages(v), 2);
+  const first = byType.charades.view(p, v, 0);
+  assert.equal(first.turnAround, true);
+  assert.equal(first.word, undefined, 'the word must not be on screen yet');
+  // Under ANY key, not just `word`: nothing about the word may be in the view.
+  const secret = normalizePuzzle({ id: 'rc-09', answer: 'Zorbazzle',
+    variants: [{ type: 'charades', category: 'Character' }] });
+  const leak = JSON.stringify(byType.charades.view(secret, secret.variants[0], 0));
+  assert.equal(leak.indexOf('Zorbazzle'), -1, 'the word leaked into the stage-0 view: ' + leak);
+  const act = byType.charades.view(p, v, 1);
+  assert.equal(act.word, 'Noah');
+  assert.equal(act.category, 'Character');
+  assert.equal(act.countdown, 60);
+  assert.equal(act.advanceAtZero, undefined);
+  const last = byType.charades.view(p, v, 2);
+  assert.equal(last.word, 'Noah');
+  assert.equal(last.countdown, undefined);
+});
+
+test('a charades card can set its own time', () => {
+  const p = normalizePuzzle({ id: 'rc-02', answer: 'The Exodus',
+    variants: [{ type: 'charades', category: 'Story', seconds: 90 }] });
+  assert.equal(byType.charades.view(p, p.variants[0], 1).countdown, 90);
+});
+
+test('four corners: walk first, then the right corner lights', () => {
+  const p = normalizePuzzle({ id: 'fc-01', answer: 'Belshazzar', ref: 'Daniel 5:1-5',
+    variants: [{ type: 'corners', prompt: 'Which king saw the writing on the wall?',
+      options: ['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus'] }] });
+  const v = p.variants[0];
+  assert.equal(byType.corners.stages(v), 1);
+  const walk = byType.corners.view(p, v, 0);
+  assert.equal(walk.kind, 'corners');
+  assert.equal(walk.prompt, 'Which king saw the writing on the wall?');
+  assert.deepEqual(walk.corners.map((c) => c.colour), ['red', 'blue', 'green', 'yellow']);
+  assert.deepEqual(walk.corners.map((c) => c.text),
+    ['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus']);
+  assert.equal(walk.countdown, 10);
+  assert.equal(walk.advanceAtZero, undefined, 'the driver decides when to move on');
+  assert.ok(walk.corners.every((c) => c.right === undefined), 'nothing is marked before the reveal');
+  assert.equal(walk.sitDown, undefined);
+  assert.equal(walk.answered, null);
+  const reveal = byType.corners.view(p, v, 1);
+  assert.deepEqual(reveal.corners.map((c) => c.right), [false, true, false, false]);
+  assert.deepEqual(reveal.corners.map((c) => c.text), walk.corners.map((c) => c.text));
+  assert.equal(reveal.sitDown, true);
+  assert.equal(reveal.answered.answer, 'Belshazzar');
+  assert.equal(reveal.answered.ref, 'Daniel 5:1-5');
+  assert.equal(reveal.countdown, undefined, 'nobody is walking any more');
+});
+
+test('four corners: the right corner follows the answer wherever it sits', () => {
+  [0, 1, 2, 3].forEach((at) => {
+    const opts = ['A', 'B', 'C', 'D'];
+    const p = normalizePuzzle({ id: 'fc-02', answer: opts[at], ref: 'X 1:1',
+      variants: [{ type: 'corners', prompt: 'Q?', options: opts }] });
+    const r = byType.corners.view(p, p.variants[0], 1);
+    assert.deepEqual(r.corners.map((c) => c.right), [0, 1, 2, 3].map((i) => i === at));
+  });
+});
+
+test('together: read it, go, then check it', () => {
+  const p = normalizePuzzle({ id: 'tg-01', answer: 'Line up by birthday, January to December, without talking',
+    variants: [{ type: 'challenge', seconds: 90,
+                 check: 'Start at one end and say your birthdays out loud.' }] });
+  const v = p.variants[0];
+  assert.equal(byType.challenge.stages(v), 2);
+  const read = byType.challenge.view(p, v, 0);
+  assert.equal(read.kind, 'challenge');
+  assert.equal(read.challenge, 'Line up by birthday, January to December, without talking');
+  assert.equal(read.countdown, undefined, 'nobody starts until GO');
+  assert.equal(read.go, undefined);
+  assert.equal(read.check, undefined, 'the check is not shown before the room has tried');
+  const go = byType.challenge.view(p, v, 1);
+  assert.equal(go.go, true);
+  assert.equal(go.countdown, 90);
+  assert.equal(go.check, undefined);
+  assert.equal(go.autoAdvance, undefined, 'the driver moves on when the room is ready');
+  assert.equal(go.advanceAtZero, undefined);
+  const done = byType.challenge.view(p, v, 2);
+  assert.equal(done.check, 'Start at one end and say your birthdays out loud.');
+  assert.equal(done.challenge, read.challenge);
+  assert.equal(done.countdown, undefined);
+});
+
+test('together: a challenge with no seconds gets a minute', () => {
+  const p = normalizePuzzle({ id: 'tg-02', answer: 'Count to twenty',
+    variants: [{ type: 'challenge', check: 'Twenty reached.' }] });
+  assert.equal(byType.challenge.view(p, p.variants[0], 1).countdown, 60);
+});
+
+test('pass it down hides the verse by itself and keeps it hidden until the end', () => {
+  const p = normalizePuzzle({ id: 'pd-01', answer: 'John 11:35',
+    variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' }] });
+  const v = p.variants[0];
+  assert.equal(byType.whisper.stages(v), 4);
+  const show = byType.whisper.view(p, v, 1);
+  assert.equal(show.quote, 'Jesus wept.');
+  assert.equal(show.countdown, 15);
+  assert.equal(show.advanceAtZero, true);
+  assert.equal(show.autoAdvance, undefined, 'no music while the verse is read');
+  [0, 2, 3].forEach((s) => {
+    assert.equal(byType.whisper.view(p, v, s).quote, undefined, 'the verse leaked at stage ' + s);
+  });
+  assert.equal(byType.whisper.view(p, v, 4).quote, 'Jesus wept.');
+});
+
+test('pass it down: instructions, then the whisper, then the one who says it, then the reveal', () => {
+  const p = normalizePuzzle({ id: 'pd-02', answer: 'John 11:35',
+    variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' },
+               { type: 'whisper', lang: 'fil', answer: 'Juan 11:35',
+                 quote: 'Si Jesus ay lumuha.', verse: 'Juan 11:35' }] });
+  const v = p.variants[0];
+  const view = (s) => byType.whisper.view(p, v, s);
+  assert.equal(view(0).instructions, true);
+  assert.equal(view(0).phase, undefined);
+  assert.equal(view(0).countdown, undefined);
+  assert.equal(view(1).instructions, undefined);
+  assert.equal(view(2).phase, 'whisper');
+  assert.equal(view(3).phase, 'say');
+  [0, 2, 3].forEach((s) => assert.equal(view(s).advanceAtZero, undefined, 'stage ' + s));
+  [0, 2, 3].forEach((s) => assert.equal(view(s).countdown, undefined, 'stage ' + s));
+  [0, 1, 2, 3].forEach((s) => assert.equal(view(s).answered, null, 'answer early at stage ' + s));
+  assert.equal(view(4).answered.answer, 'John 11:35');
+  assert.equal(view(4).countdown, undefined);
+  // The Tagalog card reveals the Tagalog reference.
+  const fil = byType.whisper.view(p, p.variants[1], 4);
+  assert.equal(fil.quote, 'Si Jesus ay lumuha.');
+  assert.equal(fil.answered.answer, 'Juan 11:35');
+  assert.equal(fil.badge, byType.whisper.view(p, p.variants[1], 1).badge);
+  assert.notEqual(fil.badge, view(4).badge);
+});
+
+test('pass it down is the only screen that advances itself at zero', () => {
+  const offenders = [];
+  let probed = 0;
+  Object.keys(byType).forEach((kind) => {
+    for (let stage = 0; stage < 5; stage += 1) {
+      const p = probeFor(kind);
+      probed += 1;
+      const v = byType[kind].view(p, p.variants[0], stage);
+      if (v && v.advanceAtZero === true && !(kind === 'whisper' && stage === 1)) {
+        offenders.push(kind + ' at stage ' + stage);
+      }
+    }
+  });
+  assert.ok(probed >= 5 * Object.keys(byType).length);
+  assert.deepEqual(offenders, []);
+  const p = probeFor('whisper');
+  assert.equal(byType.whisper.view(p, p.variants[0], 1).advanceAtZero, true);
+});
+
+const BOARD_ANSWERS = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+  { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }, { text: 'Matthew', points: 5 }];
+
+test('a board starts with every answer hidden and ends with all of them shown', () => {
+  const p = normalizePuzzle({ id: 'ta-01', answer: 'Disciples',
+    variants: [{ type: 'board', prompt: 'Name one of the twelve disciples', answers: BOARD_ANSWERS }] });
+  const v = p.variants[0];
+  assert.equal(byType.board.stages(v), 1);
+  const play = byType.board.view(p, v, 0);
+  assert.equal(play.kind, 'board');
+  assert.equal(play.prompt, 'Name one of the twelve disciples');
+  assert.equal(play.slots.length, 5);
+  assert.deepEqual(play.slots.map((x) => x.shown), [false, false, false, false, false]);
+  assert.deepEqual(play.slots.map((x) => x.number), [1, 2, 3, 4, 5]);
+  assert.equal(play.slots[2].text, 'Judas', 'the text travels with the view so a key can reveal it');
+  assert.equal(play.slots[2].points, 15);
+  assert.deepEqual(byType.board.view(p, v, 1).slots.map((x) => x.shown),
+                   [true, true, true, true, true]);
+  assert.equal(play.answered, null);
+});
+
+test('a board gives its reference with the whole board, and nothing at stage 0', () => {
+  const p = normalizePuzzle({ id: 'ta-01', answer: 'Disciples', ref: 'Matthew 10:2-4',
+    type: 'board', prompt: 'Name one of the twelve disciples', answers: BOARD_ANSWERS });
+  const v = p.variants[0];
+  assert.equal(byType.board.view(p, v, 0).answered, null);
+  assert.equal(byType.board.view(p, v, 1).answered.ref, 'Matthew 10:2-4');
+  const life = normalizePuzzle({ id: 'ta-02', answer: 'Camp', type: 'board', prompt: 'P',
+    answers: BOARD_ANSWERS });
+  assert.equal(byType.board.view(life, life.variants[0], 1).answered.ref, null);
 });

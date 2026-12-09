@@ -11,6 +11,15 @@
   --potato: #c0794a;
   --heat: #f2833a;
   --potato-dark: #6e4723;
+  /* Four Corners. Relative luminance, darkest to lightest: blue 0.046, red 0.164,
+     green 0.331, yellow 0.736, so no two are close in lightness as well as
+     hue. White text on red 4.9:1 and on blue 10.9:1; dark text on green 6.7:1
+     and on yellow 13.9:1. The name is always printed in the box, so colour is
+     never the only signal. */
+  --corner-red: #cf3a26;
+  --corner-blue: #17309a;
+  --corner-green: #2fb07a;
+  --corner-yellow: #f7e04a;
 }
 
 * { box-sizing: border-box; }
@@ -228,6 +237,43 @@ html, body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Team scores. Top centre: the badge is top-right, the back link top-left and
+   the stamp bottom-right, so the middle of the top edge is the free spot.
+   Capped on both axes (the bare vmin is the fallback; see .masked). Static. */
+.scoreboard {
+  position: fixed;
+  top: 2vmin;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3.4vmin;
+  font-size: min(3.4vmin, 2.4vw);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  max-width: 50vw;
+  color: var(--fg);
+  background: var(--card);
+  padding: 0.6vmin 2.4vmin;
+  border-radius: 10vmin;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* The standing scores under the Teams row on the start screen. */
+.start-teams { display: flex; align-items: center; gap: 1.6vmin;
+               font-size: 2.2vmin;
+               font-size: min(2.2vmin, 1.4vw);
+               color: var(--dim); letter-spacing: 0.08em; }
+.start-teams-scores { color: var(--fg); font-weight: 700; }
+/* New night: the same look as the dropdowns beside it. */
+.start-teams .start-clear { font-size: 1.8vmin;
+                            font-size: min(1.8vmin, 1.2vw);
+                            letter-spacing: 0.12em; text-transform: uppercase;
+                            padding: 0.6vmin 1.4vmin; border-radius: 0.8vmin;
+                            border: 0.2vmin solid var(--card); }
+.start-teams .start-clear:hover,
+.start-teams .start-clear:focus { color: var(--accent); }
 
 /* Back to the front page. Outside the click-to-advance area, and as faint as
    the id stamp so the room does not read it. */
@@ -526,6 +572,169 @@ html, body {
 @keyframes hp-pop { from { transform: scale(0.82); opacity: 0; }
                     to   { transform: none; opacity: 1; } }
 
+/* Group Up: GROUPS OF N, with the left-over line beneath and the countdown
+   (drawn by the generic code) below that. Same sizing pair as .hp-stop. */
+.gu-groups { font-size: 14vmin;
+             font-size: min(14vmin, 10vw); font-weight: 800;
+             letter-spacing: 0.06em; color: var(--accent); text-align: center;
+             animation: hp-pop 320ms ease-out 1; }
+.gu-leftover { font-size: 4vmin;
+               font-size: min(4vmin, 3vw); text-align: center;
+               max-width: 86vw; overflow-wrap: break-word; }
+
+/* Pick a Side: two panels, left and right, each labelled with the wall to walk
+   to. Every size is a bare vmin followed by the min() pair, for the reason
+   .masked carries one. The panels share the width and stay at one row; the
+   option wraps inside its panel. */
+.sides { display: flex; gap: 3vw; justify-content: center;
+         align-items: stretch; width: 94vw; }
+.side { flex: 1 1 0; min-width: 0; text-align: center;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 1.5vmin; padding: 2vmin 2vw;
+        border: 0.5vmin solid var(--dim); border-radius: 2vmin;
+        background: var(--card); }
+.side-wall { font-size: 3vmin;
+             font-size: min(3vmin, 2.2vw); font-weight: 800;
+             letter-spacing: 0.1em; color: var(--accent); }
+.side-option { font-size: 6vmin;
+               font-size: min(6vmin, 4vw); font-weight: 700; line-height: 1.2;
+               overflow-wrap: break-word; text-wrap: balance; }
+/* Once everyone has walked, both are put down together: the same on both
+   sides, so neither looks like the one to be on. */
+.sides-why .side { opacity: 0.55; }
+.side-why { font-size: 5vmin;
+            font-size: min(5vmin, 3.6vw); text-align: center;
+            max-width: 90vw; overflow-wrap: break-word; }
+
+/* Reverse Charades. TURN AROUND is the loud one; the word is large and can be
+   a long phrase, so it wraps and balances. The countdown (drawn by the generic
+   code) sits below. Every size is a bare vmin then the min() pair. */
+.rc-turn { font-size: 12vmin;
+           font-size: min(12vmin, 8vw); font-weight: 800;
+           letter-spacing: 0.04em; color: var(--accent); text-align: center;
+           max-width: 92vw; overflow-wrap: break-word; text-wrap: balance; }
+.rc-rule { font-size: 4vmin;
+           font-size: min(4vmin, 3vw); text-align: center;
+           max-width: 86vw; overflow-wrap: break-word; }
+.rc-category { font-size: 4vmin;
+               font-size: min(4vmin, 3vw); font-weight: 800;
+               letter-spacing: 0.12em; text-transform: uppercase;
+               color: var(--accent); text-align: center; }
+.rc-word { font-size: 11vmin;
+           font-size: min(11vmin, 8vw); font-weight: 800; line-height: 1.1;
+           text-align: center; max-width: 92vw;
+           overflow-wrap: break-word; text-wrap: balance; }
+
+/* Together: GO! above the challenge, then the check beneath it on the last
+   screen. Every size is a bare vmin followed by the min() pair, for the reason
+   .masked carries one. The countdown under GO! is drawn by the generic rule. */
+.tg-go { font-size: 14vmin;
+         font-size: min(14vmin, 12vw); font-weight: 800; letter-spacing: 0.06em;
+         color: var(--accent); text-align: center; }
+.tg-challenge { font-size: 8vmin;
+                font-size: min(8vmin, 5.4vw); font-weight: 700; line-height: 1.2;
+                max-width: 88vw; text-align: center;
+                overflow-wrap: break-word; text-wrap: balance; }
+.tg-check-label { font-size: 3.4vmin;
+                  font-size: min(3.4vmin, 2.6vw); font-weight: 800;
+                  letter-spacing: 0.12em; text-transform: uppercase;
+                  text-align: center; color: var(--accent); }
+.tg-check { font-size: 5vmin;
+            font-size: min(5vmin, 3.6vw); line-height: 1.3; max-width: 86vw;
+            text-align: center; overflow-wrap: break-word; text-wrap: balance; }
+
+/* Pass It Down: the verse, then the two instructions with nothing else on the
+   screen, then the verse again with its reference. Every size is a bare vmin
+   followed by the min() pair, for the reason .masked carries one. The verse is
+   sized by its length (see verseSize in paint.js) because the longest one, in
+   Tagalog, is four times the length of the shortest. */
+.pd-instructions { font-size: 6vmin;
+                   font-size: min(6vmin, 4.2vw); line-height: 1.3;
+                   max-width: 84vw; text-align: center; text-wrap: balance; }
+.pd-phase { font-size: 11vmin;
+            font-size: min(11vmin, 7vw); font-weight: 800; line-height: 1.15;
+            letter-spacing: 0.04em; max-width: 90vw; text-align: center;
+            color: var(--accent); text-wrap: balance; }
+.pd-verse { line-height: 1.3; max-width: 88vw; text-align: center;
+            overflow-wrap: break-word; text-wrap: balance; }
+.pd-short  { font-size: 10vmin; font-size: min(10vmin, 6.4vw); }
+.pd-medium { font-size: 7vmin;  font-size: min(7vmin, 4.6vw); }
+.pd-long   { font-size: 5.8vmin; font-size: min(5.8vmin, 3.8vw); }
+.pd-answer .answer { font-size: 5vmin; font-size: min(5vmin, 3.4vw);
+                     color: var(--accent); letter-spacing: 0.08em;
+                     max-width: 90vw; text-align: center; }
+
+/* Top Answers: the prompt, the numbered board, then strikes and the points.
+   Every size is a bare vmin followed by the min() pair, for the reason .masked
+   carries one. The board clears the scoreboard along the top (it ends about
+   7.5vmin down), and nothing here moves or flashes: STEAL! is a steady colour.
+   Two columns once there are more than four answers, filled down then across. */
+.body-board { width: 94vw; padding-top: 6.5vmin; gap: 2vmin; }
+.ta-prompt { font-size: 5.4vmin;
+             font-size: min(5.4vmin, 3.6vw); font-weight: 700; line-height: 1.2;
+             max-width: 90vw; text-align: center; text-wrap: balance; }
+.ta-slots { width: 100%; display: grid; grid-auto-flow: column;
+            grid-template-columns: 1fr 1fr; gap: 1.4vmin 2.4vmin; }
+.ta-one { grid-auto-flow: row; grid-template-columns: 1fr; }
+.ta-rows-3 { grid-template-rows: repeat(3, auto); }
+.ta-rows-4 { grid-template-rows: repeat(4, auto); }
+.ta-slot { display: flex; align-items: center; gap: 1.6vmin; min-height: 10vmin;
+           background: var(--card); border-radius: 1.6vmin; padding: 0.8vmin 1.8vmin;
+           border: 0.4vmin solid var(--dim); }
+.ta-slot.shown { border-color: var(--accent); }
+.ta-number { font-size: 5vmin; font-size: min(5vmin, 3.2vw); font-weight: 800;
+             color: var(--accent); min-width: 1.4em; text-align: center; }
+.ta-text { flex: 1; font-size: 5.2vmin; font-size: min(5.2vmin, 2.8vw);
+           font-weight: 700; line-height: 1.15; overflow-wrap: break-word; }
+.ta-points { font-size: 5.2vmin; font-size: min(5.2vmin, 2.8vw); font-weight: 800;
+             color: var(--accent); margin-left: auto; }
+.ta-status { display: flex; align-items: center; justify-content: center;
+             gap: 5vmin; min-height: 10vmin; }
+.ta-strikes { display: flex; gap: 1.4vmin; }
+.ta-strike { width: 8.4vmin; height: 8.4vmin; display: inline-flex;
+             align-items: center; justify-content: center;
+             border: 0.4vmin solid var(--dim); border-radius: 1.4vmin;
+             font-size: 6.4vmin; font-size: min(6.4vmin, 4.4vw); font-weight: 800;
+             color: var(--bad); }
+.ta-strike.struck { border-color: var(--bad); }
+.ta-steal { font-size: 8vmin; font-size: min(8vmin, 5.4vw); font-weight: 800;
+            letter-spacing: 0.06em; color: var(--bg); background: var(--bad);
+            padding: 0.4vmin 2.4vmin; border-radius: 1.6vmin; }
+.ta-total { display: flex; align-items: baseline; gap: 1.6vmin; }
+.ta-total-label { font-size: 3vmin; font-size: min(3vmin, 2vw); letter-spacing: 0.16em;
+                  color: var(--dim); }
+.ta-total-number { font-size: 8vmin; font-size: min(8vmin, 5.4vw); font-weight: 800;
+                   color: var(--accent); }
+
+/* Four Corners: a 2x2 grid laid out as the room is - red front left, blue front
+   right, green back left, yellow back right. Every size is a bare vmin followed
+   by the min() pair, for the reason .masked carries one. Each box is a flat
+   colour with its NAME on it, so colour is never the only signal. */
+.corners { display: grid; grid-template-columns: 1fr 1fr; gap: 2vmin;
+           width: 94vw; }
+.corner { min-width: 0; text-align: center; display: flex;
+          flex-direction: column; justify-content: center; gap: 0.8vmin;
+          padding: 2vmin 2vw; border-radius: 2vmin;
+          border: 0.8vmin solid transparent; color: #fff;
+          background: var(--corner-red); }
+.corner-red { background: var(--corner-red); }
+.corner-blue { background: var(--corner-blue); }
+.corner-green { background: var(--corner-green); color: var(--bg); }
+.corner-yellow { background: var(--corner-yellow); color: var(--bg); }
+.corner-name { font-size: 2.6vmin;
+               font-size: min(2.6vmin, 2vw); font-weight: 800;
+               letter-spacing: 0.2em; }
+.corner-text { font-size: 5vmin;
+               font-size: min(5vmin, 3.4vw); font-weight: 700; line-height: 1.2;
+               overflow-wrap: break-word; text-wrap: balance; }
+/* The reveal: the right box at full strength with a heavy border, the rest
+   dimmed. A steady change, never a flash. */
+.revealed .corner.wrong { opacity: 0.3; }
+.revealed .corner.right { border-color: var(--fg); border-width: 1.4vmin; }
+.sit-down { font-size: 5vmin;
+            font-size: min(5vmin, 3.8vw); font-weight: 800; letter-spacing: 0.08em;
+            text-align: center; color: var(--accent); max-width: 94vw; }
+
 /* A list card's answer: several names, comma-separated, and it wraps. .answer is
    12vmin and shared by every other game, where one word is all it ever holds, so
    a list has its own size and the shared rule is left alone. Capped on BOTH axes
@@ -564,5 +773,15 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .hp-orbit, .hp-hop, .hp-turn { animation: none; }
   .hp-wisp { animation: none; opacity: 0.5; }
-  .hp-stop { animation: none; }
+  .hp-stop, .gu-groups { animation: none; }
 }
+
+/* The room's clock. Capped on BOTH axes, like .masked, with the bare vmin as
+   the fallback for a browser that does not understand min(). No animation on
+   either state: a number that flashes at a youth group is a hazard, and the
+   change to TIME! in the accent colour is signal enough. */
+.countdown { font-size: 22vmin;
+             font-size: min(22vmin, 18vw);
+             font-weight: 800; letter-spacing: 0.04em;
+             text-align: center; font-variant-numeric: tabular-nums; }
+.countdown.done { color: var(--accent); }

@@ -304,3 +304,68 @@ test('gm reads BibleGames when it is used, not when the file loads', () => {
     'gm.js must not depend on being loaded last');
   assert.deepEqual(early(deck()).map((r) => r.id), rows(deck()).map((r) => r.id));
 });
+
+test('a sides row works as "<left> / <right>"', () => {
+  const r = rows({ id: 'pick-a-side', puzzles: [
+    { id: 'ps-01', answer: "Lions' den or fiery furnace",
+      variants: [{ type: 'sides', options: ["Lions' den", 'Fiery furnace'] }] }] })[0];
+  assert.equal(r.working, "Lions' den / Fiery furnace");
+  assert.deepEqual(r.workings, ["Lions' den / Fiery furnace"]);
+});
+
+test('a charades row works as "<category>: <word>"', () => {
+  const r = rows({ id: 'charades', puzzles: [
+    { id: 'rc-01', answer: 'Noah',
+      variants: [{ type: 'charades', category: 'Character' }] }] })[0];
+  assert.equal(r.working, 'Character: Noah');
+  assert.deepEqual(r.workings, ['Character: Noah']);
+});
+
+test('a challenge row works as its check', () => {
+  const r = rows({ id: 'together', puzzles: [
+    { id: 'tg-01', answer: 'Count to twenty',
+      variants: [{ type: 'challenge', check: 'Twenty reached with no repeats.' }] }] })[0];
+  assert.equal(r.working, 'Twenty reached with no repeats.');
+  assert.deepEqual(r.workings, ['Twenty reached with no repeats.']);
+});
+
+test('a corners row shows the colour and the answer', () => {
+  const mk = (opts, answer) => rows({ id: 'four-corners', puzzles: [
+    { id: 'fc-01', answer, ref: 'Daniel 5:1-5',
+      variants: [{ type: 'corners', prompt: 'Q?', options: opts }] }] })[0];
+  const r = mk(['Nebuchadnezzar', 'Belshazzar', 'Darius', 'Cyrus'], 'Belshazzar');
+  assert.equal(r.working, 'BLUE: Belshazzar');
+  assert.deepEqual(r.workings, ['BLUE: Belshazzar']);
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'A').working, 'RED: A');
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'C').working, 'GREEN: C');
+  assert.equal(mk(['A', 'B', 'C', 'D'], 'D').working, 'YELLOW: D');
+});
+
+test('a whisper row works as the verse and its reference', () => {
+  const r = rows({ id: 'pass-it-down', puzzles: [
+    { id: 'pd-01', answer: 'John 11:35',
+      variants: [{ type: 'whisper', quote: 'Jesus wept.', verse: 'John 11:35' }] }] })[0];
+  assert.equal(r.working, 'Jesus wept.');
+  assert.deepEqual(r.workings, ['Jesus wept.']);
+});
+
+test('a board row lists every answer with its points', () => {
+  const r = rows({ id: 'top-answers', puzzles: [
+    { id: 'ta-01', answer: 'Disciples',
+      variants: [{ type: 'board', prompt: 'Name one of the twelve disciples',
+        answers: [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                  { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }] }] }] })[0];
+  assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10');
+  assert.deepEqual(r.workings, [r.working]);
+});
+
+test('a fact board row adds the true answers it leaves off, so a right answer is not marked wrong', () => {
+  const r = rows({ id: 'top-answers', puzzles: [
+    { id: 'ta-01', answer: 'Disciples', ref: 'Matthew 10:2-4', type: 'board',
+      prompt: 'Name one of the twelve disciples',
+      answers: [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 }],
+      alsoRight: ['Bartholomew', 'Thaddeus (Lebbeus)'] }] })[0];
+  assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10'
+    + ' \u2014 also right, not on the board: Bartholomew, Thaddeus (Lebbeus)');
+});

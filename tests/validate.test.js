@@ -257,3 +257,131 @@ test('a green report says when the atlas was not there to check against', () => 
     globalThis.BibleGames.atlas = saved;
   }
 });
+
+test('a deck-level teams field must be false or "required"', () => {
+  const withTeams = (t) => Object.assign(ok(), { teams: t });
+  assert.deepEqual(validate(withTeams('required')).errors, []);
+  assert.deepEqual(validate(withTeams(false)).errors, []);
+  assert.deepEqual(validate(ok()).errors, []);
+  assert.match(errs(withTeams(true)), /teams/);
+  assert.match(errs(withTeams('yes')), /teams/);
+});
+
+test('a card group size must be an integer from 2 to 6', () => {
+  const withGroup = (g) => Object.assign(ok(), { puzzles: [
+    { id: 'gu-01', answer: 'Find one thing in common',
+      variants: [{ type: 'card', kind: 'task', group: g }] }] });
+  assert.deepEqual(validate(withGroup(2)).errors, []);
+  assert.deepEqual(validate(withGroup(6)).errors, []);
+  [1, 7, 2.5, '4'].forEach((g) => assert.match(errs(withGroup(g)), /group/, String(g)));
+});
+
+test('a sides variant needs exactly two non-empty options', () => {
+  const withOpts = (o) => Object.assign(ok(), { puzzles: [
+    { id: 'ps-01', answer: 'A or B', variants: [{ type: 'sides', options: o }] }] });
+  assert.deepEqual(validate(withOpts(['A', 'B'])).errors, []);
+  [undefined, [], ['A'], ['A', 'B', 'C'], ['A', ''], ['A', '  '], ['A', 'A']].forEach((o) => {
+    assert.match(errs(withOpts(o)), /sides|options/i, JSON.stringify(o));
+  });
+});
+
+test('sides options that are not an array are reported, not thrown on', () => {
+  const withOpts = (o) => Object.assign(ok(), { puzzles: [
+    { id: 'ps-01', answer: 'A or B', variants: [{ type: 'sides', options: o }] }] });
+  ['AB', { 0: 'A', 1: 'B', length: 2 }, 42].forEach((o) => {
+    let r;
+    assert.doesNotThrow(() => { r = validate(withOpts(o)); }, JSON.stringify(o));
+    assert.match(r.errors.join(' | '), /sides needs exactly 2 options/, JSON.stringify(o));
+  });
+});
+
+test('a charades variant needs one of the four categories and a sensible time', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'rc-01', answer: 'Noah', variants: [Object.assign({ type: 'charades' }, extra)] }] });
+  ['Character', 'Story', 'Object', 'Place'].forEach((c) => {
+    assert.deepEqual(validate(withV({ category: c })).errors, [], c);
+  });
+  [undefined, 'Animal', 'character', ''].forEach((c) => {
+    assert.match(errs(withV({ category: c })), /category/, String(c));
+  });
+  assert.deepEqual(validate(withV({ category: 'Story', seconds: 90 })).errors, []);
+  [0, -5, 'ninety', 2.5, 601].forEach((s) => {
+    assert.match(errs(withV({ category: 'Story', seconds: s })), /seconds/, String(s));
+  });
+});
+
+test('a corners variant needs four distinct options, one of them the answer, and a ref', () => {
+  const withC = (o, extra) => Object.assign(ok(), { puzzles: [Object.assign(
+    { id: 'fc-01', answer: 'A', ref: 'Genesis 1:1',
+      variants: [{ type: 'corners', prompt: 'Q?', options: o }] }, extra || {})] });
+  assert.deepEqual(validate(withC(['A', 'B', 'C', 'D'])).errors, []);
+  [undefined, [], ['A', 'B', 'C'], ['A', 'B', 'C', 'D', 'E'], ['A', 'B', 'C', ''],
+    'ABCD'].forEach((o) => {
+    assert.match(errs(withC(o)), /corners|options/i, JSON.stringify(o));
+  });
+  assert.match(errs(withC(['A', 'B', 'B', 'C'])), /twice|same/i);
+  assert.match(errs(withC(['X', 'B', 'C', 'D'])), /answer.*not one of/i);
+  assert.match(errs(withC(['A', 'B', 'C', 'D'], { ref: undefined })), /ref/i);
+});
+
+test('a challenge variant needs a check, and a sensible time when it has one', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'tg-01', answer: 'Count to twenty', variants: [Object.assign({ type: 'challenge' }, extra)] }] });
+  assert.deepEqual(validate(withV({ check: 'Twenty reached.' })).errors, []);
+  assert.deepEqual(validate(withV({ check: 'Twenty reached.', seconds: 90 })).errors, []);
+  [undefined, '', '   ', 5, ['x'], {}].forEach((c) => {
+    assert.match(errs(withV({ check: c })), /check/, JSON.stringify(c));
+  });
+  [9, 301, -5, 'ninety', 2.5, [], {}].forEach((s) => {
+    assert.match(errs(withV({ check: 'Ok.', seconds: s })), /seconds/, JSON.stringify(s));
+  });
+  assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 10 })).errors, []);
+  assert.deepEqual(validate(withV({ check: 'Ok.', seconds: 300 })).errors, []);
+});
+
+test('a whisper variant needs its verse text and its reference', () => {
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'pd-01', answer: 'John 11:35', variants: [Object.assign({ type: 'whisper' }, extra)] }] });
+  assert.deepEqual(validate(withV({ quote: 'Jesus wept.', verse: 'John 11:35' })).errors, []);
+  [undefined, '', '   ', 5, ['x']].forEach((q) => {
+    assert.match(errs(withV({ quote: q, verse: 'John 11:35' })), /quote/, JSON.stringify(q));
+  });
+  [undefined, '', '   ', 5, ['x']].forEach((r) => {
+    assert.match(errs(withV({ quote: 'Jesus wept.', verse: r })), /verse/, JSON.stringify(r));
+  });
+});
+
+test('a board needs a prompt and four to eight answers, each with text and whole positive points, no text twice', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ text: 'Answer ' + (i + 1), points: 10 - i }));
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'Disciples', variants: [Object.assign({ type: 'board', prompt: 'Name one' }, extra)] }] });
+  [4, 5, 8].forEach((n) => assert.deepEqual(validate(withV({ answers: mk(n) })).errors, [], n + ' answers'));
+  [undefined, null, 'x', {}, mk(3), mk(9), []].forEach((a) => {
+    assert.match(errs(withV({ answers: a })), /answers/, JSON.stringify(a) && JSON.stringify(a).slice(0, 30));
+  });
+  assert.match(errs(Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'D', variants: [{ type: 'board', answers: mk(5) }] }] })), /prompt/);
+  const bad = (i, change) => { const a = mk(5); Object.assign(a[i], change); return a; };
+  [['', 'text'], ['  ', 'text'], [7, 'text'], [null, 'text']].forEach(([t]) => {
+    assert.match(errs(withV({ answers: bad(1, { text: t }) })), /text/, JSON.stringify(t));
+  });
+  [0, -3, 2.5, '10', null, undefined, NaN].forEach((pts) => {
+    assert.match(errs(withV({ answers: bad(2, { points: pts }) })), /points/, String(pts));
+  });
+  assert.match(errs(withV({ answers: bad(3, { text: 'Answer 1' }) })), /twice|same|duplicate/i);
+  assert.match(errs(withV({ answers: [null, ...mk(4)] })), /\{ text, points \}/);
+});
+
+test('a board\'s alsoRight is optional, a list of names, and never one that is on the board', () => {
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ text: 'Answer ' + (i + 1), points: 10 - i }));
+  const withV = (extra) => Object.assign(ok(), { puzzles: [
+    { id: 'ta-01', answer: 'Disciples', variants: [Object.assign({ type: 'board', prompt: 'Name one', answers: mk(5) }, extra)] }] });
+  assert.deepEqual(validate(withV({})).errors, []);
+  assert.deepEqual(validate(withV({ alsoRight: ['Bartholomew', 'Thaddeus (Lebbeus)'] })).errors, []);
+  [[], 'Bartholomew', {}].forEach((bad) => {
+    assert.match(errs(withV({ alsoRight: bad })), /alsoRight/, JSON.stringify(bad));
+  });
+  assert.match(errs(withV({ alsoRight: ['Bartholomew', ''] })), /alsoRight 2/);
+  assert.match(errs(withV({ alsoRight: ['Bartholomew', 7] })), /alsoRight 2/);
+  assert.match(errs(withV({ alsoRight: ['answer 3'] })), /alsoRight 1: answer 3 is on the board/);
+});

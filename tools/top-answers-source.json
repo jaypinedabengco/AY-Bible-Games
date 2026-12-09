@@ -1,0 +1,1409 @@
+{
+ "source": "King James Version (getBible: kjv); a second form from the World English Bible (web) or Young's Literal Translation (ylt) where `t` says so",
+ "verses": [
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 10,
+   "v": 2,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/10.json",
+   "text": "Now the names of the twelve apostles are these; The first, Simon, who is called Peter, and Andrew his brother; James the son of Zebedee, and John his brother;"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 10,
+   "v": 4,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/10.json",
+   "text": "Simon the Canaanite, and Judas Iscariot, who also betrayed him."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 10,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/10.json",
+   "text": "Philip, and Bartholomew; Thomas, and Matthew the publican; James the son of Alpheus, and Lebbeus, whose surname was Thaddeus;"
+  },
+  {
+   "t": "web",
+   "b": 42,
+   "c": 6,
+   "v": 15,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/web/42/6.json",
+   "text": "Matthew; Thomas; James, the son of Alphaeus; Simon, who was called the Zealot;"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 8,
+   "v": 2,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/8.json",
+   "text": "And if thou refuse to let them go, behold, I will smite all thy borders with frogs:"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 7,
+   "v": 19,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/7.json",
+   "text": "And the Lord spake unto Moses, Say unto Aaron, Take thy rod, and stretch out thine hand upon the waters of Egypt, upon their streams, upon their rivers, and upon their ponds, and upon all their pools of water, that they may become blood; and that there may be blood throughout all the land of Egypt, both in vessels of wood, and in vessels of stone."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 10,
+   "v": 21,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/10.json",
+   "text": "And the Lord said unto Moses, Stretch out thine hand toward heaven, that there may be darkness over the land of Egypt, even darkness which may be felt."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 10,
+   "v": 4,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/10.json",
+   "text": "Else, if thou refuse to let my people go, behold, to morrow will I bring the locusts into thy coast:"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 9,
+   "v": 18,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/9.json",
+   "text": "Behold, to morrow about this time I will cause it to rain a very grievous hail, such as hath not been in Egypt since the foundation thereof even until now."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 8,
+   "v": 21,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/8.json",
+   "text": "Else, if thou wilt not let my people go, behold, I will send swarms of flies upon thee, and upon thy servants, and upon thy people, and into thy houses: and the houses of the Egyptians shall be full of swarms of flies, and also the ground whereon they are."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 8,
+   "v": 16,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/8.json",
+   "text": "And the Lord said unto Moses, Say unto Aaron, Stretch out thy rod, and smite the dust of the land, that it may become lice throughout all the land of Egypt."
+  },
+  {
+   "t": "ylt",
+   "b": 2,
+   "c": 8,
+   "v": 16,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/ylt/2/8.json",
+   "text": "And Jehovah saith unto Moses, `Say unto Aaron, Stretch out thy rod, and smite the dust of the land, and it hath become gnats in all the land of Egypt.'"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 11,
+   "v": 5,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/11.json",
+   "text": "And all the firstborn in the land of Egypt shall die, from the firstborn of Pharaoh that sitteth upon his throne, even unto the firstborn of the maidservant that is behind the mill; and all the firstborn of beasts."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 9,
+   "v": 3,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/9.json",
+   "text": "Behold, the hand of the Lord is upon thy cattle which is in the field, upon the horses, upon the asses, upon the camels, upon the oxen, and upon the sheep: there shall be a very grievous murrain."
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 9,
+   "v": 3,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/9.json",
+   "text": "behold, the hand of Yahweh is on your livestock which are in the field, on the horses, on the donkeys, on the camels, on the herds, and on the flocks with a very grievous pestilence."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 9,
+   "v": 9,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/9.json",
+   "text": "And it shall become small dust in all the land of Egypt, and shall be a boil breaking forth with blains upon man, and upon beast, throughout all the land of Egypt."
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 9,
+   "v": 9,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/9.json",
+   "text": "It shall become small dust over all the land of Egypt, and shall be a boil breaking out with boils on man and on animal, throughout all the land of Egypt.”  "
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 35,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/35.json",
+   "text": "The sons of Rachel; Joseph, and Benjamin:"
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 35,
+   "v": 23,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/35.json",
+   "text": "The sons of Leah; Reuben, Jacob’s firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:"
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 35,
+   "v": 25,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/35.json",
+   "text": "And the sons of Bilhah, Rachel’s handmaid; Dan, and Naphtali:"
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 35,
+   "v": 26,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/35.json",
+   "text": "And the sons of Zilpah, Leah’s handmaid; Gad, and Asher: these are the sons of Jacob, which were born to him in Padan–aram."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 1,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "In the beginning God created the heaven and the earth."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 1,
+   "v": 1,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/1.json",
+   "text": "Now these are the names of the children of Israel, which came into Egypt; every man and his household came with Jacob."
+  },
+  {
+   "t": "kjv",
+   "b": 3,
+   "c": 1,
+   "v": 1,
+   "book": "Leviticus",
+   "url": "https://api.getbible.net/v2/kjv/3/1.json",
+   "text": "And the Lord called unto Moses, and spake unto him out of the tabernacle of the congregation, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 4,
+   "c": 1,
+   "v": 1,
+   "book": "Numbers",
+   "url": "https://api.getbible.net/v2/kjv/4/1.json",
+   "text": "And the Lord spake unto Moses in the wilderness of Sinai, in the tabernacle of the congregation, on the first day of the second month, in the second year after they were come out of the land of Egypt, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 5,
+   "c": 1,
+   "v": 1,
+   "book": "Deuteronomy",
+   "url": "https://api.getbible.net/v2/kjv/5/1.json",
+   "text": "These be the words which Moses spake unto all Israel on this side Jordan in the wilderness, in the plain over against the Red sea, between Paran, and Tophel, and Laban, and Hazeroth, and Dizahab."
+  },
+  {
+   "t": "kjv",
+   "b": 48,
+   "c": 5,
+   "v": 22,
+   "book": "Galatians",
+   "url": "https://api.getbible.net/v2/kjv/48/5.json",
+   "text": "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,"
+  },
+  {
+   "t": "web",
+   "b": 48,
+   "c": 5,
+   "v": 22,
+   "book": "Galatians",
+   "url": "https://api.getbible.net/v2/web/48/5.json",
+   "text": "  But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith,"
+  },
+  {
+   "t": "kjv",
+   "b": 48,
+   "c": 5,
+   "v": 23,
+   "book": "Galatians",
+   "url": "https://api.getbible.net/v2/kjv/48/5.json",
+   "text": "Meekness, temperance: against such there is no law."
+  },
+  {
+   "t": "web",
+   "b": 48,
+   "c": 5,
+   "v": 23,
+   "book": "Galatians",
+   "url": "https://api.getbible.net/v2/web/48/5.json",
+   "text": "gentleness, and self-control. Against such things there is no law."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 6,
+   "v": 35,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/6.json",
+   "text": "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 8,
+   "v": 12,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/8.json",
+   "text": "Then spake Jesus again unto them, saying, I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 10,
+   "v": 11,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/10.json",
+   "text": "I am the good shepherd: the good shepherd giveth his life for the sheep."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 14,
+   "v": 6,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/14.json",
+   "text": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 10,
+   "v": 9,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/10.json",
+   "text": "I am the door: by me if any man enter in, he shall be saved, and shall go in and out, and find pasture."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 11,
+   "v": 25,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/11.json",
+   "text": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:"
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 15,
+   "v": 1,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/15.json",
+   "text": "I am the true vine, and my Father is the husbandman."
+  },
+  {
+   "t": "kjv",
+   "b": 49,
+   "c": 6,
+   "v": 16,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/kjv/49/6.json",
+   "text": "Above all, taking the shield of faith, wherewith ye shall be able to quench all the fiery darts of the wicked."
+  },
+  {
+   "t": "kjv",
+   "b": 49,
+   "c": 6,
+   "v": 17,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/kjv/49/6.json",
+   "text": "And take the helmet of salvation, and the sword of the Spirit, which is the word of God:"
+  },
+  {
+   "t": "kjv",
+   "b": 49,
+   "c": 6,
+   "v": 14,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/kjv/49/6.json",
+   "text": "Stand therefore, having your loins girt about with truth, and having on the breastplate of righteousness;"
+  },
+  {
+   "t": "web",
+   "b": 49,
+   "c": 6,
+   "v": 14,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/web/49/6.json",
+   "text": "Stand therefore, having the utility belt of truth buckled around your waist, and having put on the breastplate of righteousness,"
+  },
+  {
+   "t": "kjv",
+   "b": 49,
+   "c": 6,
+   "v": 15,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/kjv/49/6.json",
+   "text": "And your feet shod with the preparation of the gospel of peace;"
+  },
+  {
+   "t": "kjv",
+   "b": 32,
+   "c": 1,
+   "v": 1,
+   "book": "Jonah",
+   "url": "https://api.getbible.net/v2/kjv/32/1.json",
+   "text": "Now the word of the Lord came unto Jonah the son of Amittai, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 39,
+   "c": 1,
+   "v": 1,
+   "book": "Malachi",
+   "url": "https://api.getbible.net/v2/kjv/39/1.json",
+   "text": "The burden of the word of the Lord to Israel by Malachi."
+  },
+  {
+   "t": "kjv",
+   "b": 33,
+   "c": 1,
+   "v": 1,
+   "book": "Micah",
+   "url": "https://api.getbible.net/v2/kjv/33/1.json",
+   "text": "The word of the Lord that came to Micah the Morasthite in the days of Jotham, Ahaz, and Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem."
+  },
+  {
+   "t": "kjv",
+   "b": 28,
+   "c": 1,
+   "v": 1,
+   "book": "Hosea",
+   "url": "https://api.getbible.net/v2/kjv/28/1.json",
+   "text": "The word of the Lord that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel."
+  },
+  {
+   "t": "kjv",
+   "b": 30,
+   "c": 1,
+   "v": 1,
+   "book": "Amos",
+   "url": "https://api.getbible.net/v2/kjv/30/1.json",
+   "text": "The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake."
+  },
+  {
+   "t": "kjv",
+   "b": 29,
+   "c": 1,
+   "v": 1,
+   "book": "Joel",
+   "url": "https://api.getbible.net/v2/kjv/29/1.json",
+   "text": "The word of the Lord that came to Joel the son of Pethuel."
+  },
+  {
+   "t": "kjv",
+   "b": 34,
+   "c": 1,
+   "v": 1,
+   "book": "Nahum",
+   "url": "https://api.getbible.net/v2/kjv/34/1.json",
+   "text": "The burden of Nineveh. The book of the vision of Nahum the Elkoshite."
+  },
+  {
+   "t": "kjv",
+   "b": 35,
+   "c": 1,
+   "v": 1,
+   "book": "Habakkuk",
+   "url": "https://api.getbible.net/v2/kjv/35/1.json",
+   "text": "The burden which Habakkuk the prophet did see."
+  },
+  {
+   "t": "kjv",
+   "b": 31,
+   "c": 1,
+   "v": 1,
+   "book": "Obadiah",
+   "url": "https://api.getbible.net/v2/kjv/31/1.json",
+   "text": "The vision of Obadiah. Thus saith the Lord God concerning Edom; We have heard a rumour from the Lord, and an ambassador is sent among the heathen, Arise ye, and let us rise up against her in battle."
+  },
+  {
+   "t": "kjv",
+   "b": 36,
+   "c": 1,
+   "v": 1,
+   "book": "Zephaniah",
+   "url": "https://api.getbible.net/v2/kjv/36/1.json",
+   "text": "The word of the Lord which came unto Zephaniah the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hizkiah, in the days of Josiah the son of Amon, king of Judah."
+  },
+  {
+   "t": "kjv",
+   "b": 37,
+   "c": 1,
+   "v": 1,
+   "book": "Haggai",
+   "url": "https://api.getbible.net/v2/kjv/37/1.json",
+   "text": "In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the Lord by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 38,
+   "c": 1,
+   "v": 1,
+   "book": "Zechariah",
+   "url": "https://api.getbible.net/v2/kjv/38/1.json",
+   "text": "In the eighth month, in the second year of Darius, came the word of the Lord unto Zechariah, the son of Berechiah, the son of Iddo the prophet, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 13,
+   "v": 24,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/13.json",
+   "text": "And the woman bare a son, and called his name Samson: and the child grew, and the Lord blessed him."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 16,
+   "v": 31,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/16.json",
+   "text": "Then his brethren and all the house of his father came down, and took him, and brought him up, and buried him between Zorah and Eshtaol in the buryingplace of Manoah his father. And he judged Israel twenty years. "
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 6,
+   "v": 36,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/6.json",
+   "text": "And Gideon said unto God, If thou wilt save Israel by mine hand, as thou hast said,"
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 4,
+   "v": 4,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/4.json",
+   "text": "And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 3,
+   "v": 15,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/3.json",
+   "text": "But when the children of Israel cried unto the Lord, the Lord raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded: and by him the children of Israel sent a present unto Eglon the king of Moab."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 12,
+   "v": 7,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/12.json",
+   "text": "And Jephthah judged Israel six years. Then died Jephthah the Gileadite, and was buried in one of the cities of Gilead."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 3,
+   "v": 9,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/3.json",
+   "text": "And when the children of Israel cried unto the Lord, the Lord raised up a deliverer to the children of Israel, who delivered them, even Othniel the son of Kenaz, Caleb’s younger brother."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 3,
+   "v": 31,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/3.json",
+   "text": "And after him was Shamgar the son of Anath, which slew of the Philistines six hundred men with an ox goad: and he also delivered Israel. "
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 12,
+   "v": 11,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/12.json",
+   "text": "And after him Elon, a Zebulonite, judged Israel; and he judged Israel ten years."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 10,
+   "v": 1,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/10.json",
+   "text": "And after Abimelech there arose to defend Israel Tola the son of Puah, the son of Dodo, a man of Issachar; and he dwelt in Shamir in mount Ephraim."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 10,
+   "v": 2,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/10.json",
+   "text": "And he judged Israel twenty and three years, and died, and was buried in Shamir."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 10,
+   "v": 3,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/10.json",
+   "text": "And after him arose Jair, a Gileadite, and judged Israel twenty and two years."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 12,
+   "v": 8,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/12.json",
+   "text": "And after him Ibzan of Beth–lehem judged Israel."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 12,
+   "v": 13,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/12.json",
+   "text": "And after him Abdon the son of Hillel, a Pirathonite, judged Israel."
+  },
+  {
+   "t": "kjv",
+   "b": 9,
+   "c": 4,
+   "v": 16,
+   "book": "1 Samuel",
+   "url": "https://api.getbible.net/v2/kjv/9/4.json",
+   "text": "And the man said unto Eli, I am he that came out of the army, and I fled to day out of the army. And he said, What is there done, my son?"
+  },
+  {
+   "t": "kjv",
+   "b": 9,
+   "c": 4,
+   "v": 18,
+   "book": "1 Samuel",
+   "url": "https://api.getbible.net/v2/kjv/9/4.json",
+   "text": "And it came to pass, when he made mention of the ark of God, that he fell from off the seat backward by the side of the gate, and his neck brake, and he died: for he was an old man, and heavy. And he had judged Israel forty years."
+  },
+  {
+   "t": "kjv",
+   "b": 9,
+   "c": 7,
+   "v": 15,
+   "book": "1 Samuel",
+   "url": "https://api.getbible.net/v2/kjv/9/7.json",
+   "text": "And Samuel judged Israel all the days of his life."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 10,
+   "v": 33,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/10.json",
+   "text": "But a certain Samaritan, as he journeyed, came where he was: and when he saw him, he had compassion on him,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 11,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "And he said, A certain man had two sons:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 13,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "And not many days after the younger son gathered all together, and took his journey into a far country, and there wasted his substance with riotous living."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "And he spake many things unto them in parables, saying, Behold, a sower went forth to sow;"
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 13,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/13.json",
+   "text": "He spoke to them many things in parables, saying, “Behold, a farmer went out to sow. "
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 3,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "And he spake this parable unto them, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 4,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 25,
+   "v": 1,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/25.json",
+   "text": "Then shall the kingdom of heaven be likened unto ten virgins, which took their lamps, and went forth to meet the bridegroom."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 25,
+   "v": 15,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/25.json",
+   "text": "And unto one he gave five talents, to another two, and to another one; to every man according to his several ability; and straightway took his journey."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 31,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Another parable put he forth unto them, saying, The kingdom of heaven is like to a grain of mustard seed, which a man took, and sowed in his field:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 8,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "Either what woman having ten pieces of silver, if she lose one piece, doth not light a candle, and sweep the house, and seek diligently till she find it?"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 7,
+   "v": 24,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/7.json",
+   "text": "Therefore whosoever heareth these sayings of mine, and doeth them, I will liken him unto a wise man, which built his house upon a rock:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 7,
+   "v": 26,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/7.json",
+   "text": "And every one that heareth these sayings of mine, and doeth them not, shall be likened unto a foolish man, which built his house upon the sand:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 24,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Another parable put he forth unto them, saying, The kingdom of heaven is likened unto a man which sowed good seed in his field:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 25,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "But while men slept, his enemy came and sowed tares among the wheat, and went his way."
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 13,
+   "v": 25,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/13.json",
+   "text": "but while people slept, his enemy came and sowed darnel weeds also among the wheat, and went away. "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 33,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Another parable spake he unto them; The kingdom of heaven is like unto leaven, which a woman took, and hid in three measures of meal, till the whole was leavened."
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 13,
+   "v": 33,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/13.json",
+   "text": "  He spoke another parable to them. “The Kingdom of Heaven is like yeast, which a woman took, and hid in three measuresof meal, until it was all leavened.”  "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 44,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Again, the kingdom of heaven is like unto treasure hid in a field; the which when a man hath found, he hideth, and for joy thereof goeth and selleth all that he hath, and buyeth that field."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 46,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Who, when he had found one pearl of great price, went and sold all that he had, and bought it."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 13,
+   "v": 47,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "Again, the kingdom of heaven is like unto a net, that was cast into the sea, and gathered of every kind:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 18,
+   "v": 32,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/18.json",
+   "text": "Then his lord, after that he had called him, said unto him, O thou wicked servant, I forgave thee all that debt, because thou desiredst me:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 20,
+   "v": 1,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/20.json",
+   "text": "For the kingdom of heaven is like unto a man that is an householder, which went out early in the morning to hire labourers into his vineyard."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 21,
+   "v": 28,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/21.json",
+   "text": "But what think ye? A certain man had two sons; and he came to the first, and said, Son, go work to day in my vineyard."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 21,
+   "v": 33,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/21.json",
+   "text": "Hear another parable: There was a certain householder, which planted a vineyard, and hedged it round about, and digged a winepress in it, and built a tower, and let it out to husbandmen, and went into a far country:"
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 21,
+   "v": 33,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/21.json",
+   "text": "  “Hear another parable. There was a man who was a master of a household, who planted a vineyard, set a hedge about it, dug a wine press in it, built a tower, leased it out to farmers, and went into another country. "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 22,
+   "v": 2,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/22.json",
+   "text": "The kingdom of heaven is like unto a certain king, which made a marriage for his son,"
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 22,
+   "v": 2,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/22.json",
+   "text": "“The Kingdom of Heaven is like a certain king, who made a marriage feast for his son, "
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 12,
+   "v": 16,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/12.json",
+   "text": "And he spake a parable unto them, saying, The ground of a certain rich man brought forth plentifully:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 14,
+   "v": 16,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/14.json",
+   "text": "Then said he unto him, A certain man made a great supper, and bade many:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 16,
+   "v": 19,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/16.json",
+   "text": "There was a certain rich man, which was clothed in purple and fine linen, and fared sumptuously every day:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 16,
+   "v": 20,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/16.json",
+   "text": "And there was a certain beggar named Lazarus, which was laid at his gate, full of sores,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 18,
+   "v": 1,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/18.json",
+   "text": "And he spake a parable unto them to this end, that men ought always to pray, and not to faint;"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 18,
+   "v": 2,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/18.json",
+   "text": "Saying, There was in a city a judge, which feared not God, neither regarded man:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 18,
+   "v": 3,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/18.json",
+   "text": "And there was a widow in that city; and she came unto him, saying, Avenge me of mine adversary."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 18,
+   "v": 9,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/18.json",
+   "text": "And he spake this parable unto certain which trusted in themselves that they were righteous, and despised others:"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 18,
+   "v": 10,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/18.json",
+   "text": "Two men went up into the temple to pray; the one a Pharisee, and the other a publican."
+  },
+  {
+   "t": "web",
+   "b": 42,
+   "c": 18,
+   "v": 10,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/web/42/18.json",
+   "text": "“Two men went up into the temple to pray; one was a Pharisee, and the other was a tax collector. "
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 19,
+   "v": 13,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/19.json",
+   "text": "And he called his ten servants, and delivered them ten pounds, and said unto them, Occupy till I come."
+  },
+  {
+   "t": "web",
+   "b": 42,
+   "c": 19,
+   "v": 13,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/web/42/19.json",
+   "text": "He called ten servants of his, and gave them ten mina coins, and told them, ‘Conduct business until I come.’ "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 14,
+   "v": 21,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/14.json",
+   "text": "And they that had eaten were about five thousand men, beside women and children."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 14,
+   "v": 25,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/14.json",
+   "text": "And in the fourth watch of the night Jesus went unto them, walking on the sea."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 26,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And he saith unto them, Why are ye fearful, O ye of little faith? Then he arose, and rebuked the winds and the sea; and there was a great calm."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 17,
+   "v": 12,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/17.json",
+   "text": "And as he entered into a certain village, there met him ten men that were lepers, which stood afar off:"
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 11,
+   "v": 43,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/11.json",
+   "text": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 10,
+   "v": 52,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/10.json",
+   "text": "And Jesus said unto him, Go thy way; thy faith hath made thee whole. And immediately he received his sight, and followed Jesus in the way. "
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 2,
+   "v": 9,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/2.json",
+   "text": "When the ruler of the feast had tasted the water that was made wine, and knew not whence it was: (but the servants which drew the water knew;) the governor of the feast called the bridegroom,"
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 2,
+   "v": 4,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/2.json",
+   "text": "And when they could not come nigh unto him for the press, they uncovered the roof where he was: and when they had broken it up, they let down the bed wherein the sick of the palsy lay."
+  },
+  {
+   "t": "web",
+   "b": 41,
+   "c": 2,
+   "v": 4,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/web/41/2.json",
+   "text": "When they could not come near to him for the crowd, they removed the roof where he was. When they had broken it up, they let down the mat that the paralytic was lying on."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 15,
+   "v": 38,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/15.json",
+   "text": "And they that did eat were four thousand men, beside women and children."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 5,
+   "v": 22,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/5.json",
+   "text": "And, behold, there cometh one of the rulers of the synagogue, Jairus by name; and when he saw him, he fell at his feet,"
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 5,
+   "v": 42,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/5.json",
+   "text": "And straightway the damsel arose, and walked; for she was of the age of twelve years. And they were astonished with a great astonishment."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 7,
+   "v": 12,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/7.json",
+   "text": "Now when he came nigh to the gate of the city, behold, there was a dead man carried out, the only son of his mother, and she was a widow: and much people of the city was with her."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 7,
+   "v": 15,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/7.json",
+   "text": "And he that was dead sat up, and began to speak. And he delivered him to his mother."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 5,
+   "v": 6,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/5.json",
+   "text": "And when they had this done, they inclosed a great multitude of fishes: and their net brake."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And Jesus put forth his hand, and touched him, saying, I will; be thou clean. And immediately his leprosy was cleansed."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 5,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And when Jesus was entered into Capernaum, there came unto him a centurion, beseeching him,"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 13,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And Jesus said unto the centurion, Go thy way; and as thou hast believed, so be it done unto thee. And his servant was healed in the selfsame hour."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 14,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And when Jesus was come into Peter’s house, he saw his wife’s mother laid, and sick of a fever."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 8,
+   "v": 15,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/8.json",
+   "text": "And he touched her hand, and the fever left her: and she arose, and ministered unto them."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 5,
+   "v": 27,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/5.json",
+   "text": "When she had heard of Jesus, came in the press behind, and touched his garment."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 5,
+   "v": 29,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/5.json",
+   "text": "And straightway the fountain of her blood was dried up; and she felt in her body that she was healed of that plague."
+  },
+  {
+   "t": "kjv",
+   "b": 45,
+   "c": 1,
+   "v": 1,
+   "book": "Romans",
+   "url": "https://api.getbible.net/v2/kjv/45/1.json",
+   "text": "Paul, a servant of Jesus Christ, called to be an apostle, separated unto the gospel of God,"
+  },
+  {
+   "t": "kjv",
+   "b": 49,
+   "c": 1,
+   "v": 1,
+   "book": "Ephesians",
+   "url": "https://api.getbible.net/v2/kjv/49/1.json",
+   "text": "Paul, an apostle of Jesus Christ by the will of God, to the saints which are at Ephesus, and to the faithful in Christ Jesus:"
+  },
+  {
+   "t": "kjv",
+   "b": 50,
+   "c": 1,
+   "v": 1,
+   "book": "Philippians",
+   "url": "https://api.getbible.net/v2/kjv/50/1.json",
+   "text": "Paul and Timotheus, the servants of Jesus Christ, to all the saints in Christ Jesus which are at Philippi, with the bishops and deacons:"
+  },
+  {
+   "t": "kjv",
+   "b": 48,
+   "c": 1,
+   "v": 1,
+   "book": "Galatians",
+   "url": "https://api.getbible.net/v2/kjv/48/1.json",
+   "text": "Paul, an apostle, (not of men, neither by man, but by Jesus Christ, and God the Father, who raised him from the dead;)"
+  },
+  {
+   "t": "kjv",
+   "b": 51,
+   "c": 1,
+   "v": 1,
+   "book": "Colossians",
+   "url": "https://api.getbible.net/v2/kjv/51/1.json",
+   "text": "Paul, an apostle of Jesus Christ by the will of God, and Timotheus our brother,"
+  },
+  {
+   "t": "kjv",
+   "b": 46,
+   "c": 1,
+   "v": 1,
+   "book": "1 Corinthians",
+   "url": "https://api.getbible.net/v2/kjv/46/1.json",
+   "text": "Paul, called to be an apostle of Jesus Christ through the will of God, and Sosthenes our brother,"
+  },
+  {
+   "t": "kjv",
+   "b": 56,
+   "c": 1,
+   "v": 1,
+   "book": "Titus",
+   "url": "https://api.getbible.net/v2/kjv/56/1.json",
+   "text": "Paul, a servant of God, and an apostle of Jesus Christ, according to the faith of God’s elect, and the acknowledging of the truth which is after godliness;"
+  },
+  {
+   "t": "kjv",
+   "b": 57,
+   "c": 1,
+   "v": 1,
+   "book": "Philemon",
+   "url": "https://api.getbible.net/v2/kjv/57/1.json",
+   "text": "Paul, a prisoner of Jesus Christ, and Timothy our brother, unto Philemon our dearly beloved, and fellowlabourer,"
+  },
+  {
+   "t": "kjv",
+   "b": 52,
+   "c": 1,
+   "v": 1,
+   "book": "1 Thessalonians",
+   "url": "https://api.getbible.net/v2/kjv/52/1.json",
+   "text": "Paul, and Silvanus, and Timotheus, unto the church of the Thessalonians which is in God the Father and in the Lord Jesus Christ: Grace be unto you, and peace, from God our Father, and the Lord Jesus Christ."
+  },
+  {
+   "t": "kjv",
+   "b": 54,
+   "c": 1,
+   "v": 1,
+   "book": "1 Timothy",
+   "url": "https://api.getbible.net/v2/kjv/54/1.json",
+   "text": "Paul, an apostle of Jesus Christ by the commandment of God our Saviour, and Lord Jesus Christ, which is our hope;"
+  },
+  {
+   "t": "kjv",
+   "b": 54,
+   "c": 1,
+   "v": 2,
+   "book": "1 Timothy",
+   "url": "https://api.getbible.net/v2/kjv/54/1.json",
+   "text": "Unto Timothy, my own son in the faith: Grace, mercy, and peace, from God our Father and Jesus Christ our Lord."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 8,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Remember the sabbath day, to keep it holy."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 12,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Honour thy father and thy mother: that thy days may be long upon the land which the Lord thy God giveth thee."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 15,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not steal."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 13,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not kill."
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 20,
+   "v": 13,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/20.json",
+   "text": "  “You shall not murder.  "
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 3,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt have no other gods before me."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 4,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not make unto thee any graven image, or any likeness of any thing that is in heaven above, or that is in the earth beneath, or that is in the water under the earth:"
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 20,
+   "v": 4,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/20.json",
+   "text": "  “You shall not make for yourselves an idol, nor any image of anything that is in the heavens above, or that is in the earth beneath, or that is in the water under the earth:"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 16,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not bear false witness against thy neighbour."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 17,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not covet thy neighbour’s house, thou shalt not covet thy neighbour’s wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor any thing that is thy neighbour’s."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 7,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 20,
+   "v": 14,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/20.json",
+   "text": "Thou shalt not commit adultery."
+  }
+ ]
+}

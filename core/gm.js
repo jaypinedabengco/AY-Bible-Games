@@ -46,7 +46,7 @@
     return credentials(user, pass) === hash;
   }
 
-  function workingOf(variant) {
+  function workingOf(variant, answer) {
     // A quote puzzle's working IS the line on screen: it is what the game
     // master needs to match against what the room is staring at.
     if (variant.type === 'quote') { return variant.quote || null; }
@@ -62,6 +62,49 @@
     // A binary puzzle's working is the question, because that is what the room
     // is staring at. The answer itself is the row's own answer line.
     if (variant.type === 'binary') { return variant.prompt || null; }
+    // A sides row's working is the two options, because that is what the room
+    // is staring at; there is no answer to check them against.
+    if (variant.type === 'sides') {
+      return variant.options && variant.options.length === 2
+        ? variant.options[0] + ' / ' + variant.options[1] : null;
+    }
+
+    // A corners row's working is the colour of the right corner and its answer,
+    // because that is where the room is about to be standing.
+    if (variant.type === 'corners') {
+      var at = (variant.options || []).indexOf(variant.answer || answer);
+      return at === -1 ? null
+        : ['RED', 'BLUE', 'GREEN', 'YELLOW'][at] + ': ' + (variant.answer || answer);
+    }
+
+    // A challenge row's working is how to tell the room did it: that is what
+    // the Game Master is asked to judge.
+    if (variant.type === 'challenge') { return variant.check || null; }
+
+    // A whisper row's working is the verse the front of each line was shown:
+    // that is what the Game Master compares the last person's version against.
+    if (variant.type === 'whisper') { return variant.quote || null; }
+
+    // A board row's working is every answer with its points: the Game Master
+    // is asked "is that on the board?", and the whole board answers it. A fact
+    // board is shorter than its list, so the true answers it leaves off follow:
+    // a guess that is right but not on the board must not be marked wrong.
+    if (variant.type === 'board') {
+      var onBoard = (variant.answers || []).map(function (a) {
+        return a.text + ' ' + a.points;
+      }).join(' \u00b7 ');
+      if (!onBoard) { return null; }
+      var also = variant.alsoRight || [];
+      return also.length
+        ? onBoard + ' \u2014 also right, not on the board: ' + also.join(', ')
+        : onBoard;
+    }
+
+    // A charades row's working is what the team is looking at.
+    if (variant.type === 'charades') {
+      return (variant.category ? variant.category + ': ' : '') + (answer || '');
+    }
+
     // An ordering puzzle's working is the SEQUENCE. The game master is being
     // asked "was the room right?", and the only way to answer that is to see
     // the order, so a row showing anything else is useless here.
@@ -89,7 +132,9 @@
       });
       // The projector draws ONE variant and the GM cannot know which, so carry
       // every working a puzzle might ask.
-      var workings = p.variants.map(workingOf).filter(Boolean);
+      var workings = p.variants.map(function (v) {
+        return workingOf(v, p.answer);
+      }).filter(Boolean);
       return {
         id: p.id,
         answer: p.answer,

@@ -1,0 +1,317 @@
+[
+ {
+  "ref": "John 11:35",
+  "book": 43,
+  "chapter": 11,
+  "from": 35,
+  "to": 35
+ },
+ {
+  "ref": "Psalm 23:1",
+  "book": 19,
+  "chapter": 23,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Philippians 4:13",
+  "book": 50,
+  "chapter": 4,
+  "from": 13,
+  "to": 13
+ },
+ {
+  "ref": "Genesis 1:1",
+  "book": 1,
+  "chapter": 1,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "1 Thessalonians 5:16-17",
+  "book": 52,
+  "chapter": 5,
+  "from": 16,
+  "to": 17
+ },
+ {
+  "ref": "Psalm 119:105",
+  "book": 19,
+  "chapter": 119,
+  "from": 105,
+  "to": 105
+ },
+ {
+  "ref": "Exodus 20:8",
+  "book": 2,
+  "chapter": 20,
+  "from": 8,
+  "to": 8
+ },
+ {
+  "ref": "1 John 4:19",
+  "book": 62,
+  "chapter": 4,
+  "from": 19,
+  "to": 19
+ },
+ {
+  "ref": "Psalm 56:3",
+  "book": 19,
+  "chapter": 56,
+  "from": 3,
+  "to": 3
+ },
+ {
+  "ref": "Luke 1:37",
+  "book": 42,
+  "chapter": 1,
+  "from": 37,
+  "to": 37
+ },
+ {
+  "ref": "Romans 3:23",
+  "book": 45,
+  "chapter": 3,
+  "from": 23,
+  "to": 23
+ },
+ {
+  "ref": "Psalm 100:1",
+  "book": 19,
+  "chapter": 100,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Hebrews 13:8",
+  "book": 58,
+  "chapter": 13,
+  "from": 8,
+  "to": 8
+ },
+ {
+  "ref": "1 Peter 5:7",
+  "book": 60,
+  "chapter": 5,
+  "from": 7,
+  "to": 7
+ },
+ {
+  "ref": "1 John 4:8",
+  "book": 62,
+  "chapter": 4,
+  "from": 8,
+  "to": 8
+ },
+ {
+  "ref": "Psalm 118:24",
+  "book": 19,
+  "chapter": 118,
+  "from": 24,
+  "to": 24
+ },
+ {
+  "ref": "Proverbs 17:17",
+  "book": 20,
+  "chapter": 17,
+  "from": 17,
+  "to": 17
+ },
+ {
+  "ref": "Romans 6:23",
+  "book": 45,
+  "chapter": 6,
+  "from": 23,
+  "to": 23
+ },
+ {
+  "ref": "Ephesians 2:8",
+  "book": 49,
+  "chapter": 2,
+  "from": 8,
+  "to": 8
+ },
+ {
+  "ref": "2 Timothy 1:7",
+  "book": 55,
+  "chapter": 1,
+  "from": 7,
+  "to": 7
+ },
+ {
+  "ref": "Hebrews 11:1",
+  "book": 58,
+  "chapter": 11,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Matthew 11:28",
+  "book": 40,
+  "chapter": 11,
+  "from": 28,
+  "to": 28
+ },
+ {
+  "ref": "Revelation 14:12",
+  "book": 66,
+  "chapter": 14,
+  "from": 12,
+  "to": 12
+ },
+ {
+  "ref": "Matthew 6:33",
+  "book": 40,
+  "chapter": 6,
+  "from": 33,
+  "to": 33
+ },
+ {
+  "ref": "Psalm 46:1",
+  "book": 19,
+  "chapter": 46,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Psalm 37:4",
+  "book": 19,
+  "chapter": 37,
+  "from": 4,
+  "to": 4
+ },
+ {
+  "ref": "John 15:13",
+  "book": 43,
+  "chapter": 15,
+  "from": 13,
+  "to": 13
+ },
+ {
+  "ref": "Proverbs 22:6",
+  "book": 20,
+  "chapter": 22,
+  "from": 6,
+  "to": 6
+ },
+ {
+  "ref": "Isaiah 26:3",
+  "book": 23,
+  "chapter": 26,
+  "from": 3,
+  "to": 3
+ },
+ {
+  "ref": "1 John 1:9",
+  "book": 62,
+  "chapter": 1,
+  "from": 9,
+  "to": 9
+ },
+ {
+  "ref": "Jeremiah 29:11",
+  "book": 24,
+  "chapter": 29,
+  "from": 11,
+  "to": 11
+ },
+ {
+  "ref": "Romans 8:28",
+  "book": 45,
+  "chapter": 8,
+  "from": 28,
+  "to": 28
+ },
+ {
+  "ref": "John 3:16",
+  "book": 43,
+  "chapter": 3,
+  "from": 16,
+  "to": 16
+ },
+ {
+  "ref": "Joshua 1:9",
+  "book": 6,
+  "chapter": 1,
+  "from": 9,
+  "to": 9
+ },
+ {
+  "ref": "Proverbs 3:5-6",
+  "book": 20,
+  "chapter": 3,
+  "from": 5,
+  "to": 6
+ },
+ {
+  "ref": "Isaiah 40:31",
+  "book": 23,
+  "chapter": 40,
+  "from": 31,
+  "to": 31
+ },
+ {
+  "ref": "1 Timothy 4:12",
+  "book": 54,
+  "chapter": 4,
+  "from": 12,
+  "to": 12
+ },
+ {
+  "ref": "Psalm 139:14",
+  "book": 19,
+  "chapter": 139,
+  "from": 14,
+  "to": 14
+ },
+ {
+  "ref": "Psalm 121:1-2",
+  "book": 19,
+  "chapter": 121,
+  "from": 1,
+  "to": 2
+ },
+ {
+  "ref": "Revelation 3:20",
+  "book": 66,
+  "chapter": 3,
+  "from": 20,
+  "to": 20
+ },
+ {
+  "ref": "Psalm 27:1",
+  "book": 19,
+  "chapter": 27,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Ecclesiastes 12:1",
+  "book": 21,
+  "chapter": 12,
+  "from": 1,
+  "to": 1
+ },
+ {
+  "ref": "Isaiah 41:10",
+  "book": 23,
+  "chapter": 41,
+  "from": 10,
+  "to": 10
+ },
+ {
+  "ref": "Micah 6:8",
+  "book": 33,
+  "chapter": 6,
+  "from": 8,
+  "to": 8
+ },
+ {
+  "ref": "Psalm 23:4",
+  "book": 19,
+  "chapter": 23,
+  "from": 4,
+  "to": 4
+ }
+]

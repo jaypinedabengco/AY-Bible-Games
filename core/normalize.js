@@ -10,8 +10,9 @@
 
   var VARIANT_KEYS = ['type', 'clues', 'img', 'prompt', 'options', 'items',
                       'correct', 'quote', 'verse', 'clue',
-                      'extent', 'at', 'kind',
-                      'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty'];
+                      'extent', 'at', 'kind', 'group',
+                      'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
+                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -29,6 +30,25 @@
       // ANSWER. It decides how many screens the card has, so a dropped `kind`
       // is a knowledge card that never reveals - silently, in a hall.
       kind: v.kind || null,
+      // Group Up: how many to a group. Dropped here, every group card quietly
+      // becomes a plain STOP card - the same silent failure `kind` once had.
+      group: v.group || null,
+      // Reverse Charades: the kind of thing to act, and an optional clock for
+      // this card. Dropped here, every card loses its category and every clock
+      // quietly becomes sixty seconds - the same silent failure `kind` had.
+      category: v.category || null,
+      seconds: v.seconds === undefined ? null : v.seconds,
+      // Together: how the room can tell it did the challenge. Dropped here,
+      // the last screen of every challenge is blank - the same silent failure
+      // `kind` had.
+      check: v.check || null,
+      // Top Answers: the board's numbered answers, each { text, points }.
+      // Dropped here, every board is empty - the same silent failure `kind` had.
+      answers: v.answers || null,
+      // Top Answers: true answers a fact board leaves off, for the Game Master
+      // only, so a right answer is not marked wrong. Dropped here, the Game
+      // Master page quietly loses them - the same silent failure `kind` had.
+      alsoRight: v.alsoRight || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

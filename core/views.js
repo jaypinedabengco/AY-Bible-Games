@@ -138,6 +138,9 @@
     return !!variant && (variant.kind === 'knowledge' || variant.kind === 'list');
   }
 
+  // Front left, front right, back left, back right: the order of the room.
+  var CORNER_COLOURS = ['red', 'blue', 'green', 'yellow'];
+
   var byType = {
     rebus: {
       stages: function () { return 2; },
@@ -343,6 +346,14 @@
       view: function (puzzle, variant, stage) {
         var v = base('card', puzzle, variant);
         v.phase = stage === 0 ? 'playing' : (stage === 1 ? 'stop' : 'card');
+        // Group Up: the STOP screen becomes GROUPS OF N with a silent clock.
+        // advanceAtZero is deliberately NOT set - the driver waits for
+        // stragglers and presses the key when the room is ready.
+        if (stage === 1 && variant && variant.group) {
+          v.phase = 'groups';
+          v.group = variant.group;
+          v.countdown = 10;
+        }
         // The ONLY screen in this project that moves without a keypress. This
         // function stays pure and says only THAT it wants a clock; boot.js
         // owns the clock, because the deck - and so the range - is in scope
@@ -360,6 +371,143 @@
         // sets it smaller than every other answer in the project. Said only
         // when true, so a task or knowledge view is exactly what it was.
         if (variant && variant.kind === 'list') { v.list = true; }
+        return v;
+      },
+    },
+    sides: {
+      // Two screens: everyone walks to a wall, then one person from each side
+      // says why. There is no right side, so nothing is ever revealed and
+      // `answered` stays null - the puzzle's `answer` ('<left> or <right>') is
+      // only its identity.
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('sides', puzzle, variant);
+        v.prompt = variant.prompt || null;
+        v.left = variant.options[0];
+        v.right = variant.options[1];
+        if (stage === 0) {
+          // A silent clock for the walk. advanceAtZero is deliberately NOT set:
+          // the driver waits for stragglers and presses the key.
+          v.countdown = 10;
+        } else {
+          v.why = true;
+        }
+        v.answered = null;
+        return v;
+      },
+    },
+    // Four Corners. Two screens: everyone walks to the corner they believe, then
+    // the right corner lights. The corner order is the ROOM's, fixed: front
+    // left, front right, back left, back right. A silent clock for the walk;
+    // advanceAtZero is deliberately NOT set - the driver waits for stragglers.
+    corners: {
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('corners', puzzle, variant);
+        v.prompt = variant.prompt || null;
+        var right = (variant.answer || puzzle.answer);
+        v.corners = variant.options.map(function (text, i) {
+          var c = { colour: CORNER_COLOURS[i], text: text };
+          // Said only at the reveal, so nothing before it can be read off the
+          // view - including by a renderer that mistakes absent for false.
+          if (stage >= 1) { c.right = text === right; }
+          return c;
+        });
+        if (stage === 0) {
+          v.countdown = 10;
+        } else {
+          v.sitDown = true;
+        }
+        v.answered = answered(puzzle, stage, 1, variant);
+        return v;
+      },
+    },
+    // Reverse Charades. Three screens: the guesser turns round (and the word is
+    // NOT in the view - this is the screen they may still be facing), the team
+    // acts it out against the clock, then the word for the guesser.
+    // advanceAtZero is deliberately not set: the driver scores and presses on.
+    charades: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('charades', puzzle, variant);
+        v.answered = null;
+        if (stage === 0) {
+          v.turnAround = true;
+          return v;
+        }
+        v.word = puzzle.answer;
+        v.category = variant.category;
+        if (stage === 1) { v.countdown = variant.seconds || 60; }
+        return v;
+      },
+    },
+    // Pass It Down. Five screens: how to line up; the verse, read by the front
+    // of each line under a fifteen-second clock that moves the game on BY ITSELF
+    // at zero; then two screens with no verse on them at all - the whisper, and
+    // the last in each line saying it aloud - and the verse and its reference
+    // at the end. The verse is left OUT of the view at stages 0, 2 and 3, not
+    // hidden by the renderer, so nothing can show it by mistake. It is the one
+    // screen that sets advanceAtZero, and it sets no autoAdvance: the clock is
+    // silent but for the beep, and nothing plays music while a verse is read.
+    whisper: {
+      stages: function () { return 4; },
+      view: function (puzzle, variant, stage) {
+        var v = base('whisper', puzzle, variant);
+        v.answered = null;
+        if (stage === 0) {
+          v.instructions = true;
+        } else if (stage === 1) {
+          v.quote = variant.quote;
+          v.countdown = 15;
+          v.advanceAtZero = true;
+        } else if (stage === 2) {
+          v.phase = 'whisper';
+        } else if (stage === 3) {
+          v.phase = 'say';
+        } else {
+          v.quote = variant.quote;
+          // The reference is the answer, in the language of the card.
+          v.answered = { answer: variant.answer || puzzle.answer, ref: null };
+        }
+        return v;
+      },
+    },
+    // Top Answers. Two screens: the board in play, then every answer shown. The
+    // view ALWAYS carries each answer's text and points, so a key can reveal one
+    // without another trip to the deck; `shown` says whether the renderer may
+    // draw them. boot.js merges the live state (what was revealed, the strikes,
+    // whether it was awarded) into the view before painting at stage 0, and
+    // paint.js puts text in the page ONLY for a shown slot. The reference shows
+    // with the whole board, the way every other Bible game shows its reference
+    // at the reveal; a church-life board has none, so shows nothing more.
+    board: {
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('board', puzzle, variant);
+        v.answered = answered(puzzle, stage, 1, variant);
+        v.prompt = variant.prompt;
+        v.slots = (variant.answers || []).map(function (a, i) {
+          return { number: i + 1, text: a.text, points: a.points, shown: stage >= 1 };
+        });
+        return v;
+      },
+    },
+    // Together. Three screens: read the challenge (no clock - nobody starts
+    // until GO), GO! with the clock, then how to tell whether the room did it.
+    // advanceAtZero is deliberately not set: the driver moves on when the room
+    // is ready, not when a timer says so.
+    challenge: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('challenge', puzzle, variant);
+        v.answered = null;
+        v.challenge = puzzle.answer;
+        if (stage === 1) {
+          v.go = true;
+          v.countdown = variant.seconds || 60;
+        } else if (stage >= 2) {
+          v.check = variant.check;
+        }
         return v;
       },
     },

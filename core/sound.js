@@ -356,6 +356,39 @@
     });
   }
 
+  // One short tone for the end of a countdown. Its own oscillator and gain,
+  // deliberately NOT tracked with the loop's nodes: stop() must neither cut it
+  // short nor be the thing that ends it. It ends itself, because a tone that
+  // is never stopped is a drone. Returns whether a tone was started; every
+  // failure returns false, since a muted laptop must not stop the game.
+  var BEEP_HZ = 880;
+  var BEEP_S = 0.25;
+  var BEEP_GAIN = 0.2;
+
+  function beep() {
+    try {
+      var c = context();
+      if (!c) { return false; }
+      if (c.state === 'suspended' && c.resume) {
+        var resumed = c.resume();
+        if (resumed && resumed.catch) { resumed.catch(function () {}); }
+      }
+      var t = c.currentTime;
+      var osc = c.createOscillator();
+      var amp = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = BEEP_HZ;
+      amp.gain.value = BEEP_GAIN;
+      osc.connect(amp);
+      amp.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + BEEP_S);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   root.BibleGames = root.BibleGames || {};
-  root.BibleGames.sound = { delayMs: delayMs, play: play, stop: stop, song: SONG };
+  root.BibleGames.sound = { delayMs: delayMs, play: play, stop: stop, beep: beep, song: SONG };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

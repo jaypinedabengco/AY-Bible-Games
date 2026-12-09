@@ -11,7 +11,8 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
+  var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
   // list  - a recall challenge, then the valid answers; four screens
@@ -59,6 +60,10 @@
     if (typeof v.weight !== 'number' || !(v.weight > 0)) {
       errors.push(where + ': weight must be a positive number (got ' + v.weight + ')');
     }
+    if (v.group !== null && v.group !== undefined
+        && !(Number.isInteger(v.group) && v.group >= 2 && v.group <= 6)) {
+      errors.push(where + ': group must be an integer from 2 to 6 (got ' + v.group + ')');
+    }
     if (v.type === 'rebus') {
       if (!v.clues || !v.clues.length) {
         errors.push(where + ': rebus needs a non-empty clues array');
@@ -95,6 +100,130 @@
         });
         if (dupes.length) {
           errors.push(where + ': the same option twice (' + dupes[0] + ')');
+        }
+      }
+    }
+    if (v.type === 'sides') {
+      // Two walls, two options: a third has nowhere to stand, and a blank or
+      // repeated one is a wall with nothing on it.
+      var sideOpts = v.options;
+      if (!Array.isArray(sideOpts) || sideOpts.length !== 2) {
+        errors.push(where + ': sides needs exactly 2 options');
+      } else if (sideOpts.some(function (o) {
+        return typeof o !== 'string' || !o.trim();
+      })) {
+        errors.push(where + ': sides options must be non-empty text');
+      } else if (sideOpts[0].trim() === sideOpts[1].trim()) {
+        errors.push(where + ': sides options are the same (' + sideOpts[0] + ')');
+      }
+    }
+    if (v.type === 'corners') {
+      // Four corners of the hall, four options: a fifth has nowhere to stand.
+      // The answer is one of them (a corner must light) and the ref is how the
+      // Game Master settles an argument, so it is required here.
+      var cOpts = v.options;
+      if (!Array.isArray(cOpts) || cOpts.length !== 4) {
+        errors.push(where + ': corners needs exactly 4 options');
+      } else if (cOpts.some(function (o) {
+        return typeof o !== 'string' || !o.trim();
+      })) {
+        errors.push(where + ': corners options must be non-empty text');
+      } else {
+        var cAns = v.answer || p.answer;
+        if (cOpts.indexOf(cAns) === -1) {
+          errors.push(where + ': answer "' + cAns + '" is not one of its options');
+        }
+        var cDupes = cOpts.filter(function (o, i) { return cOpts.indexOf(o) !== i; });
+        if (cDupes.length) {
+          errors.push(where + ': the same option twice (' + cDupes[0] + ')');
+        }
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': corners needs a ref'); }
+    }
+    if (v.type === 'charades') {
+      if (CHARADES_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': charades category must be one of '
+          + CHARADES_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      if (v.seconds !== undefined && v.seconds !== null
+          && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
+               && v.seconds >= 1 && v.seconds <= 600)) {
+        errors.push(where + ': charades seconds must be a whole number from 1 to 600');
+      }
+    }
+    if (v.type === 'challenge') {
+      // The check is how the Game Master tells whether the room did it; a
+      // challenge with none cannot be judged. Guarded for type: a number or an
+      // array here must report, not throw on .trim().
+      if (typeof v.check !== 'string' || !v.check.trim()) {
+        errors.push(where + ': a challenge needs a check (non-empty text)');
+      }
+      if (v.seconds !== undefined && v.seconds !== null
+          && !(typeof v.seconds === 'number' && v.seconds % 1 === 0
+               && v.seconds >= 10 && v.seconds <= 300)) {
+        errors.push(where + ': challenge seconds must be a whole number from 10 to 300');
+      }
+    }
+    if (v.type === 'whisper') {
+      // Both are shown to the room, the verse first and its reference when it
+      // is revealed, so unlike a quote there is no dormant form: a whisper with
+      // no text has nothing to read to the front of the line. Guarded for type:
+      // a number or an array here must report, not throw on .trim().
+      if (typeof v.quote !== 'string' || !v.quote.trim()) {
+        errors.push(where + ': a whisper needs its quote (the verse text)');
+      }
+      if (typeof v.verse !== 'string' || !v.verse.trim()) {
+        errors.push(where + ': a whisper needs its verse (the reference)');
+      }
+    }
+    if (v.type === 'board') {
+      // The projector draws one numbered slot per answer, and keys 1 to 8 reveal
+      // them: fewer than four is not a board and more than eight has no key.
+      // Each answer is read aloud and judged at a glance, so it needs its text
+      // and whole points, and two the same would be two slots for one guess.
+      if (typeof v.prompt !== 'string' || !v.prompt.trim()) {
+        errors.push(where + ': a board needs its prompt');
+      }
+      var boardAnswers = v.answers;
+      if (!Array.isArray(boardAnswers) || boardAnswers.length < 4 || boardAnswers.length > 8) {
+        errors.push(where + ': a board needs answers: four to eight of them');
+      } else {
+        var seenText = {};
+        boardAnswers.forEach(function (a, n) {
+          var at = where + ' answer ' + (n + 1);
+          if (!a || typeof a !== 'object') {
+            errors.push(at + ': a board answer must be { text, points }');
+            return;
+          }
+          if (typeof a.text !== 'string' || !a.text.trim()) {
+            errors.push(at + ': text must be non-empty');
+          } else if (seenText[a.text.trim()]) {
+            errors.push(at + ': the same text twice (' + a.text + ')');
+          } else {
+            seenText[a.text.trim()] = true;
+          }
+          if (typeof a.points !== 'number' || a.points % 1 !== 0 || !(a.points > 0)) {
+            errors.push(at + ': points must be a positive whole number');
+          }
+        });
+      }
+      // The true answers a fact board leaves off, for the Game Master. Each a
+      // name, and never one that IS on the board - that would tell the Game
+      // Master a revealed answer is missing.
+      if (v.alsoRight !== null && v.alsoRight !== undefined) {
+        if (!Array.isArray(v.alsoRight) || !v.alsoRight.length) {
+          errors.push(where + ': alsoRight must be a list of answers');
+        } else {
+          v.alsoRight.forEach(function (t, n) {
+            if (typeof t !== 'string' || !t.trim()) {
+              errors.push(where + ' alsoRight ' + (n + 1) + ': must be non-empty text');
+            } else if (Array.isArray(boardAnswers) && boardAnswers.some(function (a) {
+              return a && typeof a.text === 'string'
+                && a.text.trim().toLowerCase() === t.trim().toLowerCase();
+            })) {
+              errors.push(where + ' alsoRight ' + (n + 1) + ': ' + t + ' is on the board');
+            }
+          });
         }
       }
     }
@@ -208,6 +337,12 @@
     var errors = [];
     var notices = [];
     var seen = {};
+
+    // Deck-level, and read from the raw deck: normalizeDeck does not carry it.
+    // false turns teams off for this game; 'required' makes them part of it.
+    if (deck.teams !== undefined && deck.teams !== false && deck.teams !== 'required') {
+      errors.push('teams must be false or "required" (got ' + JSON.stringify(deck.teams) + ')');
+    }
 
     // Structural checks run over EVERY puzzle; playability checks run over the
     // ones this session would actually play.

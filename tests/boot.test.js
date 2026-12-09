@@ -424,12 +424,21 @@ test('every redraw cancels the pending advance and the music first', () => {
 });
 
 test('leaving the game entirely stops the music', () => {
-  // S tears the host down and goes back to the start screen. Without this the
-  // loop plays on underneath a page that no longer has a game on it.
+  // S and the start-screen link tear the host down and go back to the start
+  // screen. Without this the loop plays on underneath a page that no longer
+  // has a game on it. Both go through leave(), the one way out.
   const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
   const setup = src.slice(src.indexOf('setup: function ()'));
-  assert.ok(/clearAuto\(\)/.test(setup.slice(0, setup.indexOf('},'))),
-    'the setup action must clear the timer and the music');
+  assert.ok(/leave\(\)/.test(setup.slice(0, setup.indexOf('},'))),
+    'the setup action must leave through leave()');
+  const link = src.slice(src.indexOf("toSetup.addEventListener('click'"));
+  assert.ok(/leave\(\)/.test(link.slice(0, link.indexOf('});'))),
+    'the start-screen link must leave through leave()');
+  const leave = src.slice(src.indexOf('function leave()'));
+  const body = leave.slice(0, leave.indexOf('\n    }'));
+  assert.ok(/clearAuto\(\)/.test(body), 'leave() must clear the timer and the music');
+  assert.ok(/stopped = true/.test(body), 'leave() must mark the game stopped');
+  assert.ok(/detach\(\)/.test(body), 'leave() must take the keys and the click off');
 });
 
 test('the round-done card stops the music', () => {
@@ -523,4 +532,398 @@ test('a deck that does not remember is dealt again instead of running out', () =
   assert.ok(/if \(!next\.items\.length\) \{ drawDone\(0\); return; \}/
     .test(rebuild.slice(0, rebuild.indexOf('\n    }'))),
     'rebuild() must show the done card rather than deal an empty round');
+});
+
+test('countdownPlan reads only a view that asks for a countdown', () => {
+  const { countdownPlan } = globalThis.BibleGames.boot;
+  assert.equal(countdownPlan(null), null);
+  assert.equal(countdownPlan({ kind: 'quote' }), null);
+  assert.deepEqual(countdownPlan({ countdown: 10 }), { seconds: 10, advanceAtZero: false });
+  assert.deepEqual(countdownPlan({ countdown: 15, advanceAtZero: true }),
+                   { seconds: 15, advanceAtZero: true });
+  // Only a literal true advances: a truthy string from a typo must not.
+  assert.equal(countdownPlan({ countdown: 15, advanceAtZero: 'yes' }).advanceAtZero, false);
+});
+
+test('countdownPlan refuses a countdown that cannot be shown', () => {
+  const { countdownPlan } = globalThis.BibleGames.boot;
+  [0, -5, NaN, '10', Infinity, 601].forEach((bad) => {
+    assert.equal(countdownPlan({ countdown: bad }), null, 'accepted ' + bad);
+  });
+  assert.deepEqual(countdownPlan({ countdown: 600 }), { seconds: 600, advanceAtZero: false });
+});
+
+test('every redraw clears the countdown before it paints', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const clear = src.slice(src.indexOf('function clearAuto()'));
+  assert.ok(/clearInterval\(/.test(clear.slice(0, clear.indexOf('\n    }'))),
+    'clearAuto must clear the countdown interval as well as the music timer');
+});
+
+test('countdownState counts down in whole seconds, rounding up', () => {
+  const { countdownState } = globalThis.BibleGames.boot;
+  const plan = { seconds: 10, advanceAtZero: false };
+  const T0 = 1000000;
+  assert.deepEqual(countdownState(plan, T0, T0),
+    { remaining: 10, text: '10', done: false, advance: false });
+  assert.equal(countdownState(plan, T0, T0 + 100).remaining, 10, 'still 10 a tenth in');
+  assert.equal(countdownState(plan, T0, T0 + 1000).remaining, 9);
+  assert.equal(countdownState(plan, T0, T0 + 9001).remaining, 1, 'the last second shows 1');
+  assert.deepEqual(countdownState(plan, T0, T0 + 10000),
+    { remaining: 0, text: 'TIME!', done: true, advance: false });
+  assert.equal(countdownState(plan, T0, T0 + 99999).remaining, 0, 'never negative');
+});
+
+test('only a countdown that asks to advance does, and only at zero', () => {
+  const { countdownState } = globalThis.BibleGames.boot;
+  const T0 = 1000000;
+  const plan = { seconds: 15, advanceAtZero: true };
+  assert.equal(countdownState(plan, T0, T0 + 14999).advance, false, 'not a moment early');
+  assert.equal(countdownState(plan, T0, T0 + 15000).advance, true);
+  assert.equal(countdownState({ seconds: 15, advanceAtZero: false }, T0, T0 + 20000).advance, false);
+});
+
+test('the countdown tick applies countdownState and computes nothing itself', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const tick = src.slice(src.indexOf('countdownTimer = setInterval('));
+  const body = tick.slice(0, tick.indexOf('}, 250)'));
+  assert.ok(/countdownState\(/.test(body), 'the tick must call countdownState');
+  assert.ok(!/remaining|Math\.ceil|Math\.floor/.test(body), 'the tick must not compute remaining itself');
+  assert.ok(/st\.advance/.test(body), 'advancing must come from the state');
+});
+
+test('every route out of a screen clears its timers: toStart() and dealing() follow clearAuto()', () => {
+  // The start-screen link, R/O and the next round all leave the current screen
+  // while a countdown or the music may be running. clearAuto() is the only
+  // thing that stops them, and a missing call is invisible to a test of what
+  // clearAuto contains. So check the callers.
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const from = src.indexOf('function play(');
+  const play = src.slice(from, src.indexOf('function start(deck', from));
+  const callRe = /(function\s+)?\b(toStart|dealing)\(/g;
+  const calls = [];
+  let m;
+  while ((m = callRe.exec(play))) {
+    if (m[1]) { continue; }                       // a declaration, not a call
+    if (m[2] === 'toStart' && play.slice(m.index).indexOf('toStart()') !== 0) { continue; }
+    calls.push(m.index);
+  }
+  // The link and S share leave(), so three: leave, rebuild and nextRound.
+  assert.ok(calls.length >= 3, 'expected leave, rebuild and nextRound; found ' + calls.length);
+  const bad = [];
+  calls.forEach((at) => {
+    const before = play.slice(0, at);
+    const start = Math.max(before.lastIndexOf('function ('), before.lastIndexOf('function '));
+    if (!/clearAuto\(\)/.test(before.slice(start))) {
+      bad.push(play.slice(at, at + 40).replace(/\s+/g, ' '));
+    }
+  });
+  assert.deepEqual(bad, [], 'called without clearAuto() first in the same function: ' + bad.join(' | '));
+});
+
+// ---- Task 2: teams and the scoreboard ----
+const T = () => globalThis.BibleGames.boot.teams;
+const NOW = Date.UTC(2026, 11, 6, 19, 0, 0);
+
+test('a fresh night has no teams and no scores', () => {
+  assert.deepEqual(T().fresh(NOW), { count: 0, scores: [0, 0, 0], log: [], began: NOW });
+});
+
+test('a stored night survives, and last week does not', () => {
+  const night = T().award(T().setCount(T().fresh(NOW), 2), 1, 4, null);
+  const raw = JSON.stringify(night);
+  assert.deepEqual(T().load(raw, NOW + 60000).scores, [0, 4, 0]);
+  // Eleven hours later is still tonight; thirteen is next time.
+  assert.deepEqual(T().load(raw, NOW + 11 * 3600000).scores, [0, 4, 0]);
+  assert.deepEqual(T().load(raw, NOW + 13 * 3600000).scores, [0, 0, 0]);
+});
+
+test('anything unreadable in storage starts a fresh night', () => {
+  [null, '', 'not json', '{}', '{"count":2}', '{"scores":"x","began":1}'].forEach((raw) => {
+    assert.deepEqual(T().load(raw, NOW), T().fresh(NOW), 'accepted ' + raw);
+  });
+});
+
+test('award adds to one team and undo takes exactly that back', () => {
+  let n = T().setCount(T().fresh(NOW), 3);
+  n = T().award(n, 0, 1, null);
+  n = T().award(n, 2, 7, 'ta-03');
+  assert.deepEqual(n.scores, [1, 0, 7]);
+  const u = T().undo(n);
+  assert.deepEqual(u.night.scores, [1, 0, 0]);
+  assert.deepEqual(u.undone, { team: 2, points: 7, tag: 'ta-03' });
+  assert.equal(T().undo(T().fresh(NOW)).undone, null);
+});
+
+test('award does not mutate the night it was given', () => {
+  const n = T().fresh(NOW);
+  T().award(n, 0, 5, null);
+  assert.deepEqual(n.scores, [0, 0, 0]);
+  assert.deepEqual(n.log, []);
+});
+
+test('undo does not mutate the night it was given', () => {
+  const n = T().award(T().fresh(NOW), 1, 2, null);
+  T().undo(n);
+  assert.deepEqual(n.scores, [0, 2, 0]);
+  assert.equal(n.log.length, 1);
+});
+
+test('changing the team count keeps the scores', () => {
+  let n = T().award(T().setCount(T().fresh(NOW), 3), 2, 6, null);
+  n = T().setCount(n, 2);
+  assert.equal(n.count, 2);
+  assert.deepEqual(n.scores, [0, 0, 6], 'team C keeps its score in case it comes back');
+  assert.equal(T().setCount(n, 5).count, 3);
+  assert.equal(T().setCount(n, 1).count, 0);
+});
+
+test('a required deck plays with teams without overwriting an Off night', () => {
+  const off = T().fresh(NOW);
+  const r = T().applyChoice(off, 'required', 0);
+  assert.equal(r.playCount, 2);
+  assert.equal(r.night.count, 0, 'the saved choice stays Off');
+  const three = T().setCount(off, 3);
+  assert.equal(T().applyChoice(three, 'required', 3).playCount, 3);
+  assert.equal(T().applyChoice(three, false, 3).playCount, 0);
+  assert.equal(T().applyChoice(off, undefined, 2).night.count, 2);
+});
+
+test('with teams off, the team keys do nothing at all', () => {
+  // controls.attach ignores a key whose action is missing, so returning no
+  // actions is how "A in a game without teams" stays a no-op.
+  const { teamActions } = globalThis.BibleGames.boot;
+  const calls = [];
+  const award = (t) => calls.push(['award', t]);
+  const undo = () => calls.push(['undo']);
+  assert.deepEqual(Object.keys(teamActions(0, award, undo)), []);
+  assert.deepEqual(Object.keys(teamActions(2, award, undo)).sort(), ['teamA', 'teamB', 'undo']);
+  assert.deepEqual(Object.keys(teamActions(3, award, undo)).sort(),
+                   ['teamA', 'teamB', 'teamC', 'undo']);
+  const three = teamActions(3, award, undo);
+  three.teamC(); three.teamA(); three.undo();
+  assert.deepEqual(calls, [['award', 2], ['award', 0], ['undo']],
+    'C is team index 2 and A is 0 - not the same index');
+});
+
+test('storage that throws still lets teams play', () => {
+  const { teamStore, teams } = globalThis.BibleGames.boot;
+  const broken = {
+    getItem() { throw new Error('SecurityError'); },
+    setItem() { throw new Error('QuotaExceededError'); },
+  };
+  const store = teamStore(broken);
+  assert.deepEqual(store.read(NOW), teams.fresh(NOW));
+  assert.equal(store.write(teams.fresh(NOW)), false);
+
+  const mem = {};
+  const ok = teamStore({ getItem: (k) => (k in mem ? mem[k] : null),
+                         setItem: (k, v) => { mem[k] = String(v); } });
+  const night = teams.award(teams.setCount(teams.fresh(NOW), 2), 1, 3, null);
+  assert.equal(ok.write(night), true);
+  assert.ok('teams:night' in mem, 'stored under the agreed key');
+  assert.deepEqual(ok.read(NOW + 1000).scores, [0, 3, 0]);
+});
+
+// ---- Task 2 fix round 1 ----
+test('load rejects a night that is wrong in exactly one way', () => {
+  const good = () => ({ count: 2, scores: [1, 2, 3], log: [], began: NOW });
+  const load = (o) => T().load(JSON.stringify(o), NOW);
+  assert.deepEqual(load(good()), good(), 'the control night must load as itself');
+  const bad = {
+    'count 7': Object.assign(good(), { count: 7 }),
+    'count 1': Object.assign(good(), { count: 1 }),
+    'began missing': (() => { const n = good(); delete n.began; return n; })(),
+    'began a string': Object.assign(good(), { began: String(NOW) }),
+    'scores length 2': Object.assign(good(), { scores: [1, 2] }),
+    'a string in scores': Object.assign(good(), { scores: [1, 'x', 3] }),
+    'log not an array': Object.assign(good(), { log: 'nope' }),
+  };
+  Object.keys(bad).forEach((why) => {
+    assert.deepEqual(load(bad[why]), T().fresh(NOW), 'accepted: ' + why);
+  });
+});
+
+test('the night lasts exactly twelve hours', () => {
+  assert.equal(T().NIGHT_MS, 43200000);
+  const raw = JSON.stringify(T().award(T().setCount(T().fresh(NOW), 2), 0, 3, null));
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS).scores, [3, 0, 0], 'at the limit is tonight');
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS + 1).scores, [0, 0, 0], 'a millisecond later is not');
+});
+
+test('refused storage keeps the night across a return to the start screen', () => {
+  const { teamStore, teams } = globalThis.BibleGames.boot;
+  const night = teams.award(teams.setCount(teams.fresh(NOW), 2), 1, 5, null);
+  const refuse = () => { throw new Error('SecurityError'); };
+  // Neither read nor write works.
+  const dead = { getItem: refuse, setItem: refuse };
+  assert.equal(teamStore(dead).write(night), false);
+  assert.deepEqual(teamStore(dead).read(NOW + 1000).scores, [0, 5, 0],
+    'a store built afresh, as drawStart does, still finds the night');
+  // Only writing is refused, and an older night is already stored.
+  const stale = JSON.stringify(teams.award(teams.setCount(teams.fresh(NOW), 2), 0, 1, null));
+  const readOnly = { getItem: () => stale, setItem: refuse };
+  assert.equal(teamStore(readOnly).write(night), false);
+  assert.deepEqual(teamStore(readOnly).read(NOW + 1000).scores, [0, 5, 0],
+    'the newer in-memory night beats the stale stored one');
+  // Storage that works again becomes the truth, and the memory is let go.
+  const mem = {};
+  const good = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
+  const again = teams.award(night, 0, 2, null);
+  assert.equal(teamStore(good).write(again), true);
+  assert.deepEqual(teamStore(good).read(NOW + 1000).scores, [2, 5, 0]);
+});
+
+test('the round-done card reads roundDoneHint from the raw deck', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
+  const done = src.slice(src.indexOf('function drawDone('));
+  const body = done.slice(0, done.indexOf('\n    }'));
+  assert.ok(/deck\.roundDoneHint/.test(body), 'drawDone must read deck.roundDoneHint');
+  // It replaces the count line only while more rounds remain.
+  const more = body.slice(body.indexOf('if (nextCount > 0)'), body.indexOf('} else {'));
+  assert.ok(/roundDoneHint/.test(more), 'the hint belongs to the more-rounds branch');
+  const last = body.slice(body.indexOf('} else {'));
+  assert.ok(!/roundDoneHint/.test(last), 'the all-played card keeps its own wording');
+});
+
+// ---- Top Answers: the board state, outside the stage machine ----
+const B = () => globalThis.BibleGames.boot.boards;
+const ANSWERS = [{ text: 'Peter', points: 30 }, { text: 'John', points: 20 },
+                 { text: 'Judas', points: 15 }, { text: 'Thomas', points: 10 },
+                 { text: 'Matthew', points: 5 }];
+
+test('a board reveals what was said, and nothing beyond the board', () => {
+  let s = B().fresh(5);
+  s = B().reveal(s, 2);
+  assert.deepEqual(s.revealed, [false, false, true, false, false]);
+  assert.equal(B().total(s, ANSWERS), 15);
+  assert.deepEqual(B().reveal(s, 6), s, 'key 7 on a five-answer board');
+  assert.deepEqual(B().reveal(s, 5), s, 'one past the end');
+  assert.deepEqual(B().reveal(s, -1), s);
+  assert.deepEqual(B().reveal(s, 2), s, 'already showing');
+});
+
+test('three strikes and no more', () => {
+  let s = B().fresh(5);
+  for (let i = 0; i < 5; i += 1) { s = B().strike(s); }
+  assert.equal(s.strikes, 3);
+});
+
+test('the board total counts only what has been revealed', () => {
+  const s = B().reveal(B().reveal(B().fresh(5), 0), 4);
+  assert.equal(B().total(s, ANSWERS), 35, 'Peter and Matthew, not the whole board');
+  assert.equal(B().total(B().revealAll(s), ANSWERS), 80);
+  assert.equal(B().total(B().fresh(5), ANSWERS), 0);
+});
+
+test('the pure board functions do not mutate', () => {
+  const s = B().fresh(5);
+  B().reveal(s, 0); B().strike(s); B().revealAll(s); B().setAwarded(s, true);
+  assert.deepEqual(s, B().fresh(5));
+  assert.equal(B().setAwarded(s, true).awarded, true);
+  assert.equal(B().setAwarded(B().setAwarded(s, true), false).awarded, false);
+});
+
+const NIGHT0 = () => T().setCount(T().fresh(NOW), 2);
+const revealed = (...idx) => idx.reduce((s, i) => B().reveal(s, i), B().fresh(5));
+
+test('awarding a board gives its revealed total to the team, tagged with the board, once', () => {
+  const s = revealed(1, 2, 4);                       // 20 + 15 + 5
+  const a = B().award(NIGHT0(), 1, 'ta-07', s, ANSWERS);
+  assert.deepEqual(a.night.scores, [0, 40, 0]);
+  assert.deepEqual(a.night.log, [{ team: 1, points: 40, tag: 'ta-07' }]);
+  assert.equal(a.state.awarded, true);
+  const again = B().award(a.night, 0, 'ta-07', a.state, ANSWERS);
+  assert.deepEqual(again.night.scores, [0, 40, 0], 'a second award is ignored, whoever asks');
+  assert.equal(again.night.log.length, 1);
+  assert.equal(again.state.awarded, true);
+});
+
+test('a board with nothing revealed awards nothing and stays awardable', () => {
+  const a = B().award(NIGHT0(), 0, 'ta-07', B().fresh(5), ANSWERS);
+  assert.deepEqual(a.night.scores, [0, 0, 0]);
+  assert.equal(a.night.log.length, 0);
+  assert.equal(a.state.awarded, false);
+});
+
+test('undo frees the board it undid, and only that board', () => {
+  const s1 = revealed(0);                            // 30
+  const s2 = revealed(1);                            // 20
+  let night = NIGHT0();
+  const a1 = B().award(night, 0, 'ta-01', s1, ANSWERS);
+  const a2 = B().award(a1.night, 1, 'ta-02', s2, ANSWERS);
+  const states = { 'ta-01': a1.state, 'ta-02': a2.state };
+  const u = B().undo(a2.night, states);
+  assert.deepEqual(u.night.scores, [30, 0, 0]);
+  assert.equal(u.states['ta-02'].awarded, false, 'the board that was undone can be awarded again');
+  assert.equal(u.states['ta-01'].awarded, true, 'another board stays awarded');
+  assert.deepEqual(u.undone, { team: 1, points: 20, tag: 'ta-02' });
+  const re = B().award(u.night, 0, 'ta-02', u.states['ta-02'], ANSWERS);
+  assert.deepEqual(re.night.scores, [50, 0, 0]);
+  // Undoing a plain +1 (no tag) frees nobody.
+  const plain = T().award(NIGHT0(), 0, 1, null);
+  const up = B().undo(plain, { 'ta-01': a1.state });
+  assert.equal(up.states['ta-01'].awarded, true);
+  assert.deepEqual(up.night.scores, [0, 0, 0]);
+  assert.equal(B().undo(NIGHT0(), states).undone, null, 'nothing to undo');
+});
+
+test('merging a board into its view adds the live state and puts nothing else in', () => {
+  const view = { kind: 'board', prompt: 'P', slots: ANSWERS.map((a, i) => ({
+    number: i + 1, text: a.text, points: a.points, shown: false })) };
+  const s = B().setAwarded(B().strike(revealed(0, 3)), true);
+  const m = B().merge(view, s);
+  assert.deepEqual(m.slots.map((x) => x.shown), [true, false, false, true, false]);
+  assert.equal(m.strikes, 1);
+  assert.equal(m.awarded, true);
+  assert.equal(m.total, 40);
+  assert.equal(view.slots[0].shown, false, 'the view it was given is untouched');
+  // At the reveal-everything stage every slot is already shown and stays so.
+  const all = B().merge({ kind: 'board', slots: view.slots.map((x) => Object.assign({}, x, { shown: true })) }, B().fresh(5));
+  assert.deepEqual(all.slots.map((x) => x.shown), [true, true, true, true, true]);
+  assert.equal(all.total, 0, 'the points are for what was said, not the whole board');
+  // Anything that is not a board passes through unchanged.
+  const other = { kind: 'text', prompt: 'x' };
+  assert.equal(B().merge(other, s), other);
+});
+
+test('the team keys award a whole board on a board and a single point on anything else', () => {
+  const view = { kind: 'board', id: 'ta-05', slots: ANSWERS.map((a, i) => ({
+    number: i + 1, text: a.text, points: a.points, shown: false })) };
+  const states = { 'ta-05': revealed(0, 1) };       // 50
+  const onBoard = B().teamAward(NIGHT0(), 2, view, states);
+  assert.deepEqual(onBoard.night.scores, [0, 0, 50]);
+  assert.equal(onBoard.night.log[0].tag, 'ta-05');
+  assert.equal(onBoard.states['ta-05'].awarded, true);
+  assert.equal(states['ta-05'].awarded, false, 'the map it was given is untouched');
+  const twice = B().teamAward(onBoard.night, 0, view, onBoard.states);
+  assert.deepEqual(twice.night.scores, [0, 0, 50]);
+  // Not a board: the old behaviour, one point, no tag, no board state touched.
+  const plain = B().teamAward(NIGHT0(), 1, { kind: 'quote', id: 'wq-01' }, states);
+  assert.deepEqual(plain.night.scores, [0, 1, 0]);
+  assert.deepEqual(plain.night.log, [{ team: 1, points: 1, tag: null }]);
+  assert.equal(plain.states, states);
+  const plainAgain = B().teamAward(plain.night, 1, { kind: 'quote', id: 'wq-01' }, states);
+  assert.deepEqual(plainAgain.night.scores, [0, 2, 0], 'plain points are not once-only');
+});
+
+test('a board that has been awarded takes no more reveals or strikes until it is undone', () => {
+  const s = B().setAwarded(revealed(0), true);
+  assert.deepEqual(B().reveal(s, 3), s);
+  assert.deepEqual(B().strike(s), s);
+  assert.equal(B().total(B().reveal(s, 3), ANSWERS), 30, 'the total still says what was given');
+  const open = B().setAwarded(s, false);
+  assert.equal(B().reveal(open, 3).revealed[3], true);
+  assert.equal(B().strike(open).strikes, 1);
+  assert.equal(B().revealAll(s).revealed.every(Boolean), true, 'Space still shows the rest');
+});
+
+test('the start screen names the teams the night used, and never invents one at 0', () => {
+  const shown = (count, scores) => T().shown({ count, scores, log: [], began: NOW });
+  assert.equal(shown(0, [5, 3, 0]), 2, 'a required game on an Off night: A and B, no C');
+  assert.equal(shown(0, [5, 0, 0]), 2, 'never fewer than two');
+  assert.equal(shown(0, [0, 0, 4]), 3, 'C scored, so C is shown');
+  assert.equal(shown(3, [5, 3, 0]), 3, 'three teams chosen: C is shown at 0');
+  assert.equal(shown(2, [5, 3, 7]), 3, 'a C kept from a three-team game earlier is not hidden');
+  assert.equal(shown(2, [0, 0, 0]), 2);
 });
