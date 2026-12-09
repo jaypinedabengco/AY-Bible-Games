@@ -513,6 +513,19 @@
                                    setItem: function () { throw e; } }); }
   }
 
+  // How many teams the start screen's standing names. The night's own count,
+  // unless a required-teams game scored on an Off night - which plays with
+  // teams but leaves the count at 0 - in which case every team that scored,
+  // and never fewer than two. A team that never existed is not shown as 0:
+  // "A 5 · B 3 · C 0" after a two-team game invented a third.
+  function shownTeams(night) {
+    var n = night.count;
+    for (var i = 0; i < night.scores.length; i++) {
+      if (night.scores[i] !== 0 && i + 1 > n) { n = i + 1; }
+    }
+    return n < 2 ? 2 : n;
+  }
+
   // "A 3 · B 5", for the start screen and the scoreboard.
   function scoreText(night, count, prefix) {
     var parts = [];
@@ -522,6 +535,32 @@
     return parts.join(' · ');
   }
 
+  // What the key legend lists, as [key, meaning] pairs. The board keys only in
+  // a game with a board and the team keys only with teams on - a key the
+  // legend names must do something - and C only when there is a team C.
+  function legendItems(playCount, hasBoard) {
+    var out = [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
+               ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
+               ['S', 'start screen']];
+    if (hasBoard) {
+      out.push(['1\u20138', 'show answer']);
+      out.push(['X', 'not on board']);
+    }
+    if (playCount > 0) {
+      out.push([playCount === 3 ? 'A B C' : 'A B', 'score']);
+      out.push(['\u232b', 'undo']);
+    }
+    out.push(['?', 'this']);
+    return out;
+  }
+
+  // Whether a deck plays boards (Top Answers). Asked of the normalized deck.
+  function hasBoards(normalized) {
+    return normalized.puzzles.some(function (p) {
+      return p.variants.some(function (v) { return v.type === 'board'; });
+    });
+  }
+
   // Playing one evening: the rounds, the painting, the keys. Split out of
   // start() because start() now has a job before this one - showing the start
   // screen and asking how long the round should be and in which language.
@@ -529,6 +568,12 @@
     var deckId = (deck && deck.id) || 'deck';
     var seen = remembers(deck) ? loadAsked(deckId) : new Set();
     var round = 0;
+
+    // Set when this game is left for the start screen, and never unset: a new
+    // game is a new play(). Anything still in flight when the room left - a
+    // round being dealt, the done card being counted, a clock - checks it and
+    // does nothing, so a game that has gone cannot paint over the one after.
+    var stopped = false;
 
     // Teams: what the start screen chose, bent by what the deck allows. The
     // deck's own field is read from the RAW deck - normalizeDeck does not
@@ -551,11 +596,16 @@
     // ArrowLeft and across every redraw. currentView() and redraw() are filled
     // in once the session exists - until then there is no screen to ask.
     var boardStates = {};
+    // A deck of boards scores ONLY by awarding a board: A on its round-done
+    // card gave a meaningless +1. Set once the session exists.
+    var boardDeck = false;
     var currentView = function () { return null; };
     var redraw = function () {};
 
     function onAward(team) {
+      if (stopped) { return; }
       var view = currentView();
+      if (boardDeck && !view) { return; }
       var done = teamAward(night, team, view, boardStates);
       night = done.night;
       boardStates = done.states;
@@ -565,6 +615,7 @@
     }
 
     function onUndo() {
+      if (stopped) { return; }
       var done = undoBoard(night, boardStates);
       night = done.night;
       boardStates = done.states;
@@ -586,6 +637,7 @@
     }).then(function (session) {
     var items = session.items;
     round = 1;
+    boardDeck = hasBoards(session.deck);
     var machine = BG.machine.createMachine(items, BG.views.stagesForItem);
 
     // When the deck runs out, say so. Clamping silently at the last card
@@ -617,6 +669,7 @@
     }
 
     function drawDone(nextCount) {
+      if (stopped) { return; }
       clearAuto();
       finished = true;
       host.innerHTML = '';
@@ -687,6 +740,7 @@
       clearAuto();
       boardStates = {};
       return dealing().then(function (next) {
+        if (stopped) { return; }
         if (!next.items.length) { drawDone(0); return; }
         round++;
         items = next.items;
@@ -698,6 +752,7 @@
     }
 
     function draw() {
+      if (stopped) { return; }
       clearAuto();
       finished = false;
       var s = machine.state();
@@ -740,6 +795,8 @@
         if (BG.sound) { BG.sound.play(); }
         autoTimer = setTimeout(function () {
           autoTimer = null;
+          // A game that has been left must not stop the NEXT game's music.
+          if (stopped) { return; }
           if (BG.sound) { BG.sound.stop(); }
           machine.advance();
           draw();
@@ -755,6 +812,7 @@
         var startedAt = Date.now();
         // Applies countdownState and decides nothing itself.
         countdownTimer = setInterval(function () {
+          if (stopped) { clearInterval(countdownTimer); countdownTimer = null; return; }
           var st = countdownState(plan, startedAt, Date.now());
           readout.textContent = st.text;
           if (!st.done) { return; }
@@ -781,6 +839,7 @@
       clearAuto();
       boardStates = {};
       return dealing(d).then(function (next) {
+        if (stopped) { return; }
         // Nothing left to deal. Say so instead of building a round out of an
         // empty list - which crashed on the next keypress, and was reached by
         // pressing the very key the deck-empty card tells you to press.
@@ -797,9 +856,7 @@
     // the start, fade it out, and let "?" bring it back.
     var legend = document.createElement('div');
     legend.className = 'legend';
-    [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
-     ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
-     ['S', 'start screen'], ['?', 'this']].forEach(function (pair) {
+    legendItems(playCount, boardDeck).forEach(function (pair) {
       var item = document.createElement('span');
       var k = document.createElement('kbd');
       k.textContent = pair[0];
@@ -825,12 +882,7 @@
     toSetup.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      clearAuto();
-      hideLegend();
-      legend.remove();
-      back.remove();
-      if (board) { board.remove(); }
-      toStart();
+      leave();
     });
     back.appendChild(toSetup);
 
@@ -861,6 +913,24 @@
     }
     showLegend(0);
 
+    // Leaving for the start screen, by S or by the link: the one way out, so
+    // the two cannot drift apart. The game STOPS here - its keys and clicks are
+    // detached, its timers cleared, and `stopped` turns away whatever is still
+    // in flight when it lands. Without this every trip to the start screen left
+    // the old game listening underneath the new one.
+    var detach = function () {};
+    function leave() {
+      if (stopped) { return; }
+      stopped = true;
+      detach();
+      clearAuto();
+      hideLegend();
+      legend.remove();
+      back.remove();
+      if (board) { board.remove(); }
+      toStart();
+    }
+
     // 1-8 and X. Each acts only when a board is on screen and then redraws; on
     // any other screen they do nothing at all.
     function onBoard(change) {
@@ -880,7 +950,7 @@
       return out;
     }
 
-    BG.controls.attach(host, Object.assign({
+    detach = BG.controls.attach(host, Object.assign({
       help: function () {
         if (legend.classList.contains('faded')) { showLegend(0); }
         else { hideLegend(); }
@@ -894,6 +964,7 @@
           if (!deckEmpty) { nextRound(); }
           return;
         }
+        // drawDone() turns itself away if the game was left meanwhile.
         if (machine.state().atEnd) { remaining().then(drawDone); return; }
         machine.advance();
         draw();
@@ -906,14 +977,7 @@
       // Back to the start screen to change the round length or the language.
       // It starts the evening over rather than resuming: a round of a
       // different length, or in another language, is a different round.
-      setup: function () {
-        clearAuto();
-        hideLegend();
-        legend.remove();
-        back.remove();
-        if (board) { board.remove(); }
-        toStart();
-      },
+      setup: function () { leave(); },
     }, boardActions(), teamActions(playCount, onAward, onUndo)));
 
     draw();
@@ -1118,7 +1182,7 @@
           var since = new Date(tnight.began).toLocaleTimeString([],
             { hour: 'numeric', minute: '2-digit' }).toLowerCase();
           standing.appendChild(el('span', 'start-teams-scores',
-            scoreText(tnight, tnight.count || 3, '')));
+            scoreText(tnight, shownTeams(tnight), '')));
           standing.appendChild(el('span', 'start-teams-since', 'since ' + since));
           var fresher = document.createElement('button');
           fresher.type = 'button';
@@ -1220,9 +1284,11 @@
       setCount: setTeamCount,
       award: awardPoints,
       undo: undoAward,
-      applyChoice: applyChoice
+      applyChoice: applyChoice,
+      shown: shownTeams
     },
     teamActions: teamActions,
+    legendItems: legendItems,
     boards: {
       fresh: freshBoard,
       reveal: revealSlot,

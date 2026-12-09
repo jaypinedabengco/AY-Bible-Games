@@ -424,12 +424,21 @@ test('every redraw cancels the pending advance and the music first', () => {
 });
 
 test('leaving the game entirely stops the music', () => {
-  // S tears the host down and goes back to the start screen. Without this the
-  // loop plays on underneath a page that no longer has a game on it.
+  // S and the start-screen link tear the host down and go back to the start
+  // screen. Without this the loop plays on underneath a page that no longer
+  // has a game on it. Both go through leave(), the one way out.
   const src = fs.readFileSync(path.join(ROOT, 'core', 'boot.js'), 'utf8');
   const setup = src.slice(src.indexOf('setup: function ()'));
-  assert.ok(/clearAuto\(\)/.test(setup.slice(0, setup.indexOf('},'))),
-    'the setup action must clear the timer and the music');
+  assert.ok(/leave\(\)/.test(setup.slice(0, setup.indexOf('},'))),
+    'the setup action must leave through leave()');
+  const link = src.slice(src.indexOf("toSetup.addEventListener('click'"));
+  assert.ok(/leave\(\)/.test(link.slice(0, link.indexOf('});'))),
+    'the start-screen link must leave through leave()');
+  const leave = src.slice(src.indexOf('function leave()'));
+  const body = leave.slice(0, leave.indexOf('\n    }'));
+  assert.ok(/clearAuto\(\)/.test(body), 'leave() must clear the timer and the music');
+  assert.ok(/stopped = true/.test(body), 'leave() must mark the game stopped');
+  assert.ok(/detach\(\)/.test(body), 'leave() must take the keys and the click off');
 });
 
 test('the round-done card stops the music', () => {
@@ -599,7 +608,8 @@ test('every route out of a screen clears its timers: toStart() and dealing() fol
     if (m[2] === 'toStart' && play.slice(m.index).indexOf('toStart()') !== 0) { continue; }
     calls.push(m.index);
   }
-  assert.ok(calls.length >= 4, 'expected the link, S, rebuild and nextRound; found ' + calls.length);
+  // The link and S share leave(), so three: leave, rebuild and nextRound.
+  assert.ok(calls.length >= 3, 'expected leave, rebuild and nextRound; found ' + calls.length);
   const bad = [];
   calls.forEach((at) => {
     const before = play.slice(0, at);
@@ -906,4 +916,14 @@ test('a board that has been awarded takes no more reveals or strikes until it is
   assert.equal(B().reveal(open, 3).revealed[3], true);
   assert.equal(B().strike(open).strikes, 1);
   assert.equal(B().revealAll(s).revealed.every(Boolean), true, 'Space still shows the rest');
+});
+
+test('the start screen names the teams the night used, and never invents one at 0', () => {
+  const shown = (count, scores) => T().shown({ count, scores, log: [], began: NOW });
+  assert.equal(shown(0, [5, 3, 0]), 2, 'a required game on an Off night: A and B, no C');
+  assert.equal(shown(0, [5, 0, 0]), 2, 'never fewer than two');
+  assert.equal(shown(0, [0, 0, 4]), 3, 'C scored, so C is shown');
+  assert.equal(shown(3, [5, 3, 0]), 3, 'three teams chosen: C is shown at 0');
+  assert.equal(shown(2, [5, 3, 7]), 3, 'a C kept from a three-team game earlier is not hidden');
+  assert.equal(shown(2, [0, 0, 0]), 2);
 });

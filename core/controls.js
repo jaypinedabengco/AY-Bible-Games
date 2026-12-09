@@ -48,12 +48,16 @@
     return found || null;
   }
 
-  // The board keys step aside for a modifier, so Cmd+1 (switch tab) and Cmd+X
-  // (cut) stay the browser's. The older keys are deliberately left as they were.
+  // The board keys and the team keys step aside for a modifier, so Cmd+1
+  // (switch tab), Cmd+X (cut), Cmd+A (select all), Cmd+C (copy) and
+  // Alt+Backspace stay the browser's and never score. The keys that were here
+  // before teams and boards are deliberately left as they were.
+  var STEP_ASIDE = { strike: true, teamA: true, teamB: true, teamC: true, undo: true };
+
   function actionForEvent(e) {
     var name = actionFor(e.key);
     if (name && (e.metaKey || e.ctrlKey || e.altKey)
-        && (name === 'strike' || name.indexOf('reveal') === 0)) {
+        && (STEP_ASIDE[name] || name.indexOf('reveal') === 0)) {
       return null;
     }
     return name;
@@ -69,14 +73,26 @@
     }
   }
 
+  // Returns detach(), which takes both listeners off again. A game that is
+  // left for the start screen MUST call it: the listeners outlived the game
+  // they belonged to, so every trip to the start screen left another game
+  // running underneath - Space advanced a card nobody could see, its clock
+  // moved the screen on by itself, and A, B and C scored into a night that
+  // had since been cleared.
   function attach(host, actions) {
-    host.addEventListener('click', function () { actions.advance(); });
-    document.addEventListener('keydown', function (e) {
+    function onClick() { actions.advance(); }
+    function onKey(e) {
       var name = actionForEvent(e);
       if (!name || !actions[name]) { return; }
       e.preventDefault();
       actions[name]();
-    });
+    }
+    host.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    return function detach() {
+      host.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
   }
 
   root.BibleGames = root.BibleGames || {};
