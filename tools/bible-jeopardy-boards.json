@@ -1,0 +1,3648 @@
+{
+ "_about": [
+  "The one hand-written thing behind Bible Jeopardy. games/bible-jeopardy/deck.js is",
+  "GENERATED from this file by tools/make-bible-jeopardy.js; do not edit the deck.",
+  "Each tile names the verse(s) that prove its clue and answer (proofs: book NUMBER b,",
+  "chapter c, verse v, and words - needles - that must be in that verse). A proof is",
+  "from the KJV unless `t` names another getBible translation (web): that is how a",
+  "second form of an answer, as Melita (Malta), is shown. tools/fetch-bible-jeopardy.js",
+  "fetches those verses into tools/bible-jeopardy-source.json, and",
+  "tests/bible-jeopardy.test.js checks every needle, every answer form, every quoted",
+  "line and every KJV number word against what was fetched."
+ ],
+ "_from": [
+  "`from` says where the fact was already in the repo: bible-questions:N (index into",
+  "tools/bible-questions.json - the clue, answer and ref are copied exactly),",
+  "numbers:<id> (tools/numbers.json - same value and verse), places:<id>",
+  "(tools/places.json - same place and verse), who-did-it:wd-NN or who-said-it:qs-NN",
+  "(same person, same verse). Those decks are paraphrase or NKJV, so every clue here is",
+  "reworded to, or quoted from, the fetched KJV and proved on its own. `new` is a clue",
+  "not taken from any of those, proved only by its verses.",
+  "`says` is the number as the KJV writes it, for a BY THE NUMBERS answer."
+ ],
+ "boards": [
+  {
+   "double": {
+    "category": 2,
+    "value": 4
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Rose up against his brother Abel in the field and slew him",
+       "answer": "Cain",
+       "ref": "Genesis 4:8",
+       "from": "who-did-it:wd-02",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 4,
+         "v": 8,
+         "needles": [
+          "Cain",
+          "Abel his brother",
+          "in the field",
+          "slew him"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Opened the window of the ark and sent out a raven, then a dove",
+       "answer": "Noah",
+       "ref": "Genesis 8:6-8",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 8,
+         "v": 6,
+         "needles": [
+          "Noah opened the window of the ark"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 8,
+         "v": 7,
+         "needles": [
+          "sent forth a raven"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 8,
+         "v": 8,
+         "needles": [
+          "sent forth a dove"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Laid a fleece of wool on the floor and asked for dew on the fleece only",
+       "answer": "Gideon",
+       "ref": "Judges 6:37-39",
+       "from": "who-did-it:wd-10",
+       "proofs": [
+        {
+         "b": 7,
+         "c": 6,
+         "v": 37,
+         "needles": [
+          "a fleece of wool in the floor",
+          "dew be on the fleece only"
+         ]
+        },
+        {
+         "b": 7,
+         "c": 6,
+         "v": 39,
+         "needles": [
+          "Gideon said unto God"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Hid two spies on her roof under stalks of flax",
+       "answer": "Rahab",
+       "ref": "Joshua 2:6",
+       "from": "who-did-it:wd-09",
+       "proofs": [
+        {
+         "b": 6,
+         "c": 2,
+         "v": 6,
+         "needles": [
+          "roof of the house",
+          "hid them with the stalks of flax"
+         ]
+        },
+        {
+         "b": 6,
+         "c": 2,
+         "v": 1,
+         "needles": [
+          "two men to spy",
+          "named Rahab"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "A Levite of Cyprus who sold his land and laid the money at the apostles’ feet",
+       "answer": "Barnabas",
+       "ref": "Acts 4:36-37",
+       "from": "who-did-it:wd-43",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 4,
+         "v": 36,
+         "needles": [
+          "surnamed Barnabas",
+          "a Levite",
+          "country of Cyprus"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 4,
+         "v": 37,
+         "needles": [
+          "Having land, sold it",
+          "laid it at the apostles’ feet"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Here am I; send me.”",
+       "answer": "Isaiah",
+       "ref": "Isaiah 6:8",
+       "from": "who-said-it:qs-03",
+       "proofs": [
+        {
+         "b": 23,
+         "c": 6,
+         "v": 8,
+         "needles": [
+          "Whom shall I send",
+          "Then said I, Here am I; send me"
+         ]
+        },
+        {
+         "b": 23,
+         "c": 1,
+         "v": 1,
+         "needles": [
+          "The vision of Isaiah"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Thou art the Christ, the Son of the living God.”",
+       "answer": "Peter",
+       "ref": "Matthew 16:16",
+       "from": "who-said-it:qs-05",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 16,
+         "v": 16,
+         "needles": [
+          "Simon Peter answered and said, Thou art the Christ"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“Speak; for thy servant heareth.”",
+       "answer": "Samuel",
+       "ref": "1 Samuel 3:10",
+       "from": "who-said-it:qs-26",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 3,
+         "v": 10,
+         "needles": [
+          "Then Samuel answered, Speak; for thy servant heareth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Who knoweth whether thou art come to the kingdom for such a time as this?”",
+       "answer": "Mordecai",
+       "ref": "Esther 4:14",
+       "from": "who-said-it:qs-36",
+       "proofs": [
+        {
+         "b": 17,
+         "c": 4,
+         "v": 14,
+         "needles": [
+          "who knoweth whether thou art come to the kingdom for such a time as this"
+         ]
+        },
+        {
+         "b": 17,
+         "c": 4,
+         "v": 13,
+         "needles": [
+          "Then Mordecai commanded to answer Esther"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Almost thou persuadest me to be a Christian.”",
+       "answer": "Agrippa",
+       "ref": "Acts 26:28",
+       "from": "who-said-it:qs-67",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 26,
+         "v": 28,
+         "needles": [
+          "Then Agrippa said unto Paul, Almost thou persuadest me to be a Christian"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BY THE NUMBERS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "How many commandments were written on the tables of the covenant?",
+       "answer": "10",
+       "ref": "Exodus 34:28",
+       "from": "numbers:commandments-given",
+       "says": "ten",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 34,
+         "v": 28,
+         "needles": [
+          "wrote upon the tables the words of the covenant",
+          "the ten commandments"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "How many days was Jonah in the belly of the fish?",
+       "answer": "3",
+       "ref": "Jonah 1:17",
+       "from": "numbers:jonah-fish-days",
+       "says": "three",
+       "proofs": [
+        {
+         "b": 32,
+         "c": 1,
+         "v": 17,
+         "needles": [
+          "Jonah was in the belly of the fish three days"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "How many men ate the five loaves and two fishes, beside women and children?",
+       "answer": "5,000",
+       "ref": "Matthew 14:21",
+       "from": "numbers:fed-first-crowd",
+       "says": "five thousand",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 14,
+         "v": 21,
+         "needles": [
+          "about five thousand men, beside women and children"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 14,
+         "v": 17,
+         "needles": [
+          "five loaves, and two fishes"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "How many days had Lazarus lain in the grave when Jesus came?",
+       "answer": "4",
+       "ref": "John 11:17",
+       "from": "numbers:lazarus-tomb-days",
+       "says": "four",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 11,
+         "v": 17,
+         "needles": [
+          "when Jesus came",
+          "lain in the grave four days"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 11,
+         "v": 14,
+         "needles": [
+          "Lazarus is dead"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "How many years did Methuselah live?",
+       "answer": "969",
+       "ref": "Genesis 5:27",
+       "from": "numbers:methuselah-age",
+       "says": "nine hundred sixty and nine",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 5,
+         "v": 27,
+         "needles": [
+          "all the days of Methuselah were nine hundred sixty and nine years"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ON THE MAP",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Nathanael asked, “Can there any good thing come out of” this town?",
+       "answer": "Nazareth",
+       "ref": "John 1:46",
+       "from": "places:nazareth",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 1,
+         "v": 46,
+         "needles": [
+          "Nathanael said",
+          "Can there any good thing come out of Nazareth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Saul came near this city when a light from heaven shined round about him",
+       "answer": "Damascus",
+       "ref": "Acts 9:3",
+       "from": "places:damascus",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 9,
+         "v": 3,
+         "needles": [
+          "he came near Damascus",
+          "there shined round about him a light from heaven"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 9,
+         "v": 1,
+         "needles": [
+          "Saul"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "After dreaming of a ladder to heaven, Jacob gave this name to the place once called Luz",
+       "answer": "Bethel",
+       "ref": "Genesis 28:19",
+       "from": "places:bethel",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 28,
+         "v": 19,
+         "needles": [
+          "called the name of that place Beth–el",
+          "called Luz at the first"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 28,
+         "v": 12,
+         "needles": [
+          "a ladder",
+          "reached to heaven"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "The disciples were first called Christians in this city",
+       "answer": "Antioch",
+       "ref": "Acts 11:26",
+       "from": "places:antioch-syria",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 11,
+         "v": 26,
+         "needles": [
+          "the disciples were called Christians first in Antioch"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Its people were more noble, for they searched the scriptures daily",
+       "answer": "Berea",
+       "ref": "Acts 17:11",
+       "from": "places:berea",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 17,
+         "v": 11,
+         "needles": [
+          "more noble",
+          "searched the scriptures daily"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 17,
+         "v": 10,
+         "needles": [
+          "Paul and Silas by night unto Berea"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BIBLE BASICS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Who was thrown into the lions’ den?",
+       "answer": "Daniel",
+       "ref": "Daniel 6:16",
+       "from": "bible-questions:3",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 6,
+         "v": 16,
+         "needles": [
+          "they brought Daniel",
+          "den of lions"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "At Jesus’ baptism, the Spirit of God came down like what?",
+       "answer": "A dove",
+       "ref": "Matthew 3:16",
+       "from": "bible-questions:16",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 3,
+         "v": 16,
+         "needles": [
+          "when he was baptized",
+          "the Spirit of God descending like a dove"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "What was the name of the place where Jesus went to pray before he was arrested?",
+       "answer": "Gethsemane",
+       "ref": "Matthew 26:36-50",
+       "from": "bible-questions:22",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 26,
+         "v": 36,
+         "needles": [
+          "a place called Gethsemane",
+          "while I go and pray"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 26,
+         "v": 50,
+         "needles": [
+          "laid hands on Jesus, and took him"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Which brother of Moses spoke to the people for him?",
+       "answer": "Aaron",
+       "ref": "Exodus 4:14-16; 4:30",
+       "from": "bible-questions:11",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 4,
+         "v": 14,
+         "needles": [
+          "Aaron the Levite thy brother",
+          "he can speak well"
+         ]
+        },
+        {
+         "b": 2,
+         "c": 4,
+         "v": 16,
+         "needles": [
+          "he shall be thy spokesman unto the people"
+         ]
+        },
+        {
+         "b": 2,
+         "c": 4,
+         "v": 30,
+         "needles": [
+          "Aaron spake all the words"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Which king saw a hand writing on the wall?",
+       "answer": "Belshazzar",
+       "ref": "Daniel 5:1-5",
+       "from": "bible-questions:0",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 5,
+         "v": 1,
+         "needles": [
+          "Belshazzar the king"
+         ]
+        },
+        {
+         "b": 27,
+         "c": 5,
+         "v": 5,
+         "needles": [
+          "fingers of a man’s hand",
+          "wrote",
+          "the wall of the king’s palace"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "double": {
+    "category": 4,
+    "value": 3
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Little of stature, he climbed up into a sycomore tree to see Jesus",
+       "answer": "Zacchaeus (Zaccheus)",
+       "ref": "Luke 19:4",
+       "from": "who-did-it:wd-31",
+       "proofs": [
+        {
+         "b": 42,
+         "c": 19,
+         "v": 4,
+         "needles": [
+          "climbed up into a sycomore tree to see him"
+         ]
+        },
+        {
+         "b": 42,
+         "c": 19,
+         "v": 3,
+         "needles": [
+          "sought to see Jesus",
+          "little of stature"
+         ]
+        },
+        {
+         "b": 42,
+         "c": 19,
+         "v": 2,
+         "needles": [
+          "a man named Zaccheus"
+         ]
+        },
+        {
+         "b": 42,
+         "c": 19,
+         "v": 2,
+         "needles": [
+          "a man named Zacchaeus"
+         ],
+         "t": "web"
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Came down out of the ship and walked on the water to go to Jesus",
+       "answer": "Peter",
+       "ref": "Matthew 14:29",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 14,
+         "v": 29,
+         "needles": [
+          "when Peter was come down out of the ship, he walked on the water, to go to Jesus"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Rent a young lion with nothing in his hand",
+       "answer": "Samson",
+       "ref": "Judges 14:6",
+       "from": "who-did-it:wd-11",
+       "proofs": [
+        {
+         "b": 7,
+         "c": 14,
+         "v": 6,
+         "needles": [
+          "he rent him",
+          "he had nothing in his hand"
+         ]
+        },
+        {
+         "b": 7,
+         "c": 14,
+         "v": 5,
+         "needles": [
+          "Then went Samson down",
+          "a young lion roared against him"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Cast a stick into the water where a borrowed axe head fell, and the iron did swim",
+       "answer": "Elisha",
+       "ref": "2 Kings 6:6",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 12,
+         "c": 6,
+         "v": 6,
+         "needles": [
+          "the man of God said, Where fell it",
+          "cut down a stick, and cast it in thither",
+          "the iron did swim"
+         ]
+        },
+        {
+         "b": 12,
+         "c": 6,
+         "v": 5,
+         "needles": [
+          "the axe head fell into the water",
+          "it was borrowed"
+         ]
+        },
+        {
+         "b": 12,
+         "c": 6,
+         "v": 1,
+         "needles": [
+          "said unto Elisha"
+         ]
+        },
+        {
+         "b": 12,
+         "c": 6,
+         "v": 3,
+         "needles": [
+          "I will go"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "A disciple at Joppa, full of good works, who made coats and garments for the widows",
+       "answer": "Dorcas (Tabitha)",
+       "ref": "Acts 9:36-39",
+       "from": "who-did-it:wd-42",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 9,
+         "v": 36,
+         "needles": [
+          "at Joppa a certain disciple named Tabitha",
+          "called Dorcas",
+          "full of good works"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 9,
+         "v": 39,
+         "needles": [
+          "all the widows",
+          "the coats and garments which Dorcas made"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Am I my brother’s keeper?”",
+       "answer": "Cain",
+       "ref": "Genesis 4:9",
+       "from": "who-said-it:qs-01",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 4,
+         "v": 9,
+         "needles": [
+          "the Lord said unto Cain",
+          "he said, I know not: Am I my brother’s keeper"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Thou art the man.”",
+       "answer": "Nathan",
+       "ref": "2 Samuel 12:7",
+       "from": "who-said-it:qs-30",
+       "proofs": [
+        {
+         "b": 10,
+         "c": 12,
+         "v": 7,
+         "needles": [
+          "Nathan said to David, Thou art the man"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“If I perish, I perish.”",
+       "answer": "Esther",
+       "ref": "Esther 4:16",
+       "from": "who-said-it:qs-35",
+       "proofs": [
+        {
+         "b": 17,
+         "c": 4,
+         "v": 16,
+         "needles": [
+          "so will I go in unto the king",
+          "if I perish, I perish"
+         ]
+        },
+        {
+         "b": 17,
+         "c": 4,
+         "v": 15,
+         "needles": [
+          "Then Esther bade them return Mordecai this answer"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Let us go up at once, and possess it; for we are well able to overcome it.”",
+       "answer": "Caleb",
+       "ref": "Numbers 13:30",
+       "from": "who-said-it:qs-19",
+       "proofs": [
+        {
+         "b": 4,
+         "c": 13,
+         "v": 30,
+         "needles": [
+          "Caleb stilled the people before Moses, and said, Let us go up at once"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Go thy way for this time; when I have a convenient season, I will call for thee.”",
+       "answer": "Felix",
+       "ref": "Acts 24:25",
+       "from": "who-said-it:qs-98",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 24,
+         "v": 25,
+         "needles": [
+          "Felix trembled, and answered, Go thy way for this time"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BY THE NUMBERS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "How many of his disciples did Jesus choose and name apostles?",
+       "answer": "12",
+       "ref": "Luke 6:13",
+       "from": "numbers:disciples-chosen",
+       "says": "twelve",
+       "proofs": [
+        {
+         "b": 42,
+         "c": 6,
+         "v": 13,
+         "needles": [
+          "he called unto him his disciples",
+          "he chose twelve",
+          "named apostles"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "For how many pieces of silver did Judas covenant to deliver Jesus?",
+       "answer": "30",
+       "ref": "Matthew 26:15",
+       "from": "numbers:judas-silver",
+       "says": "thirty",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 26,
+         "v": 15,
+         "needles": [
+          "I will deliver him unto you",
+          "covenanted with him for thirty pieces of silver"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 26,
+         "v": 14,
+         "needles": [
+          "Judas Iscariot"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Jeremiah said the nations would serve the king of Babylon how many years?",
+       "answer": "70",
+       "ref": "Jeremiah 25:11",
+       "from": "numbers:babylon-captivity-years",
+       "says": "seventy",
+       "proofs": [
+        {
+         "b": 24,
+         "c": 25,
+         "v": 11,
+         "needles": [
+          "serve the king of Babylon seventy years"
+         ]
+        },
+        {
+         "b": 24,
+         "c": 25,
+         "v": 2,
+         "needles": [
+          "Jeremiah the prophet spake"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "How many years had the man at the pool of Bethesda had his infirmity?",
+       "answer": "38",
+       "ref": "John 5:5",
+       "from": "numbers:bethesda-man-years",
+       "says": "thirty and eight",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 5,
+         "v": 5,
+         "needles": [
+          "an infirmity thirty and eight years"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 5,
+         "v": 2,
+         "needles": [
+          "a pool",
+          "Bethesda"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "How many years did Enoch live before God took him?",
+       "answer": "365",
+       "ref": "Genesis 5:23",
+       "from": "numbers:enoch-age",
+       "says": "three hundred sixty and five",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 5,
+         "v": 23,
+         "needles": [
+          "all the days of Enoch were three hundred sixty and five years"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 5,
+         "v": 24,
+         "needles": [
+          "God took him"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ON THE MAP",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Walking by it, Jesus saw Simon Peter and Andrew casting a net",
+       "answer": "Sea of Galilee",
+       "ref": "Matthew 4:18",
+       "from": "places:sea-of-galilee",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 4,
+         "v": 18,
+         "needles": [
+          "walking by the sea of Galilee",
+          "Simon called Peter, and Andrew his brother, casting a net"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "John was on this isle “for the word of God, and for the testimony of Jesus Christ”",
+       "answer": "Patmos",
+       "ref": "Revelation 1:9",
+       "from": "places:patmos",
+       "proofs": [
+        {
+         "b": 66,
+         "c": 1,
+         "v": 9,
+         "needles": [
+          "I John",
+          "the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "The Lord brought Abram out of this place of the Chaldees",
+       "answer": "Ur",
+       "ref": "Genesis 15:7",
+       "from": "places:ur",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 15,
+         "v": 7,
+         "needles": [
+          "brought thee out of Ur of the Chaldees"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 15,
+         "v": 1,
+         "needles": [
+          "came unto Abram"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Moses went up to this mountain from the plains of Moab, to the top of Pisgah",
+       "answer": "Nebo",
+       "ref": "Deuteronomy 34:1",
+       "from": "places:mount-nebo",
+       "proofs": [
+        {
+         "b": 5,
+         "c": 34,
+         "v": 1,
+         "needles": [
+          "Moses went up from the plains of Moab unto the mountain of Nebo, to the top of Pisgah"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Demetrius the silversmith stirred this city to confusion over the goddess Diana",
+       "answer": "Ephesus",
+       "ref": "Acts 19:28",
+       "from": "places:ephesus",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 19,
+         "v": 28,
+         "needles": [
+          "Great is Diana of the Ephesians"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 19,
+         "v": 24,
+         "needles": [
+          "Demetrius, a silversmith",
+          "Diana"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 19,
+         "v": 26,
+         "needles": [
+          "not alone at Ephesus"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 19,
+         "v": 29,
+         "needles": [
+          "the whole city was filled with confusion"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FINISH THE VERSE",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“In the beginning God created the heaven and the ___.”",
+       "answer": "Earth",
+       "ref": "Genesis 1:1",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 1,
+         "v": 1,
+         "needles": [
+          "In the beginning God created the heaven and the earth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Remember the sabbath day, to keep it ___.”",
+       "answer": "Holy",
+       "ref": "Exodus 20:8",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 20,
+         "v": 8,
+         "needles": [
+          "Remember the sabbath day, to keep it holy"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“I can do all things through ___ which strengtheneth me.”",
+       "answer": "Christ",
+       "ref": "Philippians 4:13",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 50,
+         "c": 4,
+         "v": 13,
+         "needles": [
+          "I can do all things through Christ which strengtheneth me"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Thy word is a lamp unto my feet, and a ___ unto my path.”",
+       "answer": "Light",
+       "ref": "Psalm 119:105",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 19,
+         "c": 119,
+         "v": 105,
+         "needles": [
+          "Thy word is a lamp unto my feet, and a light unto my path"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Here are they that keep the commandments of God, and the ___ of Jesus.”",
+       "answer": "Faith",
+       "ref": "Revelation 14:12",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 66,
+         "c": 14,
+         "v": 12,
+         "needles": [
+          "here are they that keep the commandments of God, and the faith of Jesus"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "double": {
+    "category": 1,
+    "value": 5
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Smote the rock in Horeb so that water came out for the people to drink",
+       "answer": "Moses",
+       "ref": "Exodus 17:6",
+       "from": "who-did-it:wd-06",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 17,
+         "v": 6,
+         "needles": [
+          "the rock in Horeb",
+          "thou shalt smite the rock, and there shall come water out of it",
+          "that the people may drink",
+          "Moses did so"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Kneeled three times a day and prayed, his windows open toward Jerusalem",
+       "answer": "Daniel",
+       "ref": "Daniel 6:10",
+       "from": "who-did-it:wd-20",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 6,
+         "v": 10,
+         "needles": [
+          "Daniel",
+          "windows being open in his chamber toward Jerusalem",
+          "kneeled upon his knees three times a day, and prayed"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Had his silver cup put in the sack of the youngest, with his corn money",
+       "answer": "Joseph",
+       "ref": "Genesis 44:2",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 44,
+         "v": 2,
+         "needles": [
+          "put my cup, the silver cup, in the sack’s mouth of the youngest, and his corn money",
+          "the word that Joseph had spoken"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Ran to a chariot and asked its reader, “Understandest thou what thou readest?”",
+       "answer": "Philip",
+       "ref": "Acts 8:30-31",
+       "from": "who-did-it:wd-44",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 8,
+         "v": 30,
+         "needles": [
+          "Philip ran thither to him",
+          "Understandest thou what thou readest"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 8,
+         "v": 31,
+         "needles": [
+          "come up and sit with him"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Set up the stone he had used for his pillows as a pillar, and poured oil on top of it",
+       "answer": "Jacob",
+       "ref": "Genesis 28:18",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 28,
+         "v": 18,
+         "needles": [
+          "Jacob rose up early",
+          "the stone that he had put for his pillows",
+          "set it up for a pillar, and poured oil upon the top of it"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“The Lord gave, and the Lord hath taken away; blessed be the name of the Lord.”",
+       "answer": "Job",
+       "ref": "Job 1:21",
+       "from": "who-said-it:qs-37",
+       "proofs": [
+        {
+         "b": 18,
+         "c": 1,
+         "v": 21,
+         "needles": [
+          "the Lord gave, and the Lord hath taken away; blessed be the name of the Lord"
+         ]
+        },
+        {
+         "b": 18,
+         "c": 1,
+         "v": 20,
+         "needles": [
+          "Then Job arose"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“My Lord and my God.”",
+       "answer": "Thomas",
+       "ref": "John 20:28",
+       "from": "who-said-it:qs-48",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 20,
+         "v": 28,
+         "needles": [
+          "Thomas answered and said unto him, My Lord and my God"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“Who is the Lord, that I should obey his voice to let Israel go?”",
+       "answer": "Pharaoh",
+       "ref": "Exodus 5:2",
+       "from": "who-said-it:qs-16",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 5,
+         "v": 2,
+         "needles": [
+          "Pharaoh said, Who is the Lord, that I should obey his voice to let Israel go"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Behold the handmaid of the Lord; be it unto me according to thy word.”",
+       "answer": "Mary",
+       "ref": "Luke 1:38",
+       "from": "who-said-it:qs-51",
+       "proofs": [
+        {
+         "b": 42,
+         "c": 1,
+         "v": 38,
+         "needles": [
+          "Mary said, Behold the handmaid of the Lord; be it unto me according to thy word"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Ah, Lord God! behold, I cannot speak: for I am a child.”",
+       "answer": "Jeremiah",
+       "ref": "Jeremiah 1:6",
+       "from": "who-said-it:qs-39",
+       "proofs": [
+        {
+         "b": 24,
+         "c": 1,
+         "v": 6,
+         "needles": [
+          "Then said I, Ah, Lord God! behold, I cannot speak: for I am a child"
+         ]
+        },
+        {
+         "b": 24,
+         "c": 1,
+         "v": 1,
+         "needles": [
+          "The words of Jeremiah"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BY THE NUMBERS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "In how many days did the Lord make heaven and earth?",
+       "answer": "6",
+       "ref": "Exodus 20:11",
+       "from": "numbers:creation-days",
+       "says": "six",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 20,
+         "v": 11,
+         "needles": [
+          "in six days the Lord made heaven and earth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "On the day the wall fell, how many times did they compass Jericho?",
+       "answer": "7",
+       "ref": "Joshua 6:4",
+       "from": "numbers:jericho-circuits",
+       "says": "seven",
+       "proofs": [
+        {
+         "b": 6,
+         "c": 6,
+         "v": 4,
+         "needles": [
+          "the seventh day ye shall compass the city seven times"
+         ]
+        },
+        {
+         "b": 6,
+         "c": 6,
+         "v": 2,
+         "needles": [
+          "Jericho"
+         ]
+        },
+        {
+         "b": 6,
+         "c": 6,
+         "v": 20,
+         "needles": [
+          "the wall fell down flat"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "How many years were Israel’s children to wander in the wilderness?",
+       "answer": "40",
+       "ref": "Numbers 14:33",
+       "from": "numbers:wilderness-years",
+       "says": "forty",
+       "proofs": [
+        {
+         "b": 4,
+         "c": 14,
+         "v": 33,
+         "needles": [
+          "your children shall wander in the wilderness forty years"
+         ]
+        },
+        {
+         "b": 4,
+         "c": 14,
+         "v": 27,
+         "needles": [
+          "the children of Israel"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "For how many years did God tell Abram his seed would be afflicted?",
+       "answer": "400",
+       "ref": "Genesis 15:13",
+       "from": "numbers:egypt-affliction-years",
+       "says": "four hundred",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 15,
+         "v": 13,
+         "needles": [
+          "he said unto Abram",
+          "thy seed",
+          "afflict them four hundred years"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "How many years did Noah live?",
+       "answer": "950",
+       "ref": "Genesis 9:29",
+       "from": "numbers:noah-age",
+       "says": "nine hundred and fifty",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 9,
+         "v": 29,
+         "needles": [
+          "all the days of Noah were nine hundred and fifty years"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BIBLE BASICS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Which prophet was swallowed by a fish?",
+       "answer": "Jonah",
+       "ref": "Jonah 1:17",
+       "from": "bible-questions:7",
+       "proofs": [
+        {
+         "b": 32,
+         "c": 1,
+         "v": 17,
+         "needles": [
+          "a great fish to swallow up Jonah"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "At the wedding in Cana, what did Jesus turn the water into?",
+       "answer": "Wine",
+       "ref": "John 2:1-11",
+       "from": "bible-questions:10",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 2,
+         "v": 1,
+         "needles": [
+          "a marriage in Cana of Galilee"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 2,
+         "v": 9,
+         "needles": [
+          "the water that was made wine"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "God changed Abraham’s wife’s name from Sarai to what?",
+       "answer": "Sarah",
+       "ref": "Genesis 17:15",
+       "from": "bible-questions:12",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 17,
+         "v": 15,
+         "needles": [
+          "God said unto Abraham",
+          "Sarai thy wife",
+          "Sarah shall her name be"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Which woman gave birth to a son and named him Samuel?",
+       "answer": "Hannah",
+       "ref": "1 Samuel 1:20",
+       "from": "bible-questions:23",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 1,
+         "v": 20,
+         "needles": [
+          "Hannah had conceived, that she bare a son, and called his name Samuel"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Shadrach, Meshach and who else were thrown into the blazing furnace?",
+       "answer": "Abednego (Abed-nego)",
+       "ref": "Daniel 3:20-23",
+       "from": "bible-questions:15",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 3,
+         "v": 20,
+         "needles": [
+          "to bind Shadrach, Meshach, and Abed–nego",
+          "to cast them into the burning fiery furnace"
+         ]
+        },
+        {
+         "b": 27,
+         "c": 3,
+         "v": 20,
+         "needles": [
+          "Shadrach, Meshach, and Abednego"
+         ],
+         "t": "web"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FINISH THE VERSE",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Jesus ___.”",
+       "answer": "Wept",
+       "ref": "John 11:35",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 11,
+         "v": 35,
+         "needles": [
+          "Jesus wept"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Complete the verse: “The Lord is my ___”",
+       "answer": "Shepherd",
+       "ref": "Psalm 23:1",
+       "from": "bible-questions:19",
+       "proofs": [
+        {
+         "b": 19,
+         "c": 23,
+         "v": 1,
+         "needles": [
+          "The Lord is my shepherd"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“Train up a ___ in the way he should go: and when he is old, he will not depart from it.”",
+       "answer": "Child",
+       "ref": "Proverbs 22:6",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 20,
+         "c": 22,
+         "v": 6,
+         "needles": [
+          "Train up a child in the way he should go: and when he is old, he will not depart from it"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“For all have sinned, and come short of the ___ of God.”",
+       "answer": "Glory",
+       "ref": "Romans 3:23",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 45,
+         "c": 3,
+         "v": 23,
+         "needles": [
+          "For all have sinned, and come short of the glory of God"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Trust in the Lord with all thine heart; and lean not unto thine own ___.”",
+       "answer": "Understanding",
+       "ref": "Proverbs 3:5",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 20,
+         "c": 3,
+         "v": 5,
+         "needles": [
+          "Trust in the Lord with all thine heart; and lean not unto thine own understanding"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "double": {
+    "category": 5,
+    "value": 4
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Wore raiment of camel’s hair and ate locusts and wild honey",
+       "answer": "John the Baptist",
+       "ref": "Matthew 3:4",
+       "from": "who-did-it:wd-29",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 3,
+         "v": 4,
+         "needles": [
+          "raiment of camel’s hair",
+          "his meat was locusts and wild honey"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 3,
+         "v": 1,
+         "needles": [
+          "John the Baptist"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Took water and washed his hands before the multitude",
+       "answer": "Pilate",
+       "ref": "Matthew 27:24",
+       "from": "who-did-it:wd-30",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 27,
+         "v": 24,
+         "needles": [
+          "Pilate saw",
+          "he took water, and washed his hands before the multitude"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Built the house of the Lord so that no hammer, axe or tool of iron was heard in it",
+       "answer": "Solomon",
+       "ref": "1 Kings 6:7",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 11,
+         "c": 6,
+         "v": 7,
+         "needles": [
+          "neither hammer nor axe nor any tool of iron heard in the house"
+         ]
+        },
+        {
+         "b": 11,
+         "c": 6,
+         "v": 1,
+         "needles": [
+          "Solomon’s reign",
+          "build the house of the Lord"
+         ]
+        },
+        {
+         "b": 11,
+         "c": 6,
+         "v": 2,
+         "needles": [
+          "the house which king Solomon built for the Lord"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "A Pharisee and ruler of the Jews who came to Jesus by night",
+       "answer": "Nicodemus",
+       "ref": "John 3:1-2",
+       "from": "who-did-it:wd-38",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 3,
+         "v": 1,
+         "needles": [
+          "a man of the Pharisees, named Nicodemus, a ruler of the Jews"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 3,
+         "v": 2,
+         "needles": [
+          "came to Jesus by night"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Weeping at the sepulchre, she supposed Jesus to be the gardener",
+       "answer": "Mary Magdalene",
+       "ref": "John 20:15",
+       "from": "who-did-it:wd-33",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 20,
+         "v": 15,
+         "needles": [
+          "Jesus saith unto her",
+          "supposing him to be the gardener"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 20,
+         "v": 11,
+         "needles": [
+          "Mary stood without at the sepulchre weeping"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 20,
+         "v": 1,
+         "needles": [
+          "Mary Magdalene"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Give me children, or else I die.”",
+       "answer": "Rachel",
+       "ref": "Genesis 30:1",
+       "from": "who-said-it:qs-102",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 30,
+         "v": 1,
+         "needles": [
+          "Rachel envied her sister",
+          "said unto Jacob, Give me children, or else I die"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Surely the Lord is in this place; and I knew it not.”",
+       "answer": "Jacob",
+       "ref": "Genesis 28:16",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 28,
+         "v": 16,
+         "needles": [
+          "Jacob awaked out of his sleep, and he said, Surely the Lord is in this place; and I knew it not"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“Lord, now lettest thou thy servant depart in peace, according to thy word”",
+       "answer": "Simeon",
+       "ref": "Luke 2:29",
+       "from": "who-said-it:qs-59",
+       "proofs": [
+        {
+         "b": 42,
+         "c": 2,
+         "v": 29,
+         "needles": [
+          "Lord, now lettest thou thy servant depart in peace, according to thy word"
+         ]
+        },
+        {
+         "b": 42,
+         "c": 2,
+         "v": 25,
+         "needles": [
+          "whose name was Simeon"
+         ]
+        },
+        {
+         "b": 42,
+         "c": 2,
+         "v": 28,
+         "needles": [
+          "took he him up in his arms, and blessed God, and said"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“I went out full, and the Lord hath brought me home again empty”",
+       "answer": "Naomi",
+       "ref": "Ruth 1:21",
+       "from": "who-said-it:qs-114",
+       "proofs": [
+        {
+         "b": 8,
+         "c": 1,
+         "v": 21,
+         "needles": [
+          "I went out full, and the Lord hath brought me home again empty",
+          "call ye me Naomi"
+         ]
+        },
+        {
+         "b": 8,
+         "c": 1,
+         "v": 20,
+         "needles": [
+          "Call me not Naomi"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Oh that thou wouldest bless me indeed, and enlarge my coast”",
+       "answer": "Jabez",
+       "ref": "1 Chronicles 4:10",
+       "from": "who-said-it:qs-134",
+       "proofs": [
+        {
+         "b": 13,
+         "c": 4,
+         "v": 10,
+         "needles": [
+          "Jabez called on the God of Israel, saying, Oh that thou wouldest bless me indeed, and enlarge my coast"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ON THE MAP",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Nebuchadnezzar was king of this city when he came and besieged Jerusalem",
+       "answer": "Babylon",
+       "ref": "Daniel 1:1",
+       "from": "places:babylon",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 1,
+         "v": 1,
+         "needles": [
+          "Nebuchadnezzar king of Babylon unto Jerusalem, and besieged it"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Four men uncovered the roof of a house here to let a sick man down to Jesus",
+       "answer": "Capernaum",
+       "ref": "Mark 2:1",
+       "from": "places:capernaum",
+       "proofs": [
+        {
+         "b": 41,
+         "c": 2,
+         "v": 1,
+         "needles": [
+          "he entered into Capernaum",
+          "he was in the house"
+         ]
+        },
+        {
+         "b": 41,
+         "c": 2,
+         "v": 3,
+         "needles": [
+          "one sick of the palsy, which was borne of four"
+         ]
+        },
+        {
+         "b": 41,
+         "c": 2,
+         "v": 4,
+         "needles": [
+          "they uncovered the roof where he was",
+          "let down the bed"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Paul found an altar here with the inscription TO THE UNKNOWN GOD",
+       "answer": "Athens",
+       "ref": "Acts 17:23",
+       "from": "places:athens",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 17,
+         "v": 23,
+         "needles": [
+          "an altar with this inscription, TO THE UNKNOWN GOD"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 17,
+         "v": 22,
+         "needles": [
+          "Paul stood",
+          "Ye men of Athens"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "A great earthquake shook the prison here, and all the doors were opened",
+       "answer": "Philippi",
+       "ref": "Acts 16:26",
+       "from": "places:philippi",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 16,
+         "v": 26,
+         "needles": [
+          "a great earthquake",
+          "the foundations of the prison were shaken",
+          "all the doors were opened"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 16,
+         "v": 12,
+         "needles": [
+          "to Philippi",
+          "in that city abiding certain days"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Here Paul saw a vision of a man of Macedonia praying, “Come over into Macedonia, and help us”",
+       "answer": "Troas",
+       "ref": "Acts 16:9",
+       "from": "places:troas",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 16,
+         "v": 9,
+         "needles": [
+          "a vision appeared to Paul in the night",
+          "a man of Macedonia",
+          "Come over into Macedonia, and help us"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 16,
+         "v": 8,
+         "needles": [
+          "came down to Troas"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BIBLE BASICS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Which of Jacob’s sons did he love more than the others, making him a special robe?",
+       "answer": "Joseph",
+       "ref": "Genesis 35:10; 37:1-3",
+       "from": "bible-questions:26",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 35,
+         "v": 10,
+         "needles": [
+          "Israel shall be thy name"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 37,
+         "v": 3,
+         "needles": [
+          "Israel loved Joseph more than all his children",
+          "a coat of many colours"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Which Philistine champion from Gath challenged the armies of Israel?",
+       "answer": "Goliath",
+       "ref": "1 Samuel 17:4-10",
+       "from": "bible-questions:2",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 17,
+         "v": 4,
+         "needles": [
+          "a champion out of the camp of the Philistines, named Goliath, of Gath"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 17,
+         "v": 10,
+         "needles": [
+          "I defy the armies of Israel"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "In which river was Jesus baptized by John?",
+       "answer": "The Jordan",
+       "ref": "Mark 1:9",
+       "from": "bible-questions:24",
+       "proofs": [
+        {
+         "b": 41,
+         "c": 1,
+         "v": 9,
+         "needles": [
+          "Jesus came",
+          "baptized of John in Jordan"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Which prophet went up to heaven in a whirlwind?",
+       "answer": "Elijah",
+       "ref": "2 Kings 2:11",
+       "from": "bible-questions:13",
+       "proofs": [
+        {
+         "b": 12,
+         "c": 2,
+         "v": 11,
+         "needles": [
+          "Elijah went up by a whirlwind into heaven"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "On which mountain did the Lord give Moses two tablets of stone?",
+       "answer": "Mount Sinai (Horeb)",
+       "ref": "Exodus 31:18",
+       "from": "bible-questions:14",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 31,
+         "v": 18,
+         "needles": [
+          "he gave unto Moses",
+          "upon mount Sinai, two tables of testimony, tables of stone"
+         ]
+        },
+        {
+         "b": 5,
+         "c": 5,
+         "v": 2,
+         "needles": [
+          "made a covenant with us in Horeb"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FINISH THE VERSE",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Complete the verse: “For God so loved the ___”",
+       "answer": "World",
+       "ref": "John 3:16",
+       "from": "bible-questions:20",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 3,
+         "v": 16,
+         "needles": [
+          "For God so loved the world"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Be still, and know that I am ___”",
+       "answer": "God",
+       "ref": "Psalm 46:10",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 19,
+         "c": 46,
+         "v": 10,
+         "needles": [
+          "Be still, and know that I am God"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“In my Father’s house are many ___: if it were not so, I would have told you.”",
+       "answer": "Mansions",
+       "ref": "John 14:2",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 14,
+         "v": 2,
+         "needles": [
+          "In my Father’s house are many mansions: if it were not so, I would have told you"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“I wish above all things that thou mayest prosper and be in ___, even as thy soul prospereth.”",
+       "answer": "Health",
+       "ref": "3 John 2",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 64,
+         "c": 1,
+         "v": 2,
+         "needles": [
+          "I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Fear God, and give glory to him; for the hour of his ___ is come”",
+       "answer": "Judgment",
+       "ref": "Revelation 14:7",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 66,
+         "c": 14,
+         "v": 7,
+         "needles": [
+          "Fear God, and give glory to him; for the hour of his judgment is come"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "double": {
+    "category": 3,
+    "value": 3
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Came forth bound hand and foot with graveclothes, his face bound with a napkin",
+       "answer": "Lazarus",
+       "ref": "John 11:44",
+       "from": "who-did-it:wd-39",
+       "proofs": [
+        {
+         "b": 43,
+         "c": 11,
+         "v": 44,
+         "needles": [
+          "came forth, bound hand and foot with graveclothes",
+          "his face was bound about with a napkin"
+         ]
+        },
+        {
+         "b": 43,
+         "c": 11,
+         "v": 43,
+         "needles": [
+          "Lazarus, come forth"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Stretched forth his hand and took the knife to slay his son",
+       "answer": "Abraham",
+       "ref": "Genesis 22:10",
+       "from": "who-did-it:wd-03",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 22,
+         "v": 10,
+         "needles": [
+          "Abraham stretched forth his hand, and took the knife to slay his son"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Caught three hundred foxes, set firebrands between their tails and burnt the Philistines’ corn",
+       "answer": "Samson",
+       "ref": "Judges 15:4-5",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 7,
+         "c": 15,
+         "v": 4,
+         "needles": [
+          "Samson went and caught three hundred foxes",
+          "firebrand",
+          "tail to tail"
+         ]
+        },
+        {
+         "b": 7,
+         "c": 15,
+         "v": 5,
+         "needles": [
+          "standing corn of the Philistines",
+          "burnt up"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Dipped himself seven times in Jordan, and his flesh came again like a little child’s",
+       "answer": "Naaman",
+       "ref": "2 Kings 5:14",
+       "from": "who-did-it:wd-19",
+       "proofs": [
+        {
+         "b": 12,
+         "c": 5,
+         "v": 14,
+         "needles": [
+          "dipped himself seven times in Jordan",
+          "his flesh came again like unto the flesh of a little child"
+         ]
+        },
+        {
+         "b": 12,
+         "c": 5,
+         "v": 9,
+         "needles": [
+          "Naaman came"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Sat under a juniper tree and asked that he might die, until an angel touched him",
+       "answer": "Elijah",
+       "ref": "1 Kings 19:4-5",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 11,
+         "c": 19,
+         "v": 4,
+         "needles": [
+          "sat down under a juniper tree",
+          "requested for himself that he might die"
+         ]
+        },
+        {
+         "b": 11,
+         "c": 19,
+         "v": 5,
+         "needles": [
+          "an angel touched him"
+         ]
+        },
+        {
+         "b": 11,
+         "c": 19,
+         "v": 2,
+         "needles": [
+          "Jezebel sent a messenger unto Elijah"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Take me up, and cast me forth into the sea; so shall the sea be calm unto you”",
+       "answer": "Jonah",
+       "ref": "Jonah 1:12",
+       "from": "who-said-it:qs-44",
+       "proofs": [
+        {
+         "b": 32,
+         "c": 1,
+         "v": 12,
+         "needles": [
+          "Take me up, and cast me forth into the sea; so shall the sea be calm unto you"
+         ]
+        },
+        {
+         "b": 32,
+         "c": 1,
+         "v": 7,
+         "needles": [
+          "the lot fell upon Jonah"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Am I a dog, that thou comest to me with staves?”",
+       "answer": "Goliath",
+       "ref": "1 Samuel 17:43",
+       "from": "who-said-it:qs-28",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 17,
+         "v": 43,
+         "needles": [
+          "the Philistine said unto David, Am I a dog, that thou comest to me with staves"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 17,
+         "v": 23,
+         "needles": [
+          "the Philistine of Gath, Goliath by name"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Asked “Wilt thou go with this man?”, she said, “I will go.”",
+       "answer": "Rebekah",
+       "ref": "Genesis 24:58",
+       "from": "who-said-it:qs-101",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 24,
+         "v": 58,
+         "needles": [
+          "they called Rebekah, and said unto her, Wilt thou go with this man",
+          "she said, I will go"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Let a double portion of thy spirit be upon me.”",
+       "answer": "Elisha",
+       "ref": "2 Kings 2:9",
+       "from": "who-said-it:qs-129",
+       "proofs": [
+        {
+         "b": 12,
+         "c": 2,
+         "v": 9,
+         "needles": [
+          "Elisha said, I pray thee, let a double portion of thy spirit be upon me"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "To Moses, his son-in-law: “The thing that thou doest is not good.”",
+       "answer": "Jethro",
+       "ref": "Exodus 18:17",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 18,
+         "v": 17,
+         "needles": [
+          "Moses’ father in law said unto him, The thing that thou doest is not good"
+         ]
+        },
+        {
+         "b": 2,
+         "c": 18,
+         "v": 1,
+         "needles": [
+          "Jethro",
+          "Moses’ father in law"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BY THE NUMBERS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "How many tables of stone did Moses hew the second time?",
+       "answer": "2",
+       "ref": "Exodus 34:1",
+       "from": "numbers:stone-tablets",
+       "says": "two",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 34,
+         "v": 1,
+         "needles": [
+          "the Lord said unto Moses, Hew thee two tables of stone like unto the first"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "How many years of famine followed the years of plenty in Egypt?",
+       "answer": "7",
+       "ref": "Genesis 41:30",
+       "from": "numbers:egypt-famine-years",
+       "says": "seven",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 41,
+         "v": 30,
+         "needles": [
+          "seven years of famine",
+          "all the plenty shall be forgotten in the land of Egypt"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "About how many souls were baptized and added on the day of Pentecost?",
+       "answer": "3,000",
+       "ref": "Acts 2:41",
+       "from": "numbers:pentecost-baptized",
+       "says": "three thousand",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 2,
+         "v": 41,
+         "needles": [
+          "were baptized",
+          "the same day there were added unto them about three thousand souls"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 2,
+         "v": 1,
+         "needles": [
+          "the day of Pentecost"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "How many years had a certain woman had an issue of blood?",
+       "answer": "12",
+       "ref": "Mark 5:25",
+       "from": "numbers:bleeding-woman-years",
+       "says": "twelve",
+       "proofs": [
+        {
+         "b": 41,
+         "c": 5,
+         "v": 25,
+         "needles": [
+          "a certain woman, which had an issue of blood twelve years"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "How old was Sarah when she died?",
+       "answer": "127",
+       "ref": "Genesis 23:1",
+       "from": "numbers:sarah-age",
+       "says": "an hundred and seven and twenty",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 23,
+         "v": 1,
+         "needles": [
+          "Sarah was an hundred and seven and twenty years old"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 23,
+         "v": 2,
+         "needles": [
+          "Sarah died"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ON THE MAP",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "The people shouted, the priests blew the trumpets, and this city’s wall fell down flat",
+       "answer": "Jericho",
+       "ref": "Joshua 6:20",
+       "from": "places:jericho",
+       "proofs": [
+        {
+         "b": 6,
+         "c": 6,
+         "v": 20,
+         "needles": [
+          "the people shouted when the priests blew with the trumpets",
+          "the wall fell down flat"
+         ]
+        },
+        {
+         "b": 6,
+         "c": 6,
+         "v": 2,
+         "needles": [
+          "Jericho"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "The ark rested in the seventh month upon the mountains of this land",
+       "answer": "Ararat",
+       "ref": "Genesis 8:4",
+       "from": "places:ararat",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 8,
+         "v": 4,
+         "needles": [
+          "the ark rested in the seventh month",
+          "upon the mountains of Ararat"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Israel dwelt in this country in the land of Egypt, and multiplied exceedingly",
+       "answer": "Goshen",
+       "ref": "Genesis 47:27",
+       "from": "places:egypt-goshen",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 47,
+         "v": 27,
+         "needles": [
+          "Israel dwelt in the land of Egypt, in the country of Goshen",
+          "multiplied exceedingly"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Paul called himself a Jew of this city in Cilicia, “a citizen of no mean city”",
+       "answer": "Tarsus",
+       "ref": "Acts 21:39",
+       "from": "places:tarsus",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 21,
+         "v": 39,
+         "needles": [
+          "Paul said, I am a man which am a Jew of Tarsus, a city in Cilicia, a citizen of no mean city"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "The Lord appeared again here, and revealed himself to Samuel by his word",
+       "answer": "Shiloh",
+       "ref": "1 Samuel 3:10",
+       "from": "places:shiloh",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 3,
+         "v": 10,
+         "needles": [
+          "the Lord came, and stood, and called",
+          "Samuel"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 3,
+         "v": 21,
+         "needles": [
+          "the Lord appeared again in Shiloh",
+          "revealed himself to Samuel in Shiloh by the word of the Lord"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BIBLE BASICS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "In which town was Jesus born?",
+       "answer": "Bethlehem",
+       "ref": "Matthew 2:1",
+       "from": "bible-questions:9",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 2,
+         "v": 1,
+         "needles": [
+          "Jesus was born in Bethlehem"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Which disciple did Jesus say would deny him three times before the rooster crowed?",
+       "answer": "Peter",
+       "ref": "Matthew 26:33-34",
+       "from": "bible-questions:5",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 26,
+         "v": 33,
+         "needles": [
+          "Peter answered"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 26,
+         "v": 34,
+         "needles": [
+          "before the cock crow, thou shalt deny me thrice"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Which youngest son of Jesse did Samuel anoint with oil?",
+       "answer": "David",
+       "ref": "1 Samuel 16:11-13",
+       "from": "bible-questions:28",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 16,
+         "v": 11,
+         "needles": [
+          "Samuel said unto Jesse",
+          "There remaineth yet the youngest"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 16,
+         "v": 13,
+         "needles": [
+          "Samuel took the horn of oil, and anointed him",
+          "came upon David"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Who prayed “Lord Jesus, receive my spirit” while being stoned?",
+       "answer": "Stephen",
+       "ref": "Acts 7:59",
+       "from": "bible-questions:18",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 7,
+         "v": 59,
+         "needles": [
+          "they stoned Stephen",
+          "Lord Jesus, receive my spirit"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "On which island was Paul shipwrecked?",
+       "answer": "Melita (Malta)",
+       "ref": "Acts 27:41-28:3",
+       "from": "bible-questions:1",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 27,
+         "v": 41,
+         "needles": [
+          "they ran the ship aground"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 27,
+         "v": 43,
+         "needles": [
+          "willing to save Paul"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 28,
+         "v": 1,
+         "needles": [
+          "the island was called Melita"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 28,
+         "v": 1,
+         "needles": [
+          "the island was called Malta"
+         ],
+         "t": "web"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "double": {
+    "category": 2,
+    "value": 5
+   },
+   "categories": [
+    {
+     "name": "WHO DID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Cast down the pieces of silver in the temple, then went and hanged himself",
+       "answer": "Judas",
+       "ref": "Matthew 27:5",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 27,
+         "v": 5,
+         "needles": [
+          "cast down the pieces of silver in the temple",
+          "went and hanged himself"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 27,
+         "v": 3,
+         "needles": [
+          "Judas, which had betrayed him"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Made a serpent of brass and put it upon a pole",
+       "answer": "Moses",
+       "ref": "Numbers 21:9",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 4,
+         "c": 21,
+         "v": 9,
+         "needles": [
+          "Moses made a serpent of brass, and put it upon a pole"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Took the people’s golden earrings and fashioned them into a molten calf",
+       "answer": "Aaron",
+       "ref": "Exodus 32:2-4",
+       "from": "who-did-it:wd-07",
+       "proofs": [
+        {
+         "b": 2,
+         "c": 32,
+         "v": 2,
+         "needles": [
+          "Aaron said unto them, Break off the golden earrings"
+         ]
+        },
+        {
+         "b": 2,
+         "c": 32,
+         "v": 4,
+         "needles": [
+          "fashioned it with a graving tool",
+          "a molten calf"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "While David played with his hand, cast a javelin to smite him to the wall",
+       "answer": "Saul",
+       "ref": "1 Samuel 18:10-11",
+       "from": "who-did-it:wd-15",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 18,
+         "v": 10,
+         "needles": [
+          "David played with his hand",
+          "a javelin in Saul’s hand"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 18,
+         "v": 11,
+         "needles": [
+          "Saul cast the javelin",
+          "I will smite David even to the wall with it"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Came with a hundred men to the outside of the camp, blew trumpets and brake pitchers",
+       "answer": "Gideon",
+       "ref": "Judges 7:19-20",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 7,
+         "c": 7,
+         "v": 19,
+         "needles": [
+          "So Gideon, and the hundred men that were with him, came unto the outside of the camp",
+          "blew the trumpets, and brake the pitchers"
+         ]
+        },
+        {
+         "b": 7,
+         "c": 7,
+         "v": 20,
+         "needles": [
+          "held the lamps in their left hands"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "WHO SAID IT?",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "Wrestling until the breaking of the day: “I will not let thee go, except thou bless me.”",
+       "answer": "Jacob",
+       "ref": "Genesis 32:26",
+       "from": "who-said-it:qs-15",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 32,
+         "v": 26,
+         "needles": [
+          "I will not let thee go, except thou bless me"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 32,
+         "v": 24,
+         "needles": [
+          "Jacob was left alone; and there wrestled a man with him until the breaking of the day"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "“Is not this great Babylon, that I have built for the house of the kingdom”",
+       "answer": "Nebuchadnezzar",
+       "ref": "Daniel 4:30",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 27,
+         "c": 4,
+         "v": 30,
+         "needles": [
+          "The king spake, and said, Is not this great Babylon, that I have built for the house of the kingdom"
+         ]
+        },
+        {
+         "b": 27,
+         "c": 4,
+         "v": 28,
+         "needles": [
+          "the king Nebuchadnezzar"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“For this child I prayed; and the Lord hath given me my petition which I asked of him”",
+       "answer": "Hannah",
+       "ref": "1 Samuel 1:27",
+       "from": "who-said-it:qs-25",
+       "proofs": [
+        {
+         "b": 9,
+         "c": 1,
+         "v": 27,
+         "needles": [
+          "For this child I prayed; and the Lord hath given me my petition which I asked of him"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 1,
+         "v": 26,
+         "needles": [
+          "she said",
+          "I am the woman that stood by thee here, praying unto the Lord"
+         ]
+        },
+        {
+         "b": 9,
+         "c": 1,
+         "v": 22,
+         "needles": [
+          "Hannah",
+          "until the child be weaned"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“Behold, I see the heavens opened, and the Son of man standing on the right hand of God.”",
+       "answer": "Stephen",
+       "ref": "Acts 7:56",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 7,
+         "v": 56,
+         "needles": [
+          "Behold, I see the heavens opened, and the Son of man standing on the right hand of God"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 7,
+         "v": 59,
+         "needles": [
+          "they stoned Stephen"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“If it be of God, ye cannot overthrow it”",
+       "answer": "Gamaliel",
+       "ref": "Acts 5:39",
+       "from": "who-said-it:qs-65",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 5,
+         "v": 39,
+         "needles": [
+          "if it be of God, ye cannot overthrow it"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 5,
+         "v": 34,
+         "needles": [
+          "a Pharisee, named Gamaliel"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 5,
+         "v": 35,
+         "needles": [
+          "And said unto them"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "BY THE NUMBERS",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "In Noah’s day, for how many days and nights was the rain upon the earth?",
+       "answer": "40",
+       "ref": "Genesis 7:12",
+       "from": "numbers:flood-rain-days",
+       "says": "forty",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 7,
+         "v": 12,
+         "needles": [
+          "the rain was upon the earth forty days and forty nights"
+         ]
+        },
+        {
+         "b": 1,
+         "c": 7,
+         "v": 11,
+         "needles": [
+          "Noah’s life"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "How many were sealed of all the tribes of the children of Israel?",
+       "answer": "144,000",
+       "ref": "Revelation 7:4",
+       "from": "numbers:sealed-in-revelation",
+       "says": "an hundred and forty and four thousand",
+       "proofs": [
+        {
+         "b": 66,
+         "c": 7,
+         "v": 4,
+         "needles": [
+          "there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "How old was Moses when he died?",
+       "answer": "120",
+       "ref": "Deuteronomy 34:7",
+       "from": "numbers:moses-age",
+       "says": "an hundred and twenty",
+       "proofs": [
+        {
+         "b": 5,
+         "c": 34,
+         "v": 7,
+         "needles": [
+          "Moses was an hundred and twenty years old when he died"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "How many men ate when Jesus fed the crowd with seven loaves, beside women and children?",
+       "answer": "4,000",
+       "ref": "Matthew 15:38",
+       "from": "numbers:fed-second-crowd",
+       "says": "four thousand",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 15,
+         "v": 38,
+         "needles": [
+          "they that did eat were four thousand men, beside women and children"
+         ]
+        },
+        {
+         "b": 40,
+         "c": 15,
+         "v": 34,
+         "needles": [
+          "How many loaves have ye",
+          "Seven"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "How many years did Adam live?",
+       "answer": "930",
+       "ref": "Genesis 5:5",
+       "from": "numbers:adam-age",
+       "says": "nine hundred and thirty",
+       "proofs": [
+        {
+         "b": 1,
+         "c": 5,
+         "v": 5,
+         "needles": [
+          "all the days that Adam lived were nine hundred and thirty years"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ON THE MAP",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "David took the strong hold of Zion here, and it became the city of David",
+       "answer": "Jerusalem",
+       "ref": "2 Samuel 5:7",
+       "from": "places:jerusalem",
+       "proofs": [
+        {
+         "b": 10,
+         "c": 5,
+         "v": 7,
+         "needles": [
+          "David took the strong hold of Zion",
+          "the city of David"
+         ]
+        },
+        {
+         "b": 10,
+         "c": 5,
+         "v": 6,
+         "needles": [
+          "went to Jerusalem"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Jonah went into this city a day’s journey, crying that in forty days it would be overthrown",
+       "answer": "Nineveh",
+       "ref": "Jonah 3:4",
+       "from": "places:nineveh",
+       "proofs": [
+        {
+         "b": 32,
+         "c": 3,
+         "v": 4,
+         "needles": [
+          "Jonah began to enter into the city a day’s journey",
+          "Yet forty days, and Nineveh shall be overthrown"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "Paul came here from Athens and wrought with Aquila and Priscilla, for they were tentmakers",
+       "answer": "Corinth",
+       "ref": "Acts 18:3",
+       "from": "places:corinth",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 18,
+         "v": 3,
+         "needles": [
+          "he abode with them, and wrought",
+          "they were tentmakers"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 18,
+         "v": 1,
+         "needles": [
+          "Paul departed from Athens, and came to Corinth"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 18,
+         "v": 2,
+         "needles": [
+          "Aquila",
+          "Priscilla"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "Here Paul was stoned and drawn out of the city, supposed to be dead",
+       "answer": "Lystra",
+       "ref": "Acts 14:19",
+       "from": "places:lystra",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 14,
+         "v": 19,
+         "needles": [
+          "having stoned Paul, drew him out of the city, supposing he had been dead"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 14,
+         "v": 8,
+         "needles": [
+          "at Lystra"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Cornelius, a centurion of the Italian band, lived in this city",
+       "answer": "Caesarea",
+       "ref": "Acts 10:1",
+       "from": "places:caesarea",
+       "proofs": [
+        {
+         "b": 44,
+         "c": 10,
+         "v": 1,
+         "needles": [
+          "in Cesarea called Cornelius, a centurion of the band called the Italian band"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 10,
+         "v": 1,
+         "needles": [
+          "in Caesarea, Cornelius by name"
+         ],
+         "t": "web"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FINISH THE VERSE",
+     "tiles": [
+      {
+       "value": 1,
+       "clue": "“Ask, and it shall be given you; seek, and ye shall ___”",
+       "answer": "Find",
+       "ref": "Matthew 7:7",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 40,
+         "c": 7,
+         "v": 7,
+         "needles": [
+          "Ask, and it shall be given you; seek, and ye shall find"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
+       "clue": "Complete the list: “The fruit of the Spirit is love, joy, ___”",
+       "answer": "Peace",
+       "ref": "Galatians 5:22",
+       "from": "bible-questions:27",
+       "proofs": [
+        {
+         "b": 48,
+         "c": 5,
+         "v": 22,
+         "needles": [
+          "the fruit of the Spirit is love, joy, peace"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 3,
+       "clue": "“Thy word have I hid in mine ___, that I might not sin against thee.”",
+       "answer": "Heart",
+       "ref": "Psalm 119:11",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 19,
+         "c": 119,
+         "v": 11,
+         "needles": [
+          "Thy word have I hid in mine heart, that I might not sin against thee"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 4,
+       "clue": "“They shall mount up with wings as ___; they shall run, and not be weary”",
+       "answer": "Eagles",
+       "ref": "Isaiah 40:31",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 23,
+         "c": 40,
+         "v": 31,
+         "needles": [
+          "they shall mount up with wings as eagles; they shall run, and not be weary"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "“Study to shew thyself approved unto God, a workman that needeth not to be ___”",
+       "answer": "Ashamed",
+       "ref": "2 Timothy 2:15",
+       "from": "new",
+       "proofs": [
+        {
+         "b": 55,
+         "c": 2,
+         "v": 15,
+         "needles": [
+          "Study to shew thyself approved unto God, a workman that needeth not to be ashamed"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
