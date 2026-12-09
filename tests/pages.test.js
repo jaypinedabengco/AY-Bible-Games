@@ -236,3 +236,24 @@ test('a page whose deck has cards loads the sound module', () => {
   assert.ok(checked > 0, 'no card deck found - the test is not looking at anything');
   assert.deepEqual(problems, [], problems.join('\n'));
 });
+
+test('every page that loads boot.js loads teams.js before it', () => {
+  const dirs = [];
+  ['games', 'toolkit'].forEach((d) => {
+    const base = path.join(ROOT, d);
+    if (!fs.existsSync(base)) { return; }
+    fs.readdirSync(base).forEach((slug) => {
+      const p = path.join(base, slug, 'index.html');
+      if (fs.existsSync(p)) { dirs.push(p); }
+    });
+  });
+  assert.ok(dirs.length >= 16, 'found the pages');
+  const wrong = [];
+  dirs.forEach((p) => {
+    const html = fs.readFileSync(p, 'utf8');
+    const boot = html.indexOf('core/boot.js');
+    const teams = html.indexOf('core/teams.js');
+    if (boot !== -1 && (teams === -1 || teams > boot)) { wrong.push(path.relative(ROOT, p)); }
+  });
+  assert.deepEqual(wrong, []);
+});

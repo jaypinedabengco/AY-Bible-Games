@@ -626,16 +626,16 @@ const T = () => globalThis.BibleGames.boot.teams;
 const NOW = Date.UTC(2026, 11, 6, 19, 0, 0);
 
 test('a fresh night has no teams and no scores', () => {
-  assert.deepEqual(T().fresh(NOW), { count: 0, scores: [0, 0, 0], log: [], began: NOW });
+  assert.deepEqual(T().fresh(NOW), { count: 0, scores: [0, 0, 0, 0, 0], names: ['A', 'B', 'C', 'D', 'E'], log: [], began: NOW });
 });
 
 test('a stored night survives, and last week does not', () => {
   const night = T().award(T().setCount(T().fresh(NOW), 2), 1, 4, null);
   const raw = JSON.stringify(night);
-  assert.deepEqual(T().load(raw, NOW + 60000).scores, [0, 4, 0]);
+  assert.deepEqual(T().load(raw, NOW + 60000).scores, [0, 4, 0, 0, 0]);
   // Eleven hours later is still tonight; thirteen is next time.
-  assert.deepEqual(T().load(raw, NOW + 11 * 3600000).scores, [0, 4, 0]);
-  assert.deepEqual(T().load(raw, NOW + 13 * 3600000).scores, [0, 0, 0]);
+  assert.deepEqual(T().load(raw, NOW + 11 * 3600000).scores, [0, 4, 0, 0, 0]);
+  assert.deepEqual(T().load(raw, NOW + 13 * 3600000).scores, [0, 0, 0, 0, 0]);
 });
 
 test('anything unreadable in storage starts a fresh night', () => {
@@ -648,9 +648,9 @@ test('award adds to one team and undo takes exactly that back', () => {
   let n = T().setCount(T().fresh(NOW), 3);
   n = T().award(n, 0, 1, null);
   n = T().award(n, 2, 7, 'ta-03');
-  assert.deepEqual(n.scores, [1, 0, 7]);
+  assert.deepEqual(n.scores, [1, 0, 7, 0, 0]);
   const u = T().undo(n);
-  assert.deepEqual(u.night.scores, [1, 0, 0]);
+  assert.deepEqual(u.night.scores, [1, 0, 0, 0, 0]);
   assert.deepEqual(u.undone, { team: 2, points: 7, tag: 'ta-03' });
   assert.equal(T().undo(T().fresh(NOW)).undone, null);
 });
@@ -658,14 +658,14 @@ test('award adds to one team and undo takes exactly that back', () => {
 test('award does not mutate the night it was given', () => {
   const n = T().fresh(NOW);
   T().award(n, 0, 5, null);
-  assert.deepEqual(n.scores, [0, 0, 0]);
+  assert.deepEqual(n.scores, [0, 0, 0, 0, 0]);
   assert.deepEqual(n.log, []);
 });
 
 test('undo does not mutate the night it was given', () => {
   const n = T().award(T().fresh(NOW), 1, 2, null);
   T().undo(n);
-  assert.deepEqual(n.scores, [0, 2, 0]);
+  assert.deepEqual(n.scores, [0, 2, 0, 0, 0]);
   assert.equal(n.log.length, 1);
 });
 
@@ -673,8 +673,8 @@ test('changing the team count keeps the scores', () => {
   let n = T().award(T().setCount(T().fresh(NOW), 3), 2, 6, null);
   n = T().setCount(n, 2);
   assert.equal(n.count, 2);
-  assert.deepEqual(n.scores, [0, 0, 6], 'team C keeps its score in case it comes back');
-  assert.equal(T().setCount(n, 5).count, 3);
+  assert.deepEqual(n.scores, [0, 0, 6, 0, 0], 'team C keeps its score in case it comes back');
+  assert.equal(T().setCount(n, 5).count, 5, 'the room now goes to five');
   assert.equal(T().setCount(n, 1).count, 0);
 });
 
@@ -722,12 +722,12 @@ test('storage that throws still lets teams play', () => {
   const night = teams.award(teams.setCount(teams.fresh(NOW), 2), 1, 3, null);
   assert.equal(ok.write(night), true);
   assert.ok('teams:night' in mem, 'stored under the agreed key');
-  assert.deepEqual(ok.read(NOW + 1000).scores, [0, 3, 0]);
+  assert.deepEqual(ok.read(NOW + 1000).scores, [0, 3, 0, 0, 0]);
 });
 
 // ---- Task 2 fix round 1 ----
 test('load rejects a night that is wrong in exactly one way', () => {
-  const good = () => ({ count: 2, scores: [1, 2, 3], log: [], began: NOW });
+  const good = () => ({ count: 2, scores: [1, 2, 3, 0, 0], names: ['A', 'B', 'C', 'D', 'E'], log: [], began: NOW });
   const load = (o) => T().load(JSON.stringify(o), NOW);
   assert.deepEqual(load(good()), good(), 'the control night must load as itself');
   const bad = {
@@ -736,7 +736,7 @@ test('load rejects a night that is wrong in exactly one way', () => {
     'began missing': (() => { const n = good(); delete n.began; return n; })(),
     'began a string': Object.assign(good(), { began: String(NOW) }),
     'scores length 2': Object.assign(good(), { scores: [1, 2] }),
-    'a string in scores': Object.assign(good(), { scores: [1, 'x', 3] }),
+    'a string in scores': Object.assign(good(), { scores: [1, 'x', 3, 0, 0] }),
     'log not an array': Object.assign(good(), { log: 'nope' }),
   };
   Object.keys(bad).forEach((why) => {
@@ -747,8 +747,8 @@ test('load rejects a night that is wrong in exactly one way', () => {
 test('the night lasts exactly twelve hours', () => {
   assert.equal(T().NIGHT_MS, 43200000);
   const raw = JSON.stringify(T().award(T().setCount(T().fresh(NOW), 2), 0, 3, null));
-  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS).scores, [3, 0, 0], 'at the limit is tonight');
-  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS + 1).scores, [0, 0, 0], 'a millisecond later is not');
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS).scores, [3, 0, 0, 0, 0], 'at the limit is tonight');
+  assert.deepEqual(T().load(raw, NOW + T().NIGHT_MS + 1).scores, [0, 0, 0, 0, 0], 'a millisecond later is not');
 });
 
 test('refused storage keeps the night across a return to the start screen', () => {
@@ -758,20 +758,20 @@ test('refused storage keeps the night across a return to the start screen', () =
   // Neither read nor write works.
   const dead = { getItem: refuse, setItem: refuse };
   assert.equal(teamStore(dead).write(night), false);
-  assert.deepEqual(teamStore(dead).read(NOW + 1000).scores, [0, 5, 0],
+  assert.deepEqual(teamStore(dead).read(NOW + 1000).scores, [0, 5, 0, 0, 0],
     'a store built afresh, as drawStart does, still finds the night');
   // Only writing is refused, and an older night is already stored.
   const stale = JSON.stringify(teams.award(teams.setCount(teams.fresh(NOW), 2), 0, 1, null));
   const readOnly = { getItem: () => stale, setItem: refuse };
   assert.equal(teamStore(readOnly).write(night), false);
-  assert.deepEqual(teamStore(readOnly).read(NOW + 1000).scores, [0, 5, 0],
+  assert.deepEqual(teamStore(readOnly).read(NOW + 1000).scores, [0, 5, 0, 0, 0],
     'the newer in-memory night beats the stale stored one');
   // Storage that works again becomes the truth, and the memory is let go.
   const mem = {};
   const good = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); } };
   const again = teams.award(night, 0, 2, null);
   assert.equal(teamStore(good).write(again), true);
-  assert.deepEqual(teamStore(good).read(NOW + 1000).scores, [2, 5, 0]);
+  assert.deepEqual(teamStore(good).read(NOW + 1000).scores, [2, 5, 0, 0, 0]);
 });
 
 test('the round-done card reads roundDoneHint from the raw deck', () => {
@@ -830,18 +830,18 @@ const revealed = (...idx) => idx.reduce((s, i) => B().reveal(s, i), B().fresh(5)
 test('awarding a board gives its revealed total to the team, tagged with the board, once', () => {
   const s = revealed(1, 2, 4);                       // 20 + 15 + 5
   const a = B().award(NIGHT0(), 1, 'ta-07', s, ANSWERS);
-  assert.deepEqual(a.night.scores, [0, 40, 0]);
+  assert.deepEqual(a.night.scores, [0, 40, 0, 0, 0]);
   assert.deepEqual(a.night.log, [{ team: 1, points: 40, tag: 'ta-07' }]);
   assert.equal(a.state.awarded, true);
   const again = B().award(a.night, 0, 'ta-07', a.state, ANSWERS);
-  assert.deepEqual(again.night.scores, [0, 40, 0], 'a second award is ignored, whoever asks');
+  assert.deepEqual(again.night.scores, [0, 40, 0, 0, 0], 'a second award is ignored, whoever asks');
   assert.equal(again.night.log.length, 1);
   assert.equal(again.state.awarded, true);
 });
 
 test('a board with nothing revealed awards nothing and stays awardable', () => {
   const a = B().award(NIGHT0(), 0, 'ta-07', B().fresh(5), ANSWERS);
-  assert.deepEqual(a.night.scores, [0, 0, 0]);
+  assert.deepEqual(a.night.scores, [0, 0, 0, 0, 0]);
   assert.equal(a.night.log.length, 0);
   assert.equal(a.state.awarded, false);
 });
@@ -854,17 +854,17 @@ test('undo frees the board it undid, and only that board', () => {
   const a2 = B().award(a1.night, 1, 'ta-02', s2, ANSWERS);
   const states = { 'ta-01': a1.state, 'ta-02': a2.state };
   const u = B().undo(a2.night, states);
-  assert.deepEqual(u.night.scores, [30, 0, 0]);
+  assert.deepEqual(u.night.scores, [30, 0, 0, 0, 0]);
   assert.equal(u.states['ta-02'].awarded, false, 'the board that was undone can be awarded again');
   assert.equal(u.states['ta-01'].awarded, true, 'another board stays awarded');
   assert.deepEqual(u.undone, { team: 1, points: 20, tag: 'ta-02' });
   const re = B().award(u.night, 0, 'ta-02', u.states['ta-02'], ANSWERS);
-  assert.deepEqual(re.night.scores, [50, 0, 0]);
+  assert.deepEqual(re.night.scores, [50, 0, 0, 0, 0]);
   // Undoing a plain +1 (no tag) frees nobody.
   const plain = T().award(NIGHT0(), 0, 1, null);
   const up = B().undo(plain, { 'ta-01': a1.state });
   assert.equal(up.states['ta-01'].awarded, true);
-  assert.deepEqual(up.night.scores, [0, 0, 0]);
+  assert.deepEqual(up.night.scores, [0, 0, 0, 0, 0]);
   assert.equal(B().undo(NIGHT0(), states).undone, null, 'nothing to undo');
 });
 
@@ -892,19 +892,19 @@ test('the team keys award a whole board on a board and a single point on anythin
     number: i + 1, text: a.text, points: a.points, shown: false })) };
   const states = { 'ta-05': revealed(0, 1) };       // 50
   const onBoard = B().teamAward(NIGHT0(), 2, view, states);
-  assert.deepEqual(onBoard.night.scores, [0, 0, 50]);
+  assert.deepEqual(onBoard.night.scores, [0, 0, 50, 0, 0]);
   assert.equal(onBoard.night.log[0].tag, 'ta-05');
   assert.equal(onBoard.states['ta-05'].awarded, true);
   assert.equal(states['ta-05'].awarded, false, 'the map it was given is untouched');
   const twice = B().teamAward(onBoard.night, 0, view, onBoard.states);
-  assert.deepEqual(twice.night.scores, [0, 0, 50]);
+  assert.deepEqual(twice.night.scores, [0, 0, 50, 0, 0]);
   // Not a board: the old behaviour, one point, no tag, no board state touched.
   const plain = B().teamAward(NIGHT0(), 1, { kind: 'quote', id: 'wq-01' }, states);
-  assert.deepEqual(plain.night.scores, [0, 1, 0]);
+  assert.deepEqual(plain.night.scores, [0, 1, 0, 0, 0]);
   assert.deepEqual(plain.night.log, [{ team: 1, points: 1, tag: null }]);
   assert.equal(plain.states, states);
   const plainAgain = B().teamAward(plain.night, 1, { kind: 'quote', id: 'wq-01' }, states);
-  assert.deepEqual(plainAgain.night.scores, [0, 2, 0], 'plain points are not once-only');
+  assert.deepEqual(plainAgain.night.scores, [0, 2, 0, 0, 0], 'plain points are not once-only');
 });
 
 test('a board that has been awarded takes no more reveals or strikes until it is undone', () => {

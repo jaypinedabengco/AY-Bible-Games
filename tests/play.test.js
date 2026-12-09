@@ -280,7 +280,7 @@ test('teams Off after a teams game: A, B, C and Backspace do nothing and the nig
     press(' ');
     await flush();
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [1, 0, 0]);
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [1, 0, 0, 0, 0]);
     press('s');
     await flush();
     teamSelect().value = '0';
@@ -299,14 +299,14 @@ test('Top Answers: A on the round-done card gives nothing; on a board it gives t
     await flush();
     press('1');
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0], 'the board is awarded');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0, 0, 0], 'the board is awarded');
     press(' ');                 // every answer shown
     press(' ');                 // past the last board
     await flush();
     assert.ok(host.querySelector('.done'), 'the round-done card is up');
     press('b');
     press('a');
-    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0], 'a stray +1 off the board');
+    assert.deepEqual(JSON.parse(mem['teams:night']).scores, [30, 0, 0, 0, 0], 'a stray +1 off the board');
   });
 });
 

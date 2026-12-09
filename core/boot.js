@@ -12,6 +12,8 @@
   'use strict';
 
   var BG = root.BibleGames;
+  if (!BG.teams && typeof require === 'function') { require('./teams.js'); }
+  if (!BG.teams) { throw new Error('core/teams.js must load before core/boot.js'); }
 
   function imageNames(variant) {
     if (variant.clues) {
@@ -282,66 +284,12 @@
     };
   }
 
-  // Teams. Two or three groups in the room score against each other over the
-  // evening, across every game: the night is stored once, under one key, and
-  // forgotten twelve hours after it began so next week starts at nothing.
-  // Everything here is pure and returns a NEW night - the time is an argument,
-  // never read from a clock, which is what makes the expiry testable.
-  var NIGHT_MS = 43200000;
-  var TEAM_NAMES = ['A', 'B', 'C'];
-  var TEAMS_KEY = 'teams:night';
-
-  function cloneNight(n) {
-    return {
-      count: n.count,
-      scores: n.scores.slice(),
-      log: n.log.slice(),
-      began: n.began
-    };
-  }
-
-  function freshNight(nowMs) {
-    return { count: 0, scores: [0, 0, 0], log: [], began: nowMs };
-  }
-
-  function isNum(v) { return typeof v === 'number' && isFinite(v); }
-
-  // Anything that is not exactly a night - or that began too long ago - is a
-  // fresh one. Storage is shared with whatever else wrote to this origin, so
-  // it is checked rather than trusted.
-  function loadNight(raw, nowMs) {
-    var n;
-    try { n = raw ? JSON.parse(raw) : null; } catch (e) { return freshNight(nowMs); }
-    if (!n || typeof n !== 'object' || !isNum(n.began)) { return freshNight(nowMs); }
-    if (!Array.isArray(n.scores) || n.scores.length !== 3 || !n.scores.every(isNum)) {
-      return freshNight(nowMs);
-    }
-    if (n.count !== 0 && n.count !== 2 && n.count !== 3) { return freshNight(nowMs); }
-    if (!Array.isArray(n.log)) { return freshNight(nowMs); }
-    if (nowMs - n.began > NIGHT_MS) { return freshNight(nowMs); }
-    return { count: n.count, scores: n.scores.slice(), log: n.log.slice(), began: n.began };
-  }
-
-  function setTeamCount(night, count) {
-    var next = cloneNight(night);
-    next.count = count >= 3 ? 3 : (count === 2 ? 2 : 0);
-    return next;
-  }
-
-  // `tag` is null for a plain point; a board's id when a whole board is awarded.
-  function awardPoints(night, team, points, tag) {
-    var next = cloneNight(night);
-    next.scores[team] += points;
-    next.log.push({ team: team, points: points, tag: tag });
-    return next;
-  }
-
-  function undoAward(night) {
-    var next = cloneNight(night);
-    var undone = next.log.pop() || null;
-    if (undone) { next.scores[undone.team] -= undone.points; }
-    return { night: next, undone: undone };
-  }
+  // The night's teams live in core/teams.js. These are the local names.
+  var T = BG.teams;
+  var setTeamCount = T.setCount;
+  var awardPoints = T.award;
+  var undoAward = T.undo;
+  var scoreText = T.scoreText;
 
   // What this game plays with, given the deck's own say and the start screen's.
   // A deck that forbids teams plays without and leaves the night alone. One
@@ -478,62 +426,8 @@
     return { night: u.night, states: next, undone: u.undone };
   }
 
-  // The last night a write could NOT save. A browser that refuses storage still
-  // plays, and the night must survive going back to the start screen and into
-  // another game - each of which builds a new store and reads again. So when a
-  // write fails the night is kept here, shared by every store, and read in
-  // preference to whatever storage holds (which would be stale, or nothing).
-  // A write that succeeds makes storage the truth again and clears it.
-  var unsaved = null;
-
-  function teamStore(storage) {
-    return {
-      read: function (nowMs) {
-        if (unsaved && nowMs - unsaved.began <= NIGHT_MS) { return cloneNight(unsaved); }
-        try { return loadNight(storage.getItem(TEAMS_KEY), nowMs); }
-        catch (e) { return freshNight(nowMs); }
-      },
-      write: function (night) {
-        try {
-          storage.setItem(TEAMS_KEY, JSON.stringify(night));
-          unsaved = null;
-          return true;
-        } catch (e) {
-          unsaved = cloneNight(night);
-          return false;
-        }
-      }
-    };
-  }
-
-  // localStorage itself may be undefined, or throw on the first touch.
-  function browserStore() {
-    try { return teamStore(localStorage); }
-    catch (e) { return teamStore({ getItem: function () { return null; },
-                                   setItem: function () { throw e; } }); }
-  }
-
-  // How many teams the start screen's standing names. The night's own count,
-  // unless a required-teams game scored on an Off night - which plays with
-  // teams but leaves the count at 0 - in which case every team that scored,
-  // and never fewer than two. A team that never existed is not shown as 0:
-  // "A 5 · B 3 · C 0" after a two-team game invented a third.
-  function shownTeams(night) {
-    var n = night.count;
-    for (var i = 0; i < night.scores.length; i++) {
-      if (night.scores[i] !== 0 && i + 1 > n) { n = i + 1; }
-    }
-    return n < 2 ? 2 : n;
-  }
-
-  // "A 3 · B 5", for the start screen and the scoreboard.
-  function scoreText(night, count, prefix) {
-    var parts = [];
-    for (var i = 0; i < count; i++) {
-      parts.push(prefix + TEAM_NAMES[i] + ' ' + night.scores[i]);
-    }
-    return parts.join(' · ');
-  }
+  var teamStore = T.store;
+  var browserStore = T.browserStore;
 
   // What the key legend lists, as [key, meaning] pairs. The board keys only in
   // a game with a board and the team keys only with teams on - a key the
@@ -1182,7 +1076,7 @@
           var since = new Date(tnight.began).toLocaleTimeString([],
             { hour: 'numeric', minute: '2-digit' }).toLowerCase();
           standing.appendChild(el('span', 'start-teams-scores',
-            scoreText(tnight, shownTeams(tnight), '')));
+            scoreText(tnight, T.shown(tnight), '')));
           standing.appendChild(el('span', 'start-teams-since', 'since ' + since));
           var fresher = document.createElement('button');
           fresher.type = 'button';
@@ -1190,7 +1084,7 @@
           fresher.textContent = 'New night';
           fresher.addEventListener('click', function (e) {
             e.stopPropagation();
-            browserStore().write(freshNight(Date.now()));
+            browserStore().write(T.fresh(Date.now()));
             chosen = drawStart(counts);
           });
           standing.appendChild(fresher);
@@ -1277,15 +1171,15 @@
   BG.boot = {
     buildSession: buildSession,
     teams: {
-      NIGHT_MS: NIGHT_MS,
-      NAMES: TEAM_NAMES,
-      fresh: freshNight,
-      load: loadNight,
+      NIGHT_MS: T.NIGHT_MS,
+      NAMES: T.LETTERS,
+      fresh: T.fresh,
+      load: T.load,
       setCount: setTeamCount,
       award: awardPoints,
       undo: undoAward,
       applyChoice: applyChoice,
-      shown: shownTeams
+      shown: T.shown
     },
     teamActions: teamActions,
     legendItems: legendItems,
