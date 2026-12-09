@@ -511,6 +511,62 @@
         return v;
       },
     },
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    // Two Truths and a Lie. Three screens: the person and three numbered
+    // statements; the same with the vote under a fifteen-second clock; the
+    // reveal, the lie marked and every statement with its reference. Which one
+    // is the lie, and the references (a reference says which ones were checked
+    // against a verse), are left OUT of the view until the reveal, not hidden
+    // by the renderer. advanceAtZero is deliberately not set: the driver
+    // reveals when the room has voted. Every screen says a team may score only
+    // once on this card - boot.js reads that off the view.
+    truths: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('truths', puzzle, variant);
+        v.answered = null;
+        v.oncePerTeam = true;
+        v.person = variant.answer || puzzle.answer;
+        v.statements = (variant.statements || []).map(function (s, i) {
+          var row = { number: i + 1, text: s.text };
+          if (stage >= 2) {
+            row.lie = (i + 1) === variant.lie;
+            row.ref = s.ref || null;
+          }
+          return row;
+        });
+        if (stage === 1) {
+          v.vote = true;
+          v.countdown = 15;
+        }
+        return v;
+      },
+    },
+    // Bible Taboo. Three screens: the next describer comes to the front while
+    // their team turns its back (the word is NOT in the view - the team may
+    // still be facing the screen); the word, its four banned words and a
+    // 45-second clock; the word and its passage for everyone. advanceAtZero is
+    // deliberately not set: the driver scores and presses on.
+    taboo: {
+      stages: function () { return 2; },
+      view: function (puzzle, variant, stage) {
+        var v = base('taboo', puzzle, variant);
+        v.answered = null;
+        if (stage === 0) {
+          v.nextDescriber = true;
+          return v;
+        }
+        v.category = variant.category;
+        if (stage === 1) {
+          v.word = variant.answer || puzzle.answer;
+          v.banned = (variant.banned || []).slice();
+          v.countdown = 45;
+          return v;
+        }
+        v.answered = answered(puzzle, stage, 2, variant);
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

@@ -424,6 +424,50 @@
         });
         body.appendChild(scramble);
       }
+    } else if (view.kind === 'truths') {
+      // ---- Two Truths and a Lie + Bible Taboo ----
+      // The person, then three numbered statements. At the reveal each row
+      // gains its mark and its reference; until then the view carries neither,
+      // so there is nothing in the page to give the lie away. The lie is marked
+      // in words and in colour, never by colour alone, and nothing flashes.
+      body.className = 'body body-truths';
+      body.appendChild(el('div', 'tt-person', view.person));
+      var ttList = el('div', 'tt-list');
+      view.statements.forEach(function (s) {
+        var cls = 'tt-row' + (s.lie === true ? ' tt-lie' : (s.lie === false ? ' tt-true' : ''));
+        var row = el('div', cls);
+        row.appendChild(el('span', 'tt-number', String(s.number)));
+        var main = el('div', 'tt-main');
+        main.appendChild(el('div', 'tt-text', s.text));
+        if (s.ref) { main.appendChild(el('div', 'tt-ref', s.ref)); }
+        row.appendChild(main);
+        if (s.lie === true) { row.appendChild(el('span', 'tt-mark tt-mark-lie', 'LIE')); }
+        if (s.lie === false) { row.appendChild(el('span', 'tt-mark tt-mark-true', 'TRUE')); }
+        ttList.appendChild(row);
+      });
+      body.appendChild(ttList);
+      if (view.vote) {
+        body.appendChild(el('div', 'tt-vote', 'Vote — hold up 1, 2 or 3 fingers'));
+      }
+    } else if (view.kind === 'taboo') {
+      body.className = 'body body-taboo';
+      if (view.nextDescriber) {
+        body.appendChild(el('div', 'tb-next', 'NEXT DESCRIBER TO THE FRONT'));
+        body.appendChild(el('div', 'tb-rule', 'Your team: backs to the screen.'));
+        body.appendChild(el('div', 'tb-rule tb-rule-dim',
+          'Everyone else: watch. A banned word slips out? Shout BUZZ!'));
+      } else {
+        body.appendChild(el('div', 'tb-category', view.category));
+        if (view.word) {
+          body.appendChild(el('div', 'tb-word', view.word));
+          body.appendChild(el('div', 'tb-label', 'Don’t say'));
+          var tbBanned = el('div', 'tb-banned');
+          view.banned.forEach(function (w) { tbBanned.appendChild(el('span', 'tb-ban', w)); });
+          body.appendChild(tbBanned);
+          body.appendChild(el('div', 'tb-rule tb-rule-dim',
+            '…nor the word itself, or any part of it'));
+        }
+      }
     }
 
     // A view that wants a clock gets its number here; boot.js finds it by class

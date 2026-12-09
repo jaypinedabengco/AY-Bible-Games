@@ -806,3 +806,64 @@ html, body {
              font-weight: 800; letter-spacing: 0.04em;
              text-align: center; font-variant-numeric: tabular-nums; }
 .countdown.done { color: var(--accent); }
+
+/* ---- Two Truths and a Lie + Bible Taboo ----
+   Every size is a bare vmin followed by the min() pair, for the reason .masked
+   carries one. Both clear the scoreboard along the top (it ends about 7.5vmin
+   down). Their clocks are smaller than the generic one: a statement or a banned
+   word shares the screen with it, and the words are what the room reads.
+   Nothing moves or flashes; the reveal is a steady change of colour and a word. */
+.body-truths { width: 94vw; padding-top: 6.5vmin; gap: 2vmin; }
+.tt-person { font-size: 7vmin;
+             font-size: min(7vmin, 5vw); font-weight: 800; letter-spacing: 0.04em;
+             color: var(--accent); text-align: center; max-width: 90vw;
+             overflow-wrap: break-word; text-wrap: balance; }
+.tt-list { width: 100%; display: flex; flex-direction: column; gap: 1.6vmin; }
+.tt-row { display: flex; align-items: center; gap: 2vmin; min-height: 12vmin;
+          background: var(--card); border-radius: 1.6vmin; padding: 1.2vmin 2.4vmin;
+          border: 0.4vmin solid var(--dim); }
+.tt-number { font-size: 6.4vmin; font-size: min(6.4vmin, 4.4vw); font-weight: 800;
+             color: var(--accent); min-width: 1.2em; text-align: center; }
+.tt-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.6vmin; }
+.tt-text { font-size: 5vmin; font-size: min(5vmin, 3.4vw); font-weight: 700;
+           line-height: 1.2; overflow-wrap: break-word; }
+.tt-ref { font-size: 2.8vmin; font-size: min(2.8vmin, 2vw); color: var(--dim);
+          letter-spacing: 0.12em; text-transform: uppercase; }
+.tt-mark { font-size: 4.4vmin; font-size: min(4.4vmin, 3vw); font-weight: 800;
+           letter-spacing: 0.1em; padding: 0.4vmin 1.6vmin; border-radius: 1.2vmin; }
+.tt-mark-lie { color: #fff; background: var(--bad); }
+.tt-mark-true { color: var(--good); border: 0.3vmin solid var(--good); }
+.tt-row.tt-lie { border-color: var(--bad); border-width: 0.8vmin; }
+.tt-row.tt-true { border-color: var(--good); }
+.tt-row.tt-true .tt-text { color: var(--dim); }
+.tt-vote { font-size: 4.6vmin; font-size: min(4.6vmin, 3.4vw); font-weight: 800;
+           letter-spacing: 0.04em; color: var(--accent); text-align: center;
+           max-width: 90vw; text-wrap: balance; }
+.body-truths .countdown { font-size: 10vmin; font-size: min(10vmin, 8vw); line-height: 1; }
+
+.body-taboo { width: 94vw; padding-top: 6.5vmin; gap: 2vmin; }
+.tb-next { font-size: 10vmin;
+           font-size: min(10vmin, 7vw); font-weight: 800; letter-spacing: 0.04em;
+           color: var(--accent); text-align: center; max-width: 92vw;
+           overflow-wrap: break-word; text-wrap: balance; }
+.tb-rule { font-size: 4.4vmin;
+           font-size: min(4.4vmin, 3.2vw); text-align: center; max-width: 86vw;
+           overflow-wrap: break-word; text-wrap: balance; }
+.tb-rule-dim { color: var(--dim); }
+.tb-category { font-size: 3.6vmin;
+               font-size: min(3.6vmin, 2.6vw); font-weight: 800;
+               letter-spacing: 0.14em; text-transform: uppercase;
+               color: var(--accent); text-align: center; }
+.tb-word { font-size: 11vmin;
+           font-size: min(11vmin, 8vw); font-weight: 800; line-height: 1.1;
+           text-align: center; max-width: 92vw;
+           overflow-wrap: break-word; text-wrap: balance; }
+.tb-label { font-size: 3.2vmin;
+            font-size: min(3.2vmin, 2.4vw); font-weight: 800; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--bad); text-align: center; }
+.tb-banned { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vmin 2.4vmin;
+             max-width: 92vw; }
+.tb-ban { font-size: 6vmin; font-size: min(6vmin, 4.2vw); font-weight: 700;
+          padding: 0.6vmin 2.4vmin; border-radius: 1.4vmin;
+          border: 0.4vmin solid var(--bad); background: var(--card); }
+.body-taboo .countdown { font-size: 12vmin; font-size: min(12vmin, 9vw); line-height: 1; }
