@@ -12,7 +12,9 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Bible Jeopardy ----
+                      'categories', 'double'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -49,6 +51,12 @@
       // only, so a right answer is not marked wrong. Dropped here, the Game
       // Master page quietly loses them - the same silent failure `kind` had.
       alsoRight: v.alsoRight || null,
+      // ---- Bible Jeopardy ----
+      // The board's columns, each { name, tiles: [{ value, clue, answer, ref }] },
+      // and which tile is the Double, { category (1-based), value }. Dropped
+      // here, every board is empty - the same silent failure `kind` had.
+      categories: v.categories || null,
+      double: v.double || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

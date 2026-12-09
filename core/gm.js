@@ -118,6 +118,13 @@
     // at a page of text while the room looks at a dot - the clue is the only
     // thing that connects the two.
     if (variant.type === 'map') { return variant.clue || variant.verse || null; }
+    // ---- Bible Jeopardy ----
+    // A board's working is its categories, in the order the projector shows
+    // them; every clue is in the row's `jeopardy` list, drawn as its own block.
+    if (variant.type === 'jeopardy') {
+      var names = (variant.categories || []).map(function (c) { return c.name; });
+      return names.length ? names.join(' \u00b7 ') : null;
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }
@@ -229,6 +236,23 @@
                 // at a time, so a step with none is normal, not missing.
                 imgs: (step.pictures || []).map(function (pic) { return pic.img; })
                   .filter(Boolean),
+              };
+            });
+          }),
+        // ---- Bible Jeopardy ----
+        // Every clue on the board with its answer, value and reference, by
+        // category as the projector lays them out, and which tile is the
+        // Double - so the Game Master can follow the whole board from a phone.
+        jeopardy: p.variants.filter(function (v) { return v.type === 'jeopardy'; })
+          .map(function (v) {
+            var d = v.double || {};
+            return (v.categories || []).map(function (c, ci) {
+              return {
+                name: c.name,
+                tiles: (c.tiles || []).map(function (t) {
+                  return { value: t.value, clue: t.clue, answer: t.answer, ref: t.ref || null,
+                           double: d.category === ci + 1 && d.value === t.value };
+                }),
               };
             });
           }),

@@ -806,3 +806,63 @@ html, body {
              font-weight: 800; letter-spacing: 0.04em;
              text-align: center; font-variant-numeric: tabular-nums; }
 .countdown.done { color: var(--accent); }
+
+/* ---- Bible Jeopardy ----
+   The board: a column per category, five tiles each, filling the screen
+   below the scoreboard (which ends about 7.5vmin down). Every size is a bare
+   vmin followed by the min() pair, for the reason .masked carries one.
+   Nothing moves or flashes: the cursor is a steady bright frame, a used tile
+   simply goes dark, and DOUBLE! is a steady colour. */
+.body-bj { width: 94vw; padding-top: 7vmin; gap: 2vmin; }
+.bj-grid { width: 100%; height: 68vh; display: grid; gap: 1.2vmin;
+           grid-template-rows: auto repeat(5, 1fr); }
+.bj-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.bj-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.bj-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.bj-cols-5 { grid-template-columns: repeat(5, 1fr); }
+.bj-cols-6 { grid-template-columns: repeat(6, 1fr); }
+.bj-cat { display: flex; align-items: center; justify-content: center;
+          min-height: 9vmin; padding: 0.6vmin 1vmin; text-align: center;
+          font-size: 3.2vmin; font-size: min(3.2vmin, 2.1vw); font-weight: 800;
+          letter-spacing: 0.04em; line-height: 1.1; text-wrap: balance;
+          overflow-wrap: break-word; color: var(--accent); }
+.bj-tile { display: flex; align-items: center; justify-content: center;
+           background: var(--card); border: 0.5vmin solid #2c3444; border-radius: 1.4vmin;
+           font-size: 7vmin; font-size: min(7vmin, 5vw); font-weight: 800;
+           color: var(--accent); font-variant-numeric: tabular-nums; }
+.bj-tile.used { background: transparent; border-color: #1b202b; }
+.bj-tile.cursor { border-color: var(--fg); background: #2a3242; }
+.bj-tile.used.cursor { border-color: var(--dim); background: transparent; }
+.bj-complete { font-size: 5vmin; font-size: min(5vmin, 3.6vw); font-weight: 800;
+               letter-spacing: 0.1em; color: var(--accent); }
+
+/* An open tile: its category and worth, then the clue, then the answer. */
+.bj-head { font-size: 3.4vmin; font-size: min(3.4vmin, 2.4vw); color: var(--accent);
+           letter-spacing: 0.16em; text-transform: uppercase; text-align: center; }
+.bj-clue { font-size: 7vmin; font-size: min(7vmin, 4.6vw); font-weight: 700;
+           line-height: 1.25; max-width: 86vw; text-align: center; text-wrap: balance;
+           overflow-wrap: break-word; }
+.bj-clue-small { font-size: 4.4vmin; font-size: min(4.4vmin, 3vw); font-weight: 400;
+                 color: var(--dim); }
+.bj-answer .answer { font-size: 10vmin; font-size: min(10vmin, 7vw); max-width: 90vw;
+                     overflow-wrap: break-word; }
+.bj-double { font-size: 20vmin; font-size: min(20vmin, 15vw); font-weight: 800;
+             letter-spacing: 0.04em; color: var(--accent); }
+.bj-worth { font-size: 4vmin; font-size: min(4vmin, 2.8vw); color: var(--dim); }
+.bj-scored { font-size: 4.4vmin; font-size: min(4.4vmin, 3vw); font-weight: 800;
+             color: var(--good); letter-spacing: 0.06em; }
+
+/* What Space (and a team key) does on this screen. Read by the driver, so
+   small and dim, like the legend - but always there, because on this game
+   Space means something different on every screen. */
+.bj-hint { font-size: 2.2vmin; font-size: min(2.2vmin, 1.5vw); color: var(--dim);
+           letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+
+/* The standings, highest first. */
+.bj-title { font-size: 9vmin; font-size: min(9vmin, 6vw); font-weight: 700; }
+.bj-standings { display: flex; flex-direction: column; gap: 1.6vmin; min-width: 50vw; }
+.bj-standing { display: flex; justify-content: space-between; gap: 6vmin;
+               font-size: 6vmin; font-size: min(6vmin, 4vw); font-weight: 700;
+               background: var(--card); border-radius: 1.6vmin; padding: 1vmin 3vmin; }
+.bj-standing.leader { color: var(--accent); }
+.bj-standing-score { font-variant-numeric: tabular-nums; }

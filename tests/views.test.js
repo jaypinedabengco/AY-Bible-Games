@@ -1082,6 +1082,9 @@ function probeFor(kind) {
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
     whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
     board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
+    // ---- Bible Jeopardy ----
+    jeopardy: { variants: [{ type: 'jeopardy', double: { category: 1, value: 2 },
+      categories: [{ name: 'C', tiles: [1, 2, 3, 4, 5].map((value) => ({ value, clue: 'Q' + value, answer: 'A' + value, ref: 'R' })) }] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
