@@ -1404,6 +1404,582 @@
    "book": "Exodus",
    "url": "https://api.getbible.net/v2/kjv/2/20.json",
    "text": "Thou shalt not commit adultery."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 3,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God said, Let there be light: and there was light."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 27,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "So God created man in his own image, in the image of God created he him; male and female created he them."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 16,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God made two great lights; the greater light to rule the day, and the lesser light to rule the night: he made the stars also."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 25,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God made the beast of the earth after his kind, and cattle after their kind, and every thing that creepeth upon the earth after his kind: and God saw that it was good."
+  },
+  {
+   "t": "web",
+   "b": 1,
+   "c": 1,
+   "v": 25,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/web/1/1.json",
+   "text": "God made the animals of the earth after their kind, and the livestock after their kind, and everything that creeps on the ground after its kind. God saw that it was good.  "
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 21,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God created great whales, and every living creature that moveth, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and God saw that it was good."
+  },
+  {
+   "t": "web",
+   "b": 1,
+   "c": 1,
+   "v": 21,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/web/1/1.json",
+   "text": "God created the large sea creatures and every living creature that moves, with which the waters swarmed, after their kind, and every winged bird after its kind. God saw that it was good."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 26,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God said, Let us make man in our image, after our likeness: and let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle, and over all the earth, and over every creeping thing that creepeth upon the earth."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 7,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God made the firmament, and divided the waters which were under the firmament from the waters which were above the firmament: and it was so."
+  },
+  {
+   "t": "web",
+   "b": 1,
+   "c": 1,
+   "v": 8,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/web/1/1.json",
+   "text": "God called the expanse “sky”. There was evening and there was morning, a second day.  "
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 9,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God said, Let the waters under the heaven be gathered together unto one place, and let the dry land appear: and it was so."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 10,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God called the dry land Earth; and the gathering together of the waters called he Seas: and God saw that it was good."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 11,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God said, Let the earth bring forth grass, the herb yielding seed, and the fruit tree yielding fruit after his kind, whose seed is in itself, upon the earth: and it was so."
+  },
+  {
+   "t": "web",
+   "b": 1,
+   "c": 1,
+   "v": 11,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/web/1/1.json",
+   "text": "God said, “Let the earth yield grass, herbs yielding seeds, and fruit trees bearing fruit after their kind, with their seeds in it, on the earth”; and it was so."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 1,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/1.json",
+   "text": "And God said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so."
+  },
+  {
+   "t": "web",
+   "b": 1,
+   "c": 1,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/web/1/1.json",
+   "text": "  God said, “Let the earth produce living creatures after their kind, livestock, creeping things, and animals of the earth after their kind”; and it was so."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 5,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are the meek: for they shall inherit the earth."
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 5,
+   "v": 5,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/5.json",
+   "text": "Blessed are the gentle, for they shall inherit the earth. "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 8,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are the pure in heart: for they shall see God."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 9,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are the peacemakers: for they shall be called the children of God."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are the poor in spirit: for theirs is the kingdom of heaven."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 7,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are the merciful: for they shall obtain mercy."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 4,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are they that mourn: for they shall be comforted."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 10,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are they which are persecuted for righteousness’ sake: for theirs is the kingdom of heaven."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 6,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are they which do hunger and thirst after righteousness: for they shall be filled."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 11,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "Blessed are ye, when men shall revile you, and persecute you, and shall say all manner of evil against you falsely, for my sake."
+  },
+  {
+   "t": "web",
+   "b": 40,
+   "c": 5,
+   "v": 11,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/web/40/5.json",
+   "text": "  “Blessed are you when people reproach you, persecute you, and say all kinds of evil against you falsely, for my sake. "
+  },
+  {
+   "t": "kjv",
+   "b": 66,
+   "c": 1,
+   "v": 11,
+   "book": "Revelation of John",
+   "url": "https://api.getbible.net/v2/kjv/66/1.json",
+   "text": "Saying, I am Alpha and Omega, the first and the last: and, What thou seest, write in a book, and send it unto the seven churches which are in Asia; unto Ephesus, and unto Smyrna, and unto Pergamos, and unto Thyatira, and unto Sardis, and unto Philadelphia, and unto Laodicea."
+  },
+  {
+   "t": "web",
+   "b": 66,
+   "c": 1,
+   "v": 11,
+   "book": "Revelation of John",
+   "url": "https://api.getbible.net/v2/web/66/1.json",
+   "text": "saying, “What you see, write in a book and send to the seven assemblies: to Ephesus, Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, and to Laodicea.”  "
+  },
+  {
+   "t": "kjv",
+   "b": 46,
+   "c": 12,
+   "v": 9,
+   "book": "1 Corinthians",
+   "url": "https://api.getbible.net/v2/kjv/46/12.json",
+   "text": "To another faith by the same Spirit; to another the gifts of healing by the same Spirit;"
+  },
+  {
+   "t": "kjv",
+   "b": 46,
+   "c": 12,
+   "v": 10,
+   "book": "1 Corinthians",
+   "url": "https://api.getbible.net/v2/kjv/46/12.json",
+   "text": "To another the working of miracles; to another prophecy; to another discerning of spirits; to another divers kinds of tongues; to another the interpretation of tongues:"
+  },
+  {
+   "t": "kjv",
+   "b": 46,
+   "c": 12,
+   "v": 8,
+   "book": "1 Corinthians",
+   "url": "https://api.getbible.net/v2/kjv/46/12.json",
+   "text": "For to one is given by the Spirit the word of wisdom; to another the word of knowledge by the same Spirit;"
+  },
+  {
+   "t": "web",
+   "b": 46,
+   "c": 12,
+   "v": 10,
+   "book": "1 Corinthians",
+   "url": "https://api.getbible.net/v2/web/46/12.json",
+   "text": "and to another workings of miracles; and to another prophecy; and to another discerning of spirits; to another different kinds of languages; and to another the interpretation of languages."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 2,
+   "v": 32,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/2.json",
+   "text": "This image’s head was of fine gold, his breast and his arms of silver, his belly and his thighs of brass,"
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 2,
+   "v": 33,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/2.json",
+   "text": "His legs of iron, his feet part of iron and part of clay."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 7,
+   "v": 4,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/7.json",
+   "text": "The first was like a lion, and had eagle’s wings: I beheld till the wings thereof were plucked, and it was lifted up from the earth, and made stand upon the feet as a man, and a man’s heart was given to it."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 7,
+   "v": 5,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/7.json",
+   "text": "And behold another beast, a second, like to a bear, and it raised up itself on one side, and it had three ribs in the mouth of it between the teeth of it: and they said thus unto it, Arise, devour much flesh."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 7,
+   "v": 6,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/7.json",
+   "text": "After this I beheld, and lo another, like a leopard, which had upon the back of it four wings of a fowl; the beast had also four heads; and dominion was given to it."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 7,
+   "v": 7,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/7.json",
+   "text": "After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it was diverse from all the beasts that were before it; and it had ten horns."
+  },
+  {
+   "t": "kjv",
+   "b": 19,
+   "c": 1,
+   "v": 1,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/kjv/19/1.json",
+   "text": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful."
+  },
+  {
+   "t": "kjv",
+   "b": 20,
+   "c": 1,
+   "v": 1,
+   "book": "Proverbs",
+   "url": "https://api.getbible.net/v2/kjv/20/1.json",
+   "text": "The proverbs of Solomon the son of David, king of Israel;"
+  },
+  {
+   "t": "kjv",
+   "b": 18,
+   "c": 1,
+   "v": 1,
+   "book": "Job",
+   "url": "https://api.getbible.net/v2/kjv/18/1.json",
+   "text": "There was a man in the land of Uz, whose name was Job; and that man was perfect and upright, and one that feared God, and eschewed evil."
+  },
+  {
+   "t": "kjv",
+   "b": 22,
+   "c": 1,
+   "v": 1,
+   "book": "Song of Solomon",
+   "url": "https://api.getbible.net/v2/kjv/22/1.json",
+   "text": "The song of songs, which is Solomon’s."
+  },
+  {
+   "t": "kjv",
+   "b": 21,
+   "c": 1,
+   "v": 1,
+   "book": "Ecclesiastes",
+   "url": "https://api.getbible.net/v2/kjv/21/1.json",
+   "text": "The words of the Preacher, the son of David, king in Jerusalem."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 1,
+   "v": 1,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/1.json",
+   "text": "In the third year of the reign of Jehoiakim king of Judah came Nebuchadnezzar king of Babylon unto Jerusalem, and besieged it."
+  },
+  {
+   "t": "kjv",
+   "b": 23,
+   "c": 1,
+   "v": 1,
+   "book": "Isaiah",
+   "url": "https://api.getbible.net/v2/kjv/23/1.json",
+   "text": "The vision of Isaiah the son of Amoz, which he saw concerning Judah and Jerusalem in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah."
+  },
+  {
+   "t": "kjv",
+   "b": 24,
+   "c": 1,
+   "v": 1,
+   "book": "Jeremiah",
+   "url": "https://api.getbible.net/v2/kjv/24/1.json",
+   "text": "The words of Jeremiah the son of Hilkiah, of the priests that were in Anathoth in the land of Benjamin:"
+  },
+  {
+   "t": "kjv",
+   "b": 26,
+   "c": 1,
+   "v": 1,
+   "book": "Ezekiel",
+   "url": "https://api.getbible.net/v2/kjv/26/1.json",
+   "text": "Now it came to pass in the thirtieth year, in the fourth month, in the fifth day of the month, as I was among the captives by the river of Chebar, that the heavens were opened, and I saw visions of God."
+  },
+  {
+   "t": "kjv",
+   "b": 25,
+   "c": 1,
+   "v": 1,
+   "book": "Lamentations",
+   "url": "https://api.getbible.net/v2/kjv/25/1.json",
+   "text": "How doth the city sit solitary, that was full of people! how is she become as a widow! she that was great among the nations, and princess among the provinces, how is she become tributary!"
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 25,
+   "v": 10,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/25.json",
+   "text": "And they shall make an ark of shittim wood: two cubits and a half shall be the length thereof, and a cubit and a half the breadth thereof, and a cubit and a half the height thereof."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 25,
+   "v": 31,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/25.json",
+   "text": "And thou shalt make a candlestick of pure gold: of beaten work shall the candlestick be made: his shaft, and his branches, his bowls, his knops, and his flowers, shall be of the same."
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 25,
+   "v": 31,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/25.json",
+   "text": "  “You shall make a lamp stand of pure gold. Of hammered work shall the lamp stand be made, even its base, its shaft, its cups, its buds, and its flowers, shall be of one piece with it."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 30,
+   "v": 28,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/30.json",
+   "text": "And the altar of burnt offering with all his vessels, and the laver and his foot."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 25,
+   "v": 17,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/25.json",
+   "text": "And thou shalt make a mercy seat of pure gold: two cubits and a half shall be the length thereof, and a cubit and a half the breadth thereof."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 25,
+   "v": 23,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/25.json",
+   "text": "Thou shalt also make a table of shittim wood: two cubits shall be the length thereof, and a cubit the breadth thereof, and a cubit and a half the height thereof."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 25,
+   "v": 30,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/25.json",
+   "text": "And thou shalt set upon the table shewbread before me alway."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 30,
+   "v": 1,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/30.json",
+   "text": "And thou shalt make an altar to burn incense upon: of shittim wood shalt thou make it."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 30,
+   "v": 18,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/30.json",
+   "text": "Thou shalt also make a laver of brass, and his foot also of brass, to wash withal: and thou shalt put it between the tabernacle of the congregation and the altar, and thou shalt put water therein."
+  },
+  {
+   "t": "web",
+   "b": 2,
+   "c": 30,
+   "v": 18,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/30.json",
+   "text": "“You shall also make a basin of brass, and its base of brass, in which to wash. You shall put it between the Tent of Meeting and the altar, and you shall put water in it."
+  },
+  {
+   "t": "kjv",
+   "b": 19,
+   "c": 150,
+   "v": 3,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/kjv/19/150.json",
+   "text": "Praise him with the sound of the trumpet: praise him with the psaltery and harp."
+  },
+  {
+   "t": "kjv",
+   "b": 19,
+   "c": 150,
+   "v": 5,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/kjv/19/150.json",
+   "text": "Praise him upon the loud cymbals: praise him upon the high sounding cymbals."
+  },
+  {
+   "t": "kjv",
+   "b": 19,
+   "c": 150,
+   "v": 4,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/kjv/19/150.json",
+   "text": "Praise him with the timbrel and dance: praise him with stringed instruments and organs."
+  },
+  {
+   "t": "web",
+   "b": 19,
+   "c": 150,
+   "v": 4,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/web/19/150.json",
+   "text": "Praise him with tambourine and dancing! Praise him with stringed instruments and flute! "
+  },
+  {
+   "t": "web",
+   "b": 19,
+   "c": 150,
+   "v": 3,
+   "book": "Psalms",
+   "url": "https://api.getbible.net/v2/web/19/150.json",
+   "text": "Praise him with the sounding of the trumpet! Praise him with harp and lyre! "
   }
  ]
 }

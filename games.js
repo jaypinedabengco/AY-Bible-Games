@@ -185,7 +185,7 @@ window.GAMES = [
     group: 'teams',
     href: 'games/top-answers/index.html',
     blurb: 'A prompt, a board of hidden answers worth points. Teams call them out; the driver reveals.',
-    meta: '26 boards · English',
+    meta: '45 boards · English',
     status: 'ready',
   },
 ];

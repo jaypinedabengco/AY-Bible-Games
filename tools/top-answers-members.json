@@ -1,5 +1,5 @@
 {
- "note": "Which verse shows each Bible-fact answer a board uses. Needles are matched, ignoring case, in the fetched verse text plus the book name. bookRange, where present, is the span of book numbers the whole list lives in (Genesis-Deuteronomy 1-5, Hosea-Malachi 28-39, Romans-Philemon 45-57): every answer's book must sit inside it. alsoRight, where present, lists true members of the list that are NOT on the board, so the Game Master does not mark a right answer wrong; each is proved the same way. A proof with no t is the KJV; t names another getBible translation (web, ylt) and shows the second form of a two-form answer, as Lice (Gnats).",
+ "note": "Which verse shows each Bible-fact answer a board uses. Needles are matched, ignoring case, in the fetched verse text plus the book name. bookRange, where present, is the span of book numbers the whole list lives in (Genesis-Deuteronomy 1-5, Job-Song of Solomon 18-22, Isaiah-Daniel 23-27, Hosea-Malachi 28-39, Romans-Philemon 45-57): every answer's book must sit inside it. alsoRight, where present, lists true members of the list that are NOT on the board, so the Game Master does not mark a right answer wrong; each is proved the same way. A proof with no t is the KJV; t names another getBible translation (web, ylt) and shows the second form of a two-form answer, as Lice (Gnats).",
  "boards": [
   {
    "id": "ta-001",
@@ -2387,6 +2387,1209 @@
        "needles": [
         "commit adultery"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-027",
+   "ref": "Genesis 1",
+   "answers": [
+    {
+     "text": "Light",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 3,
+       "needles": [
+        "light"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Man and woman",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 27,
+       "needles": [
+        "man",
+        "male and female"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Sun (Greater light)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 16,
+       "needles": [
+        "greater light to rule the day"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Animals (Beasts)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 25,
+       "needles": [
+        "beast of the earth"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 25,
+       "needles": [
+        "animals"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Moon (Lesser light)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 16,
+       "needles": [
+        "lesser light to rule the night"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Stars",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 16,
+       "needles": [
+        "stars"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Birds (Fowl)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 21,
+       "needles": [
+        "winged fowl"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 21,
+       "needles": [
+        "bird"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Fish",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 26,
+       "needles": [
+        "fish of the sea"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Sky (Firmament)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 7,
+       "needles": [
+        "firmament"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 8,
+       "needles": [
+        "sky"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Dry land",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 9,
+       "needles": [
+        "dry land"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Seas",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 10,
+       "needles": [
+        "seas"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Grass",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "grass"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Herbs (Plants)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "herb"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "herbs"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Trees",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "fruit tree"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Great whales (Sea creatures)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 21,
+       "needles": [
+        "great whales"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 21,
+       "needles": [
+        "large sea creatures"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Cattle (Livestock)",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 24,
+       "needles": [
+        "cattle"
+       ]
+      },
+      {
+       "b": 1,
+       "c": 1,
+       "v": 24,
+       "needles": [
+        "livestock"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Creeping things",
+     "proofs": [
+      {
+       "b": 1,
+       "c": 1,
+       "v": 24,
+       "needles": [
+        "creeping thing"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-028",
+   "ref": "Matthew 5:3-11",
+   "answers": [
+    {
+     "text": "Meek (Gentle)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 5,
+       "needles": [
+        "meek"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 5,
+       "v": 5,
+       "needles": [
+        "gentle"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Pure in heart",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 8,
+       "needles": [
+        "pure in heart"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Peacemakers",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 9,
+       "needles": [
+        "peacemakers"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Poor in spirit",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 3,
+       "needles": [
+        "poor in spirit"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Merciful",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 7,
+       "needles": [
+        "merciful"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "They that mourn",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 4,
+       "needles": [
+        "mourn"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Persecuted",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 10,
+       "needles": [
+        "persecuted"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Hungry for righteousness",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 6,
+       "needles": [
+        "hunger and thirst after righteousness"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Reviled (Reproached)",
+     "proofs": [
+      {
+       "b": 40,
+       "c": 5,
+       "v": 11,
+       "needles": [
+        "revile"
+       ]
+      },
+      {
+       "b": 40,
+       "c": 5,
+       "v": 11,
+       "needles": [
+        "reproach"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-029",
+   "ref": "Revelation 1:11",
+   "answers": [
+    {
+     "text": "Laodicea",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Laodicea"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Philadelphia",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Philadelphia"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ephesus",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Ephesus"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Smyrna",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Smyrna"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Sardis",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Sardis"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Thyatira",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Thyatira"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Pergamos (Pergamum)",
+     "proofs": [
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Pergamos"
+       ]
+      },
+      {
+       "b": 66,
+       "c": 1,
+       "v": 11,
+       "needles": [
+        "Pergamum"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-030",
+   "ref": "1 Corinthians 12:8-10",
+   "answers": [
+    {
+     "text": "Healing",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 9,
+       "needles": [
+        "healing"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Prophecy",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "prophecy"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Miracles",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "working of miracles"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Wisdom",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 8,
+       "needles": [
+        "wisdom"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Faith",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 9,
+       "needles": [
+        "faith"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Tongues (Languages)",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "kinds of tongues"
+       ]
+      },
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "kinds of languages"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Knowledge",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 8,
+       "needles": [
+        "knowledge"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Discerning of spirits",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "discerning of spirits"
+       ]
+      }
+     ]
+    }
+   ],
+   "alsoRight": [
+    {
+     "text": "Interpretation of tongues",
+     "proofs": [
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "interpretation of tongues"
+       ]
+      },
+      {
+       "b": 46,
+       "c": 12,
+       "v": 10,
+       "needles": [
+        "interpretation of languages"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-031",
+   "ref": "Daniel 2:32-33",
+   "answers": [
+    {
+     "text": "Gold",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 2,
+       "v": 32,
+       "needles": [
+        "head was of fine gold"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Silver",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 2,
+       "v": 32,
+       "needles": [
+        "arms of silver"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Iron",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 2,
+       "v": 33,
+       "needles": [
+        "legs of iron"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Clay",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 2,
+       "v": 33,
+       "needles": [
+        "part of clay"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Brass",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 2,
+       "v": 32,
+       "needles": [
+        "thighs of brass"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-032",
+   "ref": "Daniel 7:4-7",
+   "answers": [
+    {
+     "text": "Lion",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 7,
+       "v": 4,
+       "needles": [
+        "like a lion"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Bear",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 7,
+       "v": 5,
+       "needles": [
+        "like to a bear"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Leopard",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 7,
+       "v": 6,
+       "needles": [
+        "like a leopard"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Beast with ten horns",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 7,
+       "v": 7,
+       "needles": [
+        "fourth beast",
+        "ten horns"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-033",
+   "ref": "Job to Song of Solomon",
+   "answers": [
+    {
+     "text": "Psalms",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Psalms"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Proverbs",
+     "proofs": [
+      {
+       "b": 20,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Proverbs"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Job",
+     "proofs": [
+      {
+       "b": 18,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Job"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Song of Solomon",
+     "proofs": [
+      {
+       "b": 22,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Song of Solomon"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ecclesiastes",
+     "proofs": [
+      {
+       "b": 21,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Ecclesiastes"
+       ]
+      }
+     ]
+    }
+   ],
+   "bookRange": [
+    18,
+    22
+   ]
+  },
+  {
+   "id": "ta-034",
+   "ref": "Isaiah to Daniel",
+   "answers": [
+    {
+     "text": "Daniel",
+     "proofs": [
+      {
+       "b": 27,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Daniel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Isaiah",
+     "proofs": [
+      {
+       "b": 23,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Isaiah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Jeremiah",
+     "proofs": [
+      {
+       "b": 24,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Jeremiah"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Ezekiel",
+     "proofs": [
+      {
+       "b": 26,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Ezekiel"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Lamentations",
+     "proofs": [
+      {
+       "b": 25,
+       "c": 1,
+       "v": 1,
+       "needles": [
+        "Lamentations"
+       ]
+      }
+     ]
+    }
+   ],
+   "bookRange": [
+    23,
+    27
+   ]
+  },
+  {
+   "id": "ta-035",
+   "ref": "Exodus 25-30",
+   "answers": [
+    {
+     "text": "Ark",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 25,
+       "v": 10,
+       "needles": [
+        "ark"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Candlestick (Lampstand)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 25,
+       "v": 31,
+       "needles": [
+        "candlestick"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 25,
+       "v": 31,
+       "needles": [
+        "lamp stand"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Altar of burnt offering",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 30,
+       "v": 28,
+       "needles": [
+        "altar of burnt offering"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Mercy seat",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 25,
+       "v": 17,
+       "needles": [
+        "mercy seat"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Table of shewbread",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 25,
+       "v": 23,
+       "needles": [
+        "table"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 25,
+       "v": 30,
+       "needles": [
+        "table shewbread"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Altar of incense",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 30,
+       "v": 1,
+       "needles": [
+        "altar to burn incense"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Laver (Basin)",
+     "proofs": [
+      {
+       "b": 2,
+       "c": 30,
+       "v": 18,
+       "needles": [
+        "laver"
+       ]
+      },
+      {
+       "b": 2,
+       "c": 30,
+       "v": 18,
+       "needles": [
+        "basin"
+       ],
+       "t": "web"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-036",
+   "ref": "Psalm 150:3-5",
+   "answers": [
+    {
+     "text": "Trumpet",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 3,
+       "needles": [
+        "trumpet"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Harp",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 3,
+       "needles": [
+        "harp"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Cymbals",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 5,
+       "needles": [
+        "cymbals"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Timbrel (Tambourine)",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 4,
+       "needles": [
+        "timbrel"
+       ]
+      },
+      {
+       "b": 19,
+       "c": 150,
+       "v": 4,
+       "needles": [
+        "tambourine"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Stringed instruments",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 4,
+       "needles": [
+        "stringed instruments"
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Psaltery (Lyre)",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 3,
+       "needles": [
+        "psaltery"
+       ]
+      },
+      {
+       "b": 19,
+       "c": 150,
+       "v": 3,
+       "needles": [
+        "lyre"
+       ],
+       "t": "web"
+      }
+     ]
+    },
+    {
+     "text": "Organs (Flute)",
+     "proofs": [
+      {
+       "b": 19,
+       "c": 150,
+       "v": 4,
+       "needles": [
+        "organs"
+       ]
+      },
+      {
+       "b": 19,
+       "c": 150,
+       "v": 4,
+       "needles": [
+        "flute"
+       ],
+       "t": "web"
       }
      ]
     }
