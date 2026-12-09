@@ -424,6 +424,18 @@
         });
         body.appendChild(scramble);
       }
+    // ---- Emoji Stories + Zoom In ----
+    } else if (view.kind === 'emoji') {
+      // The emoji are the question, so they are the biggest thing on the
+      // screen; the count sets the size (CSS cannot count siblings), and they
+      // step down at the reveal to make room for the answer under them.
+      body.className = 'body body-emoji';
+      if (view.category) { body.appendChild(el('div', 'es-category', view.category)); }
+      var esLine = el('div', 'es-line es-n' + Math.max(1, Math.min(view.emoji.length, 5))
+        + (view.answered ? ' es-revealed' : ''));
+      view.emoji.forEach(function (glyph) { esLine.appendChild(el('span', 'es-emoji', glyph)); });
+      body.appendChild(esLine);
+      if (view.hint) { body.appendChild(el('div', 'es-hint', view.hint)); }
     }
 
     // A view that wants a clock gets its number here; boot.js finds it by class

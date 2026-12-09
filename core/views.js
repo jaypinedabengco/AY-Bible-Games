@@ -511,6 +511,25 @@
         return v;
       },
     },
+    // ---- Emoji Stories + Zoom In ----
+    // Emoji Stories. Three screens: what kind of thing it is (a story, a
+    // person, a parable) with the emoji line; the same with a one-word hint;
+    // then the answer and its reference, with the line still up so the room
+    // can see how it was told. A card with no hint has one screen fewer, as a
+    // quote with no clue does. The hint is left OUT of the view before its
+    // screen and dropped again at the reveal, where the answer replaces it.
+    emoji: {
+      stages: function (variant) { return variant.hint ? 2 : 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('emoji', puzzle, variant);
+        var reveal = variant.hint ? 2 : 1;
+        v.category = variant.category || null;
+        v.emoji = (variant.emoji || []).slice();
+        v.hint = (variant.hint && stage >= 1 && stage < reveal) ? variant.hint : null;
+        v.answered = answered(puzzle, stage, reveal, variant);
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

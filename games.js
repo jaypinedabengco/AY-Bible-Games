@@ -233,4 +233,15 @@ window.GAMES = [
     meta: '45 boards · English',
     status: 'ready',
   },
+  // ---- Emoji Stories + Zoom In ----
+  {
+    // A story, a person or a parable told in emoji, each emoji standing for
+    // words that are in the passage itself.
+    title: 'Emoji Stories',
+    group: 'guess',
+    href: 'games/emoji-stories/index.html',
+    blurb: 'A Bible story told in emoji. ⛵ 🌊 🐟 — who is it?',
+    meta: '54 stories, people and parables · English',
+    status: 'ready',
+  },
 ];

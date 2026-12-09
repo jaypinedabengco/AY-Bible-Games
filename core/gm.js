@@ -118,6 +118,13 @@
     // at a page of text while the room looks at a dot - the clue is the only
     // thing that connects the two.
     if (variant.type === 'map') { return variant.clue || variant.verse || null; }
+    // ---- Emoji Stories + Zoom In ----
+    // An emoji row's working is the line the room is looking at, and its hint.
+    if (variant.type === 'emoji') {
+      var glyphs = (variant.emoji || []).join(' ');
+      if (!glyphs) { return null; }
+      return variant.hint ? glyphs + '  \u00b7  hint: ' + variant.hint : glyphs;
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }

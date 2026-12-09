@@ -11,8 +11,12 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
+               // ---- Emoji Stories + Zoom In ----
+               'emoji'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
+  // ---- Emoji Stories + Zoom In ----
+  var EMOJI_CATEGORIES = ['A story', 'A person', 'A parable'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
   // list  - a recall challenge, then the valid answers; four screens
@@ -298,6 +302,30 @@
             + ' - the map would be drawn with no pin on it');
         }
       }
+    }
+
+    // ---- Emoji Stories + Zoom In ----
+    if (v.type === 'emoji') {
+      // The line is the whole question. Each entry is one emoji, so a test can
+      // hold every one of them to the Unicode list it must come from.
+      if (!Array.isArray(v.emoji) || !v.emoji.length || v.emoji.some(function (e) {
+        return typeof e !== 'string' || !e.trim();
+      })) {
+        errors.push(where + ': an emoji story needs its emoji, a list of them');
+      }
+      if (EMOJI_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': emoji category must be one of '
+          + EMOJI_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      // The hint is shown before the answer, so it must not contain it - in
+      // any of its forms: PAUL (SAUL) is given away by either name.
+      var forms = String(v.answer || p.answer).split(/\s*[()]\s*/).filter(Boolean);
+      if (v.hint && forms.some(function (f) {
+        return String(v.hint).toLowerCase().indexOf(f.toLowerCase()) !== -1;
+      })) {
+        errors.push(where + ': the hint "' + v.hint + '" contains the answer');
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': an emoji story needs a ref'); }
     }
 
     if (v.type === 'order') {

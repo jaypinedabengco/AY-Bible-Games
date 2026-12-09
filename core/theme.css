@@ -806,3 +806,34 @@ html, body {
              font-weight: 800; letter-spacing: 0.04em;
              text-align: center; font-variant-numeric: tabular-nums; }
 .countdown.done { color: var(--accent); }
+
+/* ---- Emoji Stories + Zoom In ---- */
+
+/* Emoji Stories. The emoji ARE the question, so they are the largest thing on
+   the screen, sized by how many there are (paint.js says es-n1..es-n5) and
+   capped on both axes like every other vmin size. They step down at the reveal
+   so the answer fits under them. A colour emoji font is asked for by name,
+   because a projector laptop's default text font may draw some of them as
+   black outlines. */
+.body-emoji { gap: 3vmin; }
+.es-category { font-size: 4.5vmin; font-size: min(4.5vmin, 3.6vw);
+               letter-spacing: 0.18em; text-transform: uppercase;
+               color: var(--accent); }
+.es-line { display: flex; justify-content: center; align-items: center;
+           flex-wrap: nowrap; gap: 3vmin; line-height: 1.15; }
+.es-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+            "Twemoji Mozilla", "EmojiOne Color", sans-serif;
+            font-weight: 400; }
+.es-n1 { font-size: 36vmin; font-size: min(36vmin, 40vw); }
+.es-n2 { font-size: 30vmin; font-size: min(30vmin, 32vw); }
+.es-n3 { font-size: 26vmin; font-size: min(26vmin, 24vw); }
+.es-n4 { font-size: 21vmin; font-size: min(21vmin, 18vw); }
+.es-n5 { font-size: 17vmin; font-size: min(17vmin, 15vw); }
+.es-n1.es-revealed, .es-n2.es-revealed { font-size: 18vmin; font-size: min(18vmin, 18vw); }
+.es-n3.es-revealed { font-size: 15vmin; font-size: min(15vmin, 14vw); }
+.es-n4.es-revealed { font-size: 12vmin; font-size: min(12vmin, 11vw); }
+.es-n5.es-revealed { font-size: 10vmin; font-size: min(10vmin, 9vw); }
+.es-hint { font-size: 7vmin; font-size: min(7vmin, 6vw); font-weight: 700;
+           letter-spacing: 0.04em; text-align: center; max-width: 90vw; }
+.body-emoji .answer { font-size: 9vmin; font-size: min(9vmin, 6.5vw);
+                      max-width: 92vw; text-wrap: balance; }

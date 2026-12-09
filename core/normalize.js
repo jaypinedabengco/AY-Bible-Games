@@ -12,7 +12,9 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Emoji Stories + Zoom In ----
+                      'emoji', 'hint', 'focus', 'work'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -70,6 +72,18 @@
         : v.spoken !== false,
       weight: v.weight === undefined ? 1 : v.weight,
       difficulty: v.difficulty || puzzleDifficulty || 2,
+      // ---- Emoji Stories + Zoom In ----
+      // Emoji Stories: the line of emoji, one sequence per entry, and the
+      // one-word hint for its second screen. Dropped here, every card would
+      // be blank - the same silent failure `kind` had.
+      emoji: v.emoji || null,
+      hint: v.hint || null,
+      // Zoom In: the point the picture is zoomed in on, [x, y] as fractions
+      // of its width and height, and the work itself ({ title, artist, year })
+      // for the Game Master. Dropped here, every picture would zoom on its
+      // top-left corner.
+      focus: v.focus || null,
+      work: v.work || null,
     };
   }
 
