@@ -80,3 +80,14 @@ test('no two cards share their first four words', () => {
   });
   assert.equal(Object.keys(seen).length, deck().puzzles.length);
 });
+
+test('no card guesses at what a Bible person found or felt beyond what the text says', () => {
+  // Genesis 6:19-20 and 7:8-9, 7:15 (KJV and WEB, fetched): the animals "went
+  // in unto Noah into the ark", two and two. Nothing says which was hard to load.
+  cards().forEach(({ p }) => {
+    assert.doesNotMatch(p.answer, /\b(probably|hardest to load)\b/i, p.id);
+    assert.doesNotMatch(p.answer, /\bNoah (found|felt|thought)\b/i, p.id);
+  });
+  assert.equal(cards().filter(({ p }) => p.id === 'gu-027')[0].p.answer,
+    'Agree on which animal you would most like to have seen go into the ark, and why');
+});

@@ -16,6 +16,9 @@
  *  - Obscurity sets difficulty: 1 for what every church kid knows, 3 for what a
  *    keen Bible reader knows.
  *  - No answer is over 40 characters: it is read from the back of the hall.
+ *  - Nothing this audience avoids (no wine: Top Answers keeps it off its boards too),
+ *    and no place that needs two names to be fair to two translations - a
+ *    two-name answer is poor to act.
  *
  * The word is the puzzle's `answer`; the variant carries its `category`, one of
  * Character, Story, Object or Place, and may carry its own `seconds`.
@@ -33,7 +36,7 @@ window.DECK = {
   languages: ['en'],
   howToPlay: [
     'One guesser turns their back to the screen. Their team acts out the word: no words, no pointing at letters.',
-    'The guesser shouts. If they get it before the clock runs out, the driver scores their team.',
+    'The guesser shouts. If they get it before the clock runs out, the driver presses A, B or C for their team.',
   ],
   puzzles: [
     // ---- Character ----
@@ -118,7 +121,7 @@ window.DECK = {
       variants: [{ type: 'charades', category: 'Story' }] },
     { id: 'rc-040', answer: 'The walls of Jericho fall', difficulty: 2,
       variants: [{ type: 'charades', category: 'Story' }] },
-    { id: 'rc-041', answer: 'Water turned into wine', difficulty: 2,
+    { id: 'rc-041', answer: 'The great catch of fish', difficulty: 2,
       variants: [{ type: 'charades', category: 'Story' }] },
     { id: 'rc-042', answer: 'Elijah taken up to heaven', difficulty: 2,
       variants: [{ type: 'charades', category: 'Story' }] },
@@ -144,7 +147,7 @@ window.DECK = {
       variants: [{ type: 'charades', category: 'Story' }] },
     { id: 'rc-053', answer: 'Paul and Silas sing in prison', difficulty: 3,
       variants: [{ type: 'charades', category: 'Story' }] },
-    { id: 'rc-054', answer: 'Paul is shipwrecked on Malta', difficulty: 3,
+    { id: 'rc-054', answer: 'God calls the boy Samuel', difficulty: 3,
       variants: [{ type: 'charades', category: 'Story' }] },
     { id: 'rc-055', answer: 'Elijah and the ravens', difficulty: 3,
       variants: [{ type: 'charades', category: 'Story' }] },

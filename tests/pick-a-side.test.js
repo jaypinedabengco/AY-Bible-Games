@@ -79,3 +79,17 @@ test('no Bible card calls the great fish a whale', () => {
     assert.doesNotMatch(v.options.join(' ') + (v.prompt || ''), /\bwhale/i, p.id);
   });
 });
+
+test('no Bible card says what the text does not: no stairway for Hezekiah, no nets that only nearly broke', () => {
+  // 2 Kings 20:11: the shadow went back ten degrees (WEB: steps) on the dial of
+  // Ahaz. Luke 5:6-7: the net broke (WEB: was breaking) and the boats began to
+  // sink. Both fetched from api.getbible.net (kjv and web, books 12 and 42).
+  cards().forEach(({ p, v }) => {
+    const text = v.options.join(' ') + (v.prompt || '');
+    assert.doesNotMatch(text, /stairway/i, p.id);
+    assert.doesNotMatch(text, /nearly break/i, p.id);
+  });
+  const ps = (id) => cards().filter(({ p }) => p.id === id)[0].v.options;
+  assert.ok(ps('ps-050').indexOf('See the shadow go back ten steps for Hezekiah') !== -1);
+  assert.ok(ps('ps-014').indexOf('See the boats so full of fish they begin to sink') !== -1);
+});

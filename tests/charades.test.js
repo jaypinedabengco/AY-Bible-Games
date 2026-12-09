@@ -62,3 +62,19 @@ test('no answer is over 40 characters, and none repeats', () => {
     seen[k] = p.id;
   });
 });
+
+test('the same content rule as Top Answers, and nothing that needs two names to act', () => {
+  // Top Answers dropped "water into wine"; one rule across the decks. Malta is
+  // Melita in the KJV, and a place with two names is poor to act.
+  deck().puzzles.forEach((p) => {
+    assert.doesNotMatch(p.answer, /\bwine\b|\bMalta\b|\bMelita\b/i, p.id);
+  });
+  const byId = (id) => deck().puzzles.filter((p) => p.id === id)[0];
+  // Luke 5:4-7 and 1 Samuel 3:1-10, fetched (kjv and web).
+  assert.equal(byId('rc-041').answer, 'The great catch of fish');
+  assert.equal(byId('rc-054').answer, 'God calls the boy Samuel');
+});
+
+test('the how-to names the keys the driver scores with', () => {
+  assert.match(deck().howToPlay.join(' '), /presses A, B or C/);
+});

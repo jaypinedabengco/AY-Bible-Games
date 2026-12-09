@@ -6,11 +6,14 @@
  * line-up can be raced team against team.
  *
  * THE RULES FOR A CHALLENGE
- *  - No ranking by body: no line-up by height, weight or age. Birthday, first
- *    name, brothers and sisters, how long the trip to church took, a favourite
- *    book of the Bible: fine.
- *  - No ranking that exposes: nothing about money, marks, or how often someone
- *    prays or reads the Bible.
+ *  - No ranking by body: no line-up by height, weight or age.
+ *  - No ranking by anything private: nothing about family (how many brothers
+ *    and sisters), home, how far or how long the trip to church is, what time
+ *    someone wakes, school or marks, money, or how often someone prays or reads
+ *    the Bible. tests/together.test.js holds the full list of words a card may
+ *    not use.
+ *  - Fine: birthday month, first name, a favourite (animal, food, song, book
+ *    of the Bible).
  *  - A small hall, and no contact: no running, lifting, carrying, props or
  *    blindfolds, and nothing that needs people to touch. The group is mixed.
  *  - Every challenge has a clear way to tell whether the room did it: the
@@ -133,13 +136,13 @@ window.DECK = {
         check: 'The Game Master listens: one name, one voice. If two different names come out, they were not agreed.' }] },
     { id: 'tg-033', answer: 'Find someone who was born in the same month as you, and stand together. Everyone must be in a group of their own month. Anyone on their own joins the nearest group',
       variants: [{ type: 'challenge', seconds: 90,
-        check: 'Ask each group to say its month: everyone who could match someone does, and no month is split across two groups. A group may have one extra person who joined it; do not ask who.' }] },
+        check: 'Ask each group to say its month: everyone who could match someone does, and no month is split across two groups. A group may have an extra person or two who joined it; do not ask who.' }] },
     { id: 'tg-034', answer: 'Find someone whose first name has the same number of letters as yours, and stand together as a pair or group. Anyone on their own joins the nearest group',
       variants: [{ type: 'challenge', seconds: 90,
-        check: 'Ask each group to count letters aloud: everyone who could match someone does, and no number is split across two groups. A group may have one extra person who joined it; do not ask who.' }] },
+        check: 'Ask each group to count letters aloud: everyone who could match someone does, and no number is split across two groups. A group may have an extra person or two who joined it; do not ask who.' }] },
     { id: 'tg-035', answer: 'Pick your favourite: dog, cat, bird or fish. Find everyone who picked the same as you, and stand together. Anyone on their own joins the nearest group',
       variants: [{ type: 'challenge', seconds: 90,
-        check: 'Ask each group to say its pick: everyone who could match someone does, and no pick is split across two groups. A group may have one extra person who joined it; do not ask who.' }] },
+        check: 'Ask each group to say its pick: everyone who could match someone does, and no pick is split across two groups. A group may have an extra person or two who joined it; do not ask who.' }] },
     { id: 'tg-036', answer: 'Make one long chain where each person stands beside someone they share something with, like a favourite food, a hobby or a favourite song',
       variants: [{ type: 'challenge', seconds: 120,
         check: 'Walk the chain and ask each neighbouring pair to say what they share: no pair may be left without something, and no one may stand outside the chain.' }] },

@@ -92,7 +92,7 @@ window.DECK = {
       variants: [{ type: 'card', kind: 'task', group: 5 }] },
     { id: 'gu-026', answer: 'Name as many of the Gospel writers as you can, together',
       variants: [{ type: 'card', kind: 'task', group: 4 }] },
-    { id: 'gu-027', answer: 'Agree on which animal Noah probably found hardest to load, and why',
+    { id: 'gu-027', answer: 'Agree on which animal you would most like to have seen go into the ark, and why',
       variants: [{ type: 'card', kind: 'task', group: 2 }] },
     { id: 'gu-028', answer: 'Create a group name and a motion that goes with it',
       variants: [{ type: 'card', kind: 'task', group: 6 }] },

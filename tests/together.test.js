@@ -65,8 +65,13 @@ test('nothing needs running, lifting, props or touching', () => {
   });
 });
 
+// What no card may line people up by: the body, the family, the home, the
+// trip to church, the time someone wakes, school, money, or prayer and Bible
+// reading.
+const PRIVATE = /\b(siblings?|brothers? and sisters?|brothers?|sisters?|minutes?|hours?|walking|jeepney|tricycle|bus|car|cars|woke|wake|waking|commute|commuting|trip|trips|travel|travelled|traveled|distance|barangay|address|home|house|allowance|rich|poor|school|schools|subject|subjects|class|classmate|classmates|height|tall|tallest|shortest|weight|heavy|age|older|oldest|youngest|grade|grades|marks|money|allowance|savings|pray|prayer|prays|read(s)? the bible|bible reading)\b/i;
+
 test('nothing lines people up by their body, or by anything private', () => {
-  const bad = /\b(siblings?|brothers? and sisters?|brothers?|sisters?|minutes?|hours?|walking|jeepney|tricycle|bus|car|cars|woke|wake|waking|commute|commuting|travel|travelled|traveled|distance|barangay|address|home|house|allowance|rich|poor|school|schools|subject|subjects|class|classmate|classmates|height|tall|tallest|shortest|weight|heavy|age|older|oldest|youngest|grade|grades|marks|money|allowance|savings|pray|prayer|prays|read(s)? the bible|bible reading)\b/i;
+  const bad = PRIVATE;
   cards().forEach(({ p, v }) => {
     assert.ok(!bad.test(p.answer + ' ' + v.check), p.id + ': ' + p.answer);
   });
@@ -77,5 +82,25 @@ test('any time a challenge sets is within the validator range', () => {
     if (v.seconds !== undefined) {
       assert.ok(v.seconds >= 10 && v.seconds <= 300, p.id);
     }
+  });
+});
+
+test('the deck\'s own rules call nothing fine that a card may not use', () => {
+  // The header once called "brothers and sisters" and "how long the trip to
+  // church took" fine - the very things the list above bans.
+  const src = fs.readFileSync(path.join(ROOT, 'games', 'together', 'deck.js'), 'utf8');
+  const header = src.slice(0, src.indexOf('window.DECK'));
+  const fine = header.slice(header.indexOf(' *  - Fine:'));
+  const line = fine.slice(0, fine.indexOf(' *  - ', 6)).replace(/\s*\*\s*/g, ' ');
+  assert.match(line, /Fine:/);
+  assert.doesNotMatch(line, PRIVATE, line);
+  assert.doesNotMatch(header, /brothers and sisters, how long the trip/);
+});
+
+test('a find-your-group check allows an extra person or two, and never asks who', () => {
+  ['tg-033', 'tg-034', 'tg-035'].forEach((id) => {
+    const card = cards().filter(({ p }) => p.id === id)[0];
+    assert.match(card.v.check, /an extra person or two who joined it; do not ask who\./, id);
+    assert.doesNotMatch(card.v.check, /one extra person/, id);
   });
 });
