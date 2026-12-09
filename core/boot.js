@@ -295,6 +295,16 @@
   // any team renamed, the names stand alone ("Lions 3 · B 5") so the line
   // stays short enough to fit the top of the screen.
   function boardParts(night, count) {
+    var labels = teamLabels(night, count);
+    var out = [];
+    for (var i = 0; i < count; i++) { out.push(labels[i] + ' ' + night.scores[i]); }
+    return out;
+  }
+
+  // Each team as the scoreboard names it: "Team A" while there are two or
+  // three unrenamed teams, else the bare name. Bible Jeopardy's standings and
+  // its "+4  Team B" line use the same, so the room reads one name throughout.
+  function teamLabels(night, count) {
     var renamed = false;
     var i;
     for (i = 0; i < count; i++) {
@@ -302,7 +312,7 @@
     }
     var prefix = count > 3 || renamed ? '' : 'Team ';
     var out = [];
-    for (i = 0; i < count; i++) { out.push(prefix + T.nameOf(night, i) + ' ' + night.scores[i]); }
+    for (i = 0; i < count; i++) { out.push(prefix + T.nameOf(night, i)); }
     return out;
   }
 
@@ -623,9 +633,10 @@
   // The night's teams, highest first (ties in team order), leaders marked.
   function jeopardyStandings(night, count) {
     var top = T.leaders(night, count);
+    var labels = teamLabels(night, count);
     var out = [];
     for (var i = 0; i < count; i++) {
-      out.push({ name: T.nameOf(night, i), score: night.scores[i], leader: top.indexOf(i) !== -1, i: i });
+      out.push({ name: labels[i], score: night.scores[i], leader: top.indexOf(i) !== -1, i: i });
     }
     out.sort(function (a, b) { return b.score - a.score || a.i - b.i; });
     return out.map(function (r) { return { name: r.name, score: r.score, leader: r.leader }; });
@@ -1001,11 +1012,9 @@
           boardStates[view.id] = jeopardyFresh(view.board.categories.length, view.board.rows);
         }
         var showing = Math.max(playCount, T.shown(night));
-        var names = [];
-        for (var ti = 0; ti < showing; ti++) { names.push(T.nameOf(night, ti)); }
         view = jeopardyMerge(view, boardStates[view.id], {
           keys: T.LETTERS.slice(0, playCount).join(' '),
-          names: names,
+          names: teamLabels(night, showing),
           standings: jeopardyStandings(night, showing),
         });
       }

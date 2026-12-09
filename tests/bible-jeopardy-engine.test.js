@@ -318,6 +318,10 @@ test('the standings list every team playing, highest first, with the leaders mar
     { name: 'B', score: 2, leader: false },
   ]);
   assert.deepEqual(J().standings(NIGHT0(2), 2).map((r) => r.leader), [false, false], 'nobody leads at 0');
+  // Named as the scoreboard names them: "Team A" for two or three unrenamed
+  // teams, the bare name once any team is renamed or there are four or more.
+  assert.deepEqual(J().standings(T().award(NIGHT0(2), 1, 3, null), 2).map((r) => r.name), ['Team B', 'Team A']);
+  assert.deepEqual(J().standings(NIGHT0(4), 4).map((r) => r.name), ['A', 'B', 'C', 'D']);
   const v1 = BG.views.byType.jeopardy.view(puzzle(), puzzle().variants[0], 1);
   const m = J().merge(v1, J().fresh(5, 5), { standings: J().standings(n, 3) });
   assert.equal(m.phase, 'standings');
@@ -565,7 +569,7 @@ test('the standings screen lists the teams, leaders marked', () => {
   const v1 = BG.views.byType.jeopardy.view(puzzle(), puzzle().variants[0], 1);
   const host = paint(J().merge(v1, undefined, { standings: J().standings(n, 2) }));
   const rows = nodes(host).filter((x) => /^bj-standing( |$)/.test(x.className));
-  assert.deepEqual(rows.map((r) => texts(r).join(' ').trim()), ['B 4', 'A 0']);
+  assert.deepEqual(rows.map((r) => texts(r).join(' ').trim()), ['Team B 4', 'Team A 0']);
   assert.match(rows[0].className, /leader/);
   assert.doesNotMatch(rows[1].className, /leader/);
 });
