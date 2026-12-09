@@ -244,4 +244,14 @@ window.GAMES = [
     meta: '45 people · English',
     status: 'ready',
   },
+  {
+    // The describer sees a word and four banned words; their team faces away
+    // and guesses; the other teams shout BUZZ! at a slip.
+    title: 'Bible Taboo',
+    group: 'teams',
+    href: 'games/bible-taboo/index.html',
+    blurb: 'Describe the Bible word to your team without saying any of the four banned words.',
+    meta: '80 cards · English',
+    status: 'ready',
+  },
 ];

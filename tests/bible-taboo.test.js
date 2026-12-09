@@ -86,3 +86,152 @@ test('the validator wants a category and four different banned words, none of th
   assert.match(errorsOf(deckOf([card('Manna', ['bread', 'heaven', 'morning', 'dew'], 'Food')])).join('\n'),
     /taboo category must be one of Person, Place, Object, Event/);
 });
+
+// ---- The deck ---------------------------------------------------------------
+
+const source = JSON.parse(read('tools', 'bible-taboo-source.json'));
+function deck() {
+  const g = { window: {} };
+  g.window = g;
+  new Function('window', read('games', 'bible-taboo', 'deck.js'))(g);
+  return g.DECK;
+}
+const cards = () => deck().puzzles.map((p) => ({ p, v: p.variants[0] }));
+const CATS = ['Person', 'Place', 'Object', 'Event'];
+
+test('the deck validates; teams are required and the deck is never used up', () => {
+  const d = deck();
+  assert.deepEqual(BG.validate.validate(d).errors, []);
+  assert.equal(d.id, 'bible-taboo');
+  assert.equal(d.idPrefix, 'tb');
+  assert.equal(d.teams, 'required');
+  assert.equal(d.remembers, false);
+  assert.deepEqual(d.languages, ['en']);
+  assert.equal(d.sessionSize, 10);
+  assert.match(d.howToPlay.join(' '), /presses A, B or C/);
+  assert.match(d.howToPlay.join(' '), /the word itself, or any part of it/);
+});
+
+test('about eighty cards, one taboo variant each, every category 15 or more, every difficulty used', () => {
+  assert.ok(cards().length >= 75, 'only ' + cards().length);
+  const ids = cards().map(({ p }) => p.id);
+  assert.deepEqual(ids, ids.map((_, i) => 'tb-' + String(i + 1).padStart(3, '0')));
+  const count = {};
+  const diff = {};
+  cards().forEach(({ p, v }) => {
+    assert.equal(p.variants.length, 1, p.id);
+    assert.equal(v.type, 'taboo', p.id);
+    assert.ok(CATS.indexOf(v.category) !== -1, p.id);
+    assert.ok(p.answer.length <= 30, p.id + ' is long');
+    count[v.category] = (count[v.category] || 0) + 1;
+    diff[p.difficulty] = true;
+  });
+  CATS.forEach((c) => assert.ok(count[c] >= 15, c + ' has ' + count[c]));
+  assert.deepEqual(Object.keys(diff).sort(), ['1', '2', '3']);
+  const words = cards().map(({ p }) => p.answer.toLowerCase());
+  assert.equal(new Set(words).size, words.length);
+});
+
+// Lower case, curly apostrophes read as straight ones, the KJV's dashed names
+// (Beth–shittah) as hyphens.
+const plain = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[–—]/g, '-');
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// A word, whole, with at most a plain ending: "dream" is in "he dreamed", and
+// "ark" is NOT in "dark".
+const hasWord = (text, w) => new RegExp('(^|[^a-z])' + esc(plain(w)) + "(s|es|d|ed|ing)?([^a-z]|$)").test(plain(text));
+const passageOf = (id) => source.passages.filter((x) => x.id === id)[0];
+const textOf = (x) => x.verses.map((v) => v.text).join(' ');
+
+test('the word-finder finds a word and its plain endings, and nothing inside another word', () => {
+  assert.ok(hasWord('And he dreamed, and behold a ladder', 'dream'));
+  assert.ok(hasWord('the seven locks of his head', 'lock'));
+  assert.ok(hasWord('Jezebel’s table', 'Jezebel'));
+  assert.ok(!hasWord('darkness was upon the face of the deep', 'ark'));
+  assert.ok(!hasWord('the bushel', 'bush'));
+});
+
+test('every banned word is in the card\'s own passage, as it was fetched', () => {
+  let found = 0;
+  cards().forEach(({ p, v }) => {
+    const x = passageOf(p.id);
+    assert.ok(x, p.id + ' has no fetched passage');
+    v.banned.forEach((w) => {
+      assert.ok(hasWord(textOf(x), w), p.id + ' ' + p.answer + ': "' + w + '" is not in ' + p.ref);
+      found += 1;
+    });
+  });
+  assert.equal(found, cards().length * 4);
+});
+
+test('a person or a place is named in its own passage, so the passage is about the right one', () => {
+  cards().filter(({ v }) => v.category === 'Person' || v.category === 'Place').forEach(({ p }) => {
+    // The last word of the name: Sinai in Mount Sinai, Baptist in John the Baptist.
+    const name = p.answer.split(/[^A-Za-z']+/).filter(Boolean).pop();
+    assert.ok(hasWord(textOf(passageOf(p.id)), name), p.id + ': ' + name + ' is not in ' + p.ref);
+  });
+});
+
+// Two words are one word inflected when either begins with the other (fish
+// and fishes, ship and shipwreck, gold and golden) - but rich is not Jericho.
+const sameWord = (a, b) => {
+  a = plain(a).replace(/'s$/, '');
+  b = plain(b).replace(/'s$/, '');
+  return a.length >= 3 && b.length >= 3 && (a.indexOf(b) === 0 || b.indexOf(a) === 0);
+};
+
+test('no banned word is the word, a part of it, or another banned word in a different form', () => {
+  cards().forEach(({ p, v }) => {
+    const parts = p.answer.split(/[^A-Za-z']+/).filter(Boolean);
+    v.banned.forEach((w, i) => {
+      assert.match(w, /^[A-Za-z]+$/, p.id + ': "' + w + '" is not one word');
+      parts.forEach((part) => assert.ok(!sameWord(w, part), p.id + ': ' + w + ' is a form of ' + part));
+      v.banned.forEach((o, j) => {
+        if (i !== j) { assert.ok(!sameWord(w, o), p.id + ': ' + w + ' and ' + o + ' are one word'); }
+      });
+    });
+  });
+});
+
+const BOOK_SAYS = { Psalms: 'Psalm', 'Revelation of John': 'Revelation' };
+
+test('the reference on the last screen names exactly the passage that was fetched', () => {
+  cards().forEach(({ p }) => {
+    const x = passageOf(p.id);
+    const book = BOOK_SAYS[x.book] || x.book;
+    assert.equal(p.ref, book + ' ' + x.c + ':' + x.from + (x.to !== x.from ? '-' + x.to : ''), p.id);
+  });
+});
+
+test('the fetched source is exactly the cited passages, each with the address it came from', () => {
+  assert.deepEqual(source.passages.map((x) => x.id), cards().map(({ p }) => p.id));
+  source.passages.forEach((x) => {
+    const at = cards().filter(({ p }) => p.id === x.id)[0].p.passage;
+    assert.deepEqual([x.t, x.b, x.c, x.from, x.to], [at.t, at.b, at.c, at.from, at.to], x.id);
+    assert.ok(['kjv', 'web'].indexOf(x.t) !== -1, x.t);
+    assert.equal(x.url, 'https://api.getbible.net/v2/' + x.t + '/' + x.b + '/' + x.c + '.json');
+    assert.deepEqual(x.verses.map((v) => v.v), Array.from({ length: x.to - x.from + 1 }, (_, i) => x.from + i), x.id);
+    x.verses.forEach((v) => assert.ok(v.text.trim(), x.id + ':' + v.v));
+  });
+});
+
+test('the Game Master sees the category and the banned words', () => {
+  const rows = BG.gm.rows(deck());
+  assert.equal(rows.length, cards().length);
+  const noah = rows.filter((r) => r.id === 'tb-001')[0];
+  assert.equal(noah.answer, 'Noah');
+  assert.equal(noah.working, 'Person · not: ark, flood, rain, forty');
+  assert.equal(noah.ref, 'Genesis 7:1-12');
+});
+
+test('the game is on the front page under Team games, and on the Game Master page', () => {
+  globalThis.window = globalThis;
+  delete require.cache[require.resolve('../games.js')];
+  require('../games.js');
+  const g = globalThis.GAMES.filter((x) => x.href === 'games/bible-taboo/index.html')[0];
+  assert.ok(g, 'not in games.js');
+  assert.equal(g.group, 'teams');
+  assert.equal(g.status, 'ready');
+  assert.equal(g.meta, cards().length + ' cards · English');
+  assert.match(read('gm.html'), /games\/bible-taboo\/deck\.js/);
+  assert.match(read('gm.html'), /slug: 'bible-taboo'/);
+});
