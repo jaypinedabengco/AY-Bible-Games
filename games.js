@@ -52,6 +52,14 @@ window.GAMES = [
     status: 'ready',
   },
   {
+    title: 'Music & Stop',
+    group: 'tools',
+    href: 'toolkit/music-stop/index.html',
+    blurb: 'Music that stops when it likes. For a real hot potato, musical chairs or freeze.',
+    meta: 'Tool',
+    status: 'ready',
+  },
+  {
     title: 'Bible Book Names',
     group: 'guess',
     href: 'games/book-names/index.html',
