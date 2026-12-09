@@ -68,6 +68,14 @@ window.GAMES = [
     status: 'ready',
   },
   {
+    title: 'Group Maker',
+    group: 'tools',
+    href: 'toolkit/group-maker/index.html',
+    blurb: 'How many groups, and how big. Or shuffle a list of names into groups.',
+    meta: 'Tool',
+    status: 'ready',
+  },
+  {
     title: 'Bible Book Names',
     group: 'guess',
     href: 'games/book-names/index.html',
