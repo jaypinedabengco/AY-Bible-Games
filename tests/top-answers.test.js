@@ -140,7 +140,7 @@ test('every answer is shown by the fetched verses it cites', () => {
 
 test('a list that is a run of whole books keeps every answer inside that run of the Bible', () => {
   const ranged = members.boards.filter((m) => m.bookRange);
-  assert.deepEqual(ranged.map((m) => m.id), ['ta-004', 'ta-008', 'ta-012']);
+  assert.deepEqual(ranged.map((m) => m.id), ['ta-004', 'ta-008', 'ta-012', 'ta-033', 'ta-034']);
   ranged.forEach((m) => proved(m).forEach((a) => a.proofs.forEach((p) => {
     assert.ok(p.b >= m.bookRange[0] && p.b <= m.bookRange[1],
       m.id + ' ' + a.text + ' is book ' + p.b + ', outside ' + m.bookRange);
@@ -195,11 +195,23 @@ test('a fact board lists, for the Game Master, exactly the proved true answers i
   assert.equal(size('ta-005'), 9);
   assert.equal(size('ta-008'), 12);
   assert.equal(size('ta-013'), 10);
+  // The later closed lists: seven churches, five parts of the statue, four
+  // beasts, eight beatitudes plus the reviled, nine gifts, seven pieces of
+  // sanctuary furniture, and the two five-book runs.
+  assert.equal(size('ta-029'), 7);
+  assert.equal(size('ta-031'), 5);
+  assert.equal(size('ta-032'), 4);
+  assert.equal(size('ta-028'), 9);
+  assert.equal(size('ta-030'), 9);
+  assert.equal(size('ta-035'), 7);
+  assert.equal(size('ta-033'), 5);
+  assert.equal(size('ta-034'), 5);
 });
 
 test('where the KJV and a modern translation name an answer differently, it carries both, each proved', () => {
   const forms = { 'ta-002': ['Lice (Gnats)', 'ylt'], 'ta-010': ['Sower (Farmer)', 'web'],
-    'ta-013': ['Do not kill (Murder)', 'web'] };
+    'ta-013': ['Do not kill (Murder)', 'web'], 'ta-028': ['Meek (Gentle)', 'web'],
+    'ta-029': ['Pergamos (Pergamum)', 'web'], 'ta-035': ['Candlestick (Lampstand)', 'web'] };
   Object.keys(forms).forEach((id) => {
     const m = members.boards.filter((x) => x.id === id)[0];
     const a = m.answers.filter((x) => x.text === forms[id][0])[0];
