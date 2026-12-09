@@ -24,6 +24,9 @@
  *    the same way, and the Game Master page shows them, so a driver does not
  *    mark a right answer wrong. The projector never shows them. The ref shows
  *    on the projector when the whole board is revealed.
+ *    One is not proved by a verse: Hebrews names no writer, and the church
+ *    counts it as Paul's, so it is also right on the letters of Paul (the
+ *    members file marks it `held`).
  *  - A board about church life carries no `ref` and is for Filipino Adventist
  *    youth: nothing with pork, shellfish, coffee, alcohol, films, magic, betting,
  *    bodies, looks, wealth or romance.
@@ -198,7 +201,7 @@ window.DECK = {
       ] },
     { id: 'ta-012', answer: 'Letters of Paul',
       ref: 'Romans to Philemon',
-      alsoRight: ['Thessalonians', 'Timothy'],
+      alsoRight: ['Thessalonians', 'Timothy', 'Hebrews'],
       type: 'board', prompt: 'Name one of the letters Paul wrote',
       answers: [
         { text: 'Romans', points: 28 },

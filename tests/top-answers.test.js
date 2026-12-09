@@ -124,7 +124,7 @@ test('every answer on a Bible-fact board is in the checked list, and the list ho
 
 test('every answer is shown by the fetched verses it cites', () => {
   let proofs = 0;
-  members.boards.forEach((m) => proved(m).forEach((a) => {
+  members.boards.forEach((m) => proved(m).filter((a) => !a.held).forEach((a) => {
     assert.ok(a.proofs.length >= 1, m.id + ' ' + a.text + ' cites nothing');
     a.proofs.forEach((p) => {
       proofs += 1;
@@ -136,6 +136,20 @@ test('every answer is shown by the fetched verses it cites', () => {
     });
   }));
   assert.ok(proofs >= 170, 'only ' + proofs + ' proofs');
+});
+
+// An answer no verse can show is accepted only by a ruling of the church's,
+// written down where it is used, and it cites nothing it cannot prove. There
+// is one: no verse names the writer of Hebrews, and the church counts it as
+// Paul's (Jay, 2026-12-09), so a guess of Hebrews is right but not proved.
+test('an answer held by the church rather than shown by a verse is named, says why, and cites nothing', () => {
+  const held = [];
+  members.boards.forEach((m) => proved(m).filter((a) => a.held).forEach((a) => {
+    held.push(m.id + ' ' + a.text);
+    assert.ok(a.held.trim().length > 20, m.id + ' ' + a.text + ' gives no reason');
+    assert.deepEqual(a.proofs, [], m.id + ' ' + a.text + ' is held, so it cites no verse');
+  }));
+  assert.deepEqual(held, ['ta-012 Hebrews']);
 });
 
 test('a list that is a run of whole books keeps every answer inside that run of the Bible', () => {
