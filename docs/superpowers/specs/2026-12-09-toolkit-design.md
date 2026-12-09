@@ -104,6 +104,7 @@ Today `core/boot.js` keeps one "night" in `localStorage` under `teams:night`: `{
 - **Length**: Short (5–15 s), Normal (8–25 s, the default, same as Group Up), Long (15–45 s), chosen on the page. Uses `sound.delayMs(range)`, which already validates and clamps to 1–60 s.
 - While playing the screen shows a calm "Pass it on…" state; nothing on screen hints at when it will stop (no countdown, no progress bar).
 - If audio is unavailable the timer still runs and STOP still shows (silent mode), with a small note "Sound is off on this laptop".
+- **Added 2026-12-09 at Jay's request:** the page shows the ring of people passing the item round, as the Hot Potato game does, and the ring freezes on whoever holds it when the music stops. Jay chooses **what is passed** (Potato, Ball, Bible, Gift, Teddy bear, Shoe, Pineapple, or a typed word) and **the tune** (Bounce — today's — plus two new original loops, March and Island). The Hot Potato and Group Up games keep today's potato and tune.
 
 ### 3. Countdown (`toolkit/countdown/`)
 
