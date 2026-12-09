@@ -100,6 +100,20 @@ test('every game in the catalogue that is ready actually exists', () => {
   assert.deepEqual(missing, [], missing.join('\n'));
 });
 
+test('every game on the front page sits under one of its headings', () => {
+  // index.html would still show a game with a missing or misspelt group, under
+  // "More games" - this is what makes sure that never happens by accident.
+  globalThis.window = globalThis;
+  require(path.join(ROOT, 'games.js'));
+  const keys = globalThis.GAME_GROUPS.map((g) => g.key);
+  assert.equal(new Set(keys).size, keys.length, 'two headings share a key');
+  const stray = globalThis.GAMES.filter((g) => keys.indexOf(g.group) === -1)
+    .map((g) => g.title + ': group ' + JSON.stringify(g.group));
+  assert.deepEqual(stray, [], stray.join('\n'));
+  const empty = keys.filter((k) => !globalThis.GAMES.some((g) => g.group === k && g.status === 'ready'));
+  assert.deepEqual(empty, [], 'headings with nothing playable: ' + empty.join(', '));
+});
+
 test('the one game master page loads every deck there is', () => {
   // It is a single page now, so a new game is only reachable from it if its
   // deck is added here. Nothing else would notice the omission: the page would

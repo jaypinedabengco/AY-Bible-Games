@@ -14,13 +14,25 @@
   .brand { display: flex; align-items: center; gap: 1.2rem; }
   .logo { width: 5.5rem; height: 5.5rem; flex: none; padding: 0.5rem;
           background: var(--fg); border-radius: 50%; }
-  .cards { display: grid; gap: 1.5rem; margin-top: 3rem;
-           grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  .card { display: block; background: var(--card); border-radius: 1rem;
-          padding: 1.5rem; text-decoration: none; color: inherit; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .jump a { color: var(--fg); text-decoration: none; font-size: 0.9rem;
+            background: var(--card); border-radius: 999px; padding: 0.4rem 0.9rem; }
+  .jump a span { color: var(--dim); margin-left: 0.4rem; }
+  .group { margin-top: 3rem; scroll-margin-top: 1rem; }
+  .group-head { border-bottom: 1px solid #2c3444; padding-bottom: 0.6rem; }
+  .group-head h2 { margin: 0; font-size: 1.6rem; }
+  .group-head h2 span { color: var(--dim); font-weight: normal; font-size: 1rem;
+                        margin-left: 0.5rem; }
+  .group-head p { margin: 0.3rem 0 0; color: var(--dim); }
+  .cards { display: grid; gap: 1rem; margin-top: 1.2rem;
+           grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .card { display: block; background: var(--card); border-radius: 0.8rem;
+          padding: 1.1rem 1.2rem; text-decoration: none; color: inherit;
+          border: 1px solid transparent; }
+  a.card:hover, a.card:focus { border-color: var(--accent); outline: none; }
   .card.parked { opacity: 0.45; pointer-events: none; }
-  .card h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
-  .card p { margin: 0 0 1rem; color: var(--dim); line-height: 1.5; }
+  .card h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+  .card p { margin: 0 0 0.8rem; color: var(--dim); line-height: 1.45; font-size: 0.95rem; }
   .meta { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
           color: var(--accent); }
   .keys { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem;
@@ -44,7 +56,8 @@
       <h1>AY Bible Games</h1>
     </div>
   </div>
-  <div class="cards" id="cards"></div>
+  <nav class="jump" id="jump" aria-label="Game groups"></nav>
+  <div id="groups"></div>
   <div class="keys">
     <span class="keys-title">Controls</span>
     <span><kbd>Space</kbd> or click — reveal, then next</span>
@@ -62,19 +75,63 @@
 <script src="games.js"></script>
 <script>
   (function () {
-    var host = document.getElementById('cards');
-    window.GAMES.forEach(function (g) {
-      var ready = g.status === 'ready';
-      var card = document.createElement(ready ? 'a' : 'div');
-      card.className = ready ? 'card' : 'card parked';
-      if (ready) { card.href = g.href; }
-      var h = document.createElement('h2'); h.textContent = g.title;
-      var p = document.createElement('p'); p.textContent = g.blurb;
-      var m = document.createElement('div'); m.className = 'meta'; m.textContent = g.meta;
-      card.appendChild(h); card.appendChild(p); card.appendChild(m);
-      host.appendChild(card);
-    });
+    var groupsHost = document.getElementById('groups');
+    var jumpHost = document.getElementById('jump');
 
+    // One heading per group, in GAME_GROUPS order. A game whose group is
+    // missing or misspelt goes under "More games" rather than disappearing.
+    var groups = (window.GAME_GROUPS || []).map(function (g) {
+      return { key: g.key, title: g.title, blurb: g.blurb, games: [] };
+    });
+    var more = { key: 'more', title: 'More games', blurb: '', games: [] };
+    window.GAMES.forEach(function (game) {
+      var home = groups.filter(function (g) { return g.key === game.group; })[0] || more;
+      home.games.push(game);
+    });
+    groups.push(more);
+
+    groups.forEach(function (group) {
+      if (!group.games.length) { return; }
+      // Playable games first; a parked one sits at the end of its group.
+      var games = group.games.filter(function (g) { return g.status === 'ready'; })
+        .concat(group.games.filter(function (g) { return g.status !== 'ready'; }));
+      var ready = games.filter(function (g) { return g.status === 'ready'; }).length;
+
+      var section = document.createElement('section');
+      section.className = 'group';
+      section.id = 'group-' + group.key;
+
+      var head = document.createElement('div'); head.className = 'group-head';
+      var h = document.createElement('h2'); h.textContent = group.title;
+      var count = document.createElement('span'); count.textContent = ready + (ready === 1 ? ' game' : ' games');
+      h.appendChild(count); head.appendChild(h);
+      if (group.blurb) {
+        var b = document.createElement('p'); b.textContent = group.blurb; head.appendChild(b);
+      }
+      section.appendChild(head);
+
+      var cards = document.createElement('div'); cards.className = 'cards';
+      games.forEach(function (g) {
+        var isReady = g.status === 'ready';
+        var card = document.createElement(isReady ? 'a' : 'div');
+        card.className = isReady ? 'card' : 'card parked';
+        if (isReady) { card.href = g.href; }
+        var t = document.createElement('h3'); t.textContent = g.title;
+        var p = document.createElement('p'); p.textContent = g.blurb;
+        var m = document.createElement('div'); m.className = 'meta'; m.textContent = g.meta;
+        card.appendChild(t); card.appendChild(p); card.appendChild(m);
+        cards.appendChild(card);
+      });
+      section.appendChild(cards);
+      groupsHost.appendChild(section);
+
+      var jump = document.createElement('a');
+      jump.href = '#' + section.id;
+      jump.textContent = group.title;
+      var n = document.createElement('span'); n.textContent = ready;
+      jump.appendChild(n);
+      jumpHost.appendChild(jump);
+    });
   })();
 </script>
 </body>
