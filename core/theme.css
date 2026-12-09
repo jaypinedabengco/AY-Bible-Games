@@ -867,6 +867,16 @@ html, body {
 .sd-neighbour { font-size: 5.4vmin;
                 font-size: min(5.4vmin, 3.4vw); color: var(--dim);
                 text-align: center; }
+/* The other language's name for a book or reference: under it, smaller and
+   dimmer, for youth holding the other Bible. Sized against its parent on the
+   shelf, so it scales with the book it belongs to. */
+.sd-alt { font-size: 6vmin;
+          font-size: min(6vmin, 4.2vw); color: var(--dim); font-weight: 700;
+          text-align: center; max-width: 94vw; }
+.sd-ref-alt { font-size: 3.6vmin;
+              font-size: min(3.6vmin, 2.6vw); color: var(--dim);
+              letter-spacing: 0.06em; text-align: center; }
+.sd-name-alt { font-size: 0.6em; font-weight: 400; color: var(--dim); }
 .sd-arrow { font-size: 5vmin;
             font-size: min(5vmin, 3.4vw); color: var(--dim); }
 .sd-shelf-book { font-size: 9vmin;

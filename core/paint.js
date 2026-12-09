@@ -187,7 +187,7 @@
 
   var FADE_CUES = {
     read: 'Read it together',
-    again: 'Say it again — fill the gaps',
+    again: 'Say it again \u2014 fill the gaps',
     heart: 'Now say it by heart',
     check: 'Did you have it?',
   };
@@ -218,22 +218,38 @@
     return n;
   }
 
+  // One book on the shelf: its name, and under it, smaller, the same book in
+  // the other language where that differs.
+  function shelfItem(cls, name, alt) {
+    var item = el('div', cls);
+    item.appendChild(el('div', 'sd-name', name));
+    if (alt) { item.appendChild(el('div', 'sd-name-alt', alt)); }
+    return item;
+  }
+
   // Where a book sits: its testament, then the book between its two neighbours.
+  // A card that arrives with no place (the validator refuses one, but a screen
+  // must never go blank in front of a room) shows the book alone.
   function bookPlace(view) {
     var wrap = el('div', 'sd-place');
-    wrap.appendChild(el('div', 'sd-testament', view.place.testament));
-    var row = el('div', 'sd-shelf');
-    if (view.place.previous) {
-      row.appendChild(el('div', 'sd-neighbour', view.place.previous));
-      row.appendChild(el('div', 'sd-arrow', '→'));
+    var place = view.place;
+    if (!place) {
+      wrap.appendChild(shelfItem('sd-shelf-book', view.book, view.alt));
+      return wrap;
     }
-    row.appendChild(el('div', 'sd-shelf-book', view.book));
-    if (view.place.next) {
-      row.appendChild(el('div', 'sd-arrow', '→'));
-      row.appendChild(el('div', 'sd-neighbour', view.place.next));
+    wrap.appendChild(el('div', 'sd-testament', place.testament));
+    var row = el('div', 'sd-shelf');
+    if (place.previous) {
+      row.appendChild(shelfItem('sd-neighbour', place.previous, place.previousAlt));
+      row.appendChild(el('div', 'sd-arrow', '\u2192'));
+    }
+    row.appendChild(shelfItem('sd-shelf-book', view.book, view.alt));
+    if (place.next) {
+      row.appendChild(el('div', 'sd-arrow', '\u2192'));
+      row.appendChild(shelfItem('sd-neighbour', place.next, place.nextAlt));
     }
     wrap.appendChild(row);
-    wrap.appendChild(el('div', 'sd-position', view.place.position));
+    wrap.appendChild(el('div', 'sd-position', place.position));
     return wrap;
   }
 
@@ -506,12 +522,15 @@
         } else {
           body.appendChild(el('div', 'sd-target', view.ref));
         }
+        // The other language's name for it, for whoever holds the other Bible.
+        if (view.alt) { body.appendChild(el('div', 'sd-alt', view.alt)); }
       } else if (view.card === 'book') {
         body.appendChild(bookPlace(view));
       } else {
         body.appendChild(el('div', 'sd-quote ' + lengthBand('sd-', String(view.quote).length),
-          '“' + view.quote + '”'));
+          '\u201c' + view.quote + '\u201d'));
         body.appendChild(el('div', 'sd-ref', view.ref));
+        if (view.alt) { body.appendChild(el('div', 'sd-ref-alt', view.alt)); }
         if (view.differs) {
           body.appendChild(el('div', 'sd-note', 'Your Bible may word it differently'));
         }

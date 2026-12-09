@@ -560,13 +560,19 @@
           return v;
         }
         if (isBook) { v.book = variant.book; } else { v.ref = variant.verse; }
+        // The same book in the OTHER language, under it and smaller: a Tagalog
+        // round still has youth holding English Bibles, and "Mangangaral" is no
+        // help to someone thumbing for Ecclesiastes. Null when the two read
+        // the same, as "Daniel 12:3" does.
+        var other = drillSibling(puzzle, variant);
+        v.alt = other ? differs(isBook ? other.book : other.verse, isBook ? v.book : v.ref) : null;
         if (stage === 1) {
           v.charge = true;
           v.countdown = DRILL_SECONDS;
           return v;
         }
         if (isBook) {
-          v.place = drillPlace(variant.bookPlace);
+          v.place = drillPlace(variant.bookPlace, other && other.bookPlace);
         } else {
           v.quote = variant.quote;
           v.differs = true;
@@ -669,7 +675,9 @@
 
   // Where a book sits, as the lines the last screen of a book card prints:
   // its testament, the books either side of it, and its number of 66.
-  function drillPlace(place) {
+  // `other` is the same place in the other language, for the neighbours'
+  // second names; it may be absent.
+  function drillPlace(place, other) {
     if (!place) { return null; }
     var near = [];
     if (place.previous) { near.push('after ' + place.previous); }
@@ -680,13 +688,35 @@
       position: 'book ' + place.position + ' of ' + BOOKS_IN_BIBLE,
       previous: place.previous || null,
       next: place.next || null,
+      previousAlt: other ? differs(other.previous, place.previous) : null,
+      nextAlt: other ? differs(other.next, place.next) : null,
     };
+  }
+
+  // The card's sibling in the other language - the same card, the way
+  // otherName() pairs PEDRO with PETER. Only a sibling of the same kind counts:
+  // a book card's partner is a book card.
+  function drillSibling(puzzle, variant) {
+    var lang = variant.lang || puzzle.lang || 'en';
+    var found = null;
+    (puzzle.variants || []).forEach(function (o) {
+      if (found || o === variant || o.type !== 'drill') { return; }
+      if ((o.lang || puzzle.lang || 'en') === lang) { return; }
+      if (!!o.book !== !!variant.book) { return; }
+      found = o;
+    });
+    return found;
+  }
+
+  // The other language's form, or null when there is none or it reads the same.
+  function differs(otherForm, form) {
+    return otherForm && otherForm !== form ? otherForm : null;
   }
 
   function drillPlaceText(place) {
     var p = drillPlace(place);
     if (!p) { return null; }
-    return [p.testament, p.neighbours, p.position].filter(Boolean).join(' · ');
+    return [p.testament, p.neighbours, p.position].filter(Boolean).join(' \u00b7 ');
   }
 
   // An ordered item is a label and, usually, a date. A plain string is still

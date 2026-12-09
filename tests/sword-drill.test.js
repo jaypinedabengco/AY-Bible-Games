@@ -178,6 +178,12 @@ test('the deck is bilingual, allows teams, remembers what was asked and names it
   assert.match(d.credits.fil, /public domain/);
 });
 
+test('every verse card is a whole sentence, so the reader never stops on a comma', () => {
+  verseCards().forEach((p) => {
+    assert.match(en(p).quote, /[.?!][\u2019\u201d'")]*$/, p.id + ' ' + p.answer + ' ends mid-sentence');
+  });
+});
+
 // ---- The three screens ----
 
 test('ATTENTION shows nothing to look up; CHARGE! shows the reference and a 30 second clock', () => {
@@ -248,6 +254,46 @@ test('the badge names the language, and a Tagalog card asks in the 1905 book nam
   assert.equal(t.ref, 'Juan 3:16');
 });
 
+test('every card also names its book in the other language, from CHARGE! on, never before', () => {
+  let alts = 0;
+  normalized().puzzles.forEach((p) => p.variants.forEach((v) => {
+    const other = p.variants.filter((o) => (o.lang || 'en') !== (v.lang || 'en'))[0];
+    const mine = v.book || v.verse;
+    const theirs = other.book || other.verse;
+    const want = theirs !== mine ? theirs : null;
+    const att = JSON.stringify(drill.view(p, v, 0));
+    assert.ok(att.indexOf(theirs) === -1, p.id + ' names the book on ATTENTION');
+    assert.equal(drill.view(p, v, 1).alt, want, p.id + ' ' + (v.lang || 'en') + ' CHARGE!');
+    assert.equal(drill.view(p, v, 2).alt, want, p.id + ' ' + (v.lang || 'en') + ' reveal');
+    if (want) { alts += 1; }
+  }));
+  assert.ok(alts > 100, 'only ' + alts + ' cards show a second name');
+});
+
+test('a Tagalog CHARGE! names both Bibles\' books; a name that is the same is not repeated', () => {
+  const find = (ref) => normalized().puzzles.filter((x) => x.answer === ref)[0];
+  const eccl = find('Ecclesiastes 9:10');
+  const t = drill.view(eccl, eccl.variants[1], 1);
+  assert.equal(t.ref, 'Mangangaral 9:10');
+  assert.equal(t.alt, 'Ecclesiastes 9:10');
+  assert.equal(drill.view(eccl, eccl.variants[0], 1).alt, 'Mangangaral 9:10', 'and the other way round');
+  const dan = find('Daniel 12:3');
+  assert.equal(drill.view(dan, dan.variants[1], 1).alt, null, 'Daniel 12:3 is Daniel 12:3');
+  const gal = find('Galatians');
+  const charge = drill.view(gal, gal.variants[1], 1);
+  assert.equal(charge.book, 'Mga Taga-Galacia');
+  assert.equal(charge.alt, 'Galatians');
+  const shelf = drill.view(gal, gal.variants[1], 2).place;
+  assert.equal(shelf.previous, '2 Mga Corinto');
+  assert.equal(shelf.previousAlt, '2 Corinthians');
+  assert.equal(shelf.next, 'Mga Efeso');
+  assert.equal(shelf.nextAlt, 'Ephesians');
+  const ob = find('Obadiah');
+  const obShelf = drill.view(ob, ob.variants[1], 2).place;
+  assert.equal(obShelf.previousAlt, null, 'Amos is Amos in both');
+  assert.equal(obShelf.nextAlt, 'Jonah');
+});
+
 // ---- Painting ----
 
 function fakeDom() {
@@ -300,6 +346,30 @@ test('painted: a book card asks for the book, then shows it between its neighbou
   assert.ok(textOf(end).includes('book 31 of 66'));
 });
 
+test('painted: a Tagalog card shows the English name under CHARGE!, the reveal and the shelf', () => {
+  const find = (ref) => normalized().puzzles.filter((x) => x.answer === ref)[0];
+  const eccl = find('Ecclesiastes 9:10');
+  const charge = painted(drill.view(eccl, eccl.variants[1], 1));
+  assert.equal(charge.filter((n) => n.className === 'sd-target')[0].textContent, 'Mangangaral 9:10');
+  assert.equal(charge.filter((n) => n.className === 'sd-alt')[0].textContent, 'Ecclesiastes 9:10');
+  const end = painted(drill.view(eccl, eccl.variants[1], 2));
+  assert.equal(end.filter((n) => n.className === 'sd-ref-alt')[0].textContent, 'Ecclesiastes 9:10');
+  const gal = find('Galatians');
+  const shelf = textOf(painted(drill.view(gal, gal.variants[1], 2)));
+  ['2 Mga Corinto', '2 Corinthians', 'Mga Taga-Galacia', 'Galatians', 'Mga Efeso', 'Ephesians']
+    .forEach((name) => assert.ok(shelf.includes(name), name));
+  const dan = find('Daniel 12:3');
+  assert.equal(painted(drill.view(dan, dan.variants[1], 1)).filter((n) => n.className === 'sd-alt').length, 0);
+});
+
+test('painted: a book card with no place shows the book instead of throwing', () => {
+  const p = BG.normalize.normalizePuzzle({ id: 'sd-999', answer: 'Obadiah',
+    variants: [{ type: 'drill', book: 'Obadiah' }] });
+  let nodes;
+  assert.doesNotThrow(() => { nodes = painted(drill.view(p, p.variants[0], 2)); });
+  assert.ok(textOf(nodes).includes('Obadiah'));
+});
+
 // ---- The engine pieces this game added ----
 
 test('book and bookPlace survive both the variants path and the bare path', () => {
@@ -320,11 +390,18 @@ test('book and bookPlace survive both the variants path and the bare path', () =
 test('the validator knows both new types and what each card needs', () => {
   const errs = (variants) => BG.validate.validate({ puzzles: [{ id: 'x-01', answer: 'Q', variants }] }).errors;
   const place = { testament: 'Old', position: 31, previous: 'Amos', next: 'Jonah' };
-  assert.deepEqual(errs([{ type: 'fade', quote: 'Jesus wept.', verse: 'John 11:35' }]), []);
+  const verse = 'Rejoice in the Lord alway: and again I say, Rejoice.';
+  assert.deepEqual(errs([{ type: 'fade', quote: verse, verse: 'Philippians 4:4' }]), []);
+  // Four screens hide a quarter to all of the words: fewer than four words, and
+  // two of them are the same screen; punctuation alone hides nothing at all.
+  assert.deepEqual(errs([{ type: 'fade', quote: 'Love one another \u2014 always.', verse: 'X 1:1' }]), []);
+  assert.equal(errs([{ type: 'fade', quote: 'Jesus wept.', verse: 'John 11:35' }]).length, 1);
+  assert.equal(errs([{ type: 'fade', quote: 'One two three \u2014 ;', verse: 'X 1:1' }]).length, 1);
+  assert.equal(errs([{ type: 'fade', quote: '\u2014 ... ; :', verse: 'X 1:1' }]).length, 1);
   assert.deepEqual(errs([{ type: 'drill', quote: 'Jesus wept.', verse: 'John 11:35' }]), []);
   assert.deepEqual(errs([{ type: 'drill', book: 'Obadiah', bookPlace: place }]), []);
   assert.equal(errs([{ type: 'fade', verse: 'John 11:35' }]).length, 1);
-  assert.equal(errs([{ type: 'fade', quote: 'Jesus wept.' }]).length, 1);
+  assert.equal(errs([{ type: 'fade', quote: verse }]).length, 1);
   assert.equal(errs([{ type: 'drill', verse: 'John 11:35' }]).length, 1, 'a verse card with no text');
   assert.equal(errs([{ type: 'drill', quote: 'Jesus wept.' }]).length, 1, 'no reference and no book');
   assert.equal(errs([{ type: 'drill', book: 'Obadiah' }]).length, 1, 'a book with no place');
@@ -335,6 +412,15 @@ test('the validator knows both new types and what each card needs', () => {
     bookPlace: Object.assign({}, place, { position: 67 }) }]).length, 1);
   assert.equal(errs([{ type: 'drill', book: 'Obadiah',
     bookPlace: { testament: 'Old', position: 31 } }]).length, 1);
+  // The testament has to agree with the position: 39 is Malachi, 40 Matthew.
+  assert.equal(errs([{ type: 'drill', book: 'Obadiah',
+    bookPlace: Object.assign({}, place, { testament: 'New' }) }]).length, 1);
+  assert.equal(errs([{ type: 'drill', book: 'Matthew',
+    bookPlace: { testament: 'Old', position: 40, previous: 'Malachi', next: 'Mark' } }]).length, 1);
+  assert.deepEqual(errs([{ type: 'drill', book: 'Malachi',
+    bookPlace: { testament: 'Old', position: 39, previous: 'Zechariah', next: 'Matthew' } }]), []);
+  assert.deepEqual(errs([{ type: 'drill', book: 'Matthew',
+    bookPlace: { testament: 'New', position: 40, previous: 'Malachi', next: 'Mark' } }]), []);
 });
 
 // ---- Registration and the Game Master page ----
