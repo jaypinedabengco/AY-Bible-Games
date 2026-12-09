@@ -806,3 +806,73 @@ html, body {
              font-weight: 800; letter-spacing: 0.04em;
              text-align: center; font-variant-numeric: tabular-nums; }
 .countdown.done { color: var(--accent); }
+
+/* ---- Disappearing Verse + Sword Drill ---- */
+
+/* Disappearing Verse: a cue, the verse, its reference. The verse is sized by
+   its length in four bands (lengthBand in paint.js). A hidden word is a blank
+   exactly as many characters wide as the word, underlined, so the line keeps
+   its shape; a word and its punctuation never break across lines. Every size is
+   a bare vmin followed by the min() pair, for the reason .masked carries one. */
+.dv-cue { font-size: 4.4vmin;
+          font-size: min(4.4vmin, 3.2vw); font-weight: 800;
+          letter-spacing: 0.1em; text-transform: uppercase;
+          color: var(--accent); text-align: center; }
+.dv-verse { line-height: 1.45; max-width: 90vw; text-align: center;
+            text-wrap: balance; }
+.dv-short   { font-size: 9vmin;   font-size: min(9vmin, 6vw); }
+.dv-medium  { font-size: 6.6vmin; font-size: min(6.6vmin, 4.4vw); }
+.dv-long    { font-size: 5.8vmin; font-size: min(5.8vmin, 3.9vw); }
+.dv-longest { font-size: 5.2vmin; font-size: min(5.2vmin, 3.5vw); }
+.dv-word { white-space: nowrap; }
+.dv-blank { display: inline-block; height: 0.9em; vertical-align: -0.12em;
+            border-bottom: 0.1em solid var(--dim); }
+.dv-ref { font-size: 4.4vmin;
+          font-size: min(4.4vmin, 3.2vw); color: var(--dim);
+          letter-spacing: 0.06em; text-align: center; }
+
+/* Sword Drill: ATTENTION and CHARGE! are the loud ones; the reference under
+   CHARGE! is the biggest thing on the screen after the clock, which the generic
+   .countdown rule draws below it. Nothing flashes: TIME! is a steady colour. */
+.sd-call { font-size: 13vmin;
+           font-size: min(13vmin, 10vw); font-weight: 800;
+           letter-spacing: 0.06em; color: var(--accent); text-align: center; }
+.sd-rule { font-size: 6vmin;
+           font-size: min(6vmin, 4.4vw); text-align: center; max-width: 90vw; }
+.sd-find { font-size: 4.4vmin;
+           font-size: min(4.4vmin, 3.2vw); letter-spacing: 0.08em;
+           text-transform: uppercase; color: var(--dim); text-align: center; }
+.sd-target { font-size: 12vmin;
+             font-size: min(12vmin, 8vw); font-weight: 800; line-height: 1.1;
+             text-align: center; max-width: 94vw; overflow-wrap: break-word; }
+.sd-quote { line-height: 1.35; max-width: 88vw; text-align: center;
+            overflow-wrap: break-word; text-wrap: balance; }
+.sd-short   { font-size: 8vmin;   font-size: min(8vmin, 5.4vw); }
+.sd-medium  { font-size: 6.8vmin; font-size: min(6.8vmin, 4.6vw); }
+.sd-long    { font-size: 5.8vmin; font-size: min(5.8vmin, 3.9vw); }
+.sd-longest { font-size: 5vmin;   font-size: min(5vmin, 3.4vw); }
+.sd-ref { font-size: 5.4vmin;
+          font-size: min(5.4vmin, 3.8vw); font-weight: 800;
+          color: var(--accent); letter-spacing: 0.06em; text-align: center; }
+.sd-note { font-size: 3.2vmin;
+           font-size: min(3.2vmin, 2.4vw); color: var(--dim);
+           font-style: italic; text-align: center; }
+.sd-place { display: flex; flex-direction: column; align-items: center; gap: 3vmin; }
+.sd-testament { font-size: 5vmin;
+                font-size: min(5vmin, 3.6vw); font-weight: 800;
+                letter-spacing: 0.14em; text-transform: uppercase;
+                color: var(--accent); text-align: center; }
+.sd-shelf { display: flex; align-items: center; justify-content: center;
+            gap: 2.4vmin; max-width: 96vw; }
+.sd-neighbour { font-size: 5.4vmin;
+                font-size: min(5.4vmin, 3.4vw); color: var(--dim);
+                text-align: center; }
+.sd-arrow { font-size: 5vmin;
+            font-size: min(5vmin, 3.4vw); color: var(--dim); }
+.sd-shelf-book { font-size: 9vmin;
+                 font-size: min(9vmin, 5.6vw); font-weight: 800;
+                 padding: 1.4vmin 3vmin; border-radius: 1.6vmin;
+                 border: 0.5vmin solid var(--accent); text-align: center; }
+.sd-position { font-size: 4vmin;
+               font-size: min(4vmin, 3vw); color: var(--dim);
+               letter-spacing: 0.08em; text-align: center; }

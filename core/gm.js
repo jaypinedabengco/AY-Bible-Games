@@ -118,6 +118,19 @@
     // at a page of text while the room looks at a dot - the clue is the only
     // thing that connects the two.
     if (variant.type === 'map') { return variant.clue || variant.verse || null; }
+    // ---- Disappearing Verse + Sword Drill ----
+    // A fading verse's working is the whole verse: the room is saying it from
+    // memory and the Game Master is the one who can tell them what they missed.
+    if (variant.type === 'fade') { return variant.quote || null; }
+    // A drill's is what the reader should be reading out, or for a book card
+    // where the book is, so the Game Master can check the first one standing.
+    if (variant.type === 'drill') {
+      if (variant.book) {
+        var place = bg().views.drillPlaceText(variant.bookPlace);
+        return place ? variant.book + ': ' + place : variant.book;
+      }
+      return variant.quote || null;
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }

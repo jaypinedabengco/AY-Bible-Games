@@ -35,6 +35,12 @@ window.GAME_GROUPS = [
     title: 'Guess from the screen',
     blurb: 'Something from the Bible on the screen. The room calls out the answer.',
   },
+  // ---- Disappearing Verse + Sword Drill ----
+  {
+    key: 'word',
+    title: 'Into the Word',
+    blurb: 'Open your Bibles. Find it fast, learn it by heart.',
+  },
   {
     key: 'teams',
     title: 'Team games',
@@ -231,6 +237,25 @@ window.GAMES = [
     href: 'games/top-answers/index.html',
     blurb: 'A prompt, a board of hidden answers worth points. Teams call them out; the driver reveals.',
     meta: '45 boards · English',
+    status: 'ready',
+  },
+  // ---- Disappearing Verse + Sword Drill ----
+  {
+    // A memory verse read together, then said again as its words disappear.
+    title: 'Disappearing Verse',
+    group: 'word',
+    href: 'games/disappearing-verse/index.html',
+    blurb: 'Read a memory verse together. Its words disappear until you say it by heart.',
+    meta: '31 verses · English and Tagalog',
+    status: 'ready',
+  },
+  {
+    // The Pathfinder drill: Bibles held high, a reference, first to find it reads.
+    title: 'Sword Drill',
+    group: 'word',
+    href: 'games/sword-drill/index.html',
+    blurb: 'Bibles closed and held high. CHARGE! First to find the verse stands and reads it.',
+    meta: '83 cards · English and Tagalog',
     status: 'ready',
   },
 ];
