@@ -8,14 +8,39 @@
  * status: 'ready'  - a playable link
  *         'parked' - greyed out and not clickable
  *
+ * group:  which heading it sits under on the front page - one of the keys in
+ *         GAME_GROUPS below. A game with a missing or unknown group still
+ *         shows, under "More games", so a typo never hides a game.
+ *
  * The parked ones are not placeholders. docs/future-games.md sets out how each
  * is meant to work, which renderer it needs, what its deck looks like and what
  * would make it fail - written while the reasoning was fresh, so nobody has to
  * reconstruct it later.
  */
+// The front page's headings, in the order they appear. Grouped by what the room
+// is doing, because that is what the driver is choosing between on the night.
+window.GAME_GROUPS = [
+  {
+    key: 'move',
+    title: 'Get the room moving',
+    blurb: 'Everyone on their feet. No teams, no scores - good for warming up.',
+  },
+  {
+    key: 'guess',
+    title: 'Guess from the screen',
+    blurb: 'Something from the Bible on the screen. The room calls out the answer.',
+  },
+  {
+    key: 'teams',
+    title: 'Team games',
+    blurb: 'The room splits into teams or lines that play against each other.',
+  },
+];
+
 window.GAMES = [
   {
     title: 'Bible Book Names',
+    group: 'guess',
     href: 'games/book-names/index.html',
     blurb: 'Picture clues combine into a book of the Bible. Jeans + sis. XO + dos.',
     meta: 'Ready to play',
@@ -23,6 +48,7 @@ window.GAMES = [
   },
   {
     title: 'Who Said It?',
+    group: 'guess',
     href: 'games/who-said-it/index.html',
     blurb: 'A line someone in the Bible said. The room says who said it.',
     meta: 'Ready to play',
@@ -30,6 +56,7 @@ window.GAMES = [
   },
   {
     title: 'Who Did It?',
+    group: 'guess',
     href: 'games/who-did-it/index.html',
     blurb: 'A deed instead of a line. Cut off a soldier’s ear. Climbed a tree.',
     meta: '46 people · English and Tagalog',
@@ -39,6 +66,7 @@ window.GAMES = [
     // Playable in words now; the pictures arrive object by object through the
     // deck manager, and nothing else changes when they do.
     title: 'The Object Trail',
+    group: 'guess',
     href: 'games/object-trail/index.html',
     blurb: 'Honey and a lion. Objects from one story, a step at a time, until the room has it.',
     meta: 'Ready to play',
@@ -49,6 +77,7 @@ window.GAMES = [
     // knows - which is exactly why a two-way question is right here and was
     // wrong for What Came First?.
     title: 'Higher or Lower',
+    group: 'guess',
     href: 'games/higher-or-lower/index.html',
     blurb: 'A number from scripture, then a second one to bet on. Noah or Methuselah?',
     meta: '34 numbers · English',
@@ -58,6 +87,7 @@ window.GAMES = [
     // Grew out of the "Before or After" proposal, and outgrew its name: a
     // two-way question is a coin flip, so it asks for an ORDER of three.
     title: 'What Came First?',
+    group: 'guess',
     href: 'games/what-came-first/index.html',
     blurb: 'Three things from the Bible, scrambled. The room puts them in order.',
     meta: '50 puzzles · English and Tagalog',
@@ -67,6 +97,7 @@ window.GAMES = [
     // Built and wired, deliberately greyed out: the deck is empty until it has
     // pictures. Set status to 'ready' once it can fill a round.
     title: 'Bible Character Names',
+    group: 'guess',
     href: 'games/character-names/index.html',
     blurb: 'Picture clues combine into a person from a story. Same game, new answers.',
     meta: 'Collecting pictures',
@@ -76,6 +107,7 @@ window.GAMES = [
     // The first game with a map. Two extents, and the deck picks the tighter
     // one automatically from each place's coordinates.
     title: 'Name the Place',
+    group: 'guess',
     href: 'games/name-the-place/index.html',
     blurb: 'A dot on the map of the Bible world. The room says what place it is.',
     meta: '53 places · English and Tagalog',
@@ -85,6 +117,7 @@ window.GAMES = [
     // The first deck here that is not used up by being played. The room
     // supplies the performance; the deck supplies only the prompt.
     title: 'Hot Potato',
+    group: 'move',
     href: 'games/hot-potato/index.html',
     blurb: 'Pass something round while the music plays. It stops when it likes.',
     meta: '162 cards · English',
@@ -93,6 +126,7 @@ window.GAMES = [
   {
     // The mixer: music, then GROUPS OF N, then a short task for each group.
     title: 'Group Up',
+    group: 'move',
     href: 'games/group-up/index.html',
     blurb: 'Wander while the music plays. When it stops, find your group.',
     meta: '45 tasks · English',
@@ -102,6 +136,7 @@ window.GAMES = [
     // No right answer: two choices, the room walks to a wall, one person from
     // each side says why.
     title: 'Pick a Side',
+    group: 'move',
     href: 'games/pick-a-side/index.html',
     blurb: 'Two choices. Walk to the left wall or the right. Then say why.',
     meta: '51 pairs · English',
@@ -110,6 +145,7 @@ window.GAMES = [
   {
     // Teams: the guesser faces away, the team acts the word out, A/B/C score.
     title: 'Reverse Charades',
+    group: 'teams',
     href: 'games/charades/index.html',
     blurb: 'One guesser turns their back. Their team acts out the Bible word.',
     meta: '104 cards · English',
@@ -118,6 +154,7 @@ window.GAMES = [
   {
     // Everyone walks to the corner they believe; the wrong corners sit down.
     title: 'Four Corners',
+    group: 'move',
     href: 'games/four-corners/index.html',
     blurb: 'A question, four answers, four corners of the hall. Walk to the one you believe.',
     meta: '48 questions · English',
@@ -126,6 +163,7 @@ window.GAMES = [
   {
     // The whole room against the clock: line up silently, count with no pattern.
     title: 'Together',
+    group: 'move',
     href: 'games/together/index.html',
     blurb: 'One challenge for the whole room, against the clock. No talking, no touching.',
     meta: '36 challenges · English',
@@ -135,6 +173,7 @@ window.GAMES = [
     // Telephone with scripture: the front of each line sees a verse for fifteen
     // seconds, then it hides itself and is whispered down the line.
     title: 'Pass It Down',
+    group: 'teams',
     href: 'games/pass-it-down/index.html',
     blurb: 'A verse for fifteen seconds, then it hides. Whisper it down the line.',
     meta: '45 verses · English and Tagalog',
@@ -143,6 +182,7 @@ window.GAMES = [
   {
     // Two or three teams call out answers to a prompt; the driver reveals them.
     title: 'Top Answers',
+    group: 'teams',
     href: 'games/top-answers/index.html',
     blurb: 'A prompt, a board of hidden answers worth points. Teams call them out; the driver reveals.',
     meta: '26 boards · English',
