@@ -29,13 +29,18 @@
     return t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT';
   }
 
+  // A refused fullscreen request rejects its promise; nobody needs to hear it.
+  function quiet(p) {
+    if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+  }
+
   function toggleFullscreen() {
     try {
       if (typeof document === 'undefined') { return; }
       if (document.fullscreenElement) {
-        if (document.exitFullscreen) { document.exitFullscreen(); }
+        if (document.exitFullscreen) { quiet(document.exitFullscreen()); }
       } else if (document.documentElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen();
+        quiet(document.documentElement.requestFullscreen());
       }
     } catch (e) { /* a browser without fullscreen just does nothing */ }
   }
@@ -50,7 +55,7 @@
       table['?'] = function () { document.body.classList.toggle('show-keys'); };
     }
     function handler(event) {
-      if (shouldIgnore(event)) { return; }
+      if (event.repeat || shouldIgnore(event)) { return; }
       var name = keyName(event);
       if (!Object.prototype.hasOwnProperty.call(table, name)) { return; }
       event.preventDefault();

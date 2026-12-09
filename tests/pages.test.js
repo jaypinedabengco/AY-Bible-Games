@@ -257,3 +257,22 @@ test('every page that loads boot.js loads teams.js before it', () => {
   });
   assert.deepEqual(wrong, []);
 });
+
+test('every toolkit page loads the theme and toolkit styles before its scripts', () => {
+  const base = path.join(ROOT, 'toolkit');
+  const wrong = [];
+  let checked = 0;
+  fs.readdirSync(base).forEach((slug) => {
+    const p = path.join(base, slug, 'index.html');
+    if (!fs.existsSync(p)) { return; }
+    checked += 1;
+    const html = fs.readFileSync(p, 'utf8');
+    const css = [html.indexOf('core/theme.css'), html.indexOf('toolkit/toolkit.css')];
+    const firstScript = html.search(/<script[^>]*src=/);
+    if (css.indexOf(-1) !== -1 || css[0] > css[1] || css[1] > firstScript) {
+      wrong.push('toolkit/' + slug);
+    }
+  });
+  assert.ok(checked > 0, 'no toolkit page found');
+  assert.deepEqual(wrong, []);
+});

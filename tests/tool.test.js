@@ -91,3 +91,41 @@ test('names read/write use tool:names and tolerate junk', () => {
   localStorage.setItem('tool:names', '{"a":1}');
   assert.deepEqual(tool.names.read(), []);
 });
+
+test('onKeys: handled, unhandled, typing, modifiers, repeat, detach', () => {
+  let listener = null;
+  let removed = null;
+  const savedDoc = globalThis.document;
+  globalThis.document = {
+    addEventListener: (type, fn) => { if (type === 'keydown') listener = fn; },
+    removeEventListener: (type, fn) => { if (type === 'keydown') removed = fn; },
+    body: { classList: { toggle() {} } }
+  };
+  try {
+    const calls = [];
+    const detach = tool.onKeys({ a: () => calls.push('a') });
+    const ev = (o) => Object.assign({ key: 'a', target: { tagName: 'BODY' }, prevented: 0,
+      preventDefault() { this.prevented++; } }, o);
+
+    let e = ev({});
+    listener(e);
+    assert.deepEqual(calls, ['a']);
+    assert.equal(e.prevented, 1);
+
+    e = ev({ key: 'z' });
+    listener(e);
+    assert.deepEqual(calls, ['a']);
+    assert.equal(e.prevented, 0);
+
+    listener(ev({ target: { tagName: 'INPUT' } }));
+    listener(ev({ ctrlKey: true }));
+    listener(ev({ metaKey: true }));
+    listener(ev({ repeat: true }));
+    assert.deepEqual(calls, ['a']);
+
+    detach();
+    assert.equal(removed, listener);
+  } finally {
+    globalThis.document = savedDoc;
+  }
+});

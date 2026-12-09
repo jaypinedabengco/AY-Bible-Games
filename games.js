@@ -21,6 +21,11 @@
 // is doing, because that is what the driver is choosing between on the night.
 window.GAME_GROUPS = [
   {
+    key: 'tools',
+    title: 'Tools',
+    blurb: 'Helpers for any activity: scores, music, timers, groups.',
+  },
+  {
     key: 'move',
     title: 'Get the room moving',
     blurb: 'Everyone on their feet. No teams, no scores - good for warming up.',
@@ -38,6 +43,14 @@ window.GAME_GROUPS = [
 ];
 
 window.GAMES = [
+  {
+    title: 'Scoreboard',
+    group: 'tools',
+    href: 'toolkit/scoreboard/index.html',
+    blurb: 'Big team totals for the whole night. Points from the team games add up here too.',
+    meta: 'Tool',
+    status: 'ready',
+  },
   {
     title: 'Bible Book Names',
     group: 'guess',
