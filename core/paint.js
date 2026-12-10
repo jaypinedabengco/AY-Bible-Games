@@ -424,6 +424,61 @@
         });
         body.appendChild(scramble);
       }
+    // ---- Bible Jeopardy ----
+    } else if (view.kind === 'jeopardy') {
+      // Draws only what boot.js's merge put in the view for THIS sub-screen:
+      // the grid knows values, not clues; a clue is here only once its tile is
+      // open, its answer only once Space shows it. An unmerged view (the whole
+      // board, for the keys) has neither grid nor tile and draws nothing.
+      body.className = 'body body-bj';
+      if (view.phase === 'standings') {
+        body.appendChild(el('div', 'bj-title', 'Standings'));
+        var standings = el('div', 'bj-standings');
+        (view.standings || []).forEach(function (row) {
+          var line = el('div', 'bj-standing' + (row.leader ? ' leader' : ''));
+          line.appendChild(el('span', 'bj-standing-name', row.name));
+          line.appendChild(el('span', 'bj-standing-score', String(row.score)));
+          standings.appendChild(line);
+        });
+        body.appendChild(standings);
+      } else if (view.grid) {
+        var cats = view.grid.categories.length;
+        var rows = view.grid.rows;
+        var gridEl = el('div', 'bj-grid bj-cols-' + cats);
+        view.grid.categories.forEach(function (name) {
+          gridEl.appendChild(el('div', 'bj-cat', name));
+        });
+        // Row by row, so the CSS grid lays the columns out as categories.
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cats; c++) {
+            var t = view.grid.tiles[c * rows + r];
+            var cell = el('div', 'bj-tile' + (t.used ? ' used' : '') + (t.cursor ? ' cursor' : ''),
+              t.used ? '' : String(t.value));
+            // How a click finds its tile (boot.js tileFromTarget).
+            cell.setAttribute('data-bj-tile', String(t.index));
+            gridEl.appendChild(cell);
+          }
+        }
+        body.appendChild(gridEl);
+        if (view.complete) { body.appendChild(el('div', 'bj-complete', 'BOARD COMPLETE')); }
+      } else if (view.tile) {
+        var tile = view.tile;
+        body.appendChild(el('div', 'bj-head', tile.category + '  \u00b7  ' + tile.points
+          + (tile.points === 1 ? ' point' : ' points')));
+        if (view.phase === 'double') {
+          body.appendChild(el('div', 'bj-double', 'DOUBLE!'));
+          body.appendChild(el('div', 'bj-worth', 'This tile is worth twice its value'));
+        } else {
+          body.appendChild(el('div', 'bj-clue' + (tile.answer ? ' bj-clue-small' : ''), tile.clue));
+          if (tile.answer) {
+            body.appendChild(answerBlock({ answer: tile.answer, ref: tile.ref }, 'bj-answer'));
+          }
+          if (tile.scored) {
+            body.appendChild(el('div', 'bj-scored', '+' + tile.scored.points + '  ' + tile.scored.team));
+          }
+        }
+      }
+      if (view.hint) { body.appendChild(el('div', 'bj-hint', view.hint)); }
     }
 
     // A view that wants a clock gets its number here; boot.js finds it by class

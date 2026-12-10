@@ -369,3 +369,14 @@ test('a fact board row adds the true answers it leaves off, so a right answer is
   assert.equal(r.working, 'Peter 30 \u00b7 John 20 \u00b7 Judas 15 \u00b7 Thomas 10'
     + ' \u2014 also right, not on the board: Bartholomew, Thaddeus (Lebbeus)');
 });
+
+test('"Ask them all again" forgets every key roundMemoryKeys names, Bible Jeopardy\'s saved boards included', () => {
+  // What the keys DO is played out in play.test.js; this pins that the page's
+  // button goes through them rather than clearing the asked record alone.
+  const { roundMemoryKeys } = globalThis.BibleGames.gm;
+  assert.deepEqual(roundMemoryKeys('bible-jeopardy'), ['asked:bible-jeopardy', 'jeopardy:bible-jeopardy']);
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'gm.html'), 'utf8');
+  const forget = src.slice(src.indexOf("b.textContent = 'Ask them all again'"));
+  assert.match(forget.slice(0, 1200), /BibleGames\.gm\.roundMemoryKeys\(deckId\)\.forEach\(function \(k\) \{\s*localStorage\.removeItem\(k\);/);
+  assert.doesNotMatch(forget.slice(0, 1200), /removeItem\(askedKey\(/);
+});

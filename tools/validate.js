@@ -11,7 +11,9 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
+               // ---- Bible Jeopardy ----
+               'jeopardy'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -227,6 +229,8 @@
         }
       }
     }
+    // ---- Bible Jeopardy ----
+    if (v.type === 'jeopardy') { checkJeopardy(v, where, errors); }
     if (v.type === 'quote') {
       // A quote with no text is DORMANT, not broken - it is a scaffold waiting
       // for a line to be pasted in, the same way a variant whose picture is
@@ -328,6 +332,73 @@
           errors.push(where + ': two items show the same date');
         }
       }
+    }
+  }
+
+  // ---- Bible Jeopardy ----
+  // A board is two to six categories, each a column of five tiles worth 1 to
+  // 5 in that order (the engine numbers a tile by its row, and the tag that
+  // lets Backspace reopen a tile names its value), and exactly one Double on a
+  // tile that exists. Every tile has a clue and an answer, and - rule 4 of
+  // docs/future-games.md - the clue and the category, both shown before the
+  // answer, never contain it. An answer may carry a second form in brackets,
+  // "Melita (Malta)"; each form is checked as a whole word.
+  var JEOPARDY_VALUES = [1, 2, 3, 4, 5];
+
+  function answerForms(answer) {
+    return String(answer).split(/\s*[()]\s*/).map(function (f) {
+      return f.replace(/^(the|a|an)\s+/i, '').trim();
+    }).filter(Boolean);
+  }
+
+  function containsWord(text, word) {
+    var esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^a-z0-9])' + esc + '($|[^a-z0-9])', 'i').test(text);
+  }
+
+  function checkJeopardy(v, where, errors) {
+    var cats = v.categories;
+    if (!Array.isArray(cats) || cats.length < 2 || cats.length > 6) {
+      errors.push(where + ': a Jeopardy board needs two to six categories');
+      return;
+    }
+    cats.forEach(function (c, ci) {
+      var at = where + ' category ' + (ci + 1);
+      if (!c || typeof c.name !== 'string' || !c.name.trim()) {
+        errors.push(at + ': needs a name');
+      }
+      var tiles = c && c.tiles;
+      if (!Array.isArray(tiles) || tiles.length !== JEOPARDY_VALUES.length) {
+        errors.push(at + ': needs five tiles, worth 1 to 5');
+        return;
+      }
+      tiles.forEach(function (t, ti) {
+        var tat = at + ' tile ' + (ti + 1);
+        if (!t || t.value !== JEOPARDY_VALUES[ti]) {
+          errors.push(tat + ': must be worth ' + JEOPARDY_VALUES[ti] + ' (tiles go 1 to 5, in order)');
+        }
+        if (!t || typeof t.clue !== 'string' || !t.clue.trim()) {
+          errors.push(tat + ': needs a clue');
+          return;
+        }
+        if (typeof t.answer !== 'string' || !t.answer.trim()) {
+          errors.push(tat + ': needs an answer');
+          return;
+        }
+        answerForms(t.answer).forEach(function (form) {
+          if (containsWord(t.clue, form)) {
+            errors.push(tat + ': the clue contains its own answer "' + form + '"');
+          }
+          if (typeof c.name === 'string' && containsWord(c.name, form)) {
+            errors.push(tat + ': the category contains the answer "' + form + '"');
+          }
+        });
+      });
+    });
+    var d = v.double;
+    if (!d || typeof d !== 'object' || !(d.category >= 1 && d.category <= cats.length
+        && d.category % 1 === 0) || JEOPARDY_VALUES.indexOf(d.value) === -1) {
+      errors.push(where + ': a Jeopardy board needs one Double, { category, value }, on a tile it has');
     }
   }
 

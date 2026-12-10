@@ -511,6 +511,43 @@
         return v;
       },
     },
+    // ---- Bible Jeopardy ----
+    // Two screens for the machine: the board, and the night's standings once
+    // it is done. Everything that happens ON the board - the cursor, a tile's
+    // DOUBLE!, clue and answer - is live state that boot.js keeps per board
+    // and lays over this view (BibleGames.boot.jeopardy.merge) before it is
+    // painted, as it does for Top Answers. So stage 0 carries the WHOLE board,
+    // for the keys to act on; the merge decides what any one sub-screen may
+    // show, and the painter only ever sees that.
+    jeopardy: {
+      stages: function () { return 1; },
+      view: function (puzzle, variant, stage) {
+        var v = base('jeopardy', puzzle, variant);
+        v.answered = null;
+        if (stage >= 1) {
+          v.phase = 'standings';
+          return v;
+        }
+        var cats = variant.categories || [];
+        var rows = cats.length ? cats[0].tiles.length : 0;
+        var d = variant.double;
+        v.phase = 'board';
+        v.board = {
+          rows: rows,
+          // The Double as a tile index, or -1 for a board with none.
+          double: d ? (d.category - 1) * rows + (d.value - 1) : -1,
+          categories: cats.map(function (c) {
+            return {
+              name: c.name,
+              tiles: c.tiles.map(function (t) {
+                return { value: t.value, clue: t.clue, answer: t.answer, ref: t.ref || null };
+              }),
+            };
+          }),
+        };
+        return v;
+      },
+    },
   };
 
   // An ordered item is a label and, usually, a date. A plain string is still

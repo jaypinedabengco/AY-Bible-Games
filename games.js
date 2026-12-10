@@ -233,4 +233,14 @@ window.GAMES = [
     meta: '45 boards · English',
     status: 'ready',
   },
+  // ---- Bible Jeopardy ----
+  {
+    // Five categories, tiles worth 1 to 5; teams pick a tile and race to answer.
+    title: 'Bible Jeopardy',
+    group: 'teams',
+    href: 'games/bible-jeopardy/index.html',
+    blurb: 'Five categories, tiles worth 1 to 5, one hidden Double. Teams pick a tile and race to answer.',
+    meta: '6 boards · English',
+    status: 'ready',
+  },
 ];

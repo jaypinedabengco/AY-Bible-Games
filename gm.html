@@ -166,6 +166,9 @@
 <script>window.DECKS.push({ slug: 'pass-it-down', deck: window.DECK });</script>
 <script src="games/top-answers/deck.js"></script>
 <script>window.DECKS.push({ slug: 'top-answers', deck: window.DECK });</script>
+<!-- ---- Bible Jeopardy ---- -->
+<script src="games/bible-jeopardy/deck.js"></script>
+<script>window.DECKS.push({ slug: 'bible-jeopardy', deck: window.DECK });</script>
 
 <script>
   (function () {
@@ -403,6 +406,25 @@
           box.appendChild(block);
         });
 
+        // ---- Bible Jeopardy ----
+        // The whole board, category by category: value, clue, answer and
+        // reference, and the Double marked - the projector shows the board's
+        // id, and this is everything on it.
+        (r.jeopardy || []).forEach(function (cats) {
+          cats.forEach(function (cat) {
+            var block = el('div', 'gmquote');
+            block.appendChild(el('div', 'gmv', cat.name));
+            cat.tiles.forEach(function (t) {
+              var line = el('div', 'gmq', t.value + (t.double ? '  DOUBLE (' + (t.value * 2) + ')' : '')
+                + '  ' + t.clue);
+              line.style.fontSize = '0.95rem';
+              block.appendChild(line);
+              block.appendChild(el('div', 'gmc', '\u2192 ' + t.answer + (t.ref ? '  \u00b7  ' + t.ref : '')));
+            });
+            box.appendChild(block);
+          });
+        });
+
         box.appendChild(el('div', 'ranswer', r.answer));
         // Every other language this puzzle is asked in, named.
         Object.keys(r.names || {}).forEach(function (lang) {
@@ -474,7 +496,11 @@
           b.textContent = 'Tap again to forget all ' + n;
           return;
         }
-        try { localStorage.removeItem(askedKey(deckId)); } catch (e) { /* private */ }
+        try {
+          BibleGames.gm.roundMemoryKeys(deckId).forEach(function (k) {
+            localStorage.removeItem(k);
+          });
+        } catch (e) { /* private */ }
         drawAsked();
       });
       askedEl.appendChild(b);
