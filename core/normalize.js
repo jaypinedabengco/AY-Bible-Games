@@ -12,7 +12,9 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Name That Hymn ----
+                      'notes', 'bpm', 'number', 'firstLine', 'music'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -70,6 +72,16 @@
         : v.spoken !== false,
       weight: v.weight === undefined ? 1 : v.weight,
       difficulty: v.difficulty || puzzleDifficulty || 2,
+      // ---- Name That Hymn ----
+      // The notes it plays ([MIDI pitch, quarter notes], null pitch a rest) and
+      // their tempo; its number in the hymnal and the first line, shown at the
+      // answer; and the tune's credit, for the Game Master. Dropped here, every
+      // hymn is silent - the same silent failure `kind` had.
+      notes: v.notes || null,
+      bpm: v.bpm || null,
+      number: v.number || null,
+      firstLine: v.firstLine || null,
+      music: v.music || null,
     };
   }
 

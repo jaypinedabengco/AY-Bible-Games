@@ -511,7 +511,58 @@
         return v;
       },
     },
+    // ---- Name That Hymn ----
+    // Four screens: the first four notes, the first eight, the whole first
+    // phrase, then the title, its number in the hymnal and the first line. Each
+    // listening screen carries the notes it plays and boot.js plays them as it
+    // draws (and again on P); the answer screen plays the whole phrase once
+    // more, so the room can sing it. The title, number and first line are left
+    // OUT of the view until the answer, so nothing can show them early.
+    hymn: {
+      stages: function () { return 3; },
+      view: function (puzzle, variant, stage) {
+        var v = base('hymn', puzzle, variant);
+        var all = variant.notes || [];
+        v.bpm = variant.bpm || null;
+        v.total = sounding(all);
+        if (stage < 3) {
+          v.listen = stage;
+          v.notes = hymnNotes(all, HYMN_CUTS[stage]);
+          v.heard = sounding(v.notes);
+          v.answered = null;
+          return v;
+        }
+        v.notes = all;
+        v.heard = v.total;
+        v.firstLine = variant.firstLine || null;
+        v.answered = {
+          answer: variant.answer || puzzle.answer,
+          ref: variant.number ? 'SDA Hymnal ' + variant.number : null,
+        };
+        return v;
+      },
+    },
   };
+
+  // ---- Name That Hymn ----
+  // How many notes each listening screen plays: four, eight, then all of them.
+  var HYMN_CUTS = [4, 8, Infinity];
+
+  function sounding(notes) {
+    return notes.filter(function (n) { return n[0] !== null; }).length;
+  }
+
+  // The notes up to and including the count-th note that sounds. A rest before
+  // it comes too: it is part of the rhythm. One after it does not.
+  function hymnNotes(notes, count) {
+    var out = [];
+    var heard = 0;
+    for (var i = 0; i < notes.length && heard < count; i++) {
+      out.push(notes[i]);
+      if (notes[i][0] !== null) { heard += 1; }
+    }
+    return out;
+  }
 
   // An ordered item is a label and, usually, a date. A plain string is still
   // accepted: it is an item with no date, not a crash.
@@ -540,5 +591,7 @@
     maskAnswer: maskAnswer,
     stagesForItem: stagesForItem,
     viewForItem: viewForItem,
+    // ---- Name That Hymn ----
+    hymnNotes: hymnNotes,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

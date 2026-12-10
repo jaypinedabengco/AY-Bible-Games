@@ -424,6 +424,21 @@
         });
         body.appendChild(scramble);
       }
+    // ---- Name That Hymn ----
+    } else if (view.kind === 'hymn' && view.listen !== undefined) {
+      // Listening. What the room hears is played by boot.js; the screen says
+      // how much of the phrase that was, as a row of dots - one for every note
+      // of the first line, the ones just played lit. Nothing moves or blinks.
+      body.className = 'body body-hymn';
+      body.appendChild(el('div', 'nh-note', '\u266b'));
+      body.appendChild(el('div', 'nh-label', view.heard < view.total
+        ? 'The first ' + view.heard + ' notes' : 'The whole first phrase'));
+      var dots = el('div', 'nh-dots');
+      for (var d = 0; d < view.total; d++) {
+        dots.appendChild(el('span', 'nh-dot' + (d < view.heard ? ' heard' : '')));
+      }
+      body.appendChild(dots);
+      body.appendChild(el('div', 'nh-again', 'Name that hymn!'));
     }
 
     // A view that wants a clock gets its number here; boot.js finds it by class
@@ -448,7 +463,14 @@
           ? 'answer-passage' : 'answer-list';
       }
       if (view.kind === 'whisper') { answerCls = 'pd-answer'; }
+      // ---- Name That Hymn ----
+      if (view.kind === 'hymn') { answerCls = 'nh-answer'; }
       body.appendChild(answerBlock(view.answered, answerCls));
+      // ---- Name That Hymn ----
+      // The first line under the title and number, so the room can sing it.
+      if (view.kind === 'hymn' && view.firstLine) {
+        body.appendChild(el('div', 'nh-line', '\u201c' + view.firstLine + '\u201d'));
+      }
       // Where each object came from - after the answer, because the answer is
       // what the room is waiting for and this is the bit they read afterwards.
       if (view.kind === 'trail' && view.sources && view.sources.length) {

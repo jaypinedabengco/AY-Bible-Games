@@ -233,4 +233,16 @@ window.GAMES = [
     meta: '45 boards · English',
     status: 'ready',
   },
+  // ---- Name That Hymn ----
+  {
+    // The laptop plays the opening notes; the room names the hymn. Every tune
+    // and every hymn number is fetched (tools/fetch-name-that-hymn.js), and
+    // every hymn is public domain, tune and words.
+    title: 'Name That Hymn',
+    group: 'guess',
+    href: 'games/name-that-hymn/index.html',
+    blurb: 'The opening notes of a hymn from our hymnal. Name it before the next notes play.',
+    meta: '28 hymns · English',
+    status: 'ready',
+  },
 ];

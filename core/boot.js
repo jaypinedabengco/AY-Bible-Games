@@ -255,6 +255,22 @@
     return snd ? snd.delayMs(deck && deck.musicSeconds) : 12000;
   }
 
+  // ---- Name That Hymn ----
+  // The tune a screen plays as it is drawn, and again on P: its notes and
+  // tempo, or null for a screen with nothing to play. Pure and exported for the
+  // same reason autoDelayMs is: draw() cannot be reached by a test.
+  function melodyFor(view) {
+    if (!view || view.kind !== 'hymn' || !view.notes || !view.notes.length) { return null; }
+    return { notes: view.notes, bpm: view.bpm };
+  }
+
+  // Whether a deck plays tunes (Name That Hymn). Asked of the normalized deck.
+  function hasHymns(normalized) {
+    return normalized.puzzles.some(function (p) {
+      return p.variants.some(function (v) { return v.type === 'hymn'; });
+    });
+  }
+
   // A fixed time for the room to do something, shown as a number and counted
   // down, lives in core/countdown.js (shared with the Countdown tool).
   var countdownPlan = BG.countdown.plan;
@@ -445,7 +461,7 @@
   // What the key legend lists, as [key, meaning] pairs. The board keys only in
   // a game with a board and the team keys only with teams on - a key the
   // legend names must do something - and C only when there is a team C.
-  function legendItems(playCount, hasBoard, night) {
+  function legendItems(playCount, hasBoard, night, hasTune) {
     var out = [['Space', 'reveal'], ['\u2190', 'back'], ['R', 'shuffle'],
                ['O', 'deck order'], ['F', 'fullscreen'], ['Home', 'restart'],
                ['S', 'start screen']];
@@ -453,6 +469,8 @@
       out.push(['1\u20138', 'show answer']);
       out.push(['X', 'not on board']);
     }
+    // ---- Name That Hymn ----
+    if (hasTune) { out.push(['P', 'play again']); }
     if (playCount > 0) {
       var letters = T.LETTERS.slice(0, playCount);
       var renamed = night && letters.some(function (l, i) {
@@ -579,6 +597,8 @@
     var items = session.items;
     round = 1;
     boardDeck = hasBoards(session.deck);
+    // ---- Name That Hymn ----
+    var tuneDeck = hasHymns(session.deck);
     var machine = BG.machine.createMachine(items, BG.views.stagesForItem);
 
     // When the deck runs out, say so. Clamping silently at the last card
@@ -607,6 +627,10 @@
       // would throw on its first draw if this reached for it unconditionally.
       if (BG.sound) { BG.sound.stop(); }
       if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      // ---- Name That Hymn ----
+      // A hymn's notes stop with their screen, by every route off it: the next
+      // screen, ArrowLeft, a new round, R, the start screen.
+      if (BG.melody) { BG.melody.stop(); }
     }
 
     function drawDone(nextCount) {
@@ -744,6 +768,12 @@
         }, wait);
       }
 
+      // ---- Name That Hymn ----
+      // A hymn screen plays its notes as it arrives. clearAuto() at the top of
+      // this function stopped whatever the last screen was playing.
+      var tune = melodyFor(view);
+      if (tune && BG.melody) { BG.melody.play(tune.notes, tune.bpm); }
+
       // A silent clock for the screens that ask for one. Measured against
       // Date.now() from the moment the screen was drawn, not by counting
       // ticks: browser timers drift, and a tab in the background runs them late.
@@ -797,7 +827,7 @@
     // the start, fade it out, and let "?" bring it back.
     var legend = document.createElement('div');
     legend.className = 'legend';
-    legendItems(playCount, boardDeck, night).forEach(function (pair) {
+    legendItems(playCount, boardDeck, night, tuneDeck).forEach(function (pair) {
       var item = document.createElement('span');
       var k = document.createElement('kbd');
       k.textContent = pair[0];
@@ -884,6 +914,21 @@
         draw();
       };
     }
+    // ---- Name That Hymn ----
+    // P plays the screen's notes again. Only in a deck of hymns: anywhere else
+    // the key is not passed in, so it does nothing.
+    function tuneActions() {
+      if (!tuneDeck) { return {}; }
+      return {
+        replay: function () {
+          if (finished || stopped) { return; }
+          var s = machine.state();
+          var tune = melodyFor(BG.views.viewForItem(s.item, s.stage));
+          if (tune && BG.melody) { BG.melody.play(tune.notes, tune.bpm); }
+        },
+      };
+    }
+
     function boardActions() {
       var out = { strike: onBoard(strikeBoard) };
       [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
@@ -920,7 +965,7 @@
       // It starts the evening over rather than resuming: a round of a
       // different length, or in another language, is a different round.
       setup: function () { leave(); },
-    }, boardActions(), teamActions(playCount, onAward, onUndo)));
+    }, boardActions(), tuneActions(), teamActions(playCount, onAward, onUndo)));
 
     draw();
     });
@@ -1245,6 +1290,8 @@
     },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,
+    // ---- Name That Hymn ----
+    melodyFor: melodyFor,
     countdownPlan: countdownPlan,
     countdownState: countdownState,
     sizeOptions: sizeOptions,
