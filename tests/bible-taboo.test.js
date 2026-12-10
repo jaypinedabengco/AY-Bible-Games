@@ -78,7 +78,7 @@ test('the validator wants a category and four different banned words, none of th
   assert.match(errorsOf(deckOf([card('Burning bush', ['fire', 'Moses', 'shoes', 'Fire'])])).join('\n'),
     /Fire twice/);
   assert.match(errorsOf(deckOf([card('Burning bush', ['fire', 'Moses', 'shoes', 'bush'])])).join('\n'),
-    /bush is the word itself, or part of it/);
+    /bush is the word itself, or a word from it/);
   assert.match(errorsOf(deckOf([card('Manna', ['bread', 'heaven', 'morning', 'manna'])])).join('\n'),
     /manna is the word itself/);
   assert.match(errorsOf(deckOf([card('Manna', ['bread', 'heaven', 'morning', ' '])])).join('\n'),
@@ -109,7 +109,7 @@ test('the deck validates; teams are required and the deck is never used up', () 
   assert.deepEqual(d.languages, ['en']);
   assert.equal(d.sessionSize, 10);
   assert.match(d.howToPlay.join(' '), /presses A, B or C/);
-  assert.match(d.howToPlay.join(' '), /the word itself, or any part of it/);
+  assert.match(d.howToPlay.join(' '), /the word itself, or any word from it/);
 });
 
 test('about eighty cards, one taboo variant each, every category 15 or more, every difficulty used', () => {
@@ -163,12 +163,52 @@ test('every banned word is in the card\'s own passage, as it was fetched', () =>
   assert.equal(found, cards().length * 4);
 });
 
-test('a person or a place is named in its own passage, so the passage is about the right one', () => {
-  cards().filter(({ v }) => v.category === 'Person' || v.category === 'Place').forEach(({ p }) => {
-    // The last word of the name: Sinai in Mount Sinai, Baptist in John the Baptist.
+// An event is often a name the Bible never gives it - Creation, the Ascension,
+// the Triumphal entry - so only people, places and things are held to this.
+test('a person, a place or a thing is named in its own passage, so the passage is about the right one', () => {
+  cards().filter(({ v }) => v.category !== 'Event').forEach(({ p }) => {
+    // The last word of the name: Sinai in Mount Sinai, Baptist in John the
+    // Baptist, manger in Manger.
     const name = p.answer.split(/[^A-Za-z']+/).filter(Boolean).pop();
     assert.ok(hasWord(textOf(passageOf(p.id)), name), p.id + ': ' + name + ' is not in ' + p.ref);
   });
+});
+
+// The review found cards that a describer could give away in one breath with
+// a word left open: "where Jesus was born", "the giant", "the first man". The
+// clue every room reaches for first is banned on these.
+const FIRST_CLUE = {
+  Bethlehem: ['Jesus', 'born'], Goliath: ['giant', 'David'], Adam: ['Eve', 'man'],
+  Samson: ['hair'], Zacchaeus: ['tax'], Joseph: ['coat', 'dream'], 'Fiery furnace': ['fire'],
+  'Ten Commandments': ['Moses'], 'Mount Sinai': ['Moses', 'commandments'], Rainbow: ['Noah'],
+  'Garden of Eden': ['Adam', 'Eve'], 'John the Baptist': ['baptized'], Naaman: ['leper'],
+  Esther: ['queen'], Nazareth: ['Jesus'],
+};
+test('the clue a room reaches for first is banned', () => {
+  Object.keys(FIRST_CLUE).forEach((answer) => {
+    const c = cards().filter(({ p }) => p.answer === answer)[0];
+    assert.ok(c, answer);
+    FIRST_CLUE[answer].forEach((w) => assert.ok(c.v.banned.indexOf(w) !== -1, answer + ' leaves "' + w + '" open'));
+  });
+});
+
+test('the screen says the describer may not say any word from the answer, not any part of it', () => {
+  require('../core/paint.js');
+  const make = () => ({
+    className: '', textContent: '', children: [],
+    appendChild(c) { this.children.push(c); return c; },
+    set innerHTML(v) { this.children = []; this.textContent = ''; },
+  });
+  const flat = (n) => [n].concat(...n.children.map(flat));
+  globalThis.document = { createElement: make, createElementNS: make };
+  const host = make();
+  try {
+    BG.paint.render(host, byType.taboo.view(CARD(), CARD().variants[0], 1), null,
+      { position: 1, total: 1, round: 1, stage: 1, stages: 2 });
+  } finally { delete globalThis.document; }
+  const rule = flat(host).filter((n) => /tb-rule/.test(n.className)).map((n) => n.textContent).join(' ');
+  assert.match(rule, /nor the word itself, or any word from it/);
+  assert.doesNotMatch(rule, /part of it/);
 });
 
 // Two words are one word inflected when either begins with the other (fish

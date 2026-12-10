@@ -367,7 +367,7 @@
    "b": 7,
    "c": 16,
    "from": 4,
-   "to": 17,
+   "to": 22,
    "book": "Judges",
    "url": "https://api.getbible.net/v2/kjv/7/16.json",
    "verses": [
@@ -426,130 +426,58 @@
     {
      "v": 17,
      "text": "That he told her all his heart, and said unto her, There hath not come a razor upon mine head; for I have been a Nazarite unto God from my mother’s womb: if I be shaven, then my strength will go from me, and I shall become weak, and be like any other man."
+    },
+    {
+     "v": 18,
+     "text": "And when Delilah saw that he had told her all his heart, she sent and called for the lords of the Philistines, saying, Come up this once, for he hath shewed me all his heart. Then the lords of the Philistines came up unto her, and brought money in their hand."
+    },
+    {
+     "v": 19,
+     "text": "And she made him sleep upon her knees; and she called for a man, and she caused him to shave off the seven locks of his head; and she began to afflict him, and his strength went from him."
+    },
+    {
+     "v": 20,
+     "text": "And she said, The Philistines be upon thee, Samson. And he awoke out of his sleep, and said, I will go out as at other times before, and shake myself. And he wist not that the Lord was departed from him."
+    },
+    {
+     "v": 21,
+     "text": "But the Philistines took him, and put out his eyes, and brought him down to Gaza, and bound him with fetters of brass; and he did grind in the prison house."
+    },
+    {
+     "v": 22,
+     "text": "Howbeit the hair of his head began to grow again after he was shaven."
     }
    ]
   },
   {
    "id": "tb-007",
    "t": "kjv",
-   "b": 9,
-   "c": 17,
-   "from": 23,
-   "to": 50,
-   "book": "1 Samuel",
-   "url": "https://api.getbible.net/v2/kjv/9/17.json",
+   "b": 13,
+   "c": 20,
+   "from": 4,
+   "to": 8,
+   "book": "1 Chronicles",
+   "url": "https://api.getbible.net/v2/kjv/13/20.json",
    "verses": [
     {
-     "v": 23,
-     "text": "And as he talked with them, behold, there came up the champion, the Philistine of Gath, Goliath by name, out of the armies of the Philistines, and spake according to the same words: and David heard them."
+     "v": 4,
+     "text": "And it came to pass after this, that there arose war at Gezer with the Philistines; at which time Sibbechai the Hushathite slew Sippai, that was of the children of the giant: and they were subdued."
     },
     {
-     "v": 24,
-     "text": "And all the men of Israel, when they saw the man, fled from him, and were sore afraid."
+     "v": 5,
+     "text": "And there was war again with the Philistines; and Elhanan the son of Jair slew Lahmi the brother of Goliath the Gittite, whose spear staff was like a weaver’s beam."
     },
     {
-     "v": 25,
-     "text": "And the men of Israel said, Have ye seen this man that is come up? surely to defy Israel is he come up: and it shall be, that the man who killeth him, the king will enrich him with great riches, and will give him his daughter, and make his father’s house free in Israel."
+     "v": 6,
+     "text": "And yet again there was war at Gath, where was a man of great stature, whose fingers and toes were four and twenty, six on each hand, and six on each foot: and he also was the son of the giant."
     },
     {
-     "v": 26,
-     "text": "And David spake to the men that stood by him, saying, What shall be done to the man that killeth this Philistine, and taketh away the reproach from Israel? for who is this uncircumcised Philistine, that he should defy the armies of the living God?"
+     "v": 7,
+     "text": "But when he defied Israel, Jonathan the son of Shimea David’s brother slew him."
     },
     {
-     "v": 27,
-     "text": "And the people answered him after this manner, saying, So shall it be done to the man that killeth him."
-    },
-    {
-     "v": 28,
-     "text": "And Eliab his eldest brother heard when he spake unto the men; and Eliab’s anger was kindled against David, and he said, Why camest thou down hither? and with whom hast thou left those few sheep in the wilderness? I know thy pride, and the naughtiness of thine heart; for thou art come down that thou mightest see the battle."
-    },
-    {
-     "v": 29,
-     "text": "And David said, What have I now done? Is there not a cause?"
-    },
-    {
-     "v": 30,
-     "text": "And he turned from him toward another, and spake after the same manner: and the people answered him again after the former manner."
-    },
-    {
-     "v": 31,
-     "text": "And when the words were heard which David spake, they rehearsed them before Saul: and he sent for him."
-    },
-    {
-     "v": 32,
-     "text": "And David said to Saul, Let no man’s heart fail because of him; thy servant will go and fight with this Philistine."
-    },
-    {
-     "v": 33,
-     "text": "And Saul said to David, Thou art not able to go against this Philistine to fight with him: for thou art but a youth, and he a man of war from his youth."
-    },
-    {
-     "v": 34,
-     "text": "And David said unto Saul, Thy servant kept his father’s sheep, and there came a lion, and a bear, and took a lamb out of the flock:"
-    },
-    {
-     "v": 35,
-     "text": "And I went out after him, and smote him, and delivered it out of his mouth: and when he arose against me, I caught him by his beard, and smote him, and slew him."
-    },
-    {
-     "v": 36,
-     "text": "Thy servant slew both the lion and the bear: and this uncircumcised Philistine shall be as one of them, seeing he hath defied the armies of the living God."
-    },
-    {
-     "v": 37,
-     "text": "David said moreover, The Lord that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine. And Saul said unto David, Go, and the Lord be with thee."
-    },
-    {
-     "v": 38,
-     "text": "And Saul armed David with his armour, and he put an helmet of brass upon his head; also he armed him with a coat of mail."
-    },
-    {
-     "v": 39,
-     "text": "And David girded his sword upon his armour, and he assayed to go; for he had not proved it. And David said unto Saul, I cannot go with these; for I have not proved them. And David put them off him."
-    },
-    {
-     "v": 40,
-     "text": "And he took his staff in his hand, and chose him five smooth stones out of the brook, and put them in a shepherd’s bag which he had, even in a scrip; and his sling was in his hand: and he drew near to the Philistine."
-    },
-    {
-     "v": 41,
-     "text": "And the Philistine came on and drew near unto David; and the man that bare the shield went before him."
-    },
-    {
-     "v": 42,
-     "text": "And when the Philistine looked about, and saw David, he disdained him: for he was but a youth, and ruddy, and of a fair countenance."
-    },
-    {
-     "v": 43,
-     "text": "And the Philistine said unto David, Am I a dog, that thou comest to me with staves? And the Philistine cursed David by his gods."
-    },
-    {
-     "v": 44,
-     "text": "And the Philistine said to David, Come to me, and I will give thy flesh unto the fowls of the air, and to the beasts of the field."
-    },
-    {
-     "v": 45,
-     "text": "Then said David to the Philistine, Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the Lord of hosts, the God of the armies of Israel, whom thou hast defied."
-    },
-    {
-     "v": 46,
-     "text": "This day will the Lord deliver thee into mine hand; and I will smite thee, and take thine head from thee; and I will give the carcases of the host of the Philistines this day unto the fowls of the air, and to the wild beasts of the earth; that all the earth may know that there is a God in Israel."
-    },
-    {
-     "v": 47,
-     "text": "And all this assembly shall know that the Lord saveth not with sword and spear: for the battle is the Lord’s, and he will give you into our hands."
-    },
-    {
-     "v": 48,
-     "text": "And it came to pass, when the Philistine arose, and came and drew nigh to meet David, that David hasted, and ran toward the army to meet the Philistine."
-    },
-    {
-     "v": 49,
-     "text": "And David put his hand in his bag, and took thence a stone, and slang it, and smote the Philistine in his forehead, that the stone sunk into his forehead; and he fell upon his face to the earth."
-    },
-    {
-     "v": 50,
-     "text": "So David prevailed over the Philistine with a sling and with a stone, and smote the Philistine, and slew him; but there was no sword in the hand of David."
+     "v": 8,
+     "text": "These were born unto the giant in Gath; and they fell by the hand of David, and by the hand of his servants. "
     }
    ]
   },
@@ -558,11 +486,47 @@
    "t": "kjv",
    "b": 17,
    "c": 4,
-   "from": 13,
+   "from": 4,
    "to": 16,
    "book": "Esther",
    "url": "https://api.getbible.net/v2/kjv/17/4.json",
    "verses": [
+    {
+     "v": 4,
+     "text": "So Esther’s maids and her chamberlains came and told it her. Then was the queen exceedingly grieved; and she sent raiment to clothe Mordecai, and to take away his sackcloth from him: but he received it not."
+    },
+    {
+     "v": 5,
+     "text": "Then called Esther for Hatach, one of the king’s chamberlains, whom he had appointed to attend upon her, and gave him a commandment to Mordecai, to know what it was, and why it was."
+    },
+    {
+     "v": 6,
+     "text": "So Hatach went forth to Mordecai unto the street of the city, which was before the king’s gate."
+    },
+    {
+     "v": 7,
+     "text": "And Mordecai told him of all that had happened unto him, and of the sum of the money that Haman had promised to pay to the king’s treasuries for the Jews, to destroy them."
+    },
+    {
+     "v": 8,
+     "text": "Also he gave him the copy of the writing of the decree that was given at Shushan to destroy them, to shew it unto Esther, and to declare it unto her, and to charge her that she should go in unto the king, to make supplication unto him, and to make request before him for her people."
+    },
+    {
+     "v": 9,
+     "text": "And Hatach came and told Esther the words of Mordecai."
+    },
+    {
+     "v": 10,
+     "text": "Again Esther spake unto Hatach, and gave him commandment unto Mordecai;"
+    },
+    {
+     "v": 11,
+     "text": "All the king’s servants, and the people of the king’s provinces, do know, that whosoever, whether man or woman, shall come unto the king into the inner court, who is not called, there is one law of his to put him to death, except such to whom the king shall hold out the golden sceptre, that he may live: but I have not been called to come in unto the king these thirty days."
+    },
+    {
+     "v": 12,
+     "text": "And they told to Mordecai Esther’s words."
+    },
     {
      "v": 13,
      "text": "Then Mordecai commanded to answer Esther, Think not with thyself that thou shalt escape in the king’s house, more than all the Jews."
@@ -841,35 +805,47 @@
    "id": "tb-014",
    "t": "kjv",
    "b": 1,
-   "c": 41,
-   "from": 38,
-   "to": 43,
+   "c": 37,
+   "from": 3,
+   "to": 11,
    "book": "Genesis",
-   "url": "https://api.getbible.net/v2/kjv/1/41.json",
+   "url": "https://api.getbible.net/v2/kjv/1/37.json",
    "verses": [
     {
-     "v": 38,
-     "text": "And Pharaoh said unto his servants, Can we find such a one as this is, a man in whom the Spirit of God is?"
+     "v": 3,
+     "text": "Now Israel loved Joseph more than all his children, because he was the son of his old age: and he made him a coat of many colours."
     },
     {
-     "v": 39,
-     "text": "And Pharaoh said unto Joseph, Forasmuch as God hath shewed thee all this, there is none so discreet and wise as thou art:"
+     "v": 4,
+     "text": "And when his brethren saw that their father loved him more than all his brethren, they hated him, and could not speak peaceably unto him."
     },
     {
-     "v": 40,
-     "text": "Thou shalt be over my house, and according unto thy word shall all my people be ruled: only in the throne will I be greater than thou."
+     "v": 5,
+     "text": "And Joseph dreamed a dream, and he told it his brethren: and they hated him yet the more."
     },
     {
-     "v": 41,
-     "text": "And Pharaoh said unto Joseph, See, I have set thee over all the land of Egypt."
+     "v": 6,
+     "text": "And he said unto them, Hear, I pray you, this dream which I have dreamed:"
     },
     {
-     "v": 42,
-     "text": "And Pharaoh took off his ring from his hand, and put it upon Joseph’s hand, and arrayed him in vestures of fine linen, and put a gold chain about his neck;"
+     "v": 7,
+     "text": "For, behold, we were binding sheaves in the field, and, lo, my sheaf arose, and also stood upright; and, behold, your sheaves stood round about, and made obeisance to my sheaf."
     },
     {
-     "v": 43,
-     "text": "And he made him to ride in the second chariot which he had; and they cried before him, Bow the knee: and he made him ruler over all the land of Egypt."
+     "v": 8,
+     "text": "And his brethren said to him, Shalt thou indeed reign over us? or shalt thou indeed have dominion over us? And they hated him yet the more for his dreams, and for his words."
+    },
+    {
+     "v": 9,
+     "text": "And he dreamed yet another dream, and told it his brethren, and said, Behold, I have dreamed a dream more; and, behold, the sun and the moon and the eleven stars made obeisance to me."
+    },
+    {
+     "v": 10,
+     "text": "And he told it to his father, and to his brethren: and his father rebuked him, and said unto him, What is this dream that thou hast dreamed? Shall I and thy mother and thy brethren indeed come to bow down ourselves to thee to the earth?"
+    },
+    {
+     "v": 11,
+     "text": "And his brethren envied him; but his father observed the saying."
     }
    ]
   },
@@ -1057,47 +1033,43 @@
    "id": "tb-019",
    "t": "kjv",
    "b": 1,
-   "c": 2,
-   "from": 15,
-   "to": 23,
+   "c": 3,
+   "from": 17,
+   "to": 24,
    "book": "Genesis",
-   "url": "https://api.getbible.net/v2/kjv/1/2.json",
+   "url": "https://api.getbible.net/v2/kjv/1/3.json",
    "verses": [
     {
-     "v": 15,
-     "text": "And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it."
-    },
-    {
-     "v": 16,
-     "text": "And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat:"
-    },
-    {
      "v": 17,
-     "text": "But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die."
+     "text": "And unto Adam he said, Because thou hast hearkened unto the voice of thy wife, and hast eaten of the tree, of which I commanded thee, saying, Thou shalt not eat of it: cursed is the ground for thy sake; in sorrow shalt thou eat of it all the days of thy life;"
     },
     {
      "v": 18,
-     "text": "And the Lord God said, It is not good that the man should be alone; I will make him an help meet for him."
+     "text": "Thorns also and thistles shall it bring forth to thee; and thou shalt eat the herb of the field;"
     },
     {
      "v": 19,
-     "text": "And out of the ground the Lord God formed every beast of the field, and every fowl of the air; and brought them unto Adam to see what he would call them: and whatsoever Adam called every living creature, that was the name thereof."
+     "text": "In the sweat of thy face shalt thou eat bread, till thou return unto the ground; for out of it wast thou taken: for dust thou art, and unto dust shalt thou return."
     },
     {
      "v": 20,
-     "text": "And Adam gave names to all cattle, and to the fowl of the air, and to every beast of the field; but for Adam there was not found an help meet for him."
+     "text": "And Adam called his wife’s name Eve; because she was the mother of all living."
     },
     {
      "v": 21,
-     "text": "And the Lord God caused a deep sleep to fall upon Adam, and he slept: and he took one of his ribs, and closed up the flesh instead thereof;"
+     "text": "Unto Adam also and to his wife did the Lord God make coats of skins, and clothed them."
     },
     {
      "v": 22,
-     "text": "And the rib, which the Lord God had taken from man, made he a woman, and brought her unto the man."
+     "text": "And the Lord God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever:"
     },
     {
      "v": 23,
-     "text": "And Adam said, This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man."
+     "text": "Therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken."
+    },
+    {
+     "v": 24,
+     "text": "So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life. "
     }
    ]
   },
@@ -1395,25 +1367,37 @@
   },
   {
    "id": "tb-026",
-   "t": "web",
-   "b": 42,
+   "t": "kjv",
+   "b": 40,
    "c": 2,
-   "from": 4,
+   "from": 1,
    "to": 6,
-   "book": "Luke",
-   "url": "https://api.getbible.net/v2/web/42/2.json",
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/2.json",
    "verses": [
     {
+     "v": 1,
+     "text": "Now when Jesus was born in Bethlehem of Judea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
+    },
+    {
+     "v": 2,
+     "text": "Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
+    },
+    {
+     "v": 3,
+     "text": "When Herod the king had heard these things, he was troubled, and all Jerusalem with him."
+    },
+    {
      "v": 4,
-     "text": "Joseph also went up from Galilee, out of the city of Nazareth, into Judea, to the city of David, which is called Bethlehem, because he was of the house and family of David;"
+     "text": "And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born."
     },
     {
      "v": 5,
-     "text": "to enroll himself with Mary, who was pledged to be married to him as wife, being pregnant.  "
+     "text": "And they said unto him, In Bethlehem of Judea: for thus it is written by the prophet,"
     },
     {
      "v": 6,
-     "text": "  While they were there, the day had come for her to give birth."
+     "text": "And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel."
     }
    ]
   },
@@ -1581,31 +1565,39 @@
    "id": "tb-031",
    "t": "kjv",
    "b": 2,
-   "c": 19,
-   "from": 16,
-   "to": 20,
+   "c": 24,
+   "from": 12,
+   "to": 18,
    "book": "Exodus",
-   "url": "https://api.getbible.net/v2/kjv/2/19.json",
+   "url": "https://api.getbible.net/v2/kjv/2/24.json",
    "verses": [
     {
+     "v": 12,
+     "text": "And the Lord said unto Moses, Come up to me into the mount, and be there: and I will give thee tables of stone, and a law, and commandments which I have written; that thou mayest teach them."
+    },
+    {
+     "v": 13,
+     "text": "And Moses rose up, and his minister Joshua: and Moses went up into the mount of God."
+    },
+    {
+     "v": 14,
+     "text": "And he said unto the elders, Tarry ye here for us, until we come again unto you: and, behold, Aaron and Hur are with you: if any man have any matters to do, let him come unto them."
+    },
+    {
+     "v": 15,
+     "text": "And Moses went up into the mount, and a cloud covered the mount."
+    },
+    {
      "v": 16,
-     "text": "And it came to pass on the third day in the morning, that there were thunders and lightnings, and a thick cloud upon the mount, and the voice of the trumpet exceeding loud; so that all the people that was in the camp trembled."
+     "text": "And the glory of the Lord abode upon mount Sinai, and the cloud covered it six days: and the seventh day he called unto Moses out of the midst of the cloud."
     },
     {
      "v": 17,
-     "text": "And Moses brought forth the people out of the camp to meet with God; and they stood at the nether part of the mount."
+     "text": "And the sight of the glory of the Lord was like devouring fire on the top of the mount in the eyes of the children of Israel."
     },
     {
      "v": 18,
-     "text": "And mount Sinai was altogether on a smoke, because the Lord descended upon it in fire: and the smoke thereof ascended as the smoke of a furnace, and the whole mount quaked greatly."
-    },
-    {
-     "v": 19,
-     "text": "And when the voice of the trumpet sounded long, and waxed louder and louder, Moses spake, and God answered him by a voice."
-    },
-    {
-     "v": 20,
-     "text": "And the Lord came down upon mount Sinai, on the top of the mount: and the Lord called Moses up to the top of the mount; and Moses went up."
+     "text": "And Moses went into the midst of the cloud, and gat him up into the mount: and Moses was in the mount forty days and forty nights. "
     }
    ]
   },
@@ -1613,51 +1605,31 @@
    "id": "tb-032",
    "t": "kjv",
    "b": 1,
-   "c": 2,
-   "from": 8,
-   "to": 17,
+   "c": 3,
+   "from": 20,
+   "to": 24,
    "book": "Genesis",
-   "url": "https://api.getbible.net/v2/kjv/1/2.json",
+   "url": "https://api.getbible.net/v2/kjv/1/3.json",
    "verses": [
     {
-     "v": 8,
-     "text": "And the Lord God planted a garden eastward in Eden; and there he put the man whom he had formed."
+     "v": 20,
+     "text": "And Adam called his wife’s name Eve; because she was the mother of all living."
     },
     {
-     "v": 9,
-     "text": "And out of the ground made the Lord God to grow every tree that is pleasant to the sight and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil."
+     "v": 21,
+     "text": "Unto Adam also and to his wife did the Lord God make coats of skins, and clothed them."
     },
     {
-     "v": 10,
-     "text": "And a river went out of Eden to water the garden; and from thence it was parted, and became into four heads."
+     "v": 22,
+     "text": "And the Lord God said, Behold, the man is become as one of us, to know good and evil: and now, lest he put forth his hand, and take also of the tree of life, and eat, and live for ever:"
     },
     {
-     "v": 11,
-     "text": "The name of the first is Pison: that is it which compasseth the whole land of Havilah, where there is gold;"
+     "v": 23,
+     "text": "Therefore the Lord God sent him forth from the garden of Eden, to till the ground from whence he was taken."
     },
     {
-     "v": 12,
-     "text": "And the gold of that land is good: there is bdellium and the onyx stone."
-    },
-    {
-     "v": 13,
-     "text": "And the name of the second river is Gihon: the same is it that compasseth the whole land of Ethiopia."
-    },
-    {
-     "v": 14,
-     "text": "And the name of the third river is Hiddekel: that is it which goeth toward the east of Assyria. And the fourth river is Euphrates."
-    },
-    {
-     "v": 15,
-     "text": "And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it."
-    },
-    {
-     "v": 16,
-     "text": "And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat:"
-    },
-    {
-     "v": 17,
-     "text": "But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die."
+     "v": 24,
+     "text": "So he drove out the man; and he placed at the east of the garden of Eden Cherubims, and a flaming sword which turned every way, to keep the way of the tree of life. "
     }
    ]
   },
@@ -2044,64 +2016,24 @@
   {
    "id": "tb-043",
    "t": "web",
-   "b": 2,
-   "c": 25,
-   "from": 10,
-   "to": 22,
-   "book": "Exodus",
-   "url": "https://api.getbible.net/v2/web/2/25.json",
+   "b": 58,
+   "c": 9,
+   "from": 3,
+   "to": 5,
+   "book": "Hebrews",
+   "url": "https://api.getbible.net/v2/web/58/9.json",
    "verses": [
     {
-     "v": 10,
-     "text": "  “They shall make an ark of acacia wood. Its length shall be two and a half cubits, its breadth a cubit and a half, and a cubit and a half its height."
+     "v": 3,
+     "text": "After the second veil was the tabernacle which is called the Holy of Holies,"
     },
     {
-     "v": 11,
-     "text": "You shall overlay it with pure gold. You shall overlay it inside and outside, and you shall make a gold molding around it."
+     "v": 4,
+     "text": "having a golden altar of incense, and the ark of the covenant overlaid on all sides with gold, in which was a golden pot holding the manna, Aaron’s rod that budded, and the tablets of the covenant;"
     },
     {
-     "v": 12,
-     "text": "You shall cast four rings of gold for it, and put them in its four feet. Two rings shall be on the one side of it, and two rings on the other side of it."
-    },
-    {
-     "v": 13,
-     "text": "You shall make poles of acacia wood, and overlay them with gold."
-    },
-    {
-     "v": 14,
-     "text": "You shall put the poles into the rings on the sides of the ark to carry the ark."
-    },
-    {
-     "v": 15,
-     "text": "The poles shall be in the rings of the ark. They shall not be taken from it."
-    },
-    {
-     "v": 16,
-     "text": "You shall put the testimony which I shall give you into the ark."
-    },
-    {
-     "v": 17,
-     "text": "You shall make a mercy seat of pure gold. Two and a half cubits shall be its length, and a cubit and a half its breadth."
-    },
-    {
-     "v": 18,
-     "text": "You shall make two cherubim of hammered gold. You shall make them at the two ends of the mercy seat."
-    },
-    {
-     "v": 19,
-     "text": "Make one cherub at the one end, and one cherub at the other end. You shall make the cherubim on its two ends of one piece with the mercy seat."
-    },
-    {
-     "v": 20,
-     "text": "The cherubim shall spread out their wings upward, covering the mercy seat with their wings, with their faces toward one another. The faces of the cherubim shall be toward the mercy seat."
-    },
-    {
-     "v": 21,
-     "text": "You shall put the mercy seat on top of the ark, and in the ark you shall put the testimony that I will give you."
-    },
-    {
-     "v": 22,
-     "text": "There I will meet with you, and I will tell you from above the mercy seat, from between the two cherubim which are on the ark of the testimony, all that I command you for the children of Israel.  "
+     "v": 5,
+     "text": "and above it cherubim of glory overshadowing the mercy seat, of which things we can’t speak now in detail."
     }
    ]
   },
@@ -2192,28 +2124,24 @@
   {
    "id": "tb-046",
    "t": "web",
-   "b": 5,
-   "c": 10,
-   "from": 1,
-   "to": 4,
-   "book": "Deuteronomy",
-   "url": "https://api.getbible.net/v2/web/5/10.json",
+   "b": 2,
+   "c": 34,
+   "from": 27,
+   "to": 29,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/web/2/34.json",
    "verses": [
     {
-     "v": 1,
-     "text": "At that time Yahweh said to me, “Cut two stone tablets like the first, and come up to me onto the mountain, and make an ark of wood."
+     "v": 27,
+     "text": "  Yahweh said to Moses, “Write you these words: for in accordance with these words I have made a covenant with you and with Israel.”  "
     },
     {
-     "v": 2,
-     "text": "I will write on the tables the words that were on the first tables which you broke, and you shall put them in the ark.”"
+     "v": 28,
+     "text": "  He was there with Yahweh forty days and forty nights; he neither ate bread, nor drank water. He wrote on the tablets the words of the covenant, the ten commandments.  "
     },
     {
-     "v": 3,
-     "text": "So I made an ark of acacia wood, and cut two stone tablets like the first, and went up onto the mountain, having the two tables in my hand."
-    },
-    {
-     "v": 4,
-     "text": "He wrote on the tables, according to the first writing, the ten commandments, which Yahweh spoke to you on the mountain out of the midst of the fire in the day of the assembly: and Yahweh gave them to me."
+     "v": 29,
+     "text": "  When Moses came down from Mount Sinai with the two tablets of the testimony in Moses’ hand, when he came down from the mountain, Moses didn’t know that the skin of his face shone by reason of his speaking with him."
     }
    ]
   },
@@ -2619,53 +2547,53 @@
   },
   {
    "id": "tb-061",
-   "t": "web",
+   "t": "kjv",
    "b": 42,
    "c": 2,
    "from": 7,
    "to": 16,
    "book": "Luke",
-   "url": "https://api.getbible.net/v2/web/42/2.json",
+   "url": "https://api.getbible.net/v2/kjv/42/2.json",
    "verses": [
     {
      "v": 7,
-     "text": "She gave birth to her firstborn son. She wrapped him in bands of cloth, and laid him in a feeding trough, because there was no room for them in the inn."
+     "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
     },
     {
      "v": 8,
-     "text": "There were shepherds in the same country staying in the field, and keeping watch by night over their flock."
+     "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."
     },
     {
      "v": 9,
-     "text": "Behold, an angel of the Lord stood by them, and the glory of the Lord shone around them, and they were terrified."
+     "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."
     },
     {
      "v": 10,
-     "text": "The angel said to them, “Don’t be afraid, for behold, I bring you good news of great joy which will be to all the people."
+     "text": "And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people."
     },
     {
      "v": 11,
-     "text": "For there is born to you, this day, in the city of David, a Savior, who is Christ the Lord."
+     "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
     },
     {
      "v": 12,
-     "text": "This is the sign to you: you will find a baby wrapped in strips of cloth, lying in a feeding trough.”"
+     "text": "And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger."
     },
     {
      "v": 13,
-     "text": "Suddenly, there was with the angel a multitude of the heavenly army praising God, and saying,  "
+     "text": "And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,"
     },
     {
      "v": 14,
-     "text": "“Glory to God in the highest, on earth peace, good will toward men.”   "
+     "text": "Glory to God in the highest, and on earth peace, good will toward men."
     },
     {
      "v": 15,
-     "text": "  When the angels went away from them into the sky, the shepherds said one to another, “Let’s go to Bethlehem, now, and see this thing that has happened, which the Lord has made known to us.”"
+     "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
     },
     {
      "v": 16,
-     "text": "They came with haste, and found both Mary and Joseph, and the baby was lying in the feeding trough."
+     "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
     }
    ]
   },

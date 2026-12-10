@@ -383,7 +383,7 @@
           if (seenBan[low]) { errors.push(at + ': ' + b + ' twice'); }
           seenBan[low] = true;
           if (low === word || parts.indexOf(low) !== -1) {
-            errors.push(at + ': ' + b + ' is the word itself, or part of it');
+            errors.push(at + ': ' + b + ' is the word itself, or a word from it');
           }
         });
       }

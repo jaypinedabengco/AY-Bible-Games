@@ -468,7 +468,7 @@
           view.banned.forEach(function (w) { tbBanned.appendChild(el('span', 'tb-ban', w)); });
           body.appendChild(tbBanned);
           body.appendChild(el('div', 'tb-rule tb-rule-dim',
-            '\u2026nor the word itself, or any part of it'));
+            '\u2026nor the word itself, or any word from it'));
         }
       }
     }
