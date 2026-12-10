@@ -73,7 +73,7 @@ test('opening a tile shows its clue, or DOUBLE! first when it is the Double', ()
   assert.equal(d.phase, 'double');
 });
 
-test('a used tile, a tile off the board, or a second tile while one is open does not open', () => {
+test('an awarded tile, a tile off the board, or a second tile while one is open does not open', () => {
   const fresh = J().fresh(5, 5);
   assert.deepEqual(J().open(fresh, 25, 0), fresh);
   assert.deepEqual(J().open(fresh, -1, 0), fresh);
@@ -84,7 +84,15 @@ test('a used tile, a tile off the board, or a second tile while one is open does
   let used = J().press(J().press(open, 'go', board()).state, 'go', board()).state;  // answer, board
   assert.equal(used.phase, 'board');
   assert.equal(used.used[0], true);
-  assert.deepEqual(J().open(used, 0, 99), used, 'a used tile stays dark');
+  // Used but given to nobody: it opens again, straight on its answer, so a
+  // team key can still give it. Once given, it stays shut.
+  const again = J().open(used, 0, 99);
+  assert.equal(again.phase, 'answer', 'a used tile nobody was given opens on its answer');
+  assert.equal(again.open, 0);
+  const given = J().award(NIGHT0(), 1, 'bj-07', again, board()).state;
+  const back = J().press(given, 'go', board()).state;
+  assert.equal(back.phase, 'board');
+  assert.deepEqual(J().open(back, 0, 99), back, 'an awarded tile stays shut');
 });
 
 test('Space walks one tile through DOUBLE!, clue and answer, and back to the board', () => {
@@ -100,7 +108,12 @@ test('Space walks one tile through DOUBLE!, clue and answer, and back to the boa
   assert.equal(r.state.open, null);
   assert.equal(r.state.cursor, at(3, 4), 'the cursor stays where it was');
   r = go(r.state);
-  assert.equal(r.state.phase, 'board', 'Space on a used tile does nothing');
+  assert.equal(r.state.phase, 'answer', 'Space on a used tile nobody was given reopens its answer, not DOUBLE!');
+  assert.equal(r.machine, null);
+  r = J().award(NIGHT0(), 0, 'bj-07', r.state, board());
+  assert.equal(r.night.scores[0], 8, 'and the Double still gives twice');
+  r = go(go(r.state).state);
+  assert.equal(r.state.phase, 'board', 'Space on an awarded tile does nothing');
   assert.equal(r.machine, null);
 });
 
@@ -152,7 +165,7 @@ test('off the grid ArrowLeft steps back one sub-screen, and the other arrows do 
   ['up', 'down', 'right'].forEach((k) => assert.deepEqual(J().press(answer, k, board()).state, answer, k));
 });
 
-test('when every tile is used the board is complete, and Space (or a click) moves on to the standings', () => {
+test('when every tile is used the board is complete: Space moves on to the standings, Enter and a click still open a tile nobody was given', () => {
   let s = J().fresh(5, 5);
   for (let i = 0; i < 25; i += 1) {
     s = J().open(s, i, at(3, 4));
@@ -160,8 +173,15 @@ test('when every tile is used the board is complete, and Space (or a click) move
   }
   assert.equal(J().complete(s), true);
   assert.deepEqual(J().press(s, 'go', board()), { state: s, machine: 'advance' });
-  assert.deepEqual(J().press(s, 'enter', board()), { state: s, machine: 'advance' });
-  assert.deepEqual(J().press(s, { click: null }, board()), { state: s, machine: 'advance' });
+  assert.deepEqual(J().press(s, { click: null }, board()), { state: s, machine: null }, 'a click beside the tiles');
+  // The cursor is on the last tile, which nobody was given.
+  const enter = J().press(s, 'enter', board());
+  assert.equal(enter.machine, null, 'Enter never leaves the board');
+  assert.equal(enter.state.phase, 'answer');
+  const click = J().press(s, { click: 3 }, board());
+  assert.equal(click.machine, null);
+  assert.equal(click.state.open, 3);
+  assert.equal(click.state.phase, 'answer');
   const one = J().fresh(5, 5);
   assert.equal(J().press(one, 'go', board()).machine, null, 'an unfinished board never moves on');
 });
@@ -242,6 +262,34 @@ test('Backspace takes back the last award and reopens that tile\'s award, and on
   const gone = BG.boot.boards.undo(b.night, {});
   assert.deepEqual(gone.night.scores, [1, 0, 0, 0, 0]);
   assert.deepEqual(gone.states, {});
+});
+
+test('undo reads only a bj- board\'s tag on a Jeopardy state: no other game\'s tag of the same shape can reopen anything', () => {
+  const given = J().award(NIGHT0(), 0, 'bj-07', J().open(J().fresh(5, 5), at(2, 3), 99), board()).state;
+  const states = { 'bj-07': given, 'xx-07': given };
+  // The same shape under another id, or a bj- id whose state is not a Jeopardy board's.
+  const other = T().award(NIGHT0(), 0, 3, 'xx-07:2:3');
+  assert.equal(BG.boot.boards.undo(other, states).states['xx-07'].awarded[at(2, 3)], 0);
+  const notJ = { 'bj-07': Object.assign({}, given, { kind: undefined }) };
+  const tagged = T().award(NIGHT0(), 0, 3, 'bj-07:2:3');
+  assert.equal(BG.boot.boards.undo(tagged, notJ).states['bj-07'].awarded[at(2, 3)], 0);
+  assert.equal(BG.boot.boards.undo(tagged, states).states['bj-07'].awarded[at(2, 3)], null, 'its own tag still reopens it');
+});
+
+test('a saved board state comes back as it was; anything stale or malformed comes back as a fresh board', () => {
+  let s = J().open(J().fresh(5, 5), at(2, 3), 99);
+  s = J().award(NIGHT0(), 1, 'bj-07', s, board()).state;
+  const saved = JSON.parse(JSON.stringify(s));
+  assert.deepEqual(J().restore(saved, 5, 5), s);
+  const fresh = J().fresh(5, 5);
+  assert.deepEqual(J().restore(null, 5, 5), fresh);
+  assert.deepEqual(J().restore('junk', 5, 5), fresh);
+  assert.deepEqual(J().restore(saved, 4, 5), J().fresh(4, 5), 'a board of another size');
+  assert.deepEqual(J().restore(Object.assign({}, saved, { kind: 'board' }), 5, 5), fresh);
+  assert.deepEqual(J().restore(Object.assign({}, saved, { phase: 'nonsense' }), 5, 5), fresh);
+  assert.deepEqual(J().restore(Object.assign({}, saved, { cursor: 99 }), 5, 5), fresh);
+  assert.deepEqual(J().restore(Object.assign({}, saved, { phase: 'board', open: 3 }), 5, 5), fresh, 'an open tile on the grid');
+  assert.deepEqual(J().restore(Object.assign({}, saved, { used: saved.used.slice(1) }), 5, 5), fresh);
 });
 
 // ---- What each sub-screen may show ----

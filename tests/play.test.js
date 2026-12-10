@@ -114,10 +114,12 @@ const flush = async () => { for (let i = 0; i < 30; i += 1) { await new Promise(
 
 // One page, one deck. Everything the page touches is put in place for the
 // test and taken away after it.
-async function page(deck, fn) {
+// `mem` is the page's localStorage. Pass the same one to a second page() to
+// load the page again on what the first one saved: a reload.
+async function page(deck, fn, mem) {
   const { doc, host } = makeDom();
   const clock = makeClock();
-  const mem = {};
+  mem = mem || {};
   const saved = {
     document: globalThis.document, localStorage: globalThis.localStorage,
     setTimeout: globalThis.setTimeout, setInterval: globalThis.setInterval,
@@ -416,4 +418,186 @@ test('points given in the other tab appear on the game\'s scoreboard', async () 
       delete globalThis.removeEventListener;
     }
   });
+});
+
+// ---- Bible Jeopardy ----
+// The board's keys and clicks are wired up in boot.js's play(); the pure
+// board is tested in bible-jeopardy-engine.test.js. This drives the wiring:
+// what reaches the board, what reaches the stage machine, and what does not.
+// Two boards of two categories, the Double on the first category's 3.
+const jeopardyDeck = () => ({
+  id: 'test-jeopardy', title: 'Jeopardy test', languages: ['en'], teams: 'required',
+  shuffle: false, sessionSize: 1,
+  puzzles: [1, 2].map((b) => ({
+    id: 'bj-0' + b, answer: 'Board ' + b, type: 'jeopardy', double: { category: 1, value: 3 },
+    categories: ['ONE', 'TWO'].map((name, c) => ({ name, tiles: [1, 2, 3, 4, 5].map((value) => ({
+      value, clue: name + ' clue ' + value, answer: 'Ans' + b + c + value, ref: 'Ref' })) })),
+  })),
+});
+
+function jeopardyHelpers(env) {
+  const last = () => env.renders[env.renders.length - 1];
+  const view = () => last().view;
+  const stage = () => last().meta.stage;
+  const scores = () => JSON.parse(env.mem['teams:night']).scores.slice(0, 2);
+  // A click that lands on tile i, as the painted tile would carry it.
+  const click = (i) => env.host.on.click.forEach((f) => f({ type: 'click',
+    target: { getAttribute: (k) => (k === 'data-bj-tile' && i !== null ? String(i) : null),
+              parentNode: env.host } }));
+  // Open tile i, show its answer, back to the board.
+  const play = (i) => { click(i); while (view().phase !== 'board') { env.press(' '); } };
+  return { view, stage, scores, click, play };
+}
+
+test('Bible Jeopardy: arrows move the cursor, Enter and a click open a tile, and nothing on the board leaves it', async () => {
+  await page(jeopardyDeck(), async (env) => {
+    const { press } = env;
+    press(' ');
+    await flush();
+    const { view, stage, click } = jeopardyHelpers(env);
+    assert.equal(view().phase, 'board');
+    const cursor = () => view().grid.tiles.filter((t) => t.cursor)[0].index;
+    assert.equal(cursor(), 0);
+    press('ArrowDown'); press('ArrowDown');
+    assert.equal(cursor(), 2);
+    press('ArrowRight');
+    assert.equal(cursor(), 7);
+    press('ArrowUp');
+    assert.equal(cursor(), 6);
+    press('ArrowLeft');
+    assert.equal(cursor(), 1, 'ArrowLeft on the board moves the cursor');
+    press('ArrowLeft'); press('ArrowLeft');
+    assert.equal(stage(), 0, 'ArrowLeft at the edge never leaves the board');
+    assert.equal(view().phase, 'board');
+    press('Enter');
+    assert.equal(view().phase, 'clue', 'Enter opens the cursor tile');
+    assert.equal(view().tile.clue, 'ONE clue 2');
+    press('ArrowLeft');
+    assert.equal(view().phase, 'board', 'ArrowLeft backs out of a clue to the board');
+    assert.equal(stage(), 0);
+    click(null);
+    assert.equal(view().phase, 'board', 'a click beside the tiles does nothing');
+    click(8);
+    assert.equal(view().phase, 'clue', 'a click opens the tile it lands on');
+    assert.equal(view().tile.clue, 'TWO clue 4');
+    press(' ');
+    assert.equal(view().phase, 'answer');
+    press(' ');
+    assert.equal(view().phase, 'board');
+    press('ArrowUp');
+    press(' ');
+    assert.equal(view().phase, 'clue', 'Space on an unfinished board opens the cursor tile');
+    assert.equal(view().tile.clue, 'TWO clue 3');
+    press(' '); press(' ');
+    for (let i = 0; i < 5; i += 1) { press(' '); press(' '); press(' '); }
+    assert.equal(stage(), 0, 'Space on an unfinished board never reaches the standings');
+  });
+});
+
+test('Bible Jeopardy: the Double, awards, a wrong award taken back and given to the right team, then the standings and the done card', async () => {
+  await page(jeopardyDeck(), async (env) => {
+    const { press, mem } = env;
+    press(' ');
+    await flush();
+    const { view, stage, scores, click, play } = jeopardyHelpers(env);
+    click(2);                                    // ONE 3: the Double
+    assert.equal(view().phase, 'double');
+    press('a');
+    assert.deepEqual(scores(), [0, 0], 'nothing from the DOUBLE! screen');
+    press(' ');
+    assert.equal(view().phase, 'clue');
+    press('a');
+    assert.deepEqual(scores(), [6, 0], 'the Double gives twice its value');
+    press('b');
+    assert.deepEqual(scores(), [6, 0], 'a tile is given once');
+    press(' '); press(' ');
+    click(6);                                    // TWO 2
+    press(' ');
+    press('b');                                  // the wrong team...
+    press(' ');                                  // ...and back on the board before anyone notices
+    assert.equal(view().phase, 'board');
+    assert.deepEqual(scores(), [6, 2]);
+    press('Backspace');
+    assert.deepEqual(scores(), [6, 0], 'Backspace takes the points back');
+    click(6);
+    assert.equal(view().phase, 'answer', 'the tile opens again, on its answer');
+    press('a');
+    assert.deepEqual(scores(), [8, 0], 'and is given to the right team');
+    press(' ');
+    click(6);
+    assert.equal(view().phase, 'board', 'a tile that has been given stays shut');
+    [0, 1, 3, 4, 5, 7, 8].forEach(play);
+    assert.equal(view().complete, false);
+    play(9);
+    assert.equal(view().complete, true);
+    press('Backspace');                          // undo an award on a COMPLETE board
+    assert.deepEqual(scores(), [6, 0]);
+    click(6);
+    assert.equal(view().phase, 'answer', 'a click on the undone tile opens it, not the standings');
+    assert.equal(stage(), 0);
+    press('b');
+    press(' ');
+    assert.deepEqual(scores(), [6, 2]);
+    press('Enter');
+    assert.equal(stage(), 0, 'Enter on a complete board opens, never leaves');
+    if (view().phase !== 'board') { press(' '); }
+    press(' ');
+    assert.equal(stage(), 1, 'Space on the complete board: the standings');
+    assert.equal(view().phase, 'standings');
+    assert.deepEqual(view().standings.map((r) => [r.name, r.score]), [['Team A', 6], ['Team B', 2]]);
+    assert.ok(JSON.parse(mem['asked:test-jeopardy']).indexOf('bj-01#0') !== -1, 'asked once finished');
+    press(' ');
+    await flush();
+    assert.ok(env.host.querySelector('.done'), 'the round-done card');
+    press('a'); press('b');
+    assert.deepEqual(scores(), [6, 2], 'a team key on the done card gives nothing');
+    press('Enter');
+    await flush();
+    assert.equal(view().id, 'bj-02', 'Enter on the done card starts the next board');
+    assert.equal(view().phase, 'board');
+  });
+});
+
+test('Bible Jeopardy: a reload, S, R or O halfway through a board keeps it unasked, and it comes back as it was left', async () => {
+  const mem = {};
+  await page(jeopardyDeck(), async (env) => {
+    env.press(' ');
+    await flush();
+    const { view, play, scores } = jeopardyHelpers(env);
+    play(0);
+    env.press(' ');                              // the cursor is on tile 0, which was answered: reopens it
+    env.press('a');
+    env.press(' ');
+    play(5);
+    assert.deepEqual(scores(), [1, 0]);
+    assert.equal(view().id, 'bj-01');
+    assert.equal(mem['asked:test-jeopardy'], undefined, 'a board half-played is not asked');
+    env.press('s');                              // to the start screen and back
+    await flush();
+    env.press(' ');
+    await flush();
+    assert.equal(view().id, 'bj-01', 'S: the board comes back');
+    assert.deepEqual(view().grid.tiles.filter((t) => t.used).map((t) => t.index), [0, 5], 'S: as it was');
+    env.press('r');                              // a different set: either board may come
+    await flush();
+    assert.equal(mem['asked:test-jeopardy'], undefined, 'R burned the board half-played');
+    env.press('o');                              // deck order: board 1 first
+    await flush();
+    assert.equal(view().id, 'bj-01', 'the board comes back');
+    assert.deepEqual(view().grid.tiles.filter((t) => t.used).map((t) => t.index), [0, 5],
+      'its tiles as they were');
+  }, mem);
+  await page(jeopardyDeck(), async (env) => {      // the reload
+    env.press(' ');
+    await flush();
+    const { view, click, scores } = jeopardyHelpers(env);
+    assert.equal(view().id, 'bj-01', 'the half-played board is dealt again');
+    assert.deepEqual(view().grid.tiles.filter((t) => t.used).map((t) => t.index), [0, 5]);
+    assert.deepEqual(scores(), [1, 0], 'the night kept its points');
+    click(0);
+    assert.equal(view().phase, 'board', 'a tile given before the reload stays given');
+    env.press('Home');
+    assert.deepEqual(view().grid.tiles.filter((t) => t.used).map((t) => t.index), [0, 5],
+      'Home keeps a board half-played as it was');
+  }, mem);
 });

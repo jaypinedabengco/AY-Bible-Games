@@ -477,12 +477,34 @@
     var used = [];
     var awarded = [];
     for (var i = 0; i < cats * rows; i++) { used.push(false); awarded.push(null); }
-    return { used: used, awarded: awarded, rows: rows, cursor: 0, open: null, phase: 'board' };
+    return { kind: 'jeopardy', used: used, awarded: awarded, rows: rows, cursor: 0,
+             open: null, phase: 'board' };
   }
 
   function jeopardyCopy(s) {
-    return { used: s.used.slice(), awarded: s.awarded.slice(), rows: s.rows,
+    return { kind: 'jeopardy', used: s.used.slice(), awarded: s.awarded.slice(), rows: s.rows,
              cursor: s.cursor, open: s.open, phase: s.phase };
+  }
+
+  // A board's state as it was saved, if it is still one this board can use:
+  // the right size, every field the right type. Anything else is a fresh
+  // board - a stale or hand-edited record must not crash a youth night.
+  function jeopardyRestore(saved, cats, rows) {
+    var n = cats * rows;
+    var ok = saved && typeof saved === 'object' && saved.kind === 'jeopardy' && saved.rows === rows
+      && Array.isArray(saved.used) && saved.used.length === n
+      && Array.isArray(saved.awarded) && saved.awarded.length === n
+      && typeof saved.cursor === 'number' && saved.cursor >= 0 && saved.cursor < n
+      && (saved.open === null || (typeof saved.open === 'number' && saved.open >= 0 && saved.open < n))
+      && ['board', 'double', 'clue', 'answer'].indexOf(saved.phase) !== -1
+      && (saved.phase === 'board') === (saved.open === null);
+    if (!ok) { return jeopardyFresh(cats, rows); }
+    var s = jeopardyCopy(saved);
+    for (var i = 0; i < n; i++) {
+      s.used[i] = s.used[i] === true;
+      if (typeof s.awarded[i] !== 'number') { s.awarded[i] = null; }
+    }
+    return s;
   }
 
   // One step on the grid, stopping at every edge: a cursor that wraps from the
@@ -500,16 +522,24 @@
     return next;
   }
 
-  // Only from the grid, only a tile that is there and still unused. The
-  // Double says so before its clue.
+  // Only from the grid, only a tile that is there and not yet awarded. An
+  // unused tile opens on its clue (the Double says so first). A used tile
+  // nobody has been given - its answer was shown, or its award was taken back
+  // with Backspace - opens straight on its answer, where a team key can give
+  // it: that is how a point given to the wrong team reaches the right one. A
+  // tile already given to a team stays shut.
+  function jeopardyOpenable(state, index) {
+    return typeof index === 'number' && index % 1 === 0 && index >= 0
+      && index < state.used.length && state.awarded[index] === null;
+  }
+
   function jeopardyOpen(state, index, doubleIndex) {
     var next = jeopardyCopy(state);
-    if (next.phase !== 'board') { return next; }
-    if (typeof index !== 'number' || index % 1 !== 0
-        || index < 0 || index >= next.used.length || next.used[index]) { return next; }
+    if (next.phase !== 'board' || !jeopardyOpenable(next, index)) { return next; }
     next.open = index;
     next.cursor = index;
-    next.phase = index === doubleIndex ? 'double' : 'clue';
+    if (next.used[index]) { next.phase = 'answer'; }
+    else { next.phase = index === doubleIndex ? 'double' : 'clue'; }
     return next;
   }
 
@@ -554,7 +584,10 @@
       if (action === 'down') { return { state: jeopardyMove(state, 0, 1), machine: null }; }
       if (action === 'right') { return { state: jeopardyMove(state, 1, 0), machine: null }; }
       if (action === 'back') { return { state: jeopardyMove(state, -1, 0), machine: null }; }
-      if (jeopardyComplete(state) && (action === 'go' || action === 'enter' || click)) {
+      // Space on a complete board goes on to the standings. Enter always
+      // means "open the tile under the cursor", so on a complete board it can
+      // still reopen a tile whose award was taken back; it never leaves.
+      if (jeopardyComplete(state) && action === 'go') {
         return { state: state, machine: 'advance' };
       }
       if (action === 'go' || action === 'enter') {
@@ -616,10 +649,13 @@
   }
 
   // Backspace undid an award tagged "bj-07:2:3": that tile may be given again.
-  // It stays used - its answer was seen. Any other tag changes nothing here.
+  // It stays used - its answer was seen - and opens on its answer. Only a tag
+  // naming a bj- board whose state is a Jeopardy board's is read: any other
+  // game's tag, whatever its shape, changes nothing here.
   function jeopardyReopen(states, tag) {
-    var m = /^(.+):(\d+):(\d+)$/.exec(String(tag));
-    if (!m || !states[m[1]] || !Array.isArray(states[m[1]].awarded)) { return states; }
+    var m = /^(bj-[^:]+):(\d+):(\d+)$/.exec(String(tag));
+    if (!m || !states[m[1]] || states[m[1]].kind !== 'jeopardy'
+        || !Array.isArray(states[m[1]].awarded)) { return states; }
     var s = states[m[1]];
     var index = (Number(m[2]) - 1) * s.rows + (Number(m[3]) - 1);
     if (index < 0 || index >= s.awarded.length) { return states; }
@@ -705,6 +741,27 @@
     return normalized.puzzles.some(function (p) {
       return p.variants.some(function (v) { return v.type === 'jeopardy'; });
     });
+  }
+
+  // Each Jeopardy board's tiles, saved per deck under its board id, so a
+  // reload does not lose a board half-played. Wrapped: a private window
+  // throws on the first touch, and then the board simply is not saved.
+  function jeopardyKey(deckId) { return 'jeopardy:' + (deckId || 'deck'); }
+
+  function loadJeopardy(deckId) {
+    try {
+      var raw = localStorage.getItem(jeopardyKey(deckId));
+      var all = raw ? JSON.parse(raw) : {};
+      return all && typeof all === 'object' && !Array.isArray(all) ? all : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveJeopardy(deckId, id, state) {
+    try {
+      var all = loadJeopardy(deckId);
+      if (state) { all[id] = state; } else { delete all[id]; }
+      localStorage.setItem(jeopardyKey(deckId), JSON.stringify(all));
+    } catch (e) { /* private window: the board just does not persist */ }
   }
 
   // The tile a click landed on, found by walking up from the element clicked
@@ -993,23 +1050,41 @@
       // puzzle burned the other nineteen for good - which is exactly what it
       // looked like: a count jumping by a round instead of by one.
       var key = s.item.puzzle.id + '#' + s.item.puzzle.variants.indexOf(s.item.variant);
-      if (!seen.has(key)) {
+      var view = BG.views.viewForItem(s.item, s.stage);
+      // A Jeopardy board is a whole evening's worth of play, so it is marked
+      // when it is FINISHED - when its standings show - not when it first
+      // appears. A reload, S, R or O halfway through leaves it unasked, and
+      // its tiles (saved below) come back as they were when it is dealt again.
+      var midBoard = view.kind === 'jeopardy' && s.stage === 0;
+      if (!midBoard && !seen.has(key)) {
         seen.add(key);
         // Still tracked WITHIN the evening, so one round does not show the
         // same card twice - only not written down for the next one.
         if (remembers(deck)) { saveAsked(deckId, seen); }
       }
 
-      var view = BG.views.viewForItem(s.item, s.stage);
       if (view.kind === 'board') {
         var id = view.id;
         if (!boardStates[id]) { boardStates[id] = freshBoard(view.slots.length); }
         view = mergeBoard(view, boardStates[id]);
       }
       // Bible Jeopardy: the board's own state, or the night's standings.
+      // Its tiles are saved as they change, for a deck that remembers, and
+      // the record is dropped once the board reaches its standings. A board
+      // saved complete (ArrowLeft back from the standings, then a reload)
+      // comes back fresh: it is only dealt again once its record was cleared.
       if (view.kind === 'jeopardy') {
-        if (view.board && !boardStates[view.id]) {
-          boardStates[view.id] = jeopardyFresh(view.board.categories.length, view.board.rows);
+        var keepTiles = remembers(deck);
+        if (view.board) {
+          var bc = view.board.categories.length;
+          var br = view.board.rows;
+          if (!boardStates[view.id]) {
+            var back = jeopardyRestore(keepTiles ? loadJeopardy(deckId)[view.id] : null, bc, br);
+            boardStates[view.id] = jeopardyComplete(back) ? jeopardyFresh(bc, br) : back;
+          }
+          if (keepTiles) { saveJeopardy(deckId, view.id, boardStates[view.id]); }
+        } else if (keepTiles) {
+          saveJeopardy(deckId, view.id, null);
         }
         var showing = Math.max(playCount, T.shown(night));
         view = jeopardyMerge(view, boardStates[view.id], {
@@ -1587,6 +1662,7 @@
     // Bible Jeopardy's board state; see "Bible Jeopardy" above.
     jeopardy: {
       fresh: jeopardyFresh,
+      restore: jeopardyRestore,
       move: jeopardyMove,
       open: jeopardyOpen,
       press: jeopardyPress,
