@@ -236,56 +236,6 @@
         }
       }
     }
-    // ---- Two Truths and a Lie + Bible Taboo ----
-    if (v.type === 'truths') {
-      // Three numbered statements, each read aloud and each with the verse that
-      // settles it, and the number of the one that is not true. Guarded for
-      // type: a number or an array here must report, not throw on .trim().
-      var st = v.statements;
-      if (!Array.isArray(st) || st.length !== 3) {
-        errors.push(where + ': two truths needs exactly three statements');
-      } else {
-        st.forEach(function (s, n) {
-          if (!s || typeof s.text !== 'string' || !s.text.trim()
-              || typeof s.ref !== 'string' || !s.ref.trim()) {
-            errors.push(where + ' statement ' + (n + 1) + ' needs its text and its ref');
-          }
-        });
-      }
-      if ([1, 2, 3].indexOf(v.lie) === -1) {
-        errors.push(where + ': the lie must be 1, 2 or 3 (got ' + v.lie + ')');
-      }
-    }
-    if (v.type === 'taboo') {
-      if (TABOO_CATEGORIES.indexOf(v.category) === -1) {
-        errors.push(where + ': taboo category must be one of '
-          + TABOO_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
-      }
-      // Four words the describer may not say: each a word, no two the same, and
-      // never the word on the card or a word of it - the describer may not say
-      // those anyway, so banning one wastes a slot.
-      var banned = v.banned;
-      var word = String(v.answer || p.answer || '').toLowerCase();
-      var parts = word.split(/[^a-z']+/).filter(Boolean);
-      if (!Array.isArray(banned) || banned.length !== 4) {
-        errors.push(where + ': taboo needs exactly four banned words');
-      } else {
-        var seenBan = {};
-        banned.forEach(function (b, n) {
-          var at = where + ' banned word ' + (n + 1);
-          if (typeof b !== 'string' || !b.trim()) {
-            errors.push(at + ' must be non-empty text');
-            return;
-          }
-          var low = b.trim().toLowerCase();
-          if (seenBan[low]) { errors.push(at + ': ' + b + ' twice'); }
-          seenBan[low] = true;
-          if (low === word || parts.indexOf(low) !== -1) {
-            errors.push(at + ': ' + b + ' is the word itself, or part of it');
-          }
-        });
-      }
-    }
     if (v.type === 'quote') {
       // A quote with no text is DORMANT, not broken - it is a scaffold waiting
       // for a line to be pasted in, the same way a variant whose picture is
@@ -388,6 +338,56 @@
         }
       }
     }
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    if (v.type === 'truths') {
+      // Three numbered statements, each read aloud and each with the verse that
+      // settles it, and the number of the one that is not true. Guarded for
+      // type: a number or an array here must report, not throw on .trim().
+      var st = v.statements;
+      if (!Array.isArray(st) || st.length !== 3) {
+        errors.push(where + ': two truths needs exactly three statements');
+      } else {
+        st.forEach(function (s, n) {
+          if (!s || typeof s.text !== 'string' || !s.text.trim()
+              || typeof s.ref !== 'string' || !s.ref.trim()) {
+            errors.push(where + ' statement ' + (n + 1) + ' needs its text and its ref');
+          }
+        });
+      }
+      if ([1, 2, 3].indexOf(v.lie) === -1) {
+        errors.push(where + ': the lie must be 1, 2 or 3 (got ' + v.lie + ')');
+      }
+    }
+    if (v.type === 'taboo') {
+      if (TABOO_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': taboo category must be one of '
+          + TABOO_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      // Four words the describer may not say: each a word, no two the same, and
+      // never the word on the card or a word of it - the describer may not say
+      // those anyway, so banning one wastes a slot.
+      var banned = v.banned;
+      var word = String(v.answer || p.answer || '').toLowerCase();
+      var parts = word.split(/[^a-z']+/).filter(Boolean);
+      if (!Array.isArray(banned) || banned.length !== 4) {
+        errors.push(where + ': taboo needs exactly four banned words');
+      } else {
+        var seenBan = {};
+        banned.forEach(function (b, n) {
+          var at = where + ' banned word ' + (n + 1);
+          if (typeof b !== 'string' || !b.trim()) {
+            errors.push(at + ' must be non-empty text');
+            return;
+          }
+          var low = b.trim().toLowerCase();
+          if (seenBan[low]) { errors.push(at + ': ' + b + ' twice'); }
+          seenBan[low] = true;
+          if (low === word || parts.indexOf(low) !== -1) {
+            errors.push(at + ': ' + b + ' is the word itself, or part of it');
+          }
+        });
+      }
+    }
   }
 
   function validate(deck) {
@@ -469,29 +469,6 @@
       });
     });
 
-    // ---- Two Truths and a Lie + Bible Taboo ----
-    // Where the lie sits, counted over the whole deck: no one place may hold
-    // more than its share, or the room learns the place instead of the Bible.
-    var liesAt = { 1: 0, 2: 0, 3: 0 };
-    var truthsCards = 0;
-    normalized.puzzles.forEach(function (p) {
-      p.variants.forEach(function (v) {
-        if (v.type === 'truths' && liesAt[v.lie] !== undefined) {
-          liesAt[v.lie] += 1;
-          truthsCards += 1;
-        }
-      });
-    });
-    if (truthsCards >= TRUTHS_BALANCE_FROM) {
-      [1, 2, 3].forEach(function (n) {
-        if (liesAt[n] > truthsCards * TRUTHS_MAX_SHARE) {
-          errors.push('the lie is statement ' + n + ' on ' + liesAt[n] + ' of '
-            + truthsCards + ' cards - no place may hold more than '
-            + Math.round(TRUTHS_MAX_SHARE * 100) + '%');
-        }
-      });
-    }
-
     // A green report must not be mistaken for a checked one. Every map check in
     // checkVariant - the extent name, and whether the pin falls on that map at
     // all - is skipped when the atlas is not loaded, and in the browser it
@@ -555,6 +532,29 @@
                     ' puzzles for ' + room + ' slots at session size ' + size);
       }
     });
+
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    // Where the lie sits, counted over the whole deck: no one place may hold
+    // more than its share, or the room learns the place instead of the Bible.
+    var liesAt = { 1: 0, 2: 0, 3: 0 };
+    var truthsCards = 0;
+    normalized.puzzles.forEach(function (p) {
+      p.variants.forEach(function (v) {
+        if (v.type === 'truths' && liesAt[v.lie] !== undefined) {
+          liesAt[v.lie] += 1;
+          truthsCards += 1;
+        }
+      });
+    });
+    if (truthsCards >= TRUTHS_BALANCE_FROM) {
+      [1, 2, 3].forEach(function (n) {
+        if (liesAt[n] > truthsCards * TRUTHS_MAX_SHARE) {
+          errors.push('the lie is statement ' + n + ' on ' + liesAt[n] + ' of '
+            + truthsCards + ' cards - no place may hold more than '
+            + Math.round(TRUTHS_MAX_SHARE * 100) + '%');
+        }
+      });
+    }
 
     return { errors: errors, notices: notices, playable: playable };
   }
