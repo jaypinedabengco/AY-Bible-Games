@@ -427,7 +427,7 @@
     } else if (view.kind === 'truths') {
       // ---- Two Truths and a Lie + Bible Taboo ----
       // The person, then three numbered statements. At the reveal each row
-      // gains its mark and its reference; until then the view carries neither,
+      // gains its mark and its reference, and the lie what is true instead; until then the view carries neither,
       // so there is nothing in the page to give the lie away. The lie is marked
       // in words and in colour, never by colour alone, and nothing flashes.
       body.className = 'body body-truths';
@@ -439,6 +439,9 @@
         row.appendChild(el('span', 'tt-number', String(s.number)));
         var main = el('div', 'tt-main');
         main.appendChild(el('div', 'tt-text', s.text));
+        // The lie's correction sits between it and its reference, so the
+        // reference reads as the proof of what is true, not of the lie.
+        if (s.fix) { main.appendChild(el('div', 'tt-fix', s.fix)); }
         if (s.ref) { main.appendChild(el('div', 'tt-ref', s.ref)); }
         row.appendChild(main);
         if (s.lie === true) { row.appendChild(el('span', 'tt-mark tt-mark-lie', 'LIE')); }

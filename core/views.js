@@ -532,6 +532,7 @@
           if (stage >= 2) {
             row.lie = (i + 1) === variant.lie;
             row.ref = s.ref || null;
+            if (row.lie && s.fix) { row.fix = s.fix; }
           }
           return row;
         });

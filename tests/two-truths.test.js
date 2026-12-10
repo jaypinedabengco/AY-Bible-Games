@@ -56,6 +56,8 @@ test('three screens: the statements, the vote under a fifteen-second clock, the 
   assert.equal(reveal.countdown, undefined);
   assert.deepEqual(reveal.statements.map((s) => s.lie), [false, true, false]);
   assert.deepEqual(reveal.statements.map((s) => s.ref), ['Exodus 4:16', 'Exodus 15:20', 'Numbers 17:8']);
+  assert.deepEqual(reveal.statements.map((s) => s.fix), [undefined, 'His sister was Miriam', undefined],
+    'the lie shows what is true instead');
   assert.equal(reveal.answered, null, 'the statements are the answer; nothing is printed twice');
 });
 
@@ -231,6 +233,26 @@ const tr = (pr) => pr.t || 'kjv';
 const verseOf = (pr) => source.verses.filter((x) =>
   x.t === tr(pr) && x.b === pr.b && x.c === pr.c && x.v === pr.v)[0];
 
+// A room learns a pattern fast: once one lie has put someone on Mount Sinai,
+// the next Sinai is spotted by habit, not by knowing the Bible. So no two lies
+// name the same person, place or tribe. A few names only set the scene in a
+// lie and are not what makes it false; those are left out.
+const SCENE = ['Jesus', 'God', 'King', 'Israel', 'Jordan', 'Jerusalem'];
+test('no two lies make their claim with the same name', () => {
+  const seen = {};
+  cards().forEach(({ p, v }) => {
+    const lie = v.statements[v.lie - 1].text;
+    lie.split(/[^A-Za-z’']+/).slice(1)
+      .filter((w) => /^[A-Z]/.test(w))
+      .map((w) => w.replace(/[’'].*$/, ''))
+      .filter((w) => SCENE.indexOf(w) === -1)
+      .forEach((w) => {
+        assert.ok(!seen[w], w + ' is in the lie on ' + seen[w] + ' and on ' + p.id);
+        seen[w] = p.id;
+      });
+  });
+});
+
 test('every statement, true or false, is settled by the fetched verses it cites', () => {
   let needles = 0;
   cards().forEach(({ p, v }) => v.statements.forEach((s, i) => {
@@ -290,7 +312,34 @@ test('the reveal on a real card marks its lie and gives every reference', () => 
   const shown = byType.truths.view(aaron, aaron.variants[0], 2);
   assert.equal(shown.person, 'Aaron');
   assert.deepEqual(shown.statements.map((s) => s.lie), [false, true, false]);
-  assert.deepEqual(shown.statements.map((s) => s.ref), ['Exodus 7:2', 'Exodus 15:20', 'Numbers 17:8']);
+  assert.deepEqual(shown.statements.map((s) => s.ref), ['Exodus 7:2', 'Numbers 26:59', 'Numbers 17:8']);
+  assert.equal(shown.statements[1].fix, 'Amram’s children were Aaron, Moses and their sister Miriam');
+});
+
+test('the reveal puts what is true under the lie, before its reference', () => {
+  require('../core/paint.js');
+  const make = () => ({
+    className: '', textContent: '', children: [],
+    appendChild(c) { this.children.push(c); return c; },
+    set innerHTML(v) { this.children = []; this.textContent = ''; },
+  });
+  const flat = (n) => [n].concat(...n.children.map(flat));
+  const paint = (stage) => {
+    globalThis.document = { createElement: make, createElementNS: make };
+    const host = make();
+    try {
+      BG.paint.render(host, byType.truths.view(CARD(), CARD().variants[0], stage), null,
+        { position: 1, total: 1, round: 1, stage: stage, stages: 2 });
+    } finally { delete globalThis.document; }
+    return flat(host).filter((n) => n.className).map((n) => n.className + '=' + n.textContent);
+  };
+  const shown = paint(2);
+  const fix = shown.indexOf('tt-fix=His sister was Miriam');
+  assert.ok(fix !== -1, shown.join('\n'));
+  assert.equal(shown[fix - 1], 'tt-text=His sister was Deborah');
+  assert.equal(shown[fix + 1], 'tt-ref=Exodus 15:20');
+  assert.equal(shown.filter((c) => /^tt-fix/.test(c)).length, 1, 'only the lie has a correction');
+  assert.ok(!paint(1).some((c) => /^tt-fix|Miriam/.test(c)), 'nothing of it before the reveal');
 });
 
 test('the Game Master sees which is the lie, the verse against it, and where each truth is', () => {
@@ -298,8 +347,8 @@ test('the Game Master sees which is the lie, the verse against it, and where eac
   assert.equal(rows.length, cards().length);
   const aaron = rows.filter((r) => r.id === 'tt-016')[0];
   assert.equal(aaron.answer, 'Aaron');
-  assert.equal(aaron.working, 'LIE is 2: His sister’s name was Deborah — His sister was Miriam '
-    + 'the prophetess (Exodus 15:20) · true: 1 Exodus 7:2, 3 Numbers 17:8');
+  assert.equal(aaron.working, 'LIE is 2: His sister’s name was Deborah — Amram’s children were Aaron, '
+    + 'Moses and their sister Miriam (Numbers 26:59) · true: 1 Exodus 7:2, 3 Numbers 17:8');
   rows.forEach((r) => assert.match(r.working, /^LIE is [123]: .+ \(.+\) · true: [123] .+, [123] .+$/, r.id));
 });
 

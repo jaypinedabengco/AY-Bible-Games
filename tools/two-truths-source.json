@@ -203,6 +203,15 @@
    "t": "kjv",
    "b": 1,
    "c": 37,
+   "v": 27,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/37.json",
+   "text": "Come, and let us sell him to the Ishmeelites, and let not our hand be upon him; for he is our brother and our flesh. And his brethren were content."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 37,
    "v": 28,
    "book": "Genesis",
    "url": "https://api.getbible.net/v2/kjv/1/37.json",
@@ -318,12 +327,12 @@
   },
   {
    "t": "kjv",
-   "b": 40,
-   "c": 4,
-   "v": 18,
-   "book": "Matthew",
-   "url": "https://api.getbible.net/v2/kjv/40/4.json",
-   "text": "And Jesus, walking by the sea of Galilee, saw two brethren, Simon called Peter, and Andrew his brother, casting a net into the sea: for they were fishers."
+   "b": 43,
+   "c": 1,
+   "v": 42,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/1.json",
+   "text": "And he brought him to Jesus. And when Jesus beheld him, he said, Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone."
   },
   {
    "t": "kjv",
@@ -453,12 +462,12 @@
   },
   {
    "t": "kjv",
-   "b": 2,
-   "c": 15,
-   "v": 20,
-   "book": "Exodus",
-   "url": "https://api.getbible.net/v2/kjv/2/15.json",
-   "text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances."
+   "b": 4,
+   "c": 26,
+   "v": 59,
+   "book": "Numbers",
+   "url": "https://api.getbible.net/v2/kjv/4/26.json",
+   "text": "And the name of Amram’s wife was Jochebed, the daughter of Levi, whom her mother bare to Levi in Egypt: and she bare unto Amram Aaron and Moses, and Miriam their sister."
   },
   {
    "t": "kjv",
@@ -840,12 +849,12 @@
   },
   {
    "t": "kjv",
-   "b": 50,
-   "c": 3,
-   "v": 5,
-   "book": "Philippians",
-   "url": "https://api.getbible.net/v2/kjv/50/3.json",
-   "text": "Circumcised the eighth day, of the stock of Israel, of the tribe of Benjamin, an Hebrew of the Hebrews; as touching the law, a Pharisee;"
+   "b": 44,
+   "c": 18,
+   "v": 3,
+   "book": "Acts",
+   "url": "https://api.getbible.net/v2/kjv/44/18.json",
+   "text": "And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers."
   },
   {
    "t": "kjv",
@@ -1035,15 +1044,6 @@
    "book": "John",
    "url": "https://api.getbible.net/v2/kjv/43/1.json",
    "text": "He first findeth his own brother Simon, and saith unto him, We have found the Messias, which is, being interpreted, the Christ."
-  },
-  {
-   "t": "kjv",
-   "b": 43,
-   "c": 1,
-   "v": 42,
-   "book": "John",
-   "url": "https://api.getbible.net/v2/kjv/43/1.json",
-   "text": "And he brought him to Jesus. And when Jesus beheld him, he said, Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone."
   },
   {
    "t": "kjv",
