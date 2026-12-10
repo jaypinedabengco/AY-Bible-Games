@@ -417,7 +417,26 @@
              state: setBoardAwarded(state, true) };
   }
 
+  // ---- Two Truths and a Lie ----
+  // A card where every team that was right scores, but each only once: the
+  // driver presses A, then C, and a second A changes nothing. No new state is
+  // kept - the night's own log already says it, because the point is tagged
+  // with the card's id. Backspace pops that entry, so an undone team can be
+  // given its point again, and a new night forgets every card.
+  function scoredOnCard(night, team, id) {
+    return (night.log || []).some(function (e) { return e.team === team && e.tag === id; });
+  }
+
+  function awardOnce(night, team, id) {
+    if (scoredOnCard(night, team, id)) { return night; }
+    return awardPoints(night, team, 1, id);
+  }
+
   function teamAward(night, team, view, states) {
+    // ---- Two Truths and a Lie ----
+    if (view && view.oncePerTeam && view.id) {
+      return { night: awardOnce(night, team, view.id), states: states };
+    }
     if (!view || view.kind !== 'board') {
       return { night: awardPoints(night, team, 1, null), states: states };
     }
@@ -526,11 +545,19 @@
     var boardDeck = false;
     var currentView = function () { return null; };
     var redraw = function () {};
+    // ---- Two Truths and a Lie ----
+    // The card on screen when it is one a team scores on once (it says so with
+    // oncePerTeam), or null - including on the round-done card, where a late
+    // press must not give a point that belongs to no card. Filled in with
+    // currentView once the session exists.
+    var onceDeck = false;
+    var currentOnce = function () { return null; };
 
     function onAward(team) {
       if (stopped) { return; }
-      var view = currentView();
+      var view = currentView() || currentOnce();
       if (boardDeck && !view) { return; }
+      if (onceDeck && !view) { return; }
       // Read the night as it is NOW, not as it was when the game began: the
       // Scoreboard tool in another tab may have given points or names since.
       night = T.change(store, Date.now(), function (current) {
@@ -593,6 +620,15 @@
       if (finished) { return null; }
       var v = BG.views.viewForItem(machine.state().item, 0);
       return v && v.kind === 'board' ? v : null;
+    };
+    // ---- Two Truths and a Lie ----
+    onceDeck = session.deck.puzzles.some(function (p) {
+      return p.variants.some(function (v) { return v.type === 'truths'; });
+    });
+    currentOnce = function () {
+      if (finished) { return null; }
+      var v = BG.views.viewForItem(machine.state().item, 0);
+      return v && v.oncePerTeam ? v : null;
     };
 
     // The only timer in this project. It belongs to whichever screen is up,
@@ -1241,7 +1277,10 @@
       merge: mergeBoard,
       award: awardBoard,
       teamAward: teamAward,
-      undo: undoBoard
+      undo: undoBoard,
+      // ---- Two Truths and a Lie ----
+      scoredOnCard: scoredOnCard,
+      awardOnce: awardOnce
     },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,

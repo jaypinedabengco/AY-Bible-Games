@@ -1082,6 +1082,10 @@ function probeFor(kind) {
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
     whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
     board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    truths: { variants: [{ type: 'truths', lie: 3, statements: [{ text: 'A', ref: 'John 1:1' },
+      { text: 'B', ref: 'John 1:2' }, { text: 'C', ref: 'John 1:3' }] }] },
+    taboo: { variants: [{ type: 'taboo', category: 'Object', banned: ['B', 'C', 'D', 'E'] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));

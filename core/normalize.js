@@ -12,7 +12,9 @@
                       'correct', 'quote', 'verse', 'clue',
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
-                      'category', 'seconds', 'check', 'answers', 'alsoRight'];
+                      'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Two Truths and a Lie + Bible Taboo ----
+                      'statements', 'lie', 'banned'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -70,6 +72,14 @@
         : v.spoken !== false,
       weight: v.weight === undefined ? 1 : v.weight,
       difficulty: v.difficulty || puzzleDifficulty || 2,
+      // ---- Two Truths and a Lie + Bible Taboo ----
+      // Two Truths: the three statements, each { text, ref, fix }, and which of
+      // them (1-3) is the lie. Bible Taboo: the four words the describer may
+      // not say. Dropped here, a card has nothing on it and no lie to reveal -
+      // the same silent failure `kind` had.
+      statements: v.statements || null,
+      lie: v.lie === undefined ? null : v.lie,
+      banned: v.banned || null,
     };
   }
 
