@@ -11,7 +11,9 @@
   'use strict';
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
-               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board'];
+               'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
+               // ---- Name That Hymn ----
+               'hymn'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
@@ -328,6 +330,27 @@
           errors.push(where + ': two items show the same date');
         }
       }
+    }
+
+    // ---- Name That Hymn ----
+    // Notes the room can hear: a real pitch or a rest, a length that takes
+    // time, and enough of them that four, then eight, then the whole phrase
+    // are three different things. A number in the 1985 hymnal (1-695) if it
+    // has one, and the first line to show at the answer.
+    if (v.type === 'hymn') {
+      var notes = v.notes || [];
+      var sung = notes.filter(function (n) { return n && n[0] !== null; }).length;
+      var badNote = notes.some(function (n) {
+        return !n || n.length !== 2 || !(n[1] > 0)
+          || (n[0] !== null && !(n[0] === Math.round(n[0]) && n[0] >= 36 && n[0] <= 96));
+      });
+      if (badNote) { errors.push(where + ': hymn notes must be [MIDI 36-96 or null, beats > 0]'); }
+      if (sung < 10) { errors.push(where + ': hymn needs at least 10 notes, has ' + sung); }
+      if (!(v.bpm >= 30 && v.bpm <= 240)) { errors.push(where + ': hymn bpm must be 30-240'); }
+      if (v.number !== null && !(v.number === Math.round(v.number) && v.number >= 1 && v.number <= 695)) {
+        errors.push(where + ': hymn number must be 1-695');
+      }
+      if (!v.firstLine) { errors.push(where + ': hymn needs its first line'); }
     }
   }
 

@@ -806,3 +806,31 @@ html, body {
              font-weight: 800; letter-spacing: 0.04em;
              text-align: center; font-variant-numeric: tabular-nums; }
 .countdown.done { color: var(--accent); }
+
+/* ---- Name That Hymn ----
+   Listening: a big still note, how much was played, and a row of dots - one
+   per note of the first phrase, the ones heard lit. No animation at all: the
+   music is the thing happening, and nothing on screen pulses with it.
+   The answer: the title (a hymn title runs long, so smaller than .answer and
+   capped on both axes), the hymnal number in the reference line, and the first
+   line under it in quotation marks for the room to sing. */
+.body-hymn { gap: 3.5vmin; }
+.nh-note { font-size: 24vmin; font-size: min(24vmin, 20vw);
+           line-height: 1; color: var(--accent); }
+.nh-label { font-size: 7vmin; font-size: min(7vmin, 6vw);
+            font-weight: 700; letter-spacing: 0.04em; text-align: center; }
+.nh-dots { display: flex; flex-wrap: wrap; justify-content: center;
+           gap: 1.4vmin; max-width: 84vw; }
+.nh-dot { width: 3.2vmin; height: 3.2vmin; border-radius: 50%;
+          border: 0.4vmin solid var(--dim); }
+.nh-dot.heard { background: var(--accent); border-color: var(--accent); }
+.nh-again { font-size: 4vmin; font-size: min(4vmin, 3.4vw);
+            color: var(--dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.nh-answer .answer { font-size: 9vmin; font-size: min(9vmin, 6.4vw);
+                     line-height: 1.15; max-width: 90vw;
+                     overflow-wrap: break-word; text-wrap: balance; }
+.nh-answer .ref { font-size: 4vmin; font-size: min(4vmin, 3.4vw);
+                  color: var(--accent); margin-top: 1.5vmin; }
+.nh-line { font-size: 5.5vmin; font-size: min(5.5vmin, 4.2vw);
+           font-style: italic; line-height: 1.35; max-width: 86vw;
+           text-align: center; text-wrap: balance; }
