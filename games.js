@@ -251,7 +251,7 @@ window.GAMES = [
     group: 'guess',
     href: 'games/zoom-in/index.html',
     blurb: 'A famous Bible painting, starting very close up. Name the story before it zooms out.',
-    meta: 'PICTURES · English',
+    meta: '27 famous paintings · English',
     status: 'ready',
   },
 ];
