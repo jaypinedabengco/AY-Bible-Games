@@ -837,3 +837,25 @@ html, body {
            letter-spacing: 0.04em; text-align: center; max-width: 90vw; }
 .body-emoji .answer { font-size: 9vmin; font-size: min(9vmin, 6.5vw);
                       max-width: 92vw; text-wrap: balance; }
+
+/* Zoom In. The painting fills a box of fixed height at the top, so it never
+   moves: only its scale changes, about the focus point paint.js sets, and the
+   transition glides between levels (under a second, nothing flashes). Under it
+   is the level and what it is worth, and at the end the answer, smaller than
+   usual so the whole picture can stay up beside it. */
+.body-zoom { align-self: stretch; height: 100%; box-sizing: border-box;
+             justify-content: flex-start; padding-top: 3vh; gap: 2.2vh; }
+.zi-stage { height: 72vh; width: 100%; display: flex;
+            align-items: center; justify-content: center; }
+.zi-frame { overflow: hidden; line-height: 0; border-radius: 1vmin;
+            background: var(--card); box-shadow: 0 0 0 0.3vmin rgba(255, 255, 255, 0.08); }
+.zi-img { display: block; max-height: 72vh; max-width: 92vw;
+          transition: transform 0.8s ease-in-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .zi-img { transition: none; } }
+.zi-level { display: flex; gap: 3vmin; align-items: baseline;
+            font-size: 6vmin; font-size: min(6vmin, 5vw); font-weight: 700; }
+.zi-times { color: var(--accent); }
+.zi-points { font-size: 4vmin; font-size: min(4vmin, 3.4vw); color: var(--dim);
+             letter-spacing: 0.08em; text-transform: uppercase; }
+.body-zoom .answer { font-size: 7vmin; font-size: min(7vmin, 5.5vw);
+                     max-width: 92vw; text-align: center; text-wrap: balance; }

@@ -125,6 +125,11 @@
       if (!glyphs) { return null; }
       return variant.hint ? glyphs + '  \u00b7  hint: ' + variant.hint : glyphs;
     }
+    // A painting's working is what it is and who painted it.
+    if (variant.type === 'zoom' && variant.work) {
+      var w = variant.work;
+      return w.title + ' \u2014 ' + w.artist + (w.year ? ', ' + w.year : '');
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }

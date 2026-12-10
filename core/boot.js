@@ -418,6 +418,7 @@
   }
 
   function teamAward(night, team, view, states) {
+    if (view && view.kind === 'zoom') { return zoomAward(night, team, view, states); }
     if (!view || view.kind !== 'board') {
       return { night: awardPoints(night, team, 1, null), states: states };
     }
@@ -434,9 +435,31 @@
     var u = undoAward(night);
     var next = Object.assign({}, states);
     if (u.undone && u.undone.tag && next[u.undone.tag]) {
-      next[u.undone.tag] = setBoardAwarded(next[u.undone.tag], false);
+      next[u.undone.tag] = next[u.undone.tag].revealed
+        ? setBoardAwarded(next[u.undone.tag], false)
+        : Object.assign({}, next[u.undone.tag], { awarded: false });
     }
     return { night: u.night, states: next, undone: u.undone };
+  }
+
+  // ---- Emoji Stories + Zoom In ----
+  // Zoom In. A picture is worth what its level on screen says - 4 at 8x down
+  // to 1 at the answer - and is given once, tagged with the picture's id, so
+  // Backspace takes it back and opens that picture again. Its state is only
+  // { awarded }: there is nothing on screen for a key to reveal.
+  function zoomAward(night, team, view, states) {
+    var state = states[view.id] || { awarded: false };
+    if (state.awarded || !(view.points > 0)) { return { night: night, states: states }; }
+    var next = Object.assign({}, states);
+    next[view.id] = { awarded: true };
+    return { night: awardPoints(night, team, view.points, view.id), states: next };
+  }
+
+  // Whether a deck plays zoomed pictures (Zoom In). Asked of the normalized deck.
+  function hasZooms(normalized) {
+    return normalized.puzzles.some(function (p) {
+      return p.variants.some(function (v) { return v.type === 'zoom'; });
+    });
   }
 
   var teamStore = T.store;
@@ -524,13 +547,16 @@
     // A deck of boards scores ONLY by awarding a board: A on its round-done
     // card gave a meaningless +1. Set once the session exists.
     var boardDeck = false;
+    // ---- Emoji Stories + Zoom In ----
+    // A deck of zoomed pictures scores the same way: by the picture on screen.
+    var zoomDeck = false;
     var currentView = function () { return null; };
     var redraw = function () {};
 
     function onAward(team) {
       if (stopped) { return; }
       var view = currentView();
-      if (boardDeck && !view) { return; }
+      if ((boardDeck || zoomDeck) && !view) { return; }
       // Read the night as it is NOW, not as it was when the game began: the
       // Scoreboard tool in another tab may have given points or names since.
       night = T.change(store, Date.now(), function (current) {
@@ -539,7 +565,7 @@
         return done.night;
       });
       drawBoard();
-      if (view && view.kind === 'board') { redraw(); }
+      if (view && (view.kind === 'board' || view.kind === 'zoom')) { redraw(); }
     }
 
     function onUndo() {
@@ -553,7 +579,7 @@
       });
       drawBoard();
       var view = currentView();
-      if (view && view.kind === 'board') { redraw(); }
+      if (view && (view.kind === 'board' || view.kind === 'zoom')) { redraw(); }
     }
 
     // Points given in another tab (the Scoreboard tool) show here as they land.
@@ -579,6 +605,7 @@
     var items = session.items;
     round = 1;
     boardDeck = hasBoards(session.deck);
+    zoomDeck = hasZooms(session.deck);
     var machine = BG.machine.createMachine(items, BG.views.stagesForItem);
 
     // When the deck runs out, say so. Clamping silently at the last card
@@ -592,6 +619,10 @@
     currentView = function () {
       if (finished) { return null; }
       var v = BG.views.viewForItem(machine.state().item, 0);
+      // Zoom In: the picture as it is NOW, since its worth falls stage by stage.
+      if (v && v.kind === 'zoom') {
+        return BG.views.viewForItem(machine.state().item, machine.state().stage);
+      }
       return v && v.kind === 'board' ? v : null;
     };
 
@@ -715,6 +746,11 @@
         var id = view.id;
         if (!boardStates[id]) { boardStates[id] = freshBoard(view.slots.length); }
         view = mergeBoard(view, boardStates[id]);
+      }
+      // ---- Emoji Stories + Zoom In ----
+      // Zoom In: whether this picture's points have been given, for its label.
+      if (view.kind === 'zoom') {
+        view = Object.assign({}, view, { awarded: !!(boardStates[view.id] && boardStates[view.id].awarded) });
       }
       BG.paint.render(host, view, session.srcFor, {
         position: s.index + 1,
@@ -878,7 +914,7 @@
     function onBoard(change) {
       return function () {
         var view = currentView();
-        if (!view) { return; }
+        if (!view || view.kind !== 'board') { return; }
         var state = boardStates[view.id] || freshBoard(view.slots.length);
         boardStates[view.id] = change(state);
         draw();
@@ -1242,6 +1278,11 @@
       award: awardBoard,
       teamAward: teamAward,
       undo: undoBoard
+    },
+    // ---- Emoji Stories + Zoom In ----
+    zooms: {
+      award: zoomAward,
+      has: hasZooms
     },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,

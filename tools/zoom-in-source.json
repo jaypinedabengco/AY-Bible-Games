@@ -1,0 +1,500 @@
+{
+ "source": "King James Version (getBible: kjv); the World English Bible (web) where a proof's `t` says so",
+ "verses": [
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 7,
+   "v": 7,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/7.json",
+   "text": "And Noah went in, and his sons, and his wife, and his sons’ wives with him, into the ark, because of the waters of the flood."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 7,
+   "v": 9,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/7.json",
+   "text": "There went in two and two unto Noah into the ark, the male and the female, as God had commanded Noah."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 11,
+   "v": 4,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/11.json",
+   "text": "And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 11,
+   "v": 9,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/11.json",
+   "text": "Therefore is the name of it called Babel; because the Lord did there confound the language of all the earth: and from thence did the Lord scatter them abroad upon the face of all the earth."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 28,
+   "v": 10,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/28.json",
+   "text": "And Jacob went out from Beer–sheba, and went toward Haran."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 28,
+   "v": 12,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/28.json",
+   "text": "And he dreamed, and behold a ladder set up on the earth, and the top of it reached to heaven: and behold the angels of God ascending and descending on it."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 2,
+   "v": 3,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/2.json",
+   "text": "And when she could not longer hide him, she took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid it in the flags by the river’s brink."
+  },
+  {
+   "t": "kjv",
+   "b": 2,
+   "c": 2,
+   "v": 10,
+   "book": "Exodus",
+   "url": "https://api.getbible.net/v2/kjv/2/2.json",
+   "text": "And the child grew, and she brought him unto Pharaoh’s daughter, and he became her son. And she called his name Moses: and she said, Because I drew him out of the water."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 14,
+   "v": 5,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/14.json",
+   "text": "Then went Samson down, and his father and his mother, to Timnath, and came to the vineyards of Timnath: and, behold, a young lion roared against him."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 14,
+   "v": 6,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/14.json",
+   "text": "And the Spirit of the Lord came mightily upon him, and he rent him as he would have rent a kid, and he had nothing in his hand: but he told not his father or his mother what he had done."
+  },
+  {
+   "t": "kjv",
+   "b": 8,
+   "c": 2,
+   "v": 3,
+   "book": "Ruth",
+   "url": "https://api.getbible.net/v2/kjv/8/2.json",
+   "text": "And she went, and came, and gleaned in the field after the reapers: and her hap was to light on a part of the field belonging unto Boaz, who was of the kindred of Elimelech."
+  },
+  {
+   "t": "kjv",
+   "b": 8,
+   "c": 2,
+   "v": 8,
+   "book": "Ruth",
+   "url": "https://api.getbible.net/v2/kjv/8/2.json",
+   "text": "Then said Boaz unto Ruth, Hearest thou not, my daughter? Go not to glean in another field, neither go from hence, but abide here fast by my maidens:"
+  },
+  {
+   "t": "kjv",
+   "b": 12,
+   "c": 2,
+   "v": 11,
+   "book": "2 Kings",
+   "url": "https://api.getbible.net/v2/kjv/12/2.json",
+   "text": "And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 3,
+   "v": 23,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/3.json",
+   "text": "And these three men, Shadrach, Meshach, and Abed–nego, fell down bound into the midst of the burning fiery furnace."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 3,
+   "v": 25,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/3.json",
+   "text": "He answered and said, Lo, I see four men loose, walking in the midst of the fire, and they have no hurt; and the form of the fourth is like the Son of God."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 6,
+   "v": 16,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/6.json",
+   "text": "Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee."
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 6,
+   "v": 22,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/6.json",
+   "text": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 19,
+   "v": 15,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/19.json",
+   "text": "And when the morning arose, then the angels hastened Lot, saying, Arise, take thy wife, and thy two daughters, which are here; lest thou be consumed in the iniquity of the city."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 19,
+   "v": 17,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/19.json",
+   "text": "And it came to pass, when they had brought them forth abroad, that he said, Escape for thy life; look not behind thee, neither stay thou in all the plain; escape to the mountain, lest thou be consumed."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 19,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/19.json",
+   "text": "Then the Lord rained upon Sodom and upon Gomorrah brimstone and fire from the Lord out of heaven;"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 2,
+   "v": 8,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/2.json",
+   "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 2,
+   "v": 9,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/2.json",
+   "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 2,
+   "v": 1,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/2.json",
+   "text": "Now when Jesus was born in Bethlehem of Judea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 2,
+   "v": 9,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/2.json",
+   "text": "When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 22,
+   "v": 14,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/22.json",
+   "text": "And when the hour was come, he sat down, and the twelve apostles with him."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 22,
+   "v": 20,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/22.json",
+   "text": "Likewise also the cup after supper, saying, This cup is the new testament in my blood, which is shed for you."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 4,
+   "v": 37,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/4.json",
+   "text": "And there arose a great storm of wind, and the waves beat into the ship, so that it was now full."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 4,
+   "v": 39,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/4.json",
+   "text": "And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 13,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "And not many days after the younger son gathered all together, and took his journey into a far country, and there wasted his substance with riotous living."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 15,
+   "v": 20,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/15.json",
+   "text": "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him."
+  },
+  {
+   "t": "web",
+   "b": 42,
+   "c": 19,
+   "v": 2,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/web/42/19.json",
+   "text": "There was a man named Zacchaeus. He was a chief tax collector, and he was rich."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 19,
+   "v": 4,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/19.json",
+   "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way. "
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 10,
+   "v": 33,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/10.json",
+   "text": "But a certain Samaritan, as he journeyed, came where he was: and when he saw him, he had compassion on him,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 10,
+   "v": 34,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/10.json",
+   "text": "And went to him, and bound up his wounds, pouring in oil and wine, and set him on his own beast, and brought him to an inn, and took care of him."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 14,
+   "v": 24,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/14.json",
+   "text": "But the ship was now in the midst of the sea, tossed with waves: for the wind was contrary."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 14,
+   "v": 25,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/14.json",
+   "text": "And in the fourth watch of the night Jesus went unto them, walking on the sea."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 5,
+   "v": 4,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/5.json",
+   "text": "Now when he had left speaking, he said unto Simon, Launch out into the deep, and let down your nets for a draught."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 5,
+   "v": 6,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/5.json",
+   "text": "And when they had this done, they inclosed a great multitude of fishes: and their net brake."
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 1,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "And seeing the multitudes, he went up into a mountain: and when he was set, his disciples came unto him:"
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 5,
+   "v": 2,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/5.json",
+   "text": "And he opened his mouth, and taught them, saying,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 2,
+   "v": 15,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/2.json",
+   "text": "And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 2,
+   "v": 16,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/2.json",
+   "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 37,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/37.json",
+   "text": "And they took him, and cast him into a pit: and the pit was empty, there was no water in it."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 37,
+   "v": 28,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/37.json",
+   "text": "Then there passed by Midianites merchantmen; and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmeelites for twenty pieces of silver: and they brought Joseph into Egypt."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 16,
+   "v": 1,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/16.json",
+   "text": "Then went Samson to Gaza, and saw there an harlot, and went in unto her."
+  },
+  {
+   "t": "kjv",
+   "b": 7,
+   "c": 16,
+   "v": 3,
+   "book": "Judges",
+   "url": "https://api.getbible.net/v2/kjv/7/16.json",
+   "text": "And Samson lay till midnight, and arose at midnight, and took the doors of the gate of the city, and the two posts, and went away with them, bar and all, and put them upon his shoulders, and carried them up to the top of an hill that is before Hebron."
+  },
+  {
+   "t": "kjv",
+   "b": 32,
+   "c": 1,
+   "v": 17,
+   "book": "Jonah",
+   "url": "https://api.getbible.net/v2/kjv/32/1.json",
+   "text": "Now the Lord had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights. "
+  },
+  {
+   "t": "kjv",
+   "b": 32,
+   "c": 2,
+   "v": 10,
+   "book": "Jonah",
+   "url": "https://api.getbible.net/v2/kjv/32/2.json",
+   "text": "And the Lord spake unto the fish, and it vomited out Jonah upon the dry land. "
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 24,
+   "v": 15,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/24.json",
+   "text": "And it came to pass, before he had done speaking, that, behold, Rebekah came out, who was born to Bethuel, son of Milcah, the wife of Nahor, Abraham’s brother, with her pitcher upon her shoulder."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 24,
+   "v": 16,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/24.json",
+   "text": "And the damsel was very fair to look upon, a virgin, neither had any man known her: and she went down to the well, and filled her pitcher, and came up."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 24,
+   "v": 19,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/24.json",
+   "text": "And when she had done giving him drink, she said, I will draw water for thy camels also, until they have done drinking."
+  },
+  {
+   "t": "kjv",
+   "b": 11,
+   "c": 10,
+   "v": 1,
+   "book": "1 Kings",
+   "url": "https://api.getbible.net/v2/kjv/11/10.json",
+   "text": "And when the queen of Sheba heard of the fame of Solomon concerning the name of the Lord, she came to prove him with hard questions."
+  },
+  {
+   "t": "kjv",
+   "b": 11,
+   "c": 10,
+   "v": 2,
+   "book": "1 Kings",
+   "url": "https://api.getbible.net/v2/kjv/11/10.json",
+   "text": "And she came to Jerusalem with a very great train, with camels that bare spices, and very much gold, and precious stones: and when she was come to Solomon, she communed with him of all that was in her heart."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 18,
+   "v": 2,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/18.json",
+   "text": "And he lift up his eyes and looked, and, lo, three men stood by him: and when he saw them, he ran to meet them from the tent door, and bowed himself toward the ground,"
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 18,
+   "v": 6,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/18.json",
+   "text": "And Abraham hastened into the tent unto Sarah, and said, Make ready quickly three measures of fine meal, knead it, and make cakes upon the hearth."
+  }
+ ]
+}

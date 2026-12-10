@@ -211,6 +211,7 @@
     }
 
     var body = el('div', 'body');
+    var zoomTo = null;
 
     if (view.kind === 'rebus') {
       body.appendChild(clueRow(view.clues, srcFor));
@@ -436,6 +437,41 @@
       view.emoji.forEach(function (glyph) { esLine.appendChild(el('span', 'es-emoji', glyph)); });
       body.appendChild(esLine);
       if (view.hint) { body.appendChild(el('div', 'es-hint', view.hint)); }
+    } else if (view.kind === 'zoom') {
+      // One painting in a fixed frame, scaled about its focus point: at 8x the
+      // room sees a detail, at 1x the whole. Scaling about a point inside the
+      // picture keeps that point still and the frame always full. The same
+      // <img> is carried from one draw of this picture to the next, so the
+      // browser glides from the old scale to the new one instead of reloading
+      // and jumping; a new picture starts at its own level, without a glide.
+      body.className = 'body body-zoom';
+      var last = host.ziLast;
+      var same = !!(last && last.id === view.id && last.img === view.img);
+      var frame = same ? last.frame : el('div', 'zi-frame');
+      var pic = same ? last.pic : null;
+      if (!pic) {
+        pic = el('img', 'zi-img');
+        pic.alt = '';
+        pic.src = srcFor(view.img);
+        frame.appendChild(pic);
+      }
+      pic.style.transformOrigin = (view.focus[0] * 100) + '% ' + (view.focus[1] * 100) + '%';
+      var from = same ? last.zoom : view.zoom;
+      pic.style.transform = 'scale(' + from + ')';
+      // The frame sits in a box of fixed height, so nothing on the screen moves
+      // while the picture loads or when the answer appears under it.
+      var stageBox = el('div', 'zi-stage');
+      stageBox.appendChild(frame);
+      body.appendChild(stageBox);
+      if (!view.answered) {
+        var level = el('div', 'zi-level');
+        level.appendChild(el('span', 'zi-times', view.zoom + '\u00d7'));
+        level.appendChild(el('span', 'zi-points', view.points + (view.points === 1 ? ' point' : ' points')
+          + (view.awarded ? ' \u00b7 given' : '')));
+        body.appendChild(level);
+      }
+      host.ziLast = { id: view.id, img: view.img, zoom: view.zoom, frame: frame, pic: pic };
+      zoomTo = from === view.zoom ? null : { pic: pic, zoom: view.zoom };
     }
 
     // A view that wants a clock gets its number here; boot.js finds it by class
@@ -478,6 +514,14 @@
     }
 
     host.appendChild(body);
+    // ---- Emoji Stories + Zoom In ----
+    // Now the picture is on the page at its old scale, read its layout once so
+    // the browser has drawn that, then ask for the new scale: the CSS
+    // transition carries it across.
+    if (zoomTo) {
+      void zoomTo.pic.offsetWidth;
+      zoomTo.pic.style.transform = 'scale(' + zoomTo.zoom + ')';
+    }
   }
 
   root.BibleGames = root.BibleGames || {};

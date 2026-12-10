@@ -1084,6 +1084,8 @@ function probeFor(kind) {
     board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
     // ---- Emoji Stories + Zoom In ----
     emoji: { variants: [{ type: 'emoji', category: 'A person', emoji: ['\u{1F41F}'], hint: 'Sea' }] },
+    zoom: { variants: [{ type: 'zoom', img: 'x.jpg', focus: [0.5, 0.5],
+      work: { title: 'T', artist: 'A', year: '1866' } }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));

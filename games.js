@@ -244,4 +244,14 @@ window.GAMES = [
     meta: '54 stories, people and parables · English',
     status: 'ready',
   },
+  {
+    // A famous painting, first very close up, then further and further out;
+    // the sooner a team names the story, the more it is worth.
+    title: 'Zoom In',
+    group: 'guess',
+    href: 'games/zoom-in/index.html',
+    blurb: 'A famous Bible painting, starting very close up. Name the story before it zooms out.',
+    meta: 'PICTURES · English',
+    status: 'ready',
+  },
 ];

@@ -530,7 +530,30 @@
         return v;
       },
     },
+    // Zoom In. One painting, first at 8x on a detail, then 4x, 2x and the whole
+    // thing, then the answer. Each level is worth less to the team that names
+    // it: 4, 3, 2, 1 - and 1 at the answer, for a team that got there as it
+    // went up. The level and its worth ride on the view so boot.js awards what
+    // the room was looking at, and the painter zooms to it.
+    zoom: {
+      stages: function () { return ZOOMS.length; },
+      view: function (puzzle, variant, stage) {
+        var v = base('zoom', puzzle, variant);
+        var level = Math.max(0, Math.min(stage, ZOOMS.length - 1));
+        v.img = variant.img;
+        v.focus = (variant.focus || [0.5, 0.5]).slice();
+        v.zoom = ZOOMS[level];
+        v.points = stage >= ZOOMS.length ? 1 : ZOOM_POINTS[level];
+        v.work = variant.work || null;
+        v.answered = answered(puzzle, stage, ZOOMS.length, variant);
+        return v;
+      },
+    },
   };
+
+  // ---- Emoji Stories + Zoom In ----
+  var ZOOMS = [8, 4, 2, 1];
+  var ZOOM_POINTS = [4, 3, 2, 1];
 
   // An ordered item is a label and, usually, a date. A plain string is still
   // accepted: it is an item with no date, not a crash.

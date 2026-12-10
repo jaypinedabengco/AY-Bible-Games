@@ -13,7 +13,7 @@
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
                'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
                // ---- Emoji Stories + Zoom In ----
-               'emoji'];
+               'emoji', 'zoom'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
   // ---- Emoji Stories + Zoom In ----
   var EMOJI_CATEGORIES = ['A story', 'A person', 'A parable'];
@@ -326,6 +326,22 @@
         errors.push(where + ': the hint "' + v.hint + '" contains the answer');
       }
       if (!v.ref && !p.ref) { errors.push(where + ': an emoji story needs a ref'); }
+    }
+
+    if (v.type === 'zoom') {
+      if (!v.img) { errors.push(where + ': a zoom picture needs its img'); }
+      // The point the picture zooms in on, as fractions of its width and
+      // height. Outside the picture there is nothing to zoom into.
+      var f = v.focus;
+      if (!Array.isArray(f) || f.length !== 2 || f.some(function (n) {
+        return typeof n !== 'number' || !(n >= 0 && n <= 1);
+      })) {
+        errors.push(where + ': a zoom picture needs focus: [x, y], each from 0 to 1');
+      }
+      if (!v.work || !v.work.title || !v.work.artist) {
+        errors.push(where + ': a zoom picture needs work: { title, artist, year }');
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': a zoom picture needs a ref'); }
     }
 
     if (v.type === 'order') {
