@@ -30,15 +30,6 @@
   },
   {
    "t": "kjv",
-   "b": 1,
-   "c": 8,
-   "v": 8,
-   "book": "Genesis",
-   "url": "https://api.getbible.net/v2/kjv/1/8.json",
-   "text": "Also he sent forth a dove from him, to see if the waters were abated from off the face of the ground;"
-  },
-  {
-   "t": "kjv",
    "b": 7,
    "c": 6,
    "v": 37,
@@ -275,19 +266,19 @@
    "t": "kjv",
    "b": 44,
    "c": 17,
-   "v": 11,
+   "v": 10,
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/17.json",
-   "text": "These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so."
+   "text": "And the brethren immediately sent away Paul and Silas by night unto Berea: who coming thither went into the synagogue of the Jews."
   },
   {
    "t": "kjv",
    "b": 44,
    "c": 17,
-   "v": 10,
+   "v": 11,
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/17.json",
-   "text": "And the brethren immediately sent away Paul and Silas by night unto Berea: who coming thither went into the synagogue of the Jews."
+   "text": "These were more noble than those in Thessalonica, in that they received the word with all readiness of mind, and searched the scriptures daily, whether those things were so."
   },
   {
    "t": "kjv",
@@ -714,12 +705,12 @@
   },
   {
    "t": "kjv",
-   "b": 2,
-   "c": 20,
-   "v": 8,
-   "book": "Exodus",
-   "url": "https://api.getbible.net/v2/kjv/2/20.json",
-   "text": "Remember the sabbath day, to keep it holy."
+   "b": 66,
+   "c": 14,
+   "v": 12,
+   "book": "Revelation of John",
+   "url": "https://api.getbible.net/v2/kjv/66/14.json",
+   "text": "Here is the patience of the saints: here are they that keep the commandments of God, and the faith of Jesus."
   },
   {
    "t": "kjv",
@@ -741,12 +732,12 @@
   },
   {
    "t": "kjv",
-   "b": 66,
-   "c": 14,
-   "v": 12,
-   "book": "Revelation of John",
-   "url": "https://api.getbible.net/v2/kjv/66/14.json",
-   "text": "Here is the patience of the saints: here are they that keep the commandments of God, and the faith of Jesus."
+   "b": 33,
+   "c": 6,
+   "v": 8,
+   "book": "Micah",
+   "url": "https://api.getbible.net/v2/kjv/33/6.json",
+   "text": "He hath shewed thee, O man, what is good; and what doth the Lord require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?"
   },
   {
    "t": "kjv",
@@ -1146,12 +1137,12 @@
   },
   {
    "t": "kjv",
-   "b": 1,
-   "c": 28,
+   "b": 8,
+   "c": 1,
    "v": 16,
-   "book": "Genesis",
-   "url": "https://api.getbible.net/v2/kjv/1/28.json",
-   "text": "And Jacob awaked out of his sleep, and he said, Surely the Lord is in this place; and I knew it not."
+   "book": "Ruth",
+   "url": "https://api.getbible.net/v2/kjv/8/1.json",
+   "text": "And Ruth said, Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God:"
   },
   {
    "t": "kjv",
@@ -1229,6 +1220,15 @@
    "t": "kjv",
    "b": 41,
    "c": 2,
+   "v": 2,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/2.json",
+   "text": "And straightway many were gathered together, insomuch that there was no room to receive them, no, not so much as about the door: and he preached the word unto them."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 2,
    "v": 3,
    "book": "Mark",
    "url": "https://api.getbible.net/v2/kjv/41/2.json",
@@ -1247,15 +1247,6 @@
    "t": "kjv",
    "b": 44,
    "c": 17,
-   "v": 23,
-   "book": "Acts",
-   "url": "https://api.getbible.net/v2/kjv/44/17.json",
-   "text": "For as I passed by, and beheld your devotions, I found an altar with this inscription, TO THE UNKNOWN GOD. Whom therefore ye ignorantly worship, him declare I unto you."
-  },
-  {
-   "t": "kjv",
-   "b": 44,
-   "c": 17,
    "v": 22,
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/17.json",
@@ -1264,11 +1255,11 @@
   {
    "t": "kjv",
    "b": 44,
-   "c": 16,
-   "v": 26,
+   "c": 17,
+   "v": 23,
    "book": "Acts",
-   "url": "https://api.getbible.net/v2/kjv/44/16.json",
-   "text": "And suddenly there was a great earthquake, so that the foundations of the prison were shaken: and immediately all the doors were opened, and every one’s bands were loosed."
+   "url": "https://api.getbible.net/v2/kjv/44/17.json",
+   "text": "For as I passed by, and beheld your devotions, I found an altar with this inscription, TO THE UNKNOWN GOD. Whom therefore ye ignorantly worship, him declare I unto you."
   },
   {
    "t": "kjv",
@@ -1283,10 +1274,10 @@
    "t": "kjv",
    "b": 44,
    "c": 16,
-   "v": 9,
+   "v": 26,
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/16.json",
-   "text": "And a vision appeared to Paul in the night; There stood a man of Macedonia, and prayed him, saying, Come over into Macedonia, and help us."
+   "text": "And suddenly there was a great earthquake, so that the foundations of the prison were shaken: and immediately all the doors were opened, and every one’s bands were loosed."
   },
   {
    "t": "kjv",
@@ -1296,6 +1287,24 @@
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/16.json",
    "text": "And they passing by Mysia came down to Troas."
+  },
+  {
+   "t": "kjv",
+   "b": 44,
+   "c": 16,
+   "v": 9,
+   "book": "Acts",
+   "url": "https://api.getbible.net/v2/kjv/44/16.json",
+   "text": "And a vision appeared to Paul in the night; There stood a man of Macedonia, and prayed him, saying, Come over into Macedonia, and help us."
+  },
+  {
+   "t": "kjv",
+   "b": 41,
+   "c": 1,
+   "v": 9,
+   "book": "Mark",
+   "url": "https://api.getbible.net/v2/kjv/41/1.json",
+   "text": "And it came to pass in those days, that Jesus came from Nazareth of Galilee, and was baptized of John in Jordan."
   },
   {
    "t": "kjv",
@@ -1335,24 +1344,6 @@
   },
   {
    "t": "kjv",
-   "b": 41,
-   "c": 1,
-   "v": 9,
-   "book": "Mark",
-   "url": "https://api.getbible.net/v2/kjv/41/1.json",
-   "text": "And it came to pass in those days, that Jesus came from Nazareth of Galilee, and was baptized of John in Jordan."
-  },
-  {
-   "t": "kjv",
-   "b": 12,
-   "c": 2,
-   "v": 11,
-   "book": "2 Kings",
-   "url": "https://api.getbible.net/v2/kjv/12/2.json",
-   "text": "And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven."
-  },
-  {
-   "t": "kjv",
    "b": 2,
    "c": 31,
    "v": 18,
@@ -1368,6 +1359,15 @@
    "book": "Deuteronomy",
    "url": "https://api.getbible.net/v2/kjv/5/5.json",
    "text": "The Lord our God made a covenant with us in Horeb."
+  },
+  {
+   "t": "kjv",
+   "b": 12,
+   "c": 2,
+   "v": 11,
+   "book": "2 Kings",
+   "url": "https://api.getbible.net/v2/kjv/12/2.json",
+   "text": "And it came to pass, as they still went on, and talked, that, behold, there appeared a chariot of fire, and horses of fire, and parted them both asunder; and Elijah went up by a whirlwind into heaven."
   },
   {
    "t": "kjv",
@@ -1947,6 +1947,15 @@
   },
   {
    "t": "kjv",
+   "b": 66,
+   "c": 7,
+   "v": 4,
+   "book": "Revelation of John",
+   "url": "https://api.getbible.net/v2/kjv/66/7.json",
+   "text": "And I heard the number of them which were sealed: and there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel."
+  },
+  {
+   "t": "kjv",
    "b": 1,
    "c": 7,
    "v": 12,
@@ -1965,21 +1974,12 @@
   },
   {
    "t": "kjv",
-   "b": 66,
-   "c": 7,
-   "v": 4,
-   "book": "Revelation of John",
-   "url": "https://api.getbible.net/v2/kjv/66/7.json",
-   "text": "And I heard the number of them which were sealed: and there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel."
-  },
-  {
-   "t": "kjv",
-   "b": 5,
-   "c": 34,
-   "v": 7,
-   "book": "Deuteronomy",
-   "url": "https://api.getbible.net/v2/kjv/5/34.json",
-   "text": "And Moses was an hundred and twenty years old when he died: his eye was not dim, nor his natural force abated."
+   "b": 1,
+   "c": 35,
+   "v": 28,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/35.json",
+   "text": "And the days of Isaac were an hundred and fourscore years."
   },
   {
    "t": "kjv",
@@ -2039,15 +2039,6 @@
    "t": "kjv",
    "b": 44,
    "c": 18,
-   "v": 3,
-   "book": "Acts",
-   "url": "https://api.getbible.net/v2/kjv/44/18.json",
-   "text": "And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers."
-  },
-  {
-   "t": "kjv",
-   "b": 44,
-   "c": 18,
    "v": 1,
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/18.json",
@@ -2065,11 +2056,11 @@
   {
    "t": "kjv",
    "b": 44,
-   "c": 14,
-   "v": 19,
+   "c": 18,
+   "v": 3,
    "book": "Acts",
-   "url": "https://api.getbible.net/v2/kjv/44/14.json",
-   "text": "And there came thither certain Jews from Antioch and Iconium, who persuaded the people, and, having stoned Paul, drew him out of the city, supposing he had been dead."
+   "url": "https://api.getbible.net/v2/kjv/44/18.json",
+   "text": "And because he was of the same craft, he abode with them, and wrought: for by their occupation they were tentmakers."
   },
   {
    "t": "kjv",
@@ -2079,6 +2070,15 @@
    "book": "Acts",
    "url": "https://api.getbible.net/v2/kjv/44/14.json",
    "text": "And there sat a certain man at Lystra, impotent in his feet, being a cripple from his mother’s womb, who never had walked:"
+  },
+  {
+   "t": "kjv",
+   "b": 44,
+   "c": 14,
+   "v": 19,
+   "book": "Acts",
+   "url": "https://api.getbible.net/v2/kjv/44/14.json",
+   "text": "And there came thither certain Jews from Antioch and Iconium, who persuaded the people, and, having stoned Paul, drew him out of the city, supposing he had been dead."
   },
   {
    "t": "kjv",

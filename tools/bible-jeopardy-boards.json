@@ -18,7 +18,8 @@
   "(same person, same verse). Those decks are paraphrase or NKJV, so every clue here is",
   "reworded to, or quoted from, the fetched KJV and proved on its own. `new` is a clue",
   "not taken from any of those, proved only by its verses.",
-  "`says` is the number as the KJV writes it, for a BY THE NUMBERS answer."
+  "`says` is the number as the KJV writes it, for a BY THE NUMBERS answer. `refNote`",
+  "says why a tile’s ref is not the verse its source file cites; every verse of such a ref is a proof."
  ],
  "boards": [
   {
@@ -52,9 +53,9 @@
       },
       {
        "value": 2,
-       "clue": "Opened the window of the ark and sent out a raven, then a dove",
+       "clue": "Opened the window of the ark he had made, and sent forth a raven",
        "answer": "Noah",
-       "ref": "Genesis 8:6-8",
+       "ref": "Genesis 8:6-7",
        "from": "new",
        "proofs": [
         {
@@ -62,7 +63,7 @@
          "c": 8,
          "v": 6,
          "needles": [
-          "Noah opened the window of the ark"
+          "Noah opened the window of the ark which he had made"
          ]
         },
         {
@@ -71,14 +72,6 @@
          "v": 7,
          "needles": [
           "sent forth a raven"
-         ]
-        },
-        {
-         "b": 1,
-         "c": 8,
-         "v": 8,
-         "needles": [
-          "sent forth a dove"
          ]
         }
        ]
@@ -139,7 +132,7 @@
       {
        "value": 5,
        "clue": "A Levite of Cyprus who sold his land and laid the money at the apostles’ feet",
-       "answer": "Barnabas",
+       "answer": "Barnabas (Joses)",
        "ref": "Acts 4:36-37",
        "from": "who-did-it:wd-43",
        "proofs": [
@@ -148,7 +141,7 @@
          "c": 4,
          "v": 36,
          "needles": [
-          "surnamed Barnabas",
+          "Joses, who by the apostles was surnamed Barnabas",
           "a Levite",
           "country of Cyprus"
          ]
@@ -214,7 +207,7 @@
       },
       {
        "value": 3,
-       "clue": "“Speak; for thy servant heareth.”",
+       "clue": "When the Lord came and stood and called, he answered: “Speak; for thy servant heareth.”",
        "answer": "Samuel",
        "ref": "1 Samuel 3:10",
        "from": "who-said-it:qs-26",
@@ -224,6 +217,7 @@
          "c": 3,
          "v": 10,
          "needles": [
+          "the Lord came, and stood, and called",
           "Then Samuel answered, Speak; for thy servant heareth"
          ]
         }
@@ -481,9 +475,18 @@
        "value": 5,
        "clue": "Its people were more noble, for they searched the scriptures daily",
        "answer": "Berea",
-       "ref": "Acts 17:11",
+       "ref": "Acts 17:10-11",
        "from": "places:berea",
+       "refNote": "places.json cites 17:11, which does not name the town; 17:10 does",
        "proofs": [
+        {
+         "b": 44,
+         "c": 17,
+         "v": 10,
+         "needles": [
+          "Paul and Silas by night unto Berea"
+         ]
+        },
         {
          "b": 44,
          "c": 17,
@@ -491,14 +494,6 @@
          "needles": [
           "more noble",
           "searched the scriptures daily"
-         ]
-        },
-        {
-         "b": 44,
-         "c": 17,
-         "v": 10,
-         "needles": [
-          "Paul and Silas by night unto Berea"
          ]
         }
        ]
@@ -648,8 +643,9 @@
        "value": 1,
        "clue": "Little of stature, he climbed up into a sycomore tree to see Jesus",
        "answer": "Zacchaeus (Zaccheus)",
-       "ref": "Luke 19:4",
+       "ref": "Luke 19:2-4",
        "from": "who-did-it:wd-31",
+       "refNote": "Who Did It? cites 19:4, which does not name him; 19:2 does",
        "proofs": [
         {
          "b": 42,
@@ -1041,7 +1037,7 @@
      "tiles": [
       {
        "value": 1,
-       "clue": "Walking by it, Jesus saw Simon Peter and Andrew casting a net",
+       "clue": "Walking by it, Jesus saw two brothers casting a net, for they were fishers",
        "answer": "Sea of Galilee",
        "ref": "Matthew 4:18",
        "from": "places:sea-of-galilee",
@@ -1052,14 +1048,16 @@
          "v": 18,
          "needles": [
           "walking by the sea of Galilee",
-          "Simon called Peter, and Andrew his brother, casting a net"
+          "saw two brethren",
+          "casting a net",
+          "they were fishers"
          ]
         }
        ]
       },
       {
        "value": 2,
-       "clue": "John was on this isle “for the word of God, and for the testimony of Jesus Christ”",
+       "clue": "John was on this isle “for the word of God, and for the testimony of Jesus”",
        "answer": "Patmos",
        "ref": "Revelation 1:9",
        "from": "places:patmos",
@@ -1183,17 +1181,17 @@
       },
       {
        "value": 2,
-       "clue": "“Remember the sabbath day, to keep it ___.”",
-       "answer": "Holy",
-       "ref": "Exodus 20:8",
+       "clue": "“Here are they that keep the commandments of God, and the ___ of Jesus.”",
+       "answer": "Faith",
+       "ref": "Revelation 14:12",
        "from": "new",
        "proofs": [
         {
-         "b": 2,
-         "c": 20,
-         "v": 8,
+         "b": 66,
+         "c": 14,
+         "v": 12,
          "needles": [
-          "Remember the sabbath day, to keep it holy"
+          "here are they that keep the commandments of God, and the faith of Jesus"
          ]
         }
        ]
@@ -1234,17 +1232,17 @@
       },
       {
        "value": 5,
-       "clue": "“Here are they that keep the commandments of God, and the ___ of Jesus.”",
-       "answer": "Faith",
-       "ref": "Revelation 14:12",
+       "clue": "“What doth the Lord require of thee, but to do justly, and to love mercy, and to walk ___ with thy God?”",
+       "answer": "Humbly",
+       "ref": "Micah 6:8",
        "from": "new",
        "proofs": [
         {
-         "b": 66,
-         "c": 14,
-         "v": 12,
+         "b": 33,
+         "c": 6,
+         "v": 8,
          "needles": [
-          "here are they that keep the commandments of God, and the faith of Jesus"
+          "what doth the Lord require of thee, but to do justly, and to love mercy, and to walk humbly with thy God"
          ]
         }
        ]
@@ -1742,8 +1740,8 @@
       },
       {
        "value": 3,
-       "clue": "“Train up a ___ in the way he should go: and when he is old, he will not depart from it.”",
-       "answer": "Child",
+       "clue": "“Train up a child in the ___ he should go: and when he is old, he will not depart from it.”",
+       "answer": "Way",
        "ref": "Proverbs 22:6",
        "from": "new",
        "proofs": [
@@ -1966,17 +1964,18 @@
       },
       {
        "value": 2,
-       "clue": "“Surely the Lord is in this place; and I knew it not.”",
-       "answer": "Jacob",
-       "ref": "Genesis 28:16",
-       "from": "new",
+       "clue": "“Whither thou goest, I will go; and where thou lodgest, I will lodge”",
+       "answer": "Ruth",
+       "ref": "Ruth 1:16",
+       "from": "who-said-it:qs-04",
        "proofs": [
         {
-         "b": 1,
-         "c": 28,
+         "b": 8,
+         "c": 1,
          "v": 16,
          "needles": [
-          "Jacob awaked out of his sleep, and he said, Surely the Lord is in this place; and I knew it not"
+          "And Ruth said",
+          "whither thou goest, I will go; and where thou lodgest, I will lodge"
          ]
         }
        ]
@@ -2083,8 +2082,9 @@
        "value": 2,
        "clue": "Four men uncovered the roof of a house here to let a sick man down to Jesus",
        "answer": "Capernaum",
-       "ref": "Mark 2:1",
+       "ref": "Mark 2:1-4",
        "from": "places:capernaum",
+       "refNote": "places.json cites 2:1, which names the town but not the roof; 2:3-4 tell it",
        "proofs": [
         {
          "b": 41,
@@ -2093,6 +2093,14 @@
          "needles": [
           "he entered into Capernaum",
           "he was in the house"
+         ]
+        },
+        {
+         "b": 41,
+         "c": 2,
+         "v": 2,
+         "needles": [
+          "many were gathered together"
          ]
         },
         {
@@ -2118,17 +2126,10 @@
        "value": 3,
        "clue": "Paul found an altar here with the inscription TO THE UNKNOWN GOD",
        "answer": "Athens",
-       "ref": "Acts 17:23",
+       "ref": "Acts 17:22-23",
        "from": "places:athens",
+       "refNote": "places.json cites 17:23, which does not name the city; 17:22 does",
        "proofs": [
-        {
-         "b": 44,
-         "c": 17,
-         "v": 23,
-         "needles": [
-          "an altar with this inscription, TO THE UNKNOWN GOD"
-         ]
-        },
         {
          "b": 44,
          "c": 17,
@@ -2137,6 +2138,14 @@
           "Paul stood",
           "Ye men of Athens"
          ]
+        },
+        {
+         "b": 44,
+         "c": 17,
+         "v": 23,
+         "needles": [
+          "an altar with this inscription, TO THE UNKNOWN GOD"
+         ]
         }
        ]
       },
@@ -2144,9 +2153,19 @@
        "value": 4,
        "clue": "A great earthquake shook the prison here, and all the doors were opened",
        "answer": "Philippi",
-       "ref": "Acts 16:26",
+       "ref": "Acts 16:12, 26",
        "from": "places:philippi",
+       "refNote": "places.json cites 16:26, which does not name the city; 16:12 does",
        "proofs": [
+        {
+         "b": 44,
+         "c": 16,
+         "v": 12,
+         "needles": [
+          "to Philippi",
+          "in that city abiding certain days"
+         ]
+        },
         {
          "b": 44,
          "c": 16,
@@ -2156,15 +2175,6 @@
           "the foundations of the prison were shaken",
           "all the doors were opened"
          ]
-        },
-        {
-         "b": 44,
-         "c": 16,
-         "v": 12,
-         "needles": [
-          "to Philippi",
-          "in that city abiding certain days"
-         ]
         }
        ]
       },
@@ -2172,9 +2182,18 @@
        "value": 5,
        "clue": "Here Paul saw a vision of a man of Macedonia praying, “Come over into Macedonia, and help us”",
        "answer": "Troas",
-       "ref": "Acts 16:9",
+       "ref": "Acts 16:8-9",
        "from": "places:troas",
+       "refNote": "places.json cites 16:9, which does not name the town; 16:8 does",
        "proofs": [
+        {
+         "b": 44,
+         "c": 16,
+         "v": 8,
+         "needles": [
+          "came down to Troas"
+         ]
+        },
         {
          "b": 44,
          "c": 16,
@@ -2183,14 +2202,6 @@
           "a vision appeared to Paul in the night",
           "a man of Macedonia",
           "Come over into Macedonia, and help us"
-         ]
-        },
-        {
-         "b": 44,
-         "c": 16,
-         "v": 8,
-         "needles": [
-          "came down to Troas"
          ]
         }
        ]
@@ -2202,6 +2213,24 @@
      "tiles": [
       {
        "value": 1,
+       "clue": "In which river was Jesus baptized by John?",
+       "answer": "The Jordan",
+       "ref": "Mark 1:9",
+       "from": "bible-questions:24",
+       "proofs": [
+        {
+         "b": 41,
+         "c": 1,
+         "v": 9,
+         "needles": [
+          "Jesus came",
+          "baptized of John in Jordan"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
        "clue": "Which of Jacob’s sons did he love more than the others, making him a special robe?",
        "answer": "Joseph",
        "ref": "Genesis 35:10; 37:1-3",
@@ -2227,7 +2256,7 @@
        ]
       },
       {
-       "value": 2,
+       "value": 3,
        "clue": "Which Philistine champion from Gath challenged the armies of Israel?",
        "answer": "Goliath",
        "ref": "1 Samuel 17:4-10",
@@ -2252,42 +2281,7 @@
        ]
       },
       {
-       "value": 3,
-       "clue": "In which river was Jesus baptized by John?",
-       "answer": "The Jordan",
-       "ref": "Mark 1:9",
-       "from": "bible-questions:24",
-       "proofs": [
-        {
-         "b": 41,
-         "c": 1,
-         "v": 9,
-         "needles": [
-          "Jesus came",
-          "baptized of John in Jordan"
-         ]
-        }
-       ]
-      },
-      {
        "value": 4,
-       "clue": "Which prophet went up to heaven in a whirlwind?",
-       "answer": "Elijah",
-       "ref": "2 Kings 2:11",
-       "from": "bible-questions:13",
-       "proofs": [
-        {
-         "b": 12,
-         "c": 2,
-         "v": 11,
-         "needles": [
-          "Elijah went up by a whirlwind into heaven"
-         ]
-        }
-       ]
-      },
-      {
-       "value": 5,
        "clue": "On which mountain did the Lord give Moses two tablets of stone?",
        "answer": "Mount Sinai (Horeb)",
        "ref": "Exodus 31:18",
@@ -2308,6 +2302,23 @@
          "v": 2,
          "needles": [
           "made a covenant with us in Horeb"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 5,
+       "clue": "Which prophet went up to heaven in a whirlwind?",
+       "answer": "Elijah",
+       "ref": "2 Kings 2:11",
+       "from": "bible-questions:13",
+       "proofs": [
+        {
+         "b": 12,
+         "c": 2,
+         "v": 11,
+         "needles": [
+          "Elijah went up by a whirlwind into heaven"
          ]
         }
        ]
@@ -2336,8 +2347,8 @@
       },
       {
        "value": 2,
-       "clue": "“Be still, and know that I am ___”",
-       "answer": "God",
+       "clue": "“Be ___, and know that I am God”",
+       "answer": "Still",
        "ref": "Psalm 46:10",
        "from": "new",
        "proofs": [
@@ -2863,18 +2874,10 @@
        "value": 5,
        "clue": "The Lord appeared again here, and revealed himself to Samuel by his word",
        "answer": "Shiloh",
-       "ref": "1 Samuel 3:10",
+       "ref": "1 Samuel 3:21",
        "from": "places:shiloh",
+       "refNote": "places.json cites 3:10, the night Samuel was called; the clue is 3:21",
        "proofs": [
-        {
-         "b": 9,
-         "c": 3,
-         "v": 10,
-         "needles": [
-          "the Lord came, and stood, and called",
-          "Samuel"
-         ]
-        },
         {
          "b": 9,
          "c": 3,
@@ -3310,6 +3313,24 @@
      "tiles": [
       {
        "value": 1,
+       "clue": "How many were sealed of all the tribes of the children of Israel?",
+       "answer": "144,000",
+       "ref": "Revelation 7:4",
+       "from": "numbers:sealed-in-revelation",
+       "says": "an hundred and forty and four thousand",
+       "proofs": [
+        {
+         "b": 66,
+         "c": 7,
+         "v": 4,
+         "needles": [
+          "there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel"
+         ]
+        }
+       ]
+      },
+      {
+       "value": 2,
        "clue": "In Noah’s day, for how many days and nights was the rain upon the earth?",
        "answer": "40",
        "ref": "Genesis 7:12",
@@ -3335,37 +3356,19 @@
        ]
       },
       {
-       "value": 2,
-       "clue": "How many were sealed of all the tribes of the children of Israel?",
-       "answer": "144,000",
-       "ref": "Revelation 7:4",
-       "from": "numbers:sealed-in-revelation",
-       "says": "an hundred and forty and four thousand",
-       "proofs": [
-        {
-         "b": 66,
-         "c": 7,
-         "v": 4,
-         "needles": [
-          "there were sealed an hundred and forty and four thousand of all the tribes of the children of Israel"
-         ]
-        }
-       ]
-      },
-      {
        "value": 3,
-       "clue": "How old was Moses when he died?",
-       "answer": "120",
-       "ref": "Deuteronomy 34:7",
-       "from": "numbers:moses-age",
-       "says": "an hundred and twenty",
+       "clue": "How many years did Isaac live?",
+       "answer": "180",
+       "ref": "Genesis 35:28",
+       "from": "numbers:isaac-age",
+       "says": "an hundred and fourscore",
        "proofs": [
         {
-         "b": 5,
-         "c": 34,
-         "v": 7,
+         "b": 1,
+         "c": 35,
+         "v": 28,
          "needles": [
-          "Moses was an hundred and twenty years old when he died"
+          "the days of Isaac were an hundred and fourscore years"
          ]
         }
        ]
@@ -3468,18 +3471,10 @@
        "value": 3,
        "clue": "Paul came here from Athens and wrought with Aquila and Priscilla, for they were tentmakers",
        "answer": "Corinth",
-       "ref": "Acts 18:3",
+       "ref": "Acts 18:1-3",
        "from": "places:corinth",
+       "refNote": "places.json cites 18:3, which does not name the city; 18:1 does",
        "proofs": [
-        {
-         "b": 44,
-         "c": 18,
-         "v": 3,
-         "needles": [
-          "he abode with them, and wrought",
-          "they were tentmakers"
-         ]
-        },
         {
          "b": 44,
          "c": 18,
@@ -3496,6 +3491,15 @@
           "Aquila",
           "Priscilla"
          ]
+        },
+        {
+         "b": 44,
+         "c": 18,
+         "v": 3,
+         "needles": [
+          "he abode with them, and wrought",
+          "they were tentmakers"
+         ]
         }
        ]
       },
@@ -3503,23 +3507,24 @@
        "value": 4,
        "clue": "Here Paul was stoned and drawn out of the city, supposed to be dead",
        "answer": "Lystra",
-       "ref": "Acts 14:19",
+       "ref": "Acts 14:8, 19",
        "from": "places:lystra",
+       "refNote": "places.json cites 14:19, which does not name the city; 14:8 does",
        "proofs": [
-        {
-         "b": 44,
-         "c": 14,
-         "v": 19,
-         "needles": [
-          "having stoned Paul, drew him out of the city, supposing he had been dead"
-         ]
-        },
         {
          "b": 44,
          "c": 14,
          "v": 8,
          "needles": [
           "at Lystra"
+         ]
+        },
+        {
+         "b": 44,
+         "c": 14,
+         "v": 19,
+         "needles": [
+          "having stoned Paul, drew him out of the city, supposing he had been dead"
          ]
         }
        ]

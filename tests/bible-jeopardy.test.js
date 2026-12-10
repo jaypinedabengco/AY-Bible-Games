@@ -72,7 +72,7 @@ const numeric = (a) => /^[\d,]+$/.test(a);
 const WORDS = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
   eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
   sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40,
-  fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+  fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, threescore: 60, fourscore: 80 };
 function kjvNumber(words) {
   let total = 0;
   let current = 0;
@@ -92,6 +92,22 @@ function firstVerse(ref) {
   const m = /^((?:\d )?[A-Za-z ]+?) (\d+)(?::(\d+))?/.exec(ref);
   const book = BOOK_NAMES[m[1]] || m[1];
   return m[3] ? { book, c: +m[2], v: +m[3] } : { book, c: 1, v: +m[2] };   // "3 John 2"
+}
+// Every verse a ref names: "Acts 17:10-11", "Acts 16:12, 26", "Exodus 4:14-16; 4:30".
+// A range across chapters is not expanded (its length is not known here).
+function refVerses(ref) {
+  const m = /^((?:\d )?[A-Za-z ]+?) (.+)$/.exec(ref);
+  const book = BOOK_NAMES[m[1]] || m[1];
+  const out = [];
+  let c = null;
+  m[2].split(/[;,]\s*/).forEach((part) => {
+    const [from, to] = part.split('-');
+    let v;
+    if (from.indexOf(':') !== -1) { [c, v] = from.split(':').map(Number); } else { v = Number(from); }
+    if (to && to.indexOf(':') !== -1) { throw new Error('a range across chapters: ' + ref); }
+    for (let x = v; x <= (to ? Number(to) : v); x += 1) { out.push({ book, c, v: x }); }
+  });
+  return out;
 }
 
 test('the committed deck is exactly what the generator produces', () => {
@@ -148,11 +164,36 @@ test('every tile cites, as a KJV proof, the first verse of its own reference', (
   });
 });
 
-test('every form of every answer is in the tile\'s own proofs, as a whole word', () => {
+test('every form of every answer is in the tile\'s own needles, as a whole word', () => {
+  // In a NEEDLE, not just somewhere in the verse: a needle is the words chosen
+  // to prove the clue, so a wrong name that merely appears in a proof verse
+  // (Israel in 1 Kings 6:1, for Solomon) does not pass.
   tiles().filter((t) => !numeric(t.answer)).forEach((t) => {
-    const texts = t.proofs.map(textOf);
-    forms(t.answer).forEach((f) => assert.ok(texts.some((x) => hasWord(x, f)),
-      t.where + ': "' + f + '" is in none of its verses'));
+    const needles = [];
+    t.proofs.forEach((p) => p.needles.forEach((n) => needles.push(n)));
+    forms(t.answer).forEach((f) => assert.ok(needles.some((x) => hasWord(x, f)),
+      t.where + ': "' + f + '" is in none of its needles'));
+  });
+});
+
+test('a ref read the way a youth would read it: every verse a ref names is one of the tile\'s KJV proofs', () => {
+  assert.deepEqual(refVerses('Acts 16:12, 26').map((r) => r.v), [12, 26]);
+  assert.deepEqual(refVerses('Exodus 4:14-16; 4:30').map((r) => r.c + ':' + r.v), ['4:14', '4:15', '4:16', '4:30']);
+  tiles().filter((t) => t.refNote).forEach((t) => {
+    refVerses(t.ref).forEach((r) => assert.ok(t.proofs.some((p) => !p.t && p.c === r.c && p.v === r.v
+      && verses[key(p.t, p.b, p.c, p.v)].book === r.book), t.where + ': ' + r.c + ':' + r.v + ' of ' + t.ref + ' is not a proof'));
+  });
+});
+
+test('no answer is named in another clue on its board', () => {
+  doc.boards.forEach((b, bi) => {
+    const all = [];
+    b.categories.forEach((c) => c.tiles.forEach((t) => all.push({ c: c.name, t })));
+    all.forEach((x) => all.forEach((y) => {
+      if (x === y || numeric(x.t.answer)) { return; }
+      forms(x.t.answer).forEach((f) => assert.ok(!hasWord(y.t.clue, f),
+        'board ' + (bi + 1) + ': "' + f + '" (' + x.c + ' ' + x.t.value + ') is named in ' + y.c + ' ' + y.t.value));
+    }));
   });
 });
 
@@ -210,10 +251,17 @@ test('a fact taken from the repo matches where it was taken from', () => {
   const qs = loadDeck(path.join(ROOT, 'games', 'who-said-it', 'deck.js')).puzzles;
   const en = (p) => p.variants.filter((v) => v.lang !== 'fil')[0];
   const seen = {};
+  // A tile shows its source's verse, unless the source's verse is not where
+  // the fact is (or does not name the answer): then it carries a refNote
+  // saying why, and every verse of its own ref is a proof (checked above).
+  const sameRef = (t, verse) => {
+    if (t.refNote) { assert.notEqual(t.ref, verse, t.where + ': a refNote on a ref that did not change'); }
+    else { assert.equal(t.ref, verse, t.where); }
+  };
   tiles().forEach((t) => {
     const [kind, id] = t.from.split(':');
     seen[kind] = (seen[kind] || 0) + 1;
-    if (kind === 'new') { return; }
+    if (kind === 'new') { assert.ok(!t.refNote, t.where + ': a refNote with no source'); return; }
     if (kind === 'bible-questions') {
       const q = bq[Number(id)];
       assert.deepEqual([t.clue, t.answer, t.ref], [q.question, q.answer, q.ref], t.where);
@@ -221,17 +269,17 @@ test('a fact taken from the repo matches where it was taken from', () => {
       const n = numbers.filter((x) => x.id === id)[0];
       assert.ok(n, t.where + ': no number ' + id);
       assert.equal(Number(t.answer.replace(/,/g, '')), n.value, t.where);
-      assert.equal(t.ref, n.verse, t.where);
+      sameRef(t, n.verse);
     } else if (kind === 'places') {
       const pl = places.filter((x) => x.id === id)[0];
       assert.ok(pl, t.where + ': no place ' + id);
       assert.ok(pl.label.indexOf(t.answer.toUpperCase()) !== -1, t.where + ': ' + pl.label);
-      assert.equal(t.ref, pl.verse, t.where);
+      sameRef(t, pl.verse);
     } else if (kind === 'who-did-it' || kind === 'who-said-it') {
       const p = (kind === 'who-did-it' ? wd : qs).filter((x) => x.id === id)[0];
       assert.ok(p, t.where + ': no ' + t.from);
       assert.ok(p.answer.indexOf(forms(t.answer)[0].toUpperCase()) !== -1, t.where + ': ' + p.answer);
-      assert.equal(t.ref, en(p).verse, t.where);
+      sameRef(t, en(p).verse);
     } else {
       assert.fail(t.where + ': unknown source ' + t.from);
     }
