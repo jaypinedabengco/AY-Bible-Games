@@ -263,8 +263,21 @@
     });
   }
 
+  // Everything "Ask them all again" forgets for one deck on this device: the
+  // record of what was asked, and anything else that would carry a round over.
+  function roundMemoryKeys(deckId) {
+    var id = deckId || 'deck';
+    return [
+      'asked:' + id,
+      // Bible Jeopardy: the tiles of a board left half-played. Without this a
+      // fresh start would deal that board with its tiles still dark.
+      'jeopardy:' + id,
+    ];
+  }
+
   root.BibleGames = root.BibleGames || {};
   root.BibleGames.gm = {
+    roundMemoryKeys: roundMemoryKeys,
     hashCode: hashCode,
     credentials: credentials,
     matchesLogin: matchesLogin,

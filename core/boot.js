@@ -1052,11 +1052,22 @@
       var key = s.item.puzzle.id + '#' + s.item.puzzle.variants.indexOf(s.item.variant);
       var view = BG.views.viewForItem(s.item, s.stage);
       // A Jeopardy board is a whole evening's worth of play, so it is marked
-      // when it is FINISHED - when its standings show - not when it first
+      // when it is FINISHED - the moment its last answer shows, whether or
+      // not anyone has taken it to its standings yet - not when it first
       // appears. A reload, S, R or O halfway through leaves it unasked, and
       // its tiles (saved below) come back as they were when it is dealt again.
-      var midBoard = view.kind === 'jeopardy' && s.stage === 0;
-      if (!midBoard && !seen.has(key)) {
+      // A finished board is never dealt again, even if the night ends before
+      // its standings: every point on it is already in the night's scores.
+      var unfinished = false;
+      if (view.kind === 'jeopardy' && view.board) {
+        if (!boardStates[view.id]) {
+          boardStates[view.id] = jeopardyRestore(
+            remembers(deck) ? loadJeopardy(deckId)[view.id] : null,
+            view.board.categories.length, view.board.rows);
+        }
+        unfinished = !jeopardyComplete(boardStates[view.id]);
+      }
+      if (!unfinished && !seen.has(key)) {
         seen.add(key);
         // Still tracked WITHIN the evening, so one round does not show the
         // same card twice - only not written down for the next one.
@@ -1069,22 +1080,12 @@
         view = mergeBoard(view, boardStates[id]);
       }
       // Bible Jeopardy: the board's own state, or the night's standings.
-      // Its tiles are saved as they change, for a deck that remembers, and
-      // the record is dropped once the board reaches its standings. A board
-      // saved complete (ArrowLeft back from the standings, then a reload)
-      // comes back fresh: it is only dealt again once its record was cleared.
+      // An unfinished board's tiles are saved as they change, for a deck that
+      // remembers. The record is dropped once the board is finished, and is
+      // not written again when the driver goes back to it from the standings.
       if (view.kind === 'jeopardy') {
-        var keepTiles = remembers(deck);
-        if (view.board) {
-          var bc = view.board.categories.length;
-          var br = view.board.rows;
-          if (!boardStates[view.id]) {
-            var back = jeopardyRestore(keepTiles ? loadJeopardy(deckId)[view.id] : null, bc, br);
-            boardStates[view.id] = jeopardyComplete(back) ? jeopardyFresh(bc, br) : back;
-          }
-          if (keepTiles) { saveJeopardy(deckId, view.id, boardStates[view.id]); }
-        } else if (keepTiles) {
-          saveJeopardy(deckId, view.id, null);
+        if (remembers(deck)) {
+          saveJeopardy(deckId, view.id, unfinished ? boardStates[view.id] : null);
         }
         var showing = Math.max(playCount, T.shown(night));
         view = jeopardyMerge(view, boardStates[view.id], {

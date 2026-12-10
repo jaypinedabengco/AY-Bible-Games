@@ -496,7 +496,11 @@
           b.textContent = 'Tap again to forget all ' + n;
           return;
         }
-        try { localStorage.removeItem(askedKey(deckId)); } catch (e) { /* private */ }
+        try {
+          BibleGames.gm.roundMemoryKeys(deckId).forEach(function (k) {
+            localStorage.removeItem(k);
+          });
+        } catch (e) { /* private */ }
         drawAsked();
       });
       askedEl.appendChild(b);

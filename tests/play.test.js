@@ -19,6 +19,7 @@ require('../core/views.js');
 require('../core/images.js');
 require('../core/controls.js');
 require('../core/boot.js');
+require('../core/gm.js');
 const BG = globalThis.BibleGames;
 
 function makeDom() {
@@ -196,10 +197,15 @@ const boardDeck = () => ({
 });
 
 test('S, S, Space: one legend, one back link, one game listening', async () => {
-  await page(whisperDeck(3), async ({ doc, press, count, renders, host }) => {
+  await page(whisperDeck(3), async ({ doc, press, count, renders, host, mem }) => {
     press(' ');
     await flush();
     assert.equal(count('legend'), 1);
+    // Every game but Bible Jeopardy marks its puzzle asked the moment its
+    // FIRST screen shows, so a round left at once still does not repeat it.
+    assert.equal(renders[renders.length - 1].meta.stage, 0);
+    assert.deepEqual(JSON.parse(mem['asked:test-whisper']), ['pd-01#0'],
+      'the first screen is marked asked when it appears');
     press('s');
     press('s');
     await flush();
@@ -599,5 +605,103 @@ test('Bible Jeopardy: a reload, S, R or O halfway through a board keeps it unask
     env.press('Home');
     assert.deepEqual(view().grid.tiles.filter((t) => t.used).map((t) => t.index), [0, 5],
       'Home keeps a board half-played as it was');
+  }, mem);
+});
+
+// Every tile of the first board, each given to team A: 1+2+(3 doubled)+4+5
+// and 1+2+3+4+5 is 33.
+function finishBoard(env) {
+  const { view, click } = jeopardyHelpers(env);
+  for (let i = 0; i < 10; i += 1) {
+    click(i);
+    while (view().phase !== 'answer') { env.press(' '); }
+    env.press('a');
+    env.press(' ');
+  }
+  assert.equal(view().complete, true);
+}
+
+test('Bible Jeopardy: a board finished but never taken to its standings is asked, and never dealt again to be scored twice', async () => {
+  const usedOn = (env, id) => env.renders.filter((r) => r.view.id === id && r.view.grid)
+    .map((r) => r.view.grid.tiles.filter((t) => t.used).length);
+  // The night ends on the finished board: a reload before Space.
+  const mem = {};
+  await page(jeopardyDeck(), async (env) => {
+    env.press(' ');
+    await flush();
+    finishBoard(env);
+    assert.deepEqual(jeopardyHelpers(env).scores(), [33, 0]);
+    assert.ok(JSON.parse(mem['asked:test-jeopardy']).indexOf('bj-01#0') !== -1,
+      'asked the moment its last answer shows');
+    assert.equal(JSON.parse(mem['jeopardy:test-jeopardy'] || '{}')['bj-01'], undefined,
+      'and its saved tiles dropped');
+    env.press(' ');                              // the standings still show on Space
+    assert.equal(jeopardyHelpers(env).stage(), 1);
+    env.press('ArrowLeft');                      // back to the finished board...
+    assert.equal(jeopardyHelpers(env).view().complete, true);
+    assert.equal(JSON.parse(mem['jeopardy:test-jeopardy'] || '{}')['bj-01'], undefined,
+      '...which is not saved again');
+  }, mem);
+  await page(jeopardyDeck(), async (env) => {      // the reload
+    env.press(' ');
+    await flush();
+    const { view, play, scores } = jeopardyHelpers(env);
+    assert.equal(view().id, 'bj-02', 'the finished board is not dealt again');
+    env.press('o');                              // deck order: board 1 first, were it unasked
+    await flush();
+    assert.equal(view().id, 'bj-02');
+    play(0);
+    assert.deepEqual(scores(), [33, 0], 'nothing scored twice');
+    assert.deepEqual(usedOn(env, 'bj-01'), [], 'bj-01 never painted after the reload');
+  }, mem);
+  // S before Space, the same evening.
+  await page(jeopardyDeck(), async (env) => {
+    env.press(' ');
+    await flush();
+    finishBoard(env);
+    env.press('s');
+    await flush();
+    env.press(' ');
+    await flush();
+    assert.equal(jeopardyHelpers(env).view().id, 'bj-02', 'S: the finished board is not dealt again');
+    assert.deepEqual(jeopardyHelpers(env).scores(), [33, 0]);
+  });
+});
+
+test('Bible Jeopardy: the game master\'s "Ask them all again" forgets half-played boards too, so a fresh start is fresh', async () => {
+  const mem = {};
+  await page(jeopardyDeck(), async (env) => {
+    env.press(' ');
+    await flush();
+    finishBoard(env);                            // bj-01 asked
+    env.press(' ');
+    env.press(' ');
+    await flush();
+    env.press('Enter');
+    await flush();
+    const { view, play } = jeopardyHelpers(env);
+    assert.equal(view().id, 'bj-02');
+    play(3);                                     // bj-02 half-played and saved
+    assert.ok(JSON.parse(mem['jeopardy:test-jeopardy'])['bj-02']);
+  }, mem);
+  BG.gm.roundMemoryKeys('test-jeopardy').forEach((k) => { delete mem[k]; });
+  await page(jeopardyDeck(), async (env) => {
+    env.press(' ');
+    await flush();
+    const { view } = jeopardyHelpers(env);
+    assert.equal(view().id, 'bj-01', 'nothing asked any more: deck order again');
+    assert.equal(view().grid.tiles.filter((t) => t.used).length, 0, 'bj-01 fresh');
+  }, mem);
+  // bj-02 is the one that was half-played: deal it by itself and look.
+  const two = jeopardyDeck();
+  two.puzzles = two.puzzles.slice(1);
+  BG.gm.roundMemoryKeys('test-jeopardy').forEach((k) => { delete mem[k]; });
+  await page(two, async (env) => {
+    env.press(' ');
+    await flush();
+    const { view } = jeopardyHelpers(env);
+    assert.equal(view().id, 'bj-02');
+    assert.equal(view().grid.tiles.filter((t) => t.used).length, 0,
+      'the half-played board comes back with no tile dark');
   }, mem);
 });
