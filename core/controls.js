@@ -7,6 +7,8 @@
  *
  * 1-8 reveal an answer on a Top Answers board and X marks a wrong guess.
  *
+ * On a Bible Jeopardy board the arrows move a cursor and Enter opens a tile -
+ * see GRID_KEYS, which only that game answers to.
  * P plays a hymn's notes again (Name That Hymn).
  *
  * A to E score a point for that team and Backspace takes the last one
@@ -64,11 +66,35 @@
   // Cmd+P and Ctrl+P stay the browser's print.
   STEP_ASIDE.replay = true;
 
+  // ---- Bible Jeopardy ----
+  // The keys that move round a board of tiles. They are NOT in KEYS, so
+  // actionFor - the table every game has always played by - is exactly as it
+  // was: Enter and the arrows are still unbound there. They answer only
+  // through actionForEvent, and attach() acts only on an action the game
+  // supplies, which only a game with a grid does. ArrowLeft stays 'back' in
+  // KEYS; a game with a grid decides for itself that back, on the grid, is
+  // one tile to the left. Every one steps aside for a modifier: Alt+Arrow and
+  // Cmd+Arrow are the browser's history and scrolling.
+  var GRID_KEYS = {
+    'arrowup': 'gridUp',
+    'arrowdown': 'gridDown',
+    'arrowright': 'gridRight',
+    'enter': 'gridOpen',
+  };
+
+  function gridActionFor(key) {
+    return GRID_KEYS[String(key).toLowerCase()] || null;
+  }
+
   function actionForEvent(e) {
     var name = actionFor(e.key);
     if (name && (e.metaKey || e.ctrlKey || e.altKey)
         && (STEP_ASIDE[name] || name.indexOf('reveal') === 0)) {
       return null;
+    }
+    if (!name) {
+      var grid = gridActionFor(e.key);
+      if (grid && !(e.metaKey || e.ctrlKey || e.altKey)) { return grid; }
     }
     return name;
   }
@@ -90,7 +116,9 @@
   // moved the screen on by itself, and A, B and C scored into a night that
   // had since been cleared.
   function attach(host, actions) {
-    function onClick() { actions.advance(); }
+    // The click is handed on: a board of tiles needs to know WHICH tile was
+    // clicked. Every other game's advance ignores it.
+    function onClick(e) { actions.advance(e); }
     function onKey(e) {
       var name = actionForEvent(e);
       if (!name || !actions[name]) { return; }
@@ -109,6 +137,7 @@
   root.BibleGames.controls = {
     actionFor: actionFor,
     actionForEvent: actionForEvent,
+    gridActionFor: gridActionFor,
     attach: attach,
     toggleFullscreen: toggleFullscreen,
   };

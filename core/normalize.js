@@ -18,7 +18,9 @@
                       // ---- Name That Hymn ----
                       'notes', 'bpm', 'number', 'firstLine', 'music',
                       // ---- Two Truths and a Lie + Bible Taboo ----
-                      'statements', 'lie', 'banned'];
+                      'statements', 'lie', 'banned',
+                      // ---- Bible Jeopardy ----
+                      'categories', 'double'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -62,6 +64,12 @@
       // failure `kind` had.
       book: v.book || null,
       bookPlace: v.bookPlace || null,
+      // ---- Bible Jeopardy ----
+      // The board's columns, each { name, tiles: [{ value, clue, answer, ref }] },
+      // and which tile is the Double, { category (1-based), value }. Dropped
+      // here, every board is empty - the same silent failure `kind` had.
+      categories: v.categories || null,
+      double: v.double || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,

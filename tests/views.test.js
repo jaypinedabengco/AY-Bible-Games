@@ -1092,6 +1092,9 @@ function probeFor(kind) {
     truths: { variants: [{ type: 'truths', lie: 3, statements: [{ text: 'A', ref: 'John 1:1' },
       { text: 'B', ref: 'John 1:2' }, { text: 'C', ref: 'John 1:3' }] }] },
     taboo: { variants: [{ type: 'taboo', category: 'Object', banned: ['B', 'C', 'D', 'E'] }] },
+    // ---- Bible Jeopardy ----
+    jeopardy: { variants: [{ type: 'jeopardy', double: { category: 1, value: 2 },
+      categories: [{ name: 'C', tiles: [1, 2, 3, 4, 5].map((value) => ({ value, clue: 'Q' + value, answer: 'A' + value, ref: 'R' })) }] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
