@@ -13,6 +13,10 @@
                       'extent', 'at', 'kind', 'group',
                       'lang', 'answer', 'ref', 'flag', 'spoken', 'weight', 'difficulty',
                       'category', 'seconds', 'check', 'answers', 'alsoRight',
+                      // ---- Disappearing Verse + Sword Drill ----
+                      'book', 'bookPlace',
+                      // ---- Name That Hymn ----
+                      'notes', 'bpm', 'number', 'firstLine', 'music',
                       // ---- Two Truths and a Lie + Bible Taboo ----
                       'statements', 'lie', 'banned'];
 
@@ -51,6 +55,13 @@
       // only, so a right answer is not marked wrong. Dropped here, the Game
       // Master page quietly loses them - the same silent failure `kind` had.
       alsoRight: v.alsoRight || null,
+      // ---- Disappearing Verse + Sword Drill ----
+      // Sword Drill: a book card's book, in the language of the card, and where
+      // it sits ({ testament, position, previous, next }). Dropped here, every
+      // book card turns into a verse card with no verse - the same silent
+      // failure `kind` had.
+      book: v.book || null,
+      bookPlace: v.bookPlace || null,
       quote: v.quote || null,
       verse: v.verse || null,
       clue: v.clue || null,
@@ -72,6 +83,16 @@
         : v.spoken !== false,
       weight: v.weight === undefined ? 1 : v.weight,
       difficulty: v.difficulty || puzzleDifficulty || 2,
+      // ---- Name That Hymn ----
+      // The notes it plays ([MIDI pitch, quarter notes], null pitch a rest) and
+      // their tempo; its number in the hymnal and the first line, shown at the
+      // answer; and the tune's credit, for the Game Master. Dropped here, every
+      // hymn is silent - the same silent failure `kind` had.
+      notes: v.notes || null,
+      bpm: v.bpm || null,
+      number: v.number || null,
+      firstLine: v.firstLine || null,
+      music: v.music || null,
       // ---- Two Truths and a Lie + Bible Taboo ----
       // Two Truths: the three statements, each { text, ref, fix }, and which of
       // them (1-3) is the lie. Bible Taboo: the four words the describer may

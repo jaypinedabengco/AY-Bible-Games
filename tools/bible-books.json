@@ -1,0 +1,338 @@
+{
+ "sources": {
+  "en": "King James Version (getBible: kjv)",
+  "fil": "Ang Dating Biblia (1905) (getBible: tagalog)"
+ },
+ "books": [
+  {
+   "number": 1,
+   "en": "Genesis",
+   "fil": "Genesis"
+  },
+  {
+   "number": 2,
+   "en": "Exodus",
+   "fil": "Exodo"
+  },
+  {
+   "number": 3,
+   "en": "Leviticus",
+   "fil": "Levitico"
+  },
+  {
+   "number": 4,
+   "en": "Numbers",
+   "fil": "Mga Bilang"
+  },
+  {
+   "number": 5,
+   "en": "Deuteronomy",
+   "fil": "Deuteronomio"
+  },
+  {
+   "number": 6,
+   "en": "Joshua",
+   "fil": "Josue"
+  },
+  {
+   "number": 7,
+   "en": "Judges",
+   "fil": "Mga Hukom"
+  },
+  {
+   "number": 8,
+   "en": "Ruth",
+   "fil": "Ruth"
+  },
+  {
+   "number": 9,
+   "en": "1 Samuel",
+   "fil": "1 Samuel"
+  },
+  {
+   "number": 10,
+   "en": "2 Samuel",
+   "fil": "2 Samuel"
+  },
+  {
+   "number": 11,
+   "en": "1 Kings",
+   "fil": "1 Mga Hari"
+  },
+  {
+   "number": 12,
+   "en": "2 Kings",
+   "fil": "2 Mga Hari"
+  },
+  {
+   "number": 13,
+   "en": "1 Chronicles",
+   "fil": "1 Mga Cronica"
+  },
+  {
+   "number": 14,
+   "en": "2 Chronicles",
+   "fil": "2 Mga Cronica"
+  },
+  {
+   "number": 15,
+   "en": "Ezra",
+   "fil": "Ezra"
+  },
+  {
+   "number": 16,
+   "en": "Nehemiah",
+   "fil": "Nehemias"
+  },
+  {
+   "number": 17,
+   "en": "Esther",
+   "fil": "Ester"
+  },
+  {
+   "number": 18,
+   "en": "Job",
+   "fil": "Job"
+  },
+  {
+   "number": 19,
+   "en": "Psalms",
+   "fil": "Mga Awit"
+  },
+  {
+   "number": 20,
+   "en": "Proverbs",
+   "fil": "Mga Kawikaan"
+  },
+  {
+   "number": 21,
+   "en": "Ecclesiastes",
+   "fil": "Mangangaral"
+  },
+  {
+   "number": 22,
+   "en": "Song of Solomon",
+   "fil": "Awit ni Solomon"
+  },
+  {
+   "number": 23,
+   "en": "Isaiah",
+   "fil": "Isaias"
+  },
+  {
+   "number": 24,
+   "en": "Jeremiah",
+   "fil": "Jeremias"
+  },
+  {
+   "number": 25,
+   "en": "Lamentations",
+   "fil": "Mga Panaghoy"
+  },
+  {
+   "number": 26,
+   "en": "Ezekiel",
+   "fil": "Ezekiel"
+  },
+  {
+   "number": 27,
+   "en": "Daniel",
+   "fil": "Daniel"
+  },
+  {
+   "number": 28,
+   "en": "Hosea",
+   "fil": "Oseas"
+  },
+  {
+   "number": 29,
+   "en": "Joel",
+   "fil": "Joel"
+  },
+  {
+   "number": 30,
+   "en": "Amos",
+   "fil": "Amos"
+  },
+  {
+   "number": 31,
+   "en": "Obadiah",
+   "fil": "Obadias"
+  },
+  {
+   "number": 32,
+   "en": "Jonah",
+   "fil": "Jonas"
+  },
+  {
+   "number": 33,
+   "en": "Micah",
+   "fil": "Mikas"
+  },
+  {
+   "number": 34,
+   "en": "Nahum",
+   "fil": "Nahum"
+  },
+  {
+   "number": 35,
+   "en": "Habakkuk",
+   "fil": "Habacuc"
+  },
+  {
+   "number": 36,
+   "en": "Zephaniah",
+   "fil": "Zefanias"
+  },
+  {
+   "number": 37,
+   "en": "Haggai",
+   "fil": "Hagai"
+  },
+  {
+   "number": 38,
+   "en": "Zechariah",
+   "fil": "Zacarias"
+  },
+  {
+   "number": 39,
+   "en": "Malachi",
+   "fil": "Malachias"
+  },
+  {
+   "number": 40,
+   "en": "Matthew",
+   "fil": "Mateo"
+  },
+  {
+   "number": 41,
+   "en": "Mark",
+   "fil": "Marcos"
+  },
+  {
+   "number": 42,
+   "en": "Luke",
+   "fil": "Lucas"
+  },
+  {
+   "number": 43,
+   "en": "John",
+   "fil": "Juan"
+  },
+  {
+   "number": 44,
+   "en": "Acts",
+   "fil": "Mga Gawa"
+  },
+  {
+   "number": 45,
+   "en": "Romans",
+   "fil": "Mga Romano"
+  },
+  {
+   "number": 46,
+   "en": "1 Corinthians",
+   "fil": "1 Mga Corinto"
+  },
+  {
+   "number": 47,
+   "en": "2 Corinthians",
+   "fil": "2 Mga Corinto"
+  },
+  {
+   "number": 48,
+   "en": "Galatians",
+   "fil": "Mga Taga-Galacia"
+  },
+  {
+   "number": 49,
+   "en": "Ephesians",
+   "fil": "Mga Efeso"
+  },
+  {
+   "number": 50,
+   "en": "Philippians",
+   "fil": "Mga Taga-Filipos"
+  },
+  {
+   "number": 51,
+   "en": "Colossians",
+   "fil": "Mga Taga-Colosas"
+  },
+  {
+   "number": 52,
+   "en": "1 Thessalonians",
+   "fil": "1 Mga Taga-Tesalonica"
+  },
+  {
+   "number": 53,
+   "en": "2 Thessalonians",
+   "fil": "2 Mga Taga-Tesalonica"
+  },
+  {
+   "number": 54,
+   "en": "1 Timothy",
+   "fil": "1 Timoteo"
+  },
+  {
+   "number": 55,
+   "en": "2 Timothy",
+   "fil": "2 Timoteo"
+  },
+  {
+   "number": 56,
+   "en": "Titus",
+   "fil": "Tito"
+  },
+  {
+   "number": 57,
+   "en": "Philemon",
+   "fil": "Filemon"
+  },
+  {
+   "number": 58,
+   "en": "Hebrews",
+   "fil": "Mga Hebreo"
+  },
+  {
+   "number": 59,
+   "en": "James",
+   "fil": "Santiago"
+  },
+  {
+   "number": 60,
+   "en": "1 Peter",
+   "fil": "1 Pedro"
+  },
+  {
+   "number": 61,
+   "en": "2 Peter",
+   "fil": "2 Pedro"
+  },
+  {
+   "number": 62,
+   "en": "1 John",
+   "fil": "1 Juan"
+  },
+  {
+   "number": 63,
+   "en": "2 John",
+   "fil": "2 Juan"
+  },
+  {
+   "number": 64,
+   "en": "3 John",
+   "fil": "3 Juan"
+  },
+  {
+   "number": 65,
+   "en": "Jude",
+   "fil": "Judas"
+  },
+  {
+   "number": 66,
+   "en": "Revelation of John",
+   "fil": "Pahayag"
+  }
+ ]
+}

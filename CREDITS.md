@@ -163,3 +163,34 @@ adds the line.
 
 Both notices are shown at the foot of the screen, for whichever language is
 being played, from the `credits` field in the deck.
+
+## Hymns
+
+Name That Hymn plays the opening of 28 hymns. Every one is in the public
+domain, tune and words: published before 1929, by a composer, author and
+translator who died more than seventy years ago. The test suite checks that
+from each score's own dates.
+
+- **Melodies:** the [Open Hymnal Project](https://openhymnal.org/)'s ABC
+  scores (`https://openhymnal.org/Abc/<name>.abc`), each marked "copyright:
+  public domain"; the project places its own work in the public domain
+  ([copying](https://openhymnal.org/copying.html)). The scores are committed
+  in `tools/name-that-hymn-source/` and converted by `tools/abc-melody.js`.
+- **Titles, numbers and first lines:** the Seventh-day Adventist Hymnal
+  (1985), from the Advent Hymnals project's copy of its index and hymn pages
+  ([adventHymnals/adventhymnals.github.io](https://github.com/adventHymnals/adventhymnals.github.io)).
+  Only the title, number, credits and the first two lines of verse 1 (the
+  first is shown at the answer; the second ends the phrase where the first is
+  too short) are kept, in `tools/name-that-hymn-source.json`. The texts are
+  public domain.
+- **Tune check:** the Advent Hymnals practice player's data
+  ([adventHymnals/player.adventhymnals.org](https://github.com/adventHymnals/player.adventhymnals.org))
+  is the hymnal's own soprano line. That repository states no licence, so
+  none of its notes are kept. When `tools/fetch-name-that-hymn.js` runs, it
+  compares each Open Hymnal opening with the hymnal's and keeps only how many
+  notes it compared and a SHA-256 fingerprint of the hymnal's opening (each
+  note's step from the first, and each length against the first). The tests
+  take the same fingerprint of the deck's notes, so a hymn whose Open Hymnal
+  tune is not the one the 1985 hymnal prints cannot get in. Nothing from that
+  repository is played or shown: the notes the room hears are the Open
+  Hymnal's.
