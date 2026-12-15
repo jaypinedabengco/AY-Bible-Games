@@ -1082,6 +1082,9 @@ function probeFor(kind) {
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
     whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
     board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
+    // ---- Disappearing Verse + Sword Drill ----
+    fade: { variants: [{ type: 'fade', quote: 'Jesus wept.', verse: 'John 11:35' }] },
+    drill: { variants: [{ type: 'drill', quote: 'Jesus wept.', verse: 'John 11:35' }] },
     // ---- Name That Hymn ----
     hymn: { variants: [{ type: 'hymn', bpm: 100, number: 1, firstLine: 'A',
       notes: [[60, 1], [62, 1], [64, 1], [65, 1], [67, 1], [69, 1], [71, 1], [72, 1], [74, 1], [76, 1]] }] },
