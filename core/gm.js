@@ -131,6 +131,17 @@
       }
       return variant.quote || null;
     }
+    // ---- Name That Hymn ----
+    // A hymn row's working is what lets the Game Master judge a shout: the
+    // number in the hymnal, the first line (a room often sings it rather than
+    // naming the title), and whose tune it is.
+    if (variant.type === 'hymn') {
+      var bits = [];
+      if (variant.number) { bits.push('SDA Hymnal ' + variant.number); }
+      if (variant.firstLine) { bits.push('“' + variant.firstLine + '”'); }
+      if (variant.music) { bits.push('Tune: ' + variant.music); }
+      return bits.length ? bits.join(' · ') : null;
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }
