@@ -1,0 +1,630 @@
+{
+ "sources": {
+  "notes": "The Open Hymnal Project, https://openhymnal.org/ (scores in ABC, https://openhymnal.org/Abc/<file>; copying: https://openhymnal.org/copying.html)",
+  "hymnal": "Advent Hymnals, Seventh-day Adventist Hymnal (1985): https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/index.html",
+  "melodyCheck": "Advent Hymnals practice-player data: https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/<number>.json - not kept. player.notes is how many opening notes were compared; player.opening is the SHA-256 of JSON {steps, lengths}: each note's step in semitones from the first, and each length divided by the first's (rounded to 6 places), the last note's length left out."
+ },
+ "index": {
+  "url": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/index.html",
+  "title": "Seventh-day Adventist Hymnal (1985): all 693 hymns with lyrics | Advent Hymnals",
+  "hymns": 695
+ },
+ "hymns": [
+  {
+   "number": 73,
+   "title": "Holy, Holy, Holy",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-73-holy-holy-holy/index.html",
+   "words": "Reginald Heber",
+   "music": "John B. Dykes",
+   "tune": "Nicaea",
+   "verse1": [
+    "Holy, holy, holy! Lord God Almighty!",
+    "Early in the morning our song shall rise to Thee;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Holy_Holy_Holy-Nicaea.abc",
+    "file": "tools/name-that-hymn-source/Holy_Holy_Holy-Nicaea.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/73.json",
+    "title": "Holy, Holy, Holy",
+    "notes": 11,
+    "opening": "ff983a0d0081e4b9ebf9fca10cddd6de53f43232c7989b866e34bf12da4bf38b"
+   }
+  },
+  {
+   "number": 108,
+   "title": "Amazing Grace",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-108-amazing-grace/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Amazing grace! how sweet the sound,",
+    "That saved a wretch like me!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Amazing_Grace-New_Britain.abc",
+    "file": "tools/name-that-hymn-source/Amazing_Grace-New_Britain.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/108.json",
+    "title": "Amazing Grace",
+    "notes": 16,
+    "opening": "722c43b006a02dddadeba81784f4ffdacb21f02b2a5b70bb9d9e03d8314f2de6"
+   }
+  },
+  {
+   "number": 530,
+   "title": "It Is Well With My Soul",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-530-it-is-well-with-my-soul/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "When peace, like a river, attendeth my way,",
+    "When sorrows like sea billows roll"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/It_Is_Well_With_My_Soul-It_Is_Well-Ville_Du_Havre.abc",
+    "file": "tools/name-that-hymn-source/It_Is_Well_With_My_Soul-It_Is_Well-Ville_Du_Havre.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/530.json",
+    "title": "It Is Well With My Soul",
+    "notes": 12,
+    "opening": "0e4537629716c792f544d0867b51337b1045aaa7347bbbcb3eac112f8c4efa0c"
+   }
+  },
+  {
+   "number": 462,
+   "title": "Blessed Assurance, Jesus Is Mine!",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-462-blessed-assurance-jesus-is-mine/index.html",
+   "words": "Fanny J. Crosby",
+   "music": "Phoebe Palmer Knapp",
+   "tune": "ASSURANCE",
+   "verse1": [
+    "Blessed assurance, Jesus is mine!",
+    "O what a foretaste of glory divine!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Blessed_Assurance-Blessed_Assurance-Assurance.abc",
+    "file": "tools/name-that-hymn-source/Blessed_Assurance-Blessed_Assurance-Assurance.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/462.json",
+    "title": "Blessed Assurance, Jesus Is Mine!",
+    "notes": 19,
+    "opening": "77f62a5bf9791d309f2e0d19b13317497e31fe7559672240ae87bcef075bc53d"
+   }
+  },
+  {
+   "number": 499,
+   "title": "What a Friend We Have in Jesus",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-499-what-a-friend-we-have-in-jesus/index.html",
+   "words": null,
+   "music": null,
+   "tune": "CONVERSE",
+   "verse1": [
+    "What a friend we have in Jesus,",
+    "All our sins and griefs to bear!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/What_A_Friend_We_Have_In_Jesus-untitled.abc",
+    "file": "tools/name-that-hymn-source/What_A_Friend_We_Have_In_Jesus-untitled.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/499.json",
+    "title": "What a Friend We Have in Jesus",
+    "notes": 15,
+    "opening": "e8a90082d8cf5d5ec5bd3758ad36214aead1f9047d35fb54edfc4c49843ce50b"
+   }
+  },
+  {
+   "number": 190,
+   "title": "Jesus Loves Me",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-190-jesus-loves-me/index.html",
+   "words": null,
+   "music": null,
+   "tune": null,
+   "verse1": [
+    "Jesus loves me! this I know,",
+    "For the Bible tells me so;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Jesus_Loves_Me-untitled.abc",
+    "file": "tools/name-that-hymn-source/Jesus_Loves_Me-untitled.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/190.json",
+    "title": "Jesus Loves Me",
+    "notes": 14,
+    "opening": "ee47d37170fe60413f799d4f7b20b25ebcf1d83ad0efbfd438953bbf7c61cff4"
+   }
+  },
+  {
+   "number": 125,
+   "title": "Joy to the World",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-125-joy-to-the-world/index.html",
+   "words": "Isaac Watts",
+   "music": "George F. Handel",
+   "tune": "Antioch",
+   "verse1": [
+    "Joy to the world, the Lord is come!",
+    "Let earth receive her King;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Joy_To_The_World-Antioch.abc",
+    "file": "tools/name-that-hymn-source/Joy_To_The_World-Antioch.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/125.json",
+    "title": "Joy to the World",
+    "notes": 14,
+    "opening": "e314b09bf042d86f41c9d9ea2b3eac93ffce99850184f1e26ccf2c55c51490bd"
+   }
+  },
+  {
+   "number": 143,
+   "title": "Silent Night, Holy Night",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-143-silent-night-holy-night/index.html",
+   "words": "Joseph Mohr",
+   "music": "Franz Gruber",
+   "tune": "Stille Nacht",
+   "verse1": [
+    "Silent night, holy night,",
+    "All is calm, all is bright;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Silent_Night-Stille_Nacht.abc",
+    "file": "tools/name-that-hymn-source/Silent_Night-Stille_Nacht.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/143.json",
+    "title": "Silent Night, Holy Night",
+    "notes": 14,
+    "opening": "33f11ca2fab8d54989cb6f75718e0d10c831ae898435667d460456368b5f54fb"
+   }
+  },
+  {
+   "number": 122,
+   "title": "Hark! the Herald Angels Sing",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-122-hark-the-herald-angels-sing/index.html",
+   "words": "Charles Wesley",
+   "music": "Felix Mendelssohn",
+   "tune": "Mendelssohn",
+   "verse1": [
+    "Hark! the herald angels sing,",
+    "\"Glory to the newborn King:"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Hark_The_Herald_Angels_Sing-Mendelssohn.abc",
+    "file": "tools/name-that-hymn-source/Hark_The_Herald_Angels_Sing-Mendelssohn.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/122.json",
+    "title": "Hark! the Herald Angels Sing",
+    "notes": 15,
+    "opening": "db06623ed9a43dbc0204374d4946dec674bfdfb819ca8d736ef076642d15d035"
+   }
+  },
+  {
+   "number": 229,
+   "title": "All Hail the Power of Jesus' Name",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-229-all-hail-the-power-of-jesus-name/index.html",
+   "words": "Edward Perronet",
+   "music": "Oliver Holden",
+   "tune": "CORONATION",
+   "verse1": [
+    "All hail the power of Jesus' name!",
+    "Let angels prostrate fall;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/All_Hail_The_Power_Of_Jesus_Name-Coronation.abc",
+    "file": "tools/name-that-hymn-source/All_Hail_The_Power_Of_Jesus_Name-Coronation.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/229.json",
+    "title": "All Hail the Power of Jesus' Name",
+    "notes": 14,
+    "opening": "1ffe22f0f3c317ef775ca2a8d9feedb0f9aaa225549dbcf626fd08d67376b806"
+   }
+  },
+  {
+   "number": 334,
+   "title": "Come, Thou Fount of Every Blessing",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-334-come-thou-fount-of-every-blessing/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Come, Thou Fount of every blessing,",
+    "Tune my heart to sing Thy grace;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Come_Thou_Fount-Nettleton.abc",
+    "file": "tools/name-that-hymn-source/Come_Thou_Fount-Nettleton.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/334.json",
+    "title": "Come, Thou Fount of Every Blessing",
+    "notes": 15,
+    "opening": "c3845c4dea36800e9c3fef0c3f08a0c2abd3ebb6c3d195ae9a75c94c36f58dcd"
+   }
+  },
+  {
+   "number": 483,
+   "title": "I Need Thee Every Hour",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-483-i-need-thee-every-hour/index.html",
+   "words": null,
+   "music": null,
+   "tune": "NEED",
+   "verse1": [
+    "I need thee every hour, most gracious Lord;",
+    "no tender voice like thine can peace afford."
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/I_Need_Thee_Every_Hour-I_Need_Thee_Every_Hour.abc",
+    "file": "tools/name-that-hymn-source/I_Need_Thee_Every_Hour-I_Need_Thee_Every_Hour.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/483.json",
+    "title": "I Need Thee Every Hour",
+    "notes": 12,
+    "opening": "e98641cfe38b8544abca7fb38679865f1a6c897e1060813656bbba3660796fcd"
+   }
+  },
+  {
+   "number": 569,
+   "title": "Pass Me Not, O Gentle Savior",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-569-pass-me-not-o-gentle-savior/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Pass me not, O gentle Savior,",
+    "Hear my humble cry;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Pass_Me_Not_O_Gentle_Savior-Pass_Me_Not_O_Gentle_Savior.abc",
+    "file": "tools/name-that-hymn-source/Pass_Me_Not_O_Gentle_Savior-Pass_Me_Not_O_Gentle_Savior.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/569.json",
+    "title": "Pass Me Not, O Gentle Savior",
+    "notes": 13,
+    "opening": "8a1e60e7d400d7dfee5e3fe5d819c60e76f6ed5acbf7a4343feb78dd27a1694d"
+   }
+  },
+  {
+   "number": 545,
+   "title": "Savior, Like a Shepherd",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-545-savior-like-a-shepherd/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Savior, like a Shepherd lead us,",
+    "Much we need Thy tenderest care;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Savior_Like_A_Shepherd_Lead_Us-Bradbury.abc",
+    "file": "tools/name-that-hymn-source/Savior_Like_A_Shepherd_Lead_Us-Bradbury.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/545.json",
+    "title": "Savior, Like a Shepherd",
+    "notes": 10,
+    "opening": "44d6ff407cdec94b6e277adb915a8d0b5f71db5c05d305e6f22b5c26f3e753a0"
+   }
+  },
+  {
+   "number": 529,
+   "title": "Under His Wings",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-529-under-his-wings/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Under His wings I am safely abiding;",
+    "Though the night deepens and tempests are wild,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Under_His_Wings-Under_His_Wings.abc",
+    "file": "tools/name-that-hymn-source/Under_His_Wings-Under_His_Wings.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/529.json",
+    "title": "Under His Wings",
+    "notes": 11,
+    "opening": "e05ef2f4d3d6aa82bfda8a6555aa9d78179fd266617a4013a89c53057cf362ff"
+   }
+  },
+  {
+   "number": 216,
+   "title": "When the Roll Is Called Up Yonder",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-216-when-the-roll-is-called-up-yonder/index.html",
+   "words": "James M. Black",
+   "music": "James M. Black",
+   "tune": "ROLL CALL",
+   "verse1": [
+    "When the trumpet of the Lord shall sound, and time shall be no more,",
+    "And the morning breaks, eternal, bright and fair;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/When_the_Roll_is_Called_Up_Yonder-When_the_Roll_is_Called_Up_Yonder.abc",
+    "file": "tools/name-that-hymn-source/When_the_Roll_is_Called_Up_Yonder-When_the_Roll_is_Called_Up_Yonder.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/216.json",
+    "title": "When the Roll Is Called Up Yonder",
+    "notes": 15,
+    "opening": "55f904b0a319a33b6f6887204876aee331288c5fef363348ea3b35e19aba2c09"
+   }
+  },
+  {
+   "number": 12,
+   "title": "Joyful, Joyful, We Adore Thee",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-12-joyful-joyful-we-adore-thee/index.html",
+   "words": "Henry van Dyke",
+   "music": "Ludwig van Beethoven",
+   "tune": "Hymn to Joy",
+   "verse1": [
+    "Joyful, joyful, we adore Thee,",
+    "God of glory, Lord of love;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Joyful_Joyful_We_Adore_Thee-Ode_To_Joy.abc",
+    "file": "tools/name-that-hymn-source/Joyful_Joyful_We_Adore_Thee-Ode_To_Joy.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/12.json",
+    "title": "Joyful, Joyful, We Adore Thee",
+    "notes": 15,
+    "opening": "3a25e299fe3c5fd0d27be972485dbb6627ceb26eb3eb20ca1517b84318e4bac4"
+   }
+  },
+  {
+   "number": 314,
+   "title": "Just as I Am",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-314-just-as-i-am/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Just as I am, without one plea",
+    "But that Thy blood was shed for me,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Just_As_I_Am_Without_One_Plea-Woodworth.abc",
+    "file": "tools/name-that-hymn-source/Just_As_I_Am_Without_One_Plea-Woodworth.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/314.json",
+    "title": "Just as I Am",
+    "notes": 11,
+    "opening": "678693e4544186b00f751bb3fcd467a1ebdb067eeec42022754ad3496dfa0a19"
+   }
+  },
+  {
+   "number": 223,
+   "title": "Crown Him With Many Crowns",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-223-crown-him-with-many-crowns/index.html",
+   "words": "Matthew Bridges",
+   "music": "George J. Elvey",
+   "tune": "DIADEMATA",
+   "verse1": [
+    "Crown Him with many crowns,",
+    "The Lamb upon His throne;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Crown_Him_With_Many_Crowns-Diademata.abc",
+    "file": "tools/name-that-hymn-source/Crown_Him_With_Many_Crowns-Diademata.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/223.json",
+    "title": "Crown Him With Many Crowns",
+    "notes": 12,
+    "opening": "baa68e2cec71cea133c159cee080ab4d471e45379b8af7c166e252f850559d5c"
+   }
+  },
+  {
+   "number": 154,
+   "title": "When I Survey the Wondrous Cross",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-154-when-i-survey-the-wondrous-cross/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "When I survey the wondrous cross",
+    "On which the Prince of glory died,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/When_I_Survey_The_Wondrous_Cross-Hamburg.abc",
+    "file": "tools/name-that-hymn-source/When_I_Survey_The_Wondrous_Cross-Hamburg.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/154.json",
+    "title": "When I Survey the Wondrous Cross",
+    "notes": 10,
+    "opening": "31cfe9915d4f42f40ea28f0e0fcad925dd200321774741df11d56f4e4d394c1a"
+   }
+  },
+  {
+   "number": 506,
+   "title": "A Mighty Fortress",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-506-a-mighty-fortress/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "A mighty fortress is our God,",
+    "A bulwark never failing;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/A_Mighty_Fortress_Is_Our_God-Ein_Feste_Burg_Isorhythmic.abc",
+    "file": "tools/name-that-hymn-source/A_Mighty_Fortress_Is_Our_God-Ein_Feste_Burg_Isorhythmic.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/506.json",
+    "title": "A Mighty Fortress",
+    "notes": 10,
+    "opening": "92eb5ad5e7b2b212fe601e02125131d89e87a31c94f87f04f58312fe7b755a97"
+   }
+  },
+  {
+   "number": 50,
+   "title": "Abide With Me",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-50-abide-with-me/index.html",
+   "words": "Henry Francis Lyte",
+   "music": "William Henry Monk",
+   "tune": "Eventide",
+   "verse1": [
+    "Abide with me; fast falls the eventide;",
+    "The darkness deepens; Lord, with me abide!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Abide_With_Me-Eventide.abc",
+    "file": "tools/name-that-hymn-source/Abide_With_Me-Eventide.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/50.json",
+    "title": "Abide With Me",
+    "notes": 10,
+    "opening": "850d41ba29b3ccf071e239f84980a11f1df312f789f34379897dfa2e7c36ed1e"
+   }
+  },
+  {
+   "number": 21,
+   "title": "Immortal, Invisible, God Only Wise",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-21-immortal-invisible-god-only-wise/index.html",
+   "words": "Walter Chalmers Smith",
+   "music": "John Roberts",
+   "tune": "St. Denio",
+   "verse1": [
+    "Immortal, invisible, God only wise,",
+    "In light inaccessible hid from our eyes,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Immortal_Invisible_God_Only_Wise-St_Denio.abc",
+    "file": "tools/name-that-hymn-source/Immortal_Invisible_God_Only_Wise-St_Denio.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/21.json",
+    "title": "Immortal, Invisible, God Only Wise",
+    "notes": 11,
+    "opening": "4fa5ae98953884d0572a62c3bc502c058c35f06335f551ea73fb3a81be90f2d8"
+   }
+  },
+  {
+   "number": 1,
+   "title": "Praise to the Lord",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-1-praise-to-the-lord/index.html",
+   "words": "Joachim Neander",
+   "music": "Stralsund Gesangbuch",
+   "tune": "Lobe den Herren",
+   "verse1": [
+    "Praise to the Lord, the Almighty, the King of creation!",
+    "O my soul, praise Him, for He is thy health and salvation!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Praise_To_The_Lord_The_Almighty-Lobe_Den_Herren.abc",
+    "file": "tools/name-that-hymn-source/Praise_To_The_Lord_The_Almighty-Lobe_Den_Herren.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/1.json",
+    "title": "Praise to the Lord",
+    "notes": 14,
+    "opening": "9465866ff0e484c62aaf2ef9fbcd070e2fe2540ef0fc795e698ce6440453fe9b"
+   }
+  },
+  {
+   "number": 517,
+   "title": "My Faith Looks Up to Thee",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-517-my-faith-looks-up-to-thee/index.html",
+   "words": "Ray Palmer",
+   "music": "Lowell Mason",
+   "tune": "Olivet",
+   "verse1": [
+    "My faith looks up to Thee,",
+    "Thou Lamb of Calvary,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/My_Faith_Looks_Up_To_Thee-Olivet.abc",
+    "file": "tools/name-that-hymn-source/My_Faith_Looks_Up_To_Thee-Olivet.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/517.json",
+    "title": "My Faith Looks Up to Thee",
+    "notes": 12,
+    "opening": "c11b5fd23da0b47e1284439a1c299a6abb7fd269601f71e47c2ffb610a75afac"
+   }
+  },
+  {
+   "number": 538,
+   "title": "Guide Me, O Thou Great Jehovah",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-538-guide-me-o-thou-great-jehovah/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "Guide me, O Thou great Jehovah,",
+    "Pilgrim through this barren land;"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/Guide_Me_O_Thou_Great_Jehovah-Cwm_Rhondda.abc",
+    "file": "tools/name-that-hymn-source/Guide_Me_O_Thou_Great_Jehovah-Cwm_Rhondda.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/538.json",
+    "title": "Guide Me, O Thou Great Jehovah",
+    "notes": 10,
+    "opening": "f308de14b130edf7c567bd900dcbd7590ea77b96e0dcf4e137d50fa3b2f60d77"
+   }
+  },
+  {
+   "number": 250,
+   "title": "O for a Thousand Tongues to Sing",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-250-o-for-a-thousand-tongues-to-sing/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "O for a thousand tongues to sing",
+    "My great Redeemer's praise,"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/O_For_A_Thousand_Tongues-Azmon.abc",
+    "file": "tools/name-that-hymn-source/O_For_A_Thousand_Tongues-Azmon.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/250.json",
+    "title": "O for a Thousand Tongues to Sing",
+    "notes": 14,
+    "opening": "764774c7e7a075db3e4e7ea586b2f73139314938d8ef74ba258ebeeac0f191dd"
+   }
+  },
+  {
+   "number": 537,
+   "title": "He Leadeth Me",
+   "page": "https://raw.githubusercontent.com/adventHymnals/adventhymnals.github.io/master/seventh-day-adventist-hymnal/hymn-537-he-leadeth-me/index.html",
+   "words": "[unclear]",
+   "music": "[unclear]",
+   "tune": "[unclear]",
+   "verse1": [
+    "He leadeth me! O blessed thought!",
+    "O words with heavenly comfort fraught!"
+   ],
+   "abc": {
+    "url": "https://openhymnal.org/Abc/He_Leadeth_Me-He_Leadeth_Me.abc",
+    "file": "tools/name-that-hymn-source/He_Leadeth_Me-He_Leadeth_Me.abc"
+   },
+   "player": {
+    "url": "https://raw.githubusercontent.com/adventHymnals/player.adventhymnals.org/main/data/SDAH/537.json",
+    "title": "He Leadeth Me",
+    "notes": 17,
+    "opening": "5c44a527359591695c6f8c872156f694e13bf9ca294949294e4a6a3a5130b863"
+   }
+  }
+ ]
+}

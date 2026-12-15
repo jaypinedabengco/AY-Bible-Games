@@ -9,6 +9,7 @@
  *
  * On a Bible Jeopardy board the arrows move a cursor and Enter opens a tile -
  * see GRID_KEYS, which only that game answers to.
+ * P plays a hymn's notes again (Name That Hymn).
  *
  * A to E score a point for that team and Backspace takes the last one
  * back - but only in a game that has teams switched on, which is the only one
@@ -44,6 +45,9 @@
     '1': 'reveal1', '2': 'reveal2', '3': 'reveal3', '4': 'reveal4',
     '5': 'reveal5', '6': 'reveal6', '7': 'reveal7', '8': 'reveal8',
     'x': 'strike',
+    // ---- Name That Hymn ----
+    // P plays the notes on screen again. Only a hymn does anything with it.
+    'p': 'replay',
   };
 
   function actionFor(key) {
@@ -58,6 +62,9 @@
   // Alt+Backspace stay the browser's and never score. The keys that were here
   // before teams and boards are deliberately left as they were.
   var STEP_ASIDE = { strike: true, teamA: true, teamB: true, teamC: true, teamD: true, teamE: true, undo: true };
+  // ---- Name That Hymn ----
+  // Cmd+P and Ctrl+P stay the browser's print.
+  STEP_ASIDE.replay = true;
 
   // ---- Bible Jeopardy ----
   // The keys that move round a board of tiles. They are NOT in KEYS, so

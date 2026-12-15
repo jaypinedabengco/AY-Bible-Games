@@ -491,13 +491,13 @@ test('a click finds its tile by walking up to the host, and a click beside the t
 test('the key legend on a Jeopardy deck says what the arrows, Enter and Space do; elsewhere it is unchanged', () => {
   const { legendItems } = BG.boot;
   const night = T().fresh(NOW);
-  const grid = legendItems(2, false, night, true);
+  const grid = legendItems(2, false, night, false, true);
   assert.deepEqual(grid.slice(0, 4), [['← ↑ → ↓', 'choose a tile'], ['Enter', 'open it'],
     ['Space', 'clue → answer → board'], ['←', 'back a step, once a tile is open']]);
   assert.ok(grid.some((p) => p[0] === 'A B' && p[1] === 'score'));
   assert.ok(!grid.some((p) => p[0] === '1–8'), 'no Top Answers keys');
-  assert.deepEqual(legendItems(2, false, night, false), legendItems(2, false, night));
-  assert.deepEqual(legendItems(2, true, night, undefined), legendItems(2, true, night));
+  assert.deepEqual(legendItems(2, false, night, false, false), legendItems(2, false, night));
+  assert.deepEqual(legendItems(2, true, night, undefined, undefined), legendItems(2, true, night));
 });
 
 test('the round-length menu offers a round of one board, and nothing changes for any other deck', () => {
