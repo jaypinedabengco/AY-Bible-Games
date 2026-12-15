@@ -1082,6 +1082,9 @@ function probeFor(kind) {
     challenge: { variants: [{ type: 'challenge', check: 'A' }] },
     whisper: { variants: [{ type: 'whisper', quote: 'A', verse: 'John 1:1' }] },
     board: { variants: [{ type: 'board', prompt: 'P', answers: [{ text: 'A', points: 9 }, { text: 'B', points: 5 }, { text: 'C', points: 3 }, { text: 'D', points: 1 }] }] },
+    // ---- Disappearing Verse + Sword Drill ----
+    fade: { variants: [{ type: 'fade', quote: 'Jesus wept.', verse: 'John 11:35' }] },
+    drill: { variants: [{ type: 'drill', quote: 'Jesus wept.', verse: 'John 11:35' }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));
