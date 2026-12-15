@@ -1088,6 +1088,10 @@ function probeFor(kind) {
     // ---- Name That Hymn ----
     hymn: { variants: [{ type: 'hymn', bpm: 100, number: 1, firstLine: 'A',
       notes: [[60, 1], [62, 1], [64, 1], [65, 1], [67, 1], [69, 1], [71, 1], [72, 1], [74, 1], [76, 1]] }] },
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    truths: { variants: [{ type: 'truths', lie: 3, statements: [{ text: 'A', ref: 'John 1:1' },
+      { text: 'B', ref: 'John 1:2' }, { text: 'C', ref: 'John 1:3' }] }] },
+    taboo: { variants: [{ type: 'taboo', category: 'Object', banned: ['B', 'C', 'D', 'E'] }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));

@@ -142,6 +142,28 @@
       if (variant.music) { bits.push('Tune: ' + variant.music); }
       return bits.length ? bits.join(' · ') : null;
     }
+
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    // A Two Truths row says which one is the lie and the verse that shows it
+    // is not so, then where each truth is: the Game Master is asked "how do you
+    // know?", and the verse answers it.
+    if (variant.type === 'truths') {
+      var st = variant.statements || [];
+      var lie = st[variant.lie - 1];
+      if (!lie) { return null; }
+      var truths = [];
+      st.forEach(function (s, i) {
+        if (i !== variant.lie - 1) { truths.push((i + 1) + ' ' + s.ref); }
+      });
+      return 'LIE is ' + variant.lie + ': ' + lie.text
+        + (lie.fix ? ' \u2014 ' + lie.fix : '') + ' (' + lie.ref + ')'
+        + ' \u00b7 true: ' + truths.join(', ');
+    }
+    // A Taboo row's working is what the describer may not say.
+    if (variant.type === 'taboo') {
+      return (variant.category ? variant.category + ' \u00b7 ' : '')
+        + 'not: ' + (variant.banned || []).join(', ');
+    }
     if (!variant.clues) { return null; }
     return variant.clues.map(function (c) { return c.word; }).join(' + ');
   }

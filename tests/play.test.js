@@ -417,3 +417,38 @@ test('points given in the other tab appear on the game\'s scoreboard', async () 
     }
   });
 });
+
+// ---- Two Truths and a Lie + Bible Taboo ----
+const truthsDeck = () => ({
+  id: 'test-truths', title: 'Truths test', languages: ['en'], shuffle: false,
+  puzzles: [{ id: 'tt-01', answer: 'Aaron', type: 'truths', lie: 2, statements: [
+    { text: 'One', ref: 'Exodus 7:2' }, { text: 'Two', ref: 'Exodus 15:20' },
+    { text: 'Three', ref: 'Numbers 17:8' }] }],
+});
+
+test('Two Truths: every team that was right scores once; Backspace frees a team; the done card gives nothing', async () => {
+  await page(truthsDeck(), async ({ press, mem, host, teamSelect }) => {
+    teamSelect().value = '3';
+    press(' ');
+    await flush();
+    const scores = () => JSON.parse(mem['teams:night']).scores;
+    press('a');
+    press('a');
+    press('c');
+    assert.deepEqual(scores(), [1, 0, 1, 0, 0], 'A and C once each');
+    press('Backspace');
+    assert.deepEqual(scores(), [1, 0, 0, 0, 0], 'C taken back');
+    press('c');
+    assert.deepEqual(scores(), [1, 0, 1, 0, 0], 'C may be given its point again');
+    press(' ');                 // the vote
+    press('a');
+    assert.deepEqual(scores(), [1, 0, 1, 0, 0], 'A has had its point for this card');
+    press(' ');                 // the reveal
+    press(' ');                 // past the last card
+    await flush();
+    assert.ok(host.querySelector('.done'), 'the round-done card is up');
+    press('b');
+    press('a');
+    assert.deepEqual(scores(), [1, 0, 1, 0, 0], 'a stray point on the round-done card');
+  });
+});

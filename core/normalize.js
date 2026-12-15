@@ -16,7 +16,9 @@
                       // ---- Disappearing Verse + Sword Drill ----
                       'book', 'bookPlace',
                       // ---- Name That Hymn ----
-                      'notes', 'bpm', 'number', 'firstLine', 'music'];
+                      'notes', 'bpm', 'number', 'firstLine', 'music',
+                      // ---- Two Truths and a Lie + Bible Taboo ----
+                      'statements', 'lie', 'banned'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -91,6 +93,14 @@
       number: v.number || null,
       firstLine: v.firstLine || null,
       music: v.music || null,
+      // ---- Two Truths and a Lie + Bible Taboo ----
+      // Two Truths: the three statements, each { text, ref, fix }, and which of
+      // them (1-3) is the lie. Bible Taboo: the four words the describer may
+      // not say. Dropped here, a card has nothing on it and no lie to reveal -
+      // the same silent failure `kind` had.
+      statements: v.statements || null,
+      lie: v.lie === undefined ? null : v.lie,
+      banned: v.banned || null,
     };
   }
 
