@@ -118,7 +118,7 @@ const HEADER = `/*
  * verse, and the hint is a word of the passage - all checked by
  * tests/emoji-stories.test.js against verses fetched from the KJV (and the WEB
  * where its wording is the one the emoji shows). Every emoji is in Unicode's
- * own list for Emoji 13.0 (tools/emoji-13.0-fully-qualified.txt), so an older
+ * own list for Emoji 12.0 (tools/emoji-12.0-fully-qualified.txt), so an older
  * projector laptop can draw it, and none carries a skin tone or a gender sign.
  * God and Jesus are never drawn as a face.
  */`;

@@ -6,7 +6,8 @@
 // tools/emoji-stories-source.json is what the API gave
 // (tools/fetch-picture-verses.js), and the deck is generated from the two
 // (tools/make-emoji-stories.js). Every emoji is held to Unicode's own list for
-// Emoji 13.0, also fetched (tools/fetch-emoji-list.js).
+// Emoji 12.0, also fetched (tools/fetch-emoji-list.js) - 12.0 because the
+// church laptop may run Windows 10, whose emoji font stops about there.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -35,8 +36,8 @@ const proofOf = (id) => proofs.cards.filter((c) => c.id === id)[0];
 
 // ---- The Unicode list ----
 
-const LIST = read('tools', 'emoji-13.0-fully-qualified.txt');
-// emoji -> { version, name, group, subgroup }, keyed by the code points the
+const LIST = read('tools', 'emoji-12.0-fully-qualified.txt');
+// emoji -> { name, group, subgroup }, keyed by the code points the
 // line gives, NOT by the glyph in its comment, so the two cannot disagree.
 const UNICODE = (function () {
   const out = {};
@@ -52,24 +53,26 @@ const UNICODE = (function () {
     const status = parts[1].split('#')[0].trim();
     assert.equal(status, 'fully-qualified', line);
     const cps = parts[0].trim().split(/\s+/).map((h) => parseInt(h, 16));
-    const meta = line.match(/#\s+\S+\s+E(\d+\.\d+)\s+(.*)$/);
-    out[String.fromCodePoint(...cps)] = { version: meta[1], name: meta[2], group, subgroup };
+    // 12.0's lines are "# <glyph> <name>"; later lists add "E<version>" before the name.
+    const meta = line.match(/#\s+\S+\s+(?:E\d+\.\d+\s+)?(.*)$/);
+    out[String.fromCodePoint(...cps)] = { name: meta[1], group, subgroup };
   });
   return out;
 })();
 
-test('the emoji list is Unicode\'s own, for version 13.0, as fetched', () => {
-  assert.match(LIST, /^# Source: https:\/\/unicode\.org\/Public\/emoji\/13\.0\/emoji-test\.txt$/m);
-  assert.match(LIST, /^# Version: 13\.0$/m);
+test('the emoji list is Unicode\'s own, for version 12.0, as fetched', () => {
+  assert.match(LIST, /^# Source: https:\/\/unicode\.org\/Public\/emoji\/12\.0\/emoji-test\.txt$/m);
+  assert.match(LIST, /^# Version: 12\.0$/m);
   assert.match(LIST, /^# SHA-256 of the whole file as fetched: [0-9a-f]{64}$/m);
   assert.ok(Object.keys(UNICODE).length > 1700, 'the list looks cut short');
   assert.ok(UNICODE['\u{1F41F}'], 'a fish is on it');
   assert.equal(UNICODE['\u{1F41F}'].name, 'fish');
-  // Nothing newer than 13.0 is on a 13.0 list.
-  Object.keys(UNICODE).forEach((e) => assert.ok(parseFloat(UNICODE[e].version) <= 13.0, e));
+  // Nothing newer than 12.0 is on a 12.0 list: Emoji 13.0's rock and coin are not.
+  assert.equal(UNICODE['\u{1FAA8}'], undefined);
+  assert.equal(UNICODE['\u{1FA99}'], undefined);
 });
 
-test('every emoji in the deck is a fully-qualified Emoji 13.0 sequence', () => {
+test('every emoji in the deck is a fully-qualified Emoji 12.0 sequence', () => {
   const missing = [];
   let seen = 0;
   cards().forEach((c) => c.emoji.forEach((e) => {
@@ -79,7 +82,7 @@ test('every emoji in the deck is a fully-qualified Emoji 13.0 sequence', () => {
     }
   }));
   assert.ok(seen >= 150, 'only ' + seen + ' emoji');
-  assert.deepEqual(missing, [], 'not fully-qualified in Emoji 13.0:\n' + missing.join('\n'));
+  assert.deepEqual(missing, [], 'not fully-qualified in Emoji 12.0:\n' + missing.join('\n'));
 });
 
 test('no emoji carries a skin tone or a gender', () => {
@@ -103,7 +106,8 @@ test('no emoji carries a skin tone or a gender', () => {
 // anywhere in the deck fails here until someone has said who it is.
 const FACES = {
   'es-006': ['\u{1F476} the baby in the basket', '\u{1F478} the daughter of Pharaoh'],
-  'es-010': ['\u{1F634} Jacob asleep'],
+  'es-010': ['\u{1F634} Jacob asleep', '\u{1F47C} the angels on the ladder'],
+  'es-019': ['\u{1F620} Nebuchadnezzar, full of fury'],
   'es-017': ['\u{1F475} Naomi, too old'],
   'es-022': ['\u{1F476} Naaman\'s flesh, like a little child\'s'],
   'es-023': ['\u{1F476} a man born again'],
@@ -113,7 +117,6 @@ const FACES = {
   'es-042': ['\u{1F47C} the angel at the tomb'],
   'es-045': ['\u{1F47C} the angel who came to the shepherds'],
   'es-046': ['\u{1F915} the man who was wounded'],
-  'es-050': ['\u{1F9D1}‍\u{1F33E} the sower'],
   'es-052': ['\u{1F634} the virgins asleep'],
 };
 
@@ -425,7 +428,7 @@ test('the projector draws each emoji large, and nothing of the answer before the
   const it = item('es-012');                                  // Judas: four emoji
   const first = paint(BG.views.viewForItem(it, 0));
   const text = everything(first);
-  ['3️⃣', '0️⃣', '\u{1FA99}', '\u{1F48B}'].forEach((e) => assert.ok(text.includes(e), e));
+  ['3️⃣', '0️⃣', '\u{1F4B0}', '\u{1F48B}'].forEach((e) => assert.ok(text.includes(e), e));
   assert.match(classes(first), /\bes-line es-n4\b/);
   assert.equal(classes(first).split(' ').filter((c) => c === 'es-emoji').length, 4);
   assert.ok(text.includes('A person'));

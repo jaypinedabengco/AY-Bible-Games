@@ -437,6 +437,15 @@
    "t": "kjv",
    "b": 6,
    "c": 6,
+   "v": 5,
+   "book": "Joshua",
+   "url": "https://api.getbible.net/v2/kjv/6/6.json",
+   "text": "And it shall come to pass, that when they make a long blast with the ram’s horn, and when ye hear the sound of the trumpet, all the people shall shout with a great shout; and the wall of the city shall fall down flat, and the people shall ascend up every man straight before him."
+  },
+  {
+   "t": "kjv",
+   "b": 6,
+   "c": 6,
    "v": 2,
    "book": "Joshua",
    "url": "https://api.getbible.net/v2/kjv/6/6.json",
@@ -450,15 +459,6 @@
    "book": "Joshua",
    "url": "https://api.getbible.net/v2/kjv/6/6.json",
    "text": "And seven priests shall bear before the ark seven trumpets of rams’ horns: and the seventh day ye shall compass the city seven times, and the priests shall blow with the trumpets."
-  },
-  {
-   "t": "kjv",
-   "b": 6,
-   "c": 6,
-   "v": 5,
-   "book": "Joshua",
-   "url": "https://api.getbible.net/v2/kjv/6/6.json",
-   "text": "And it shall come to pass, that when they make a long blast with the ram’s horn, and when ye hear the sound of the trumpet, all the people shall shout with a great shout; and the wall of the city shall fall down flat, and the people shall ascend up every man straight before him."
   },
   {
    "t": "kjv",
@@ -545,10 +545,19 @@
    "t": "kjv",
    "b": 27,
    "c": 3,
-   "v": 23,
+   "v": 5,
    "book": "Daniel",
    "url": "https://api.getbible.net/v2/kjv/27/3.json",
-   "text": "And these three men, Shadrach, Meshach, and Abed–nego, fell down bound into the midst of the burning fiery furnace."
+   "text": "That at what time ye hear the sound of the cornet, flute, harp, sackbut, psaltery, dulcimer, and all kinds of musick, ye fall down and worship the golden image that Nebuchadnezzar the king hath set up:"
+  },
+  {
+   "t": "kjv",
+   "b": 27,
+   "c": 3,
+   "v": 19,
+   "book": "Daniel",
+   "url": "https://api.getbible.net/v2/kjv/27/3.json",
+   "text": "Then was Nebuchadnezzar full of fury, and the form of his visage was changed against Shadrach, Meshach, and Abed–nego: therefore he spake, and commanded that they should heat the furnace one seven times more than it was wont to be heated."
   },
   {
    "t": "kjv",
@@ -621,15 +630,6 @@
    "book": "John",
    "url": "https://api.getbible.net/v2/kjv/43/11.json",
    "text": "And when he thus had spoken, he cried with a loud voice, Lazarus, come forth."
-  },
-  {
-   "t": "kjv",
-   "b": 43,
-   "c": 11,
-   "v": 38,
-   "book": "John",
-   "url": "https://api.getbible.net/v2/kjv/43/11.json",
-   "text": "Jesus therefore again groaning in himself cometh to the grave. It was a cave, and a stone lay upon it."
   },
   {
    "t": "kjv",
@@ -777,6 +777,15 @@
   },
   {
    "t": "kjv",
+   "b": 6,
+   "c": 2,
+   "v": 15,
+   "book": "Joshua",
+   "url": "https://api.getbible.net/v2/kjv/6/2.json",
+   "text": "Then she let them down by a cord through the window: for her house was upon the town wall, and she dwelt upon the wall."
+  },
+  {
+   "t": "kjv",
    "b": 1,
    "c": 5,
    "v": 27,
@@ -909,6 +918,15 @@
    "book": "Matthew",
    "url": "https://api.getbible.net/v2/kjv/40/27.json",
    "text": "When Pilate saw that he could prevail nothing, but that rather a tumult was made, he took water, and washed his hands before the multitude, saying, I am innocent of the blood of this just person: see ye to it. "
+  },
+  {
+   "t": "kjv",
+   "b": 40,
+   "c": 27,
+   "v": 19,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/27.json",
+   "text": "When he was set down on the judgment seat, his wife sent unto him, saying, Have thou nothing to do with that just man: for I have suffered many things this day in a dream because of him."
   },
   {
    "t": "kjv",
@@ -1093,11 +1111,11 @@
   {
    "t": "kjv",
    "b": 2,
-   "c": 8,
-   "v": 21,
+   "c": 9,
+   "v": 3,
    "book": "Exodus",
-   "url": "https://api.getbible.net/v2/kjv/2/8.json",
-   "text": "Else, if thou wilt not let my people go, behold, I will send swarms of flies upon thee, and upon thy servants, and upon thy people, and into thy houses: and the houses of the Egyptians shall be full of swarms of flies, and also the ground whereon they are."
+   "url": "https://api.getbible.net/v2/kjv/2/9.json",
+   "text": "Behold, the hand of the Lord is upon thy cattle which is in the field, upon the horses, upon the asses, upon the camels, upon the oxen, and upon the sheep: there shall be a very grievous murrain."
   },
   {
    "t": "kjv",
@@ -1254,6 +1272,15 @@
   },
   {
    "t": "kjv",
+   "b": 40,
+   "c": 28,
+   "v": 3,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/28.json",
+   "text": "His countenance was like lightning, and his raiment white as snow:"
+  },
+  {
+   "t": "kjv",
    "b": 2,
    "c": 12,
    "v": 11,
@@ -1391,15 +1418,6 @@
    "t": "kjv",
    "b": 42,
    "c": 10,
-   "v": 35,
-   "book": "Luke",
-   "url": "https://api.getbible.net/v2/kjv/42/10.json",
-   "text": "And on the morrow when he departed, he took out two pence, and gave them to the host, and said unto him, Take care of him; and whatsoever thou spendest more, when I come again, I will repay thee."
-  },
-  {
-   "t": "kjv",
-   "b": 42,
-   "c": 10,
    "v": 29,
    "book": "Luke",
    "url": "https://api.getbible.net/v2/kjv/42/10.json",
@@ -1496,13 +1514,13 @@
    "text": "And he spake many things unto them in parables, saying, Behold, a sower went forth to sow;"
   },
   {
-   "t": "web",
+   "t": "kjv",
    "b": 40,
    "c": 13,
-   "v": 3,
+   "v": 4,
    "book": "Matthew",
-   "url": "https://api.getbible.net/v2/web/40/13.json",
-   "text": "He spoke to them many things in parables, saying, “Behold, a farmer went out to sow. "
+   "url": "https://api.getbible.net/v2/kjv/40/13.json",
+   "text": "And when he sowed, some seeds fell by the way side, and the fowls came and devoured them up:"
   },
   {
    "t": "kjv",
