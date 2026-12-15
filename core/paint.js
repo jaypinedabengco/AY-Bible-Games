@@ -466,8 +466,10 @@
       if (!view.answered) {
         var level = el('div', 'zi-level');
         level.appendChild(el('span', 'zi-times', view.zoom + '\u00d7'));
-        level.appendChild(el('span', 'zi-points', view.points + (view.points === 1 ? ' point' : ' points')
-          + (view.awarded ? ' \u00b7 given' : '')));
+        // Once scored, what was GIVEN - not the worth of the level now up.
+        var shown = view.awarded ? view.given : view.points;
+        level.appendChild(el('span', 'zi-points', shown + (shown === 1 ? ' point' : ' points')
+          + (view.awarded ? ' given' : '')));
         body.appendChild(level);
       }
       host.ziLast = { id: view.id, img: view.img, zoom: view.zoom, frame: frame, pic: pic };

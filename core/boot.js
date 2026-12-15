@@ -437,21 +437,49 @@
     if (u.undone && u.undone.tag && next[u.undone.tag]) {
       next[u.undone.tag] = next[u.undone.tag].revealed
         ? setBoardAwarded(next[u.undone.tag], false)
-        : Object.assign({}, next[u.undone.tag], { awarded: false });
+        : Object.assign({}, next[u.undone.tag], { awarded: false, given: 0 });
     }
     return { night: u.night, states: next, undone: u.undone };
   }
 
   // ---- Emoji Stories + Zoom In ----
-  // Zoom In. A picture is worth what its level on screen says - 4 at 8x down
-  // to 1 at the answer - and is given once, tagged with the picture's id, so
-  // Backspace takes it back and opens that picture again. Its state is only
-  // { awarded }: there is nothing on screen for a key to reveal.
+  // Zoom In. A picture is worth what the FURTHEST-OUT level already shown says
+  // - 4 at 8x down to 1 at the answer - so stepping back to a closer level
+  // cannot raise it. It is given once, tagged with the picture's id, so
+  // Backspace takes it back and opens that picture again. Its state is
+  // { awarded, given, furthest }: whether it has been scored, how many points
+  // were given (the label shows that, not the worth of the level now on
+  // screen), and the furthest step shown. All pure.
+  function zoomState(s) {
+    return Object.assign({ awarded: false, given: 0, furthest: 0 }, s || {});
+  }
+
+  function zoomSeen(state, view) {
+    var s = zoomState(state);
+    s.furthest = Math.max(s.furthest, view.step || 0);
+    return s;
+  }
+
+  function zoomMerge(view, state) {
+    var s = zoomState(state);
+    var step = Math.max(view.step || 0, s.furthest);
+    return Object.assign({}, view, {
+      points: BG.views.zoomPoints(step), awarded: s.awarded, given: s.given });
+  }
+
+  // What a team key would award now: the picture at the stage on screen, with
+  // what has been shown and given laid over it. Null for anything else.
+  function zoomOnScreen(item, stage, states) {
+    var v = BG.views.viewForItem(item, stage);
+    if (!v || v.kind !== 'zoom') { return null; }
+    return zoomMerge(v, zoomSeen(states[v.id], v));
+  }
+
   function zoomAward(night, team, view, states) {
-    var state = states[view.id] || { awarded: false };
+    var state = zoomState(states[view.id]);
     if (state.awarded || !(view.points > 0)) { return { night: night, states: states }; }
     var next = Object.assign({}, states);
-    next[view.id] = { awarded: true };
+    next[view.id] = Object.assign(state, { awarded: true, given: view.points });
     return { night: awardPoints(night, team, view.points, view.id), states: next };
   }
 
@@ -621,7 +649,7 @@
       var v = BG.views.viewForItem(machine.state().item, 0);
       // Zoom In: the picture as it is NOW, since its worth falls stage by stage.
       if (v && v.kind === 'zoom') {
-        return BG.views.viewForItem(machine.state().item, machine.state().stage);
+        return zoomOnScreen(machine.state().item, machine.state().stage, boardStates);
       }
       return v && v.kind === 'board' ? v : null;
     };
@@ -748,9 +776,11 @@
         view = mergeBoard(view, boardStates[id]);
       }
       // ---- Emoji Stories + Zoom In ----
-      // Zoom In: whether this picture's points have been given, for its label.
+      // Zoom In: note how far out this picture has been shown, and lay what
+      // it is worth and what was given over the view, for its label.
       if (view.kind === 'zoom') {
-        view = Object.assign({}, view, { awarded: !!(boardStates[view.id] && boardStates[view.id].awarded) });
+        boardStates[view.id] = zoomSeen(boardStates[view.id], view);
+        view = zoomMerge(view, boardStates[view.id]);
       }
       BG.paint.render(host, view, session.srcFor, {
         position: s.index + 1,
@@ -1282,7 +1312,10 @@
     // ---- Emoji Stories + Zoom In ----
     zooms: {
       award: zoomAward,
-      has: hasZooms
+      has: hasZooms,
+      seen: zoomSeen,
+      merge: zoomMerge,
+      onScreen: zoomOnScreen
     },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,

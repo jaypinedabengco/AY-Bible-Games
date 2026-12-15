@@ -844,12 +844,13 @@ html, body {
    is the level and what it is worth, and at the end the answer, smaller than
    usual so the whole picture can stay up beside it. */
 .body-zoom { align-self: stretch; height: 100%; box-sizing: border-box;
-             justify-content: flex-start; padding-top: 3vh; gap: 2.2vh; }
-.zi-stage { height: 72vh; width: 100%; display: flex;
+             justify-content: flex-start; padding-top: 9vh; gap: 2.2vh; }
+/* 9vh at the top keeps the picture clear of the teams' scoreboard. */
+.zi-stage { height: 66vh; width: 100%; display: flex;
             align-items: center; justify-content: center; }
 .zi-frame { overflow: hidden; line-height: 0; border-radius: 1vmin;
             background: var(--card); box-shadow: 0 0 0 0.3vmin rgba(255, 255, 255, 0.08); }
-.zi-img { display: block; max-height: 72vh; max-width: 92vw;
+.zi-img { display: block; max-height: 66vh; max-width: 92vw;
           transition: transform 0.8s ease-in-out; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .zi-img { transition: none; } }
 .zi-level { display: flex; gap: 3vmin; align-items: baseline;

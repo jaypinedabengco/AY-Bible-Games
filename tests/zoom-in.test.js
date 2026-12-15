@@ -98,12 +98,16 @@ test('every painting is public domain, its maker, title and date as Commons give
   });
 });
 
-test('CREDITS.md ends with a Zoom In section, a row for every painting', () => {
+// Found by its heading, up to the next section or the end: another game may
+// add its own section after this one.
+test('CREDITS.md has a Zoom In section, a row for every painting and no other', () => {
   const text = read('CREDITS.md');
   const at = text.indexOf('\n## Zoom In\n');
   assert.ok(at !== -1, 'no Zoom In section');
-  assert.equal(text.indexOf('\n## ', at + 1), -1, 'the Zoom In section is not the last');
-  const section = text.slice(at);
+  const end = text.indexOf('\n## ', at + 1);
+  const section = text.slice(at, end === -1 ? text.length : end);
+  const rows = section.split('\n').filter((l) => /^\| `[^`]+\.jpg` \|/.test(l));
+  assert.equal(rows.length, art.works.length, 'a row for a painting the game does not use');
   art.works.forEach((w) => {
     const c = creditOf(w.file);
     const row = section.split('\n').filter((l) => l.startsWith('| `' + w.file + '` |'))[0];
@@ -228,7 +232,7 @@ test('a team key gives what the level on screen is worth, once per picture, tagg
     const once = B().teamAward(NIGHT0(), 1, view, {});
     assert.deepEqual(once.night.scores.slice(0, 3), [0, worth, 0], 'stage ' + stage);
     assert.deepEqual(once.night.log, [{ team: 1, points: worth, tag: 'zi-01' }]);
-    assert.deepEqual(once.states, { 'zi-01': { awarded: true } });
+    assert.deepEqual(once.states, { 'zi-01': { awarded: true, given: worth, furthest: 0 } });
     // Pressed again, by the same team or another: nothing more.
     const twice = B().teamAward(once.night, 2, view, once.states);
     assert.deepEqual(twice.night.scores.slice(0, 3), [0, worth, 0]);
@@ -332,11 +336,86 @@ test('the projector zooms one picture about its focus, and glides from level to 
   delete globalThis.document;
 });
 
-test('the projector marks a picture whose points have been given', () => {
+const Z = () => BG.boot.zooms;
+
+test('what a team key would award now: the level on screen, never more than the furthest shown', () => {
+  const it = item('zi-01');
+  // Fresh, stage by stage: 4, 3, 2, 1, and 1 at the answer.
+  assert.deepEqual([0, 1, 2, 3, 4].map((s) => Z().onScreen(it, s, {}).points), [4, 3, 2, 1, 1]);
+  assert.deepEqual([0, 1, 2, 3, 4].map((s) => Z().onScreen(it, s, {}).zoom), [8, 4, 2, 1, 1]);
+  // Once 2x has been shown, stepping back to 8x is worth 2, not 4.
+  let states = {};
+  [0, 1, 2].forEach((s) => {
+    const v = BG.views.viewForItem(it, s);
+    states = Object.assign({}, states, { [v.id]: Z().seen(states[v.id], v) });
+  });
+  assert.equal(Z().onScreen(it, 0, states).points, 2);
+  assert.equal(Z().onScreen(it, 0, states).zoom, 8, 'the picture is still drawn at 8x');
+  assert.equal(Z().onScreen(it, 3, states).points, 1);
+  // Not a picture: nothing.
+  assert.equal(Z().onScreen({ puzzle: { id: 'x', answer: 'A' }, variant: { type: 'text', prompt: 'P' } }, 0, {}), null);
+});
+
+test('after a picture is scored its label says what was given, whatever level is up', () => {
+  const it = item('zi-01');
+  let states = {};
+  const at4 = Z().onScreen(it, 1, states);                       // 4x, worth 3
+  states = Object.assign({}, states, { [at4.id]: Z().seen(states[at4.id], at4) });
+  const done = B().teamAward(NIGHT0(), 0, at4, states);
+  assert.deepEqual(done.night.scores.slice(0, 3), [3, 0, 0]);
   const host = fakeDom();
-  const view = Object.assign({}, BG.views.viewForItem(item('zi-01'), 2), { awarded: true });
-  paintOn(host, view);
-  assert.match(texts(host), /2 points · given/);
+  [0, 2, 4].forEach((stage) => {
+    paintOn(host, Z().onScreen(it, stage, done.states));
+    if (stage < 4) {
+      assert.match(texts(host), /3 points given/, 'stage ' + stage);
+      assert.ok(!/[124] points/.test(texts(host)), 'stage ' + stage + ': ' + texts(host));
+    }
+  });
+  // Backspace: open again, and the label is the worth once more.
+  const undone = B().undo(done.night, done.states);
+  paintOn(host, Z().onScreen(it, 2, undone.states));
+  assert.match(texts(host), /2 points/);
+  assert.ok(!/given/.test(texts(host)));
+  delete globalThis.document;
+});
+
+// A DOM that writes down every change to an image's transform and every time
+// its layout is read, in order, so the glide itself can be checked.
+function loggingDom(log) {
+  const make2 = (tag) => {
+    const node = {
+      tagName: tag, className: '', textContent: '', children: [],
+      appendChild(c) { this.children.push(c); return c; },
+      set innerHTML(v) { this.children = []; this.textContent = ''; },
+      get offsetWidth() { if (this.className === 'zi-img') { log.push('read'); } return 0; },
+    };
+    const style = {};
+    node.style = {
+      set transform(v) { if (node.className === 'zi-img') { log.push(v); } style.transform = v; },
+      get transform() { return style.transform; },
+      transformOrigin: '',
+    };
+    return node;
+  };
+  globalThis.document = { createElement: make2, createElementNS: make2 };
+  return make2('div');
+}
+
+test('the projector glides: the old scale, a layout read, then the new scale', () => {
+  const log = [];
+  const host = loggingDom(log);
+  const it = item('zi-01');
+  paintOn(host, BG.views.viewForItem(it, 0));
+  assert.deepEqual(log, ['scale(8)'], 'a new picture starts at its own level, no glide');
+  log.length = 0;
+  paintOn(host, BG.views.viewForItem(it, 1));
+  assert.deepEqual(log, ['scale(8)', 'read', 'scale(4)']);
+  log.length = 0;
+  paintOn(host, BG.views.viewForItem(it, 1));
+  assert.deepEqual(log, ['scale(4)'], 'the same level again does not move');
+  log.length = 0;
+  paintOn(host, BG.views.viewForItem(item('zi-02'), 0));
+  assert.deepEqual(log, ['scale(8)']);
   delete globalThis.document;
 });
 

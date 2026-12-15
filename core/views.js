@@ -543,7 +543,10 @@
         v.img = variant.img;
         v.focus = (variant.focus || [0.5, 0.5]).slice();
         v.zoom = ZOOMS[level];
-        v.points = stage >= ZOOMS.length ? 1 : ZOOM_POINTS[level];
+        // Which of the five screens this is, 0 (8x) to 4 (the answer). boot.js
+        // keeps the furthest one shown, so going back cannot raise the worth.
+        v.step = Math.max(0, Math.min(stage, ZOOMS.length));
+        v.points = zoomPoints(v.step);
         v.work = variant.work || null;
         v.answered = answered(puzzle, stage, ZOOMS.length, variant);
         return v;
@@ -554,6 +557,8 @@
   // ---- Emoji Stories + Zoom In ----
   var ZOOMS = [8, 4, 2, 1];
   var ZOOM_POINTS = [4, 3, 2, 1];
+  // What a picture is worth at a step: 4, 3, 2, 1, and 1 at the answer.
+  function zoomPoints(step) { return step >= ZOOMS.length ? 1 : ZOOM_POINTS[step]; }
 
   // An ordered item is a label and, usually, a date. A plain string is still
   // accepted: it is an item with no date, not a crash.
@@ -582,5 +587,7 @@
     maskAnswer: maskAnswer,
     stagesForItem: stagesForItem,
     viewForItem: viewForItem,
+    // ---- Emoji Stories + Zoom In ----
+    zoomPoints: zoomPoints,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
