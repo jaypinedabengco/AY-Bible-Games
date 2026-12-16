@@ -272,22 +272,13 @@
    "text": "And he arose, and came to his father. But when he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him."
   },
   {
-   "t": "web",
-   "b": 42,
-   "c": 19,
-   "v": 2,
-   "book": "Luke",
-   "url": "https://api.getbible.net/v2/web/42/19.json",
-   "text": "There was a man named Zacchaeus. He was a chief tax collector, and he was rich."
-  },
-  {
    "t": "kjv",
-   "b": 42,
-   "c": 19,
-   "v": 4,
-   "book": "Luke",
-   "url": "https://api.getbible.net/v2/kjv/42/19.json",
-   "text": "And he ran before, and climbed up into a sycomore tree to see him: for he was to pass that way. "
+   "b": 40,
+   "c": 9,
+   "v": 9,
+   "book": "Matthew",
+   "url": "https://api.getbible.net/v2/kjv/40/9.json",
+   "text": "And as Jesus passed forth from thence, he saw a man, named Matthew, sitting at the receipt of custom: and he saith unto him, Follow me. And he arose, and followed him."
   },
   {
    "t": "kjv",
@@ -495,6 +486,78 @@
    "book": "Genesis",
    "url": "https://api.getbible.net/v2/kjv/1/18.json",
    "text": "And Abraham hastened into the tent unto Sarah, and said, Make ready quickly three measures of fine meal, knead it, and make cakes upon the hearth."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 24,
+   "v": 30,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/24.json",
+   "text": "And it came to pass, as he sat at meat with them, he took bread, and blessed it, and brake, and gave to them."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 24,
+   "v": 31,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/24.json",
+   "text": "And their eyes were opened, and they knew him; and he vanished out of their sight."
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 1,
+   "v": 26,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/1.json",
+   "text": "And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,"
+  },
+  {
+   "t": "kjv",
+   "b": 42,
+   "c": 1,
+   "v": 30,
+   "book": "Luke",
+   "url": "https://api.getbible.net/v2/kjv/42/1.json",
+   "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 32,
+   "v": 24,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/32.json",
+   "text": "And Jacob was left alone; and there wrestled a man with him until the breaking of the day."
+  },
+  {
+   "t": "kjv",
+   "b": 1,
+   "c": 32,
+   "v": 28,
+   "book": "Genesis",
+   "url": "https://api.getbible.net/v2/kjv/1/32.json",
+   "text": "And he said, Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 13,
+   "v": 5,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/13.json",
+   "text": "After that he poureth water into a bason, and began to wash the disciples’ feet, and to wipe them with the towel wherewith he was girded."
+  },
+  {
+   "t": "kjv",
+   "b": 43,
+   "c": 13,
+   "v": 6,
+   "book": "John",
+   "url": "https://api.getbible.net/v2/kjv/43/13.json",
+   "text": "Then cometh he to Simon Peter: and Peter saith unto him, Lord, dost thou wash my feet?"
   }
  ]
 }

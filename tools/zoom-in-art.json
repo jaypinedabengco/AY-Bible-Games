@@ -10,7 +10,7 @@
    "book": 1,
    "from": [7, 1],
    "to": [7, 16],
-   "focus": [0.3, 0.84],
+   "focus": [0.5, 0.6],
    "work": {
     "title": "Noah's Ark",
     "artist": "Edward Hicks",
@@ -270,7 +270,7 @@
    "book": 42,
    "from": [2, 8],
    "to": [2, 14],
-   "focus": [0.35, 0.49],
+   "focus": [0.55, 0.65],
    "work": {
     "title": "The Shepherds and the Angel",
     "artist": "Carl Bloch",
@@ -393,28 +393,23 @@
   },
   {
    "id": "zi-16",
-   "file": "zacchaeus.jpg",
-   "commons": "File:Brooklyn Museum - Zacchaeus in the Sycamore Awaiting the Passage of Jesus (Zachée sur le sycomore attendant le passage de Jésus) - James Tissot.jpg",
-   "answer": "Zacchaeus in the Tree",
-   "difficulty": 2,
-   "book": 42,
-   "from": [19, 1],
-   "to": [19, 10],
-   "focus": [0.55, 0.35],
+   "file": "calling-of-matthew.jpg",
+   "commons": "File:Michelangelo Caravaggio 040.jpg",
+   "answer": "Jesus Calls Matthew",
+   "difficulty": 3,
+   "book": 40,
+   "from": [9, 9],
+   "to": [9, 13],
+   "focus": [0.75, 0.4],
    "work": {
-    "title": "Zacchaeus in the Sycamore Awaiting the Passage of Jesus",
-    "artist": "James Tissot",
-    "year": "1886–1894"
+    "title": "Calling of Saint Matthew",
+    "artist": "Caravaggio",
+    "year": "1599–1600"
    },
    "proofs": [
     {
-     "t": "web",
-     "at": [19, 2],
-     "needles": ["Zacchaeus"]
-    },
-    {
-     "at": [19, 4],
-     "needles": ["climbed up into a sycomore tree"]
+     "at": [9, 9],
+     "needles": ["a man, named Matthew, sitting at the receipt of custom", "Follow me"]
     }
    ]
   },
@@ -453,7 +448,7 @@
    "book": 40,
    "from": [14, 22],
    "to": [14, 33],
-   "focus": [0.5, 0.75],
+   "focus": [0.3, 0.7],
    "work": {
     "title": "Walking on Water",
     "artist": "Ivan Aivazovsky",
@@ -505,7 +500,7 @@
    "book": 40,
    "from": [5, 1],
    "to": [5, 12],
-   "focus": [0.52, 0.25],
+   "focus": [0.5, 0.4],
    "work": {
     "title": "The Sermon on the Mount",
     "artist": "Carl Bloch",
@@ -705,6 +700,110 @@
     {
      "at": [18, 6],
      "needles": ["Abraham hastened into the tent"]
+    }
+   ]
+  },
+  {
+   "id": "zi-28",
+   "file": "supper-at-emmaus.jpg",
+   "commons": "File:1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg",
+   "answer": "The Supper at Emmaus",
+   "difficulty": 3,
+   "book": 42,
+   "from": [24, 28],
+   "to": [24, 35],
+   "focus": [0.6, 0.7],
+   "work": {
+    "title": "Supper at Emmaus",
+    "artist": "Caravaggio",
+    "year": "1601"
+   },
+   "proofs": [
+    {
+     "at": [24, 30],
+     "needles": ["he took bread, and blessed it, and brake"]
+    },
+    {
+     "at": [24, 31],
+     "needles": ["their eyes were opened, and they knew him"]
+    }
+   ]
+  },
+  {
+   "id": "zi-29",
+   "file": "annunciation.jpg",
+   "commons": "File:Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+   "answer": "The Angel Visits Mary",
+   "difficulty": 2,
+   "book": 42,
+   "from": [1, 26],
+   "to": [1, 38],
+   "focus": [0.68, 0.5],
+   "work": {
+    "title": "The Annunciation",
+    "artist": "Henry Ossawa Tanner",
+    "year": "1898"
+   },
+   "proofs": [
+    {
+     "at": [1, 26],
+     "needles": ["the angel Gabriel was sent from God"]
+    },
+    {
+     "at": [1, 30],
+     "needles": ["Fear not, Mary"]
+    }
+   ]
+  },
+  {
+   "id": "zi-30",
+   "file": "jacob-wrestles.jpg",
+   "commons": "File:024.Jacob Wrestles with the Angel.jpg",
+   "answer": "Jacob Wrestles with the Angel",
+   "difficulty": 3,
+   "book": 1,
+   "from": [32, 24],
+   "to": [32, 30],
+   "focus": [0.55, 0.3],
+   "work": {
+    "title": "Jacob Wrestles with the Angel",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [32, 24],
+     "needles": ["Jacob was left alone; and there wrestled a man with him"]
+    },
+    {
+     "at": [32, 28],
+     "needles": ["Israel"]
+    }
+   ]
+  },
+  {
+   "id": "zi-31",
+   "file": "washing-feet.jpg",
+   "commons": "File:Jesus washing Peter's feet.jpg",
+   "answer": "Jesus Washes the Disciples' Feet",
+   "difficulty": 2,
+   "book": 43,
+   "from": [13, 4],
+   "to": [13, 10],
+   "focus": [0.6, 0.8],
+   "work": {
+    "title": "Jesus Washing Peter’s Feet",
+    "artist": "Ford Madox Brown",
+    "year": "1852–6"
+   },
+   "proofs": [
+    {
+     "at": [13, 5],
+     "needles": ["began to wash the disciples’ feet"]
+    },
+    {
+     "at": [13, 6],
+     "needles": ["Simon Peter"]
     }
    ]
   }

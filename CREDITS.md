@@ -166,8 +166,8 @@ being played, from the `credits` field in the deck.
 
 ## Zoom In
 
-The paintings in `games/zoom-in/images/`, each copied from Wikimedia Commons at about
-1600 px on its long edge by `tools/fetch-art.js`, which also wrote the author and licence
+The paintings in `games/zoom-in/images/`, each copied from Wikimedia Commons at no more than
+1600 px on its long edge (never enlarged) by `tools/fetch-art.js`, which also wrote the author and licence
 below from what Commons says about the file (`tools/zoom-in-credits.json`).
 
 | File | Source | Author | Licence |
@@ -187,7 +187,7 @@ below from what Commons says about the file (`tools/zoom-in-credits.json`).
 | `last-supper.jpg` | [Leonardo da Vinci - The Last Supper high res.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg) | Leonardo da Vinci | Public domain |
 | `storm-on-galilee.jpg` | [Rembrandt Christ in the Storm on the Lake of Galilee.jpg](https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg) | Rembrandt | Public domain |
 | `prodigal-son.jpg` | [Rembrandt Harmensz. van Rijn - The Return of the Prodigal Son.jpg](https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg) | Rembrandt | Public domain |
-| `zacchaeus.jpg` | [Brooklyn Museum - Zacchaeus in the Sycamore Awaiting the Passage of Jesus (Zachée sur le sycomore attendant le passage de Jésus) - James Tissot.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Zacchaeus_in_the_Sycamore_Awaiting_the_Passage_of_Jesus_(Zach%C3%A9e_sur_le_sycomore_attendant_le_passage_de_J%C3%A9sus)_-_James_Tissot.jpg) | James Tissot | Public domain |
+| `calling-of-matthew.jpg` | [Michelangelo Caravaggio 040.jpg](https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_040.jpg) | Michelangelo Merisi da Caravaggio | Public domain |
 | `good-samaritan.jpg` | [Vincent van Gogh - The Good Samaritan, 1890 - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg) | After Eugène Delacroix / Vincent van Gogh | Public domain |
 | `walking-on-water.jpg` | [Po vodam 1888.jpg](https://commons.wikimedia.org/wiki/File:Po_vodam_1888.jpg) | Ivan Aivazovsky | Public domain |
 | `draught-of-fishes.jpg` | [Raphael - The Miraculous Draft of Fishes - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg) | Raphael | Public domain |
@@ -199,3 +199,7 @@ below from what Commons says about the file (`tools/zoom-in-credits.json`).
 | `rebekah-at-the-well.jpg` | [018.Eliezer and Rebekah at the Well.jpg](https://commons.wikimedia.org/wiki/File:018.Eliezer_and_Rebekah_at_the_Well.jpg) | Gustave Doré | Public domain |
 | `queen-of-sheba.jpg` | [086.Solomon Receives the Queen of Sheba.jpg](https://commons.wikimedia.org/wiki/File:086.Solomon_Receives_the_Queen_of_Sheba.jpg) | Gustave Doré | Public domain |
 | `abraham-three-visitors.jpg` | [012.Abraham and the Three Angels.jpg](https://commons.wikimedia.org/wiki/File:012.Abraham_and_the_Three_Angels.jpg) | Gustave Doré | Public domain |
+| `supper-at-emmaus.jpg` | [1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg](https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg) | Caravaggio | Public domain |
+| `annunciation.jpg` | [Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg) | Henry Ossawa Tanner | Public domain |
+| `jacob-wrestles.jpg` | [024.Jacob Wrestles with the Angel.jpg](https://commons.wikimedia.org/wiki/File:024.Jacob_Wrestles_with_the_Angel.jpg) | Gustave Doré | Public domain |
+| `washing-feet.jpg` | [Jesus washing Peter's feet.jpg](https://commons.wikimedia.org/wiki/File:Jesus_washing_Peter%27s_feet.jpg) | Ford Madox Brown | Public domain |

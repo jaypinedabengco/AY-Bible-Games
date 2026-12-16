@@ -13,10 +13,16 @@
  * For each picture it asks the Commons API for the file's licence and author
  * (never typed), accepts only public domain or CC0, and downloads a copy about
  * 1600 px on its long edge - enough for an 8x zoom on a projector, small
- * enough for a USB stick. macOS's `sips` bounds the long edge, and re-encodes a
- * copy over 500 KB at a lower JPEG quality (normal, then low) to bring it down. What the API said is written to
- * tools/zoom-in-credits.json, and the Zoom In section at the END of CREDITS.md
- * is rewritten from it, so the credits cannot drift from the files.
+ * enough for a USB stick. An original under 1000 px on its long edge is turned
+ * away, and a copy is never enlarged: macOS's `sips` only ever shrinks one
+ * bigger than 1600 px, and re-encodes a copy over 500 KB at a lower JPEG
+ * quality (normal, then low) to bring it down. What the API said is written to
+ * tools/zoom-in-credits.json, and the Zoom In section of CREDITS.md is
+ * rewritten from it, so the credits cannot drift from the files.
+ *
+ * Commons asks automated clients to be gentle: one request at a time, a pause
+ * between them, a User-Agent that says what the tool is, and a long backoff
+ * when it answers 429 (too many requests).
  */
 'use strict';
 const https = require('https');
@@ -30,16 +36,18 @@ const RECORD = path.join(__dirname, 'zoom-in-credits.json');
 const IMAGES = path.join(ROOT, 'games', 'zoom-in', 'images');
 const CREDITS = path.join(ROOT, 'CREDITS.md');
 const LONG_EDGE = 1600;
+const MIN_ORIGINAL = 1000;
+const FALLBACK_WIDTH = 1280;
 const MAX_BYTES = 500 * 1024;
 const OK_LICENCE = /^public domain$|^pd|^cc0/i;
-const UA = { 'User-Agent': 'AY-Bible-Games/1.0 (church game)' };
+const UA = { 'User-Agent': 'AY-Bible-Games-fetch-art/1.1 (one-off fetch of public-domain paintings; Node.js)' };
 const HEADING = '## Zoom In';
 
 async function fetchBuffer(url, tries) {
   tries = tries || 0;
   try { return await fetchOnce(url); } catch (e) {
     if (!/HTTP 429/.test(e.message) || tries >= 4) { throw e; }
-    await wait(20000 * (tries + 1));
+    await wait(60000 * (tries + 1));
     return fetchBuffer(url, tries + 1);
   }
 }
@@ -91,21 +99,47 @@ function described(work, meta) {
   };
 }
 
+// The long edge of a JPEG on disk, as sips reads it.
+function longEdge(file) {
+  const out = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' });
+  return Math.max.apply(null, (out.match(/pixel(?:Width|Height): (\d+)/g) || []).map((m) => +m.split(': ')[1]));
+}
+
 async function one(work) {
   const meta = await info(work.commons);
   const record = described(work, meta);
+  if (Math.max(meta.width, meta.height) < MIN_ORIGINAL) {
+    throw new Error(work.commons + ' is only ' + record.original + ', too small to zoom 8x');
+  }
   const landscape = meta.width >= meta.height;
   const width = landscape ? Math.min(LONG_EDGE, meta.width)
     : Math.min(meta.width, Math.round(LONG_EDGE * meta.width / meta.height));
-  await wait(1500);
+  await wait(5000);
   const sized = await info(work.commons, width);
   const dest = path.join(IMAGES, work.file);
   // A picture no bigger than asked for is fetched as itself: the image server
   // turns away the "unscaled thumbnail" address it would otherwise give.
   const scaled = sized.thumburl && sized.thumbwidth < meta.width;
-  fs.writeFileSync(dest, await fetchBuffer(scaled ? sized.thumburl : meta.url));
-  // Commons hands out thumbnails in fixed steps, so bound the long edge here.
-  execFileSync('sips', ['-Z', String(LONG_EDGE), dest, '--out', dest], { stdio: 'ignore' });
+  // The tracking query Commons now adds to these addresses is dropped: the
+  // file is the same without it.
+  const from = (scaled ? sized.thumburl : meta.url).split('?')[0];
+  let buf;
+  try { buf = await fetchBuffer(from); } catch (e) {
+    // Commons' image server may keep refusing a full-size original to a script
+    // while it serves thumbnails: then take its 1280 px thumbnail, a real
+    // downscale (still over 1000 px), never an enlargement.
+    if (/\/thumb\//.test(from) || !/HTTP 429/.test(e.message) || meta.width <= FALLBACK_WIDTH) { throw e; }
+    await wait(15000);
+    const smaller = await info(work.commons, FALLBACK_WIDTH);
+    await wait(5000);
+    buf = await fetchBuffer(smaller.thumburl.split('?')[0]);
+  }
+  fs.writeFileSync(dest, buf);
+  // Commons hands out thumbnails in fixed steps, so bound the long edge here -
+  // only ever downwards: `sips -Z` would happily blow a small copy up.
+  if (longEdge(dest) > LONG_EDGE) {
+    execFileSync('sips', ['-Z', String(LONG_EDGE), dest, '--out', dest], { stdio: 'ignore' });
+  }
   for (const quality of ['normal', 'low']) {
     if (fs.statSync(dest).size <= MAX_BYTES) { break; }
     execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', quality, dest, '--out', dest],
@@ -124,17 +158,26 @@ function creditsSection(record, works) {
       + ') | ' + r.author.split(' \u2013 ')[0].replace(/\|/g, '').slice(0, 80) + ' | ' + r.licence + ' |';
   });
   return [HEADING, '',
-    'The paintings in `games/zoom-in/images/`, each copied from Wikimedia Commons at about',
-    '1600 px on its long edge by `tools/fetch-art.js`, which also wrote the author and licence',
+    'The paintings in `games/zoom-in/images/`, each copied from Wikimedia Commons at no more than',
+    '1600 px on its long edge (never enlarged) by `tools/fetch-art.js`, which also wrote the author and licence',
     'below from what Commons says about the file (`tools/zoom-in-credits.json`).', '',
     '| File | Source | Author | Licence |', '|---|---|---|---|'].concat(rows).join('\n') + '\n';
 }
 
+// The Zoom In section is replaced where it stands - up to the next "## "
+// heading or the end - so a section another game adds after it is kept. With
+// no section yet, it goes at the end.
 function writeCredits(record, works) {
   const now = fs.readFileSync(CREDITS, 'utf8');
   const at = now.indexOf('\n' + HEADING + '\n');
-  const head = (at === -1 ? now : now.slice(0, at)).replace(/\n*$/, '\n');
-  fs.writeFileSync(CREDITS, head + '\n' + creditsSection(record, works));
+  if (at === -1) {
+    fs.writeFileSync(CREDITS, now.replace(/\n*$/, '\n') + '\n' + creditsSection(record, works));
+    return;
+  }
+  const next = now.indexOf('\n## ', at + 1);
+  const head = now.slice(0, at).replace(/\n*$/, '\n');
+  const tail = next === -1 ? '' : '\n' + now.slice(next + 1);
+  fs.writeFileSync(CREDITS, head + '\n' + creditsSection(record, works) + tail);
 }
 
 async function main() {
@@ -151,7 +194,7 @@ async function main() {
       r.bytes = record[i].bytes;
       record[i] = r;
       console.log('  meta  ' + work.file + '  ' + r.date + '  ' + r.author.slice(0, 40));
-      await wait(3000);
+      await wait(5000);
     }
   } else if (args.indexOf('--credits') === -1) {
     const wanted = args.filter((a) => a.charAt(0) !== '-');
@@ -166,7 +209,7 @@ async function main() {
       } catch (e) {
         console.log('  MISS  ' + work.file + '  ' + e.message);
       }
-      await wait(5000);
+      await wait(15000);
     }
   }
   // Only what the deck uses, in the deck's order.

@@ -3,7 +3,7 @@
 // 4x, 2x and whole, then the answer. What is checked here:
 //   - every painting is public domain, its author and licence as Commons gave
 //     them (tools/zoom-in-credits.json, written by tools/fetch-art.js), with a
-//     row in the Zoom In section at the end of CREDITS.md;
+//     row in the Zoom In section of CREDITS.md, found by its heading;
 //   - every story is shown by a verse of its passage, fetched
 //     (tools/zoom-in-source.json, by tools/fetch-picture-verses.js);
 //   - the deck is exactly what tools/make-zoom-in.js writes;
@@ -60,16 +60,25 @@ function jpegSize(buf) {
 
 // ---- The paintings ----
 
-test('every painting is on disk, at most 1600 px on its long edge and about 500 KB', () => {
+test('every painting is on disk, from an original of at least 1000 px, never enlarged, about 500 KB', () => {
   const dir = path.join(ROOT, 'games', 'zoom-in', 'images');
   const files = fs.readdirSync(dir).filter((f) => !f.startsWith('.')).sort();
   assert.deepEqual(files, art.works.map((w) => w.file).sort(), 'a file with no picture, or a picture with no card');
   files.forEach((f) => {
     const buf = fs.readFileSync(path.join(dir, f));
     const size = jpegSize(buf);
-    assert.ok(Math.max(size.width, size.height) <= 1600, f + ' is ' + size.width + 'x' + size.height);
-    assert.ok(Math.max(size.width, size.height) >= 1000, f + ' is too small to zoom 8x: '
-      + size.width + 'x' + size.height);
+    const long = Math.max(size.width, size.height);
+    // The ORIGINAL's size, as Commons gave it: a small original blown up to
+    // 1600 px would pass a test of the file and still be mush at 8x.
+    const original = creditOf(f).original.split('x').map(Number);
+    const originalLong = Math.max(original[0], original[1]);
+    assert.ok(originalLong >= 1000, f + ' comes from a ' + creditOf(f).original + ' original, too small to zoom 8x');
+    // Bounded to 1600 px, never bigger than the original, and still enough
+    // for 8x (a copy may be Commons' 1280 px thumbnail of a bigger original).
+    const most = Math.min(1600, originalLong);
+    assert.ok(long <= most + 1, f + ' is ' + size.width + 'x' + size.height + ', bigger than '
+      + most + ' px: enlarged from a ' + creditOf(f).original + ' original');
+    assert.ok(long >= 1000, f + ' is ' + size.width + 'x' + size.height + ', too small to zoom 8x');
     assert.ok(buf.length <= 520 * 1024, f + ' is ' + Math.round(buf.length / 1024) + ' KB');
   });
 });

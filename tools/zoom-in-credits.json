@@ -120,7 +120,7 @@
    "date": "1879",
    "licence": "Public domain",
    "original": "1024x1122",
-   "bytes": 435939
+   "bytes": 306983
   },
   {
    "file": "magi-journeying.jpg",
@@ -131,7 +131,7 @@
    "date": "between 1886 and 1894",
    "licence": "Public domain",
    "original": "1481x1024",
-   "bytes": 280652
+   "bytes": 302536
   },
   {
    "file": "last-supper.jpg",
@@ -167,15 +167,15 @@
    "bytes": 332950
   },
   {
-   "file": "zacchaeus.jpg",
-   "commons": "File:Brooklyn Museum - Zacchaeus in the Sycamore Awaiting the Passage of Jesus (Zachée sur le sycomore attendant le passage de Jésus) - James Tissot.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Zacchaeus_in_the_Sycamore_Awaiting_the_Passage_of_Jesus_(Zach%C3%A9e_sur_le_sycomore_attendant_le_passage_de_J%C3%A9sus)_-_James_Tissot.jpg",
-   "title": "Zacchaeus in the Sycamore Awaiting the Passage of Jesus",
-   "author": "James Tissot",
-   "date": "between 1886 and 1894",
+   "file": "calling-of-matthew.jpg",
+   "commons": "File:Michelangelo Caravaggio 040.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_040.jpg",
+   "title": "Calling of Saint Matthew",
+   "author": "Michelangelo Merisi da Caravaggio",
+   "date": "1599-1600",
    "licence": "Public domain",
-   "original": "731x522",
-   "bytes": 284796
+   "original": "2024x1916",
+   "bytes": 309402
   },
   {
    "file": "good-samaritan.jpg",
@@ -297,6 +297,50 @@
    "licence": "Public domain",
    "original": "2303x2888",
    "bytes": 368959
+  },
+  {
+   "file": "supper-at-emmaus.jpg",
+   "commons": "File:1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg",
+   "title": "Supper at Emmaus",
+   "author": "Caravaggio",
+   "date": "1601 Baroque (late 16th century",
+   "licence": "Public domain",
+   "original": "5946x4226",
+   "bytes": 345325
+  },
+  {
+   "file": "annunciation.jpg",
+   "commons": "File:Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg",
+   "title": "The Annunciation",
+   "author": "Henry Ossawa Tanner",
+   "date": "1898",
+   "licence": "Public domain",
+   "original": "4717x3811",
+   "bytes": 262863
+  },
+  {
+   "file": "jacob-wrestles.jpg",
+   "commons": "File:024.Jacob Wrestles with the Angel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:024.Jacob_Wrestles_with_the_Angel.jpg",
+   "title": "Jacob Wrestles with the Angel (Gen. 32:24-32)",
+   "author": "Gustave Doré",
+   "date": "1866",
+   "licence": "Public domain",
+   "original": "1559x1918",
+   "bytes": 460904
+  },
+  {
+   "file": "washing-feet.jpg",
+   "commons": "File:Jesus washing Peter's feet.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jesus_washing_Peter%27s_feet.jpg",
+   "title": "Jesus Washing Peter’s Feet",
+   "author": "Ford Madox Brown",
+   "date": "1852–6",
+   "licence": "Public domain",
+   "original": "1800x1588",
+   "bytes": 407315
   }
  ]
 }
