@@ -177,6 +177,82 @@
     return block;
   }
 
+  // ---- Disappearing Verse + Sword Drill ----
+  // A verse sized by how long it is, in four bands, so a nine-word verse fills
+  // the wall and a fifty-word Tagalog passage still fits it. `prefix` is the
+  // game's own class prefix; the sizes live in theme.css.
+  function lengthBand(prefix, n) {
+    return prefix + (n < 80 ? 'short' : (n < 160 ? 'medium' : (n < 240 ? 'long' : 'longest')));
+  }
+
+  var FADE_CUES = {
+    read: 'Read it together',
+    again: 'Say it again \u2014 fill the gaps',
+    heart: 'Now say it by heart',
+    check: 'Did you have it?',
+  };
+
+  // One word of a fading verse: its punctuation as text, and the word itself
+  // or a blank exactly that many characters wide. The word is not in the page
+  // when it is hidden - the view never had it.
+  function fadeWord(w) {
+    var span = el('span', 'dv-word');
+    if (w.lead) { span.appendChild(document.createTextNode(w.lead)); }
+    if (w.blank) {
+      var gap = el('span', 'dv-blank');
+      gap.style.width = w.blank + 'ch';
+      span.appendChild(gap);
+    } else if (w.word) {
+      span.appendChild(document.createTextNode(w.word));
+    }
+    if (w.trail) { span.appendChild(document.createTextNode(w.trail)); }
+    return span;
+  }
+
+  function fadeLength(words) {
+    var n = 0;
+    words.forEach(function (w) {
+      n += (w.lead || '').length + (w.blank || (w.word || '').length)
+        + (w.trail || '').length + 1;
+    });
+    return n;
+  }
+
+  // One book on the shelf: its name, and under it, smaller, the same book in
+  // the other language where that differs.
+  function shelfItem(cls, name, alt) {
+    var item = el('div', cls);
+    item.appendChild(el('div', 'sd-name', name));
+    if (alt) { item.appendChild(el('div', 'sd-name-alt', alt)); }
+    return item;
+  }
+
+  // Where a book sits: its testament, then the book between its two neighbours.
+  // A card that arrives with no place (the validator refuses one, but a screen
+  // must never go blank in front of a room) shows the book alone.
+  function bookPlace(view) {
+    var wrap = el('div', 'sd-place');
+    var place = view.place;
+    if (!place) {
+      wrap.appendChild(shelfItem('sd-shelf-book', view.book, view.alt));
+      return wrap;
+    }
+    wrap.appendChild(el('div', 'sd-testament', place.testament));
+    var row = el('div', 'sd-shelf');
+    if (place.previous) {
+      row.appendChild(shelfItem('sd-neighbour', place.previous, place.previousAlt));
+      row.appendChild(el('div', 'sd-arrow', '\u2192'));
+    }
+    row.appendChild(shelfItem('sd-shelf-book', view.book, view.alt));
+    if (place.next) {
+      row.appendChild(el('div', 'sd-arrow', '\u2192'));
+      row.appendChild(shelfItem('sd-neighbour', place.next, place.nextAlt));
+    }
+    wrap.appendChild(row);
+    wrap.appendChild(el('div', 'sd-position', place.position));
+    return wrap;
+  }
+
   function render(host, view, srcFor, meta) {
     host.innerHTML = '';
     // Only worth showing when the deck actually asks in more than one
@@ -425,6 +501,158 @@
         });
         body.appendChild(scramble);
       }
+    // ---- Disappearing Verse + Sword Drill ----
+    } else if (view.kind === 'fade') {
+      body.appendChild(el('div', 'dv-cue', FADE_CUES[view.phase] || ''));
+      var fading = el('div', 'dv-verse ' + lengthBand('dv-', fadeLength(view.words)));
+      view.words.forEach(function (w, i) {
+        if (i > 0) { fading.appendChild(document.createTextNode(' ')); }
+        fading.appendChild(fadeWord(w));
+      });
+      body.appendChild(fading);
+      body.appendChild(el('div', 'dv-ref', view.ref));
+    } else if (view.kind === 'drill') {
+      if (view.attention) {
+        body.appendChild(el('div', 'sd-call', 'ATTENTION!'));
+        body.appendChild(el('div', 'sd-rule', 'Bibles closed, held high'));
+      } else if (view.charge) {
+        body.appendChild(el('div', 'sd-call', 'CHARGE!'));
+        if (view.card === 'book') {
+          body.appendChild(el('div', 'sd-find', 'Find the book of'));
+          body.appendChild(el('div', 'sd-target', view.book));
+        } else {
+          body.appendChild(el('div', 'sd-target', view.ref));
+        }
+        // The other language's name for it, for whoever holds the other Bible.
+        if (view.alt) { body.appendChild(el('div', 'sd-alt', view.alt)); }
+      } else if (view.card === 'book') {
+        body.appendChild(bookPlace(view));
+      } else {
+        body.appendChild(el('div', 'sd-quote ' + lengthBand('sd-', String(view.quote).length),
+          '\u201c' + view.quote + '\u201d'));
+        body.appendChild(el('div', 'sd-ref', view.ref));
+        if (view.alt) { body.appendChild(el('div', 'sd-ref-alt', view.alt)); }
+        if (view.differs) {
+          body.appendChild(el('div', 'sd-note', 'Your Bible may word it differently'));
+        }
+      }
+    // ---- Name That Hymn ----
+    } else if (view.kind === 'hymn' && view.listen !== undefined) {
+      // Listening. What the room hears is played by boot.js; the screen says
+      // how much of the phrase that was, as a row of dots - one for every note
+      // of the first line, the ones just played lit. Nothing moves or blinks.
+      body.className = 'body body-hymn';
+      body.appendChild(el('div', 'nh-note', '\u266b'));
+      body.appendChild(el('div', 'nh-label', view.heard < view.total
+        ? 'The first ' + view.heard + ' notes' : 'The whole first phrase'));
+      var dots = el('div', 'nh-dots');
+      for (var d = 0; d < view.total; d++) {
+        dots.appendChild(el('span', 'nh-dot' + (d < view.heard ? ' heard' : '')));
+      }
+      body.appendChild(dots);
+      body.appendChild(el('div', 'nh-again', 'Name that hymn!'));
+    } else if (view.kind === 'truths') {
+      // ---- Two Truths and a Lie + Bible Taboo ----
+      // The person, then three numbered statements. At the reveal each row
+      // gains its mark and its reference, and the lie what is true instead; until then the view carries neither,
+      // so there is nothing in the page to give the lie away. The lie is marked
+      // in words and in colour, never by colour alone, and nothing flashes.
+      body.className = 'body body-truths';
+      body.appendChild(el('div', 'tt-person', view.person));
+      var ttList = el('div', 'tt-list');
+      view.statements.forEach(function (s) {
+        var cls = 'tt-row' + (s.lie === true ? ' tt-lie' : (s.lie === false ? ' tt-true' : ''));
+        var row = el('div', cls);
+        row.appendChild(el('span', 'tt-number', String(s.number)));
+        var main = el('div', 'tt-main');
+        main.appendChild(el('div', 'tt-text', s.text));
+        // The lie's correction sits between it and its reference, so the
+        // reference reads as the proof of what is true, not of the lie.
+        if (s.fix) { main.appendChild(el('div', 'tt-fix', s.fix)); }
+        if (s.ref) { main.appendChild(el('div', 'tt-ref', s.ref)); }
+        row.appendChild(main);
+        if (s.lie === true) { row.appendChild(el('span', 'tt-mark tt-mark-lie', 'LIE')); }
+        if (s.lie === false) { row.appendChild(el('span', 'tt-mark tt-mark-true', 'TRUE')); }
+        ttList.appendChild(row);
+      });
+      body.appendChild(ttList);
+      if (view.vote) {
+        body.appendChild(el('div', 'tt-vote', 'Vote \u2014 hold up 1, 2 or 3 fingers'));
+      }
+    } else if (view.kind === 'taboo') {
+      body.className = 'body body-taboo';
+      if (view.nextDescriber) {
+        body.appendChild(el('div', 'tb-next', 'NEXT DESCRIBER TO THE FRONT'));
+        body.appendChild(el('div', 'tb-rule', 'Your team: backs to the screen.'));
+        body.appendChild(el('div', 'tb-rule tb-rule-dim',
+          'Everyone else: watch. A banned word slips out? Shout BUZZ!'));
+      } else {
+        body.appendChild(el('div', 'tb-category', view.category));
+        if (view.word) {
+          body.appendChild(el('div', 'tb-word', view.word));
+          body.appendChild(el('div', 'tb-label', 'Don\u2019t say'));
+          var tbBanned = el('div', 'tb-banned');
+          view.banned.forEach(function (w) { tbBanned.appendChild(el('span', 'tb-ban', w)); });
+          body.appendChild(tbBanned);
+          body.appendChild(el('div', 'tb-rule tb-rule-dim',
+            '\u2026nor the word itself, or any word from it'));
+        }
+      }
+    // ---- Bible Jeopardy ----
+    } else if (view.kind === 'jeopardy') {
+      // Draws only what boot.js's merge put in the view for THIS sub-screen:
+      // the grid knows values, not clues; a clue is here only once its tile is
+      // open, its answer only once Space shows it. An unmerged view (the whole
+      // board, for the keys) has neither grid nor tile and draws nothing.
+      body.className = 'body body-bj';
+      if (view.phase === 'standings') {
+        body.appendChild(el('div', 'bj-title', 'Standings'));
+        var standings = el('div', 'bj-standings');
+        (view.standings || []).forEach(function (row) {
+          var line = el('div', 'bj-standing' + (row.leader ? ' leader' : ''));
+          line.appendChild(el('span', 'bj-standing-name', row.name));
+          line.appendChild(el('span', 'bj-standing-score', String(row.score)));
+          standings.appendChild(line);
+        });
+        body.appendChild(standings);
+      } else if (view.grid) {
+        var cats = view.grid.categories.length;
+        var rows = view.grid.rows;
+        var gridEl = el('div', 'bj-grid bj-cols-' + cats);
+        view.grid.categories.forEach(function (name) {
+          gridEl.appendChild(el('div', 'bj-cat', name));
+        });
+        // Row by row, so the CSS grid lays the columns out as categories.
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cats; c++) {
+            var t = view.grid.tiles[c * rows + r];
+            var cell = el('div', 'bj-tile' + (t.used ? ' used' : '') + (t.cursor ? ' cursor' : ''),
+              t.used ? '' : String(t.value));
+            // How a click finds its tile (boot.js tileFromTarget).
+            cell.setAttribute('data-bj-tile', String(t.index));
+            gridEl.appendChild(cell);
+          }
+        }
+        body.appendChild(gridEl);
+        if (view.complete) { body.appendChild(el('div', 'bj-complete', 'BOARD COMPLETE')); }
+      } else if (view.tile) {
+        var tile = view.tile;
+        body.appendChild(el('div', 'bj-head', tile.category + '  \u00b7  ' + tile.points
+          + (tile.points === 1 ? ' point' : ' points')));
+        if (view.phase === 'double') {
+          body.appendChild(el('div', 'bj-double', 'DOUBLE!'));
+          body.appendChild(el('div', 'bj-worth', 'This tile is worth twice its value'));
+        } else {
+          body.appendChild(el('div', 'bj-clue' + (tile.answer ? ' bj-clue-small' : ''), tile.clue));
+          if (tile.answer) {
+            body.appendChild(answerBlock({ answer: tile.answer, ref: tile.ref }, 'bj-answer'));
+          }
+          if (tile.scored) {
+            body.appendChild(el('div', 'bj-scored', '+' + tile.scored.points + '  ' + tile.scored.team));
+          }
+        }
+      }
+      if (view.hint) { body.appendChild(el('div', 'bj-hint', view.hint)); }
     // ---- Emoji Stories + Zoom In ----
     } else if (view.kind === 'emoji') {
       // The emoji are the question, so they are the biggest thing on the
@@ -498,7 +726,14 @@
           ? 'answer-passage' : 'answer-list';
       }
       if (view.kind === 'whisper') { answerCls = 'pd-answer'; }
+      // ---- Name That Hymn ----
+      if (view.kind === 'hymn') { answerCls = 'nh-answer'; }
       body.appendChild(answerBlock(view.answered, answerCls));
+      // ---- Name That Hymn ----
+      // The first line under the title and number, so the room can sing it.
+      if (view.kind === 'hymn' && view.firstLine) {
+        body.appendChild(el('div', 'nh-line', '\u201c' + view.firstLine + '\u201d'));
+      }
       // Where each object came from - after the answer, because the answer is
       // what the room is waiting for and this is the bit they read afterwards.
       if (view.kind === 'trail' && view.sources && view.sources.length) {

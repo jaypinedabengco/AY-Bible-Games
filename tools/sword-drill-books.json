@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Ruth",
+  "book": 8
+ },
+ {
+  "name": "Esther",
+  "book": 17
+ },
+ {
+  "name": "Job",
+  "book": 18
+ },
+ {
+  "name": "Proverbs",
+  "book": 20
+ },
+ {
+  "name": "Daniel",
+  "book": 27
+ },
+ {
+  "name": "Obadiah",
+  "book": 31
+ },
+ {
+  "name": "Jonah",
+  "book": 32
+ },
+ {
+  "name": "Habakkuk",
+  "book": 35
+ },
+ {
+  "name": "Malachi",
+  "book": 39
+ },
+ {
+  "name": "Mark",
+  "book": 41
+ },
+ {
+  "name": "Acts",
+  "book": 44
+ },
+ {
+  "name": "Galatians",
+  "book": 48
+ },
+ {
+  "name": "Philemon",
+  "book": 57
+ },
+ {
+  "name": "James",
+  "book": 59
+ },
+ {
+  "name": "Jude",
+  "book": 65
+ }
+]

@@ -35,6 +35,12 @@ window.GAME_GROUPS = [
     title: 'Guess from the screen',
     blurb: 'Something from the Bible on the screen. The room calls out the answer.',
   },
+  // ---- Disappearing Verse + Sword Drill ----
+  {
+    key: 'word',
+    title: 'Into the Word',
+    blurb: 'Open your Bibles. Find it fast, learn it by heart.',
+  },
   {
     key: 'teams',
     title: 'Team games',
@@ -231,6 +237,68 @@ window.GAMES = [
     href: 'games/top-answers/index.html',
     blurb: 'A prompt, a board of hidden answers worth points. Teams call them out; the driver reveals.',
     meta: '45 boards · English',
+    status: 'ready',
+  },
+  // ---- Disappearing Verse + Sword Drill ----
+  {
+    // A memory verse read together, then said again as its words disappear.
+    title: 'Disappearing Verse',
+    group: 'word',
+    href: 'games/disappearing-verse/index.html',
+    blurb: 'Read a memory verse together. Its words disappear until you say it by heart.',
+    meta: '31 verses · English and Tagalog',
+    status: 'ready',
+  },
+  {
+    // The Pathfinder drill: Bibles held high, a reference, first to find it reads.
+    title: 'Sword Drill',
+    group: 'word',
+    href: 'games/sword-drill/index.html',
+    blurb: 'Bibles closed and held high. CHARGE! First to find the verse stands and reads it.',
+    meta: '83 cards · English and Tagalog',
+    status: 'ready',
+  },
+  // ---- Name That Hymn ----
+  {
+    // The laptop plays the opening notes; the room names the hymn. Every tune
+    // and every hymn number is fetched (tools/fetch-name-that-hymn.js), and
+    // every hymn is public domain, tune and words.
+    title: 'Name That Hymn',
+    group: 'guess',
+    href: 'games/name-that-hymn/index.html',
+    blurb: 'The opening notes of a hymn from our hymnal. Name it before the next notes play.',
+    meta: '28 hymns · English',
+    status: 'ready',
+  },
+  // ---- Two Truths and a Lie + Bible Taboo ----
+  {
+    // A Bible person, three statements, one of them false. Teams vote with
+    // their fingers; every team that found the lie scores, once.
+    title: 'Two Truths and a Lie',
+    group: 'teams',
+    href: 'games/two-truths/index.html',
+    blurb: 'A Bible person and three things about them. Two are true. Which one is the lie?',
+    meta: '45 people · English',
+    status: 'ready',
+  },
+  {
+    // The describer sees a word and four banned words; their team faces away
+    // and guesses; the other teams shout BUZZ! at a slip.
+    title: 'Bible Taboo',
+    group: 'teams',
+    href: 'games/bible-taboo/index.html',
+    blurb: 'Describe the Bible word to your team without saying any of the four banned words.',
+    meta: '80 cards · English',
+    status: 'ready',
+  },
+  // ---- Bible Jeopardy ----
+  {
+    // Five categories, tiles worth 1 to 5; teams pick a tile and race to answer.
+    title: 'Bible Jeopardy',
+    group: 'teams',
+    href: 'games/bible-jeopardy/index.html',
+    blurb: 'Five categories, tiles worth 1 to 5, one hidden Double. Teams pick a tile and race to answer.',
+    meta: '6 boards · English',
     status: 'ready',
   },
   // ---- Emoji Stories + Zoom In ----

@@ -118,6 +118,59 @@
     // at a page of text while the room looks at a dot - the clue is the only
     // thing that connects the two.
     if (variant.type === 'map') { return variant.clue || variant.verse || null; }
+    // ---- Disappearing Verse + Sword Drill ----
+    // A fading verse's working is the whole verse: the room is saying it from
+    // memory and the Game Master is the one who can tell them what they missed.
+    if (variant.type === 'fade') { return variant.quote || null; }
+    // A drill's is what the reader should be reading out, or for a book card
+    // where the book is, so the Game Master can check the first one standing.
+    if (variant.type === 'drill') {
+      if (variant.book) {
+        var place = bg().views.drillPlaceText(variant.bookPlace);
+        return place ? variant.book + ': ' + place : variant.book;
+      }
+      return variant.quote || null;
+    }
+    // ---- Name That Hymn ----
+    // A hymn row's working is what lets the Game Master judge a shout: the
+    // number in the hymnal, the first line (a room often sings it rather than
+    // naming the title), and whose tune it is.
+    if (variant.type === 'hymn') {
+      var bits = [];
+      if (variant.number) { bits.push('SDA Hymnal ' + variant.number); }
+      if (variant.firstLine) { bits.push('“' + variant.firstLine + '”'); }
+      if (variant.music) { bits.push('Tune: ' + variant.music); }
+      return bits.length ? bits.join(' · ') : null;
+    }
+
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    // A Two Truths row says which one is the lie and the verse that shows it
+    // is not so, then where each truth is: the Game Master is asked "how do you
+    // know?", and the verse answers it.
+    if (variant.type === 'truths') {
+      var st = variant.statements || [];
+      var lie = st[variant.lie - 1];
+      if (!lie) { return null; }
+      var truths = [];
+      st.forEach(function (s, i) {
+        if (i !== variant.lie - 1) { truths.push((i + 1) + ' ' + s.ref); }
+      });
+      return 'LIE is ' + variant.lie + ': ' + lie.text
+        + (lie.fix ? ' \u2014 ' + lie.fix : '') + ' (' + lie.ref + ')'
+        + ' \u00b7 true: ' + truths.join(', ');
+    }
+    // A Taboo row's working is what the describer may not say.
+    if (variant.type === 'taboo') {
+      return (variant.category ? variant.category + ' \u00b7 ' : '')
+        + 'not: ' + (variant.banned || []).join(', ');
+    }
+    // ---- Bible Jeopardy ----
+    // A board's working is its categories, in the order the projector shows
+    // them; every clue is in the row's `jeopardy` list, drawn as its own block.
+    if (variant.type === 'jeopardy') {
+      var names = (variant.categories || []).map(function (c) { return c.name; });
+      return names.length ? names.join(' \u00b7 ') : null;
+    }
     // ---- Emoji Stories + Zoom In ----
     // An emoji row's working is the line the room is looking at, and its hint.
     if (variant.type === 'emoji') {
@@ -244,6 +297,23 @@
               };
             });
           }),
+        // ---- Bible Jeopardy ----
+        // Every clue on the board with its answer, value and reference, by
+        // category as the projector lays them out, and which tile is the
+        // Double - so the Game Master can follow the whole board from a phone.
+        jeopardy: p.variants.filter(function (v) { return v.type === 'jeopardy'; })
+          .map(function (v) {
+            var d = v.double || {};
+            return (v.categories || []).map(function (c, ci) {
+              return {
+                name: c.name,
+                tiles: (c.tiles || []).map(function (t) {
+                  return { value: t.value, clue: t.clue, answer: t.answer, ref: t.ref || null,
+                           double: d.category === ci + 1 && d.value === t.value };
+                }),
+              };
+            });
+          }),
         flags: flags,
       };
     }).sort(function (a, b) {
@@ -251,8 +321,21 @@
     });
   }
 
+  // Everything "Ask them all again" forgets for one deck on this device: the
+  // record of what was asked, and anything else that would carry a round over.
+  function roundMemoryKeys(deckId) {
+    var id = deckId || 'deck';
+    return [
+      'asked:' + id,
+      // Bible Jeopardy: the tiles of a board left half-played. Without this a
+      // fresh start would deal that board with its tiles still dark.
+      'jeopardy:' + id,
+    ];
+  }
+
   root.BibleGames = root.BibleGames || {};
   root.BibleGames.gm = {
+    roundMemoryKeys: roundMemoryKeys,
     hashCode: hashCode,
     credentials: credentials,
     matchesLogin: matchesLogin,

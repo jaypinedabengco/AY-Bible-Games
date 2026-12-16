@@ -1,0 +1,39 @@
+{
+  "_": [
+    "The hymns in Name That Hymn. Each pairs a number in the Seventh-day Adventist Hymnal (1985) with the Open Hymnal score its notes are converted from (the file name at https://openhymnal.org/Abc/).",
+    "difficulty is how fast this room is likely to name it from the opening notes - a judgement, not a fact: 1 for a tune the whole church sings, 3 for one whose opening could be several hymns.",
+    "lines is given only where the hymnal page runs a stanza's lines together, so there is no line break to find the first two lines by. Together they must be the start of verse 1 as fetched; the test checks that.",
+    "Edit this, then run tools/fetch-name-that-hymn.js (online) and tools/make-name-that-hymn.js."
+  ],
+  "hymns": [
+    { "number": 73, "file": "Holy_Holy_Holy-Nicaea.abc", "difficulty": 1 },
+    { "number": 108, "file": "Amazing_Grace-New_Britain.abc", "difficulty": 1 },
+    { "number": 530, "file": "It_Is_Well_With_My_Soul-It_Is_Well-Ville_Du_Havre.abc", "difficulty": 1 },
+    { "number": 462, "file": "Blessed_Assurance-Blessed_Assurance-Assurance.abc", "difficulty": 1 },
+    { "number": 499, "file": "What_A_Friend_We_Have_In_Jesus-untitled.abc", "difficulty": 1 },
+    { "number": 190, "file": "Jesus_Loves_Me-untitled.abc", "difficulty": 1 },
+    { "number": 125, "file": "Joy_To_The_World-Antioch.abc", "difficulty": 1 },
+    { "number": 143, "file": "Silent_Night-Stille_Nacht.abc", "difficulty": 1 },
+    { "number": 122, "file": "Hark_The_Herald_Angels_Sing-Mendelssohn.abc", "difficulty": 1 },
+    { "number": 229, "file": "All_Hail_The_Power_Of_Jesus_Name-Coronation.abc", "difficulty": 2 },
+    { "number": 334, "file": "Come_Thou_Fount-Nettleton.abc", "difficulty": 2 },
+    { "number": 483, "file": "I_Need_Thee_Every_Hour-I_Need_Thee_Every_Hour.abc", "difficulty": 2 },
+    { "number": 569, "file": "Pass_Me_Not_O_Gentle_Savior-Pass_Me_Not_O_Gentle_Savior.abc", "difficulty": 2 },
+    { "number": 545, "file": "Savior_Like_A_Shepherd_Lead_Us-Bradbury.abc", "difficulty": 2 },
+    { "number": 529, "file": "Under_His_Wings-Under_His_Wings.abc", "difficulty": 2 },
+    { "number": 216, "file": "When_the_Roll_is_Called_Up_Yonder-When_the_Roll_is_Called_Up_Yonder.abc", "difficulty": 2 },
+    { "number": 12, "file": "Joyful_Joyful_We_Adore_Thee-Ode_To_Joy.abc", "difficulty": 2 },
+    { "number": 314, "file": "Just_As_I_Am_Without_One_Plea-Woodworth.abc", "difficulty": 2 },
+    { "number": 223, "file": "Crown_Him_With_Many_Crowns-Diademata.abc", "difficulty": 3 },
+    { "number": 154, "file": "When_I_Survey_The_Wondrous_Cross-Hamburg.abc", "difficulty": 3 },
+    { "number": 506, "file": "A_Mighty_Fortress_Is_Our_God-Ein_Feste_Burg_Isorhythmic.abc", "difficulty": 3,
+      "lines": ["A mighty fortress is our God,", "A bulwark never failing;"] },
+    { "number": 50, "file": "Abide_With_Me-Eventide.abc", "difficulty": 3 },
+    { "number": 21, "file": "Immortal_Invisible_God_Only_Wise-St_Denio.abc", "difficulty": 3 },
+    { "number": 1, "file": "Praise_To_The_Lord_The_Almighty-Lobe_Den_Herren.abc", "difficulty": 3 },
+    { "number": 517, "file": "My_Faith_Looks_Up_To_Thee-Olivet.abc", "difficulty": 3 },
+    { "number": 538, "file": "Guide_Me_O_Thou_Great_Jehovah-Cwm_Rhondda.abc", "difficulty": 3 },
+    { "number": 250, "file": "O_For_A_Thousand_Tongues-Azmon.abc", "difficulty": 3 },
+    { "number": 537, "file": "He_Leadeth_Me-He_Leadeth_Me.abc", "difficulty": 3 }
+  ]
+}

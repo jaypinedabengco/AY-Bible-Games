@@ -12,9 +12,24 @@
 
   var TYPES = ['rebus', 'image', 'text', 'binary', 'order', 'quote', 'trail',
                'map', 'card', 'sides', 'charades', 'corners', 'challenge', 'whisper', 'board',
+               // ---- Disappearing Verse + Sword Drill ----
+               'fade', 'drill',
+               // ---- Name That Hymn ----
+               'hymn',
+               // ---- Two Truths and a Lie + Bible Taboo ----
+               'truths', 'taboo',
+               // ---- Bible Jeopardy ----
+               'jeopardy',
                // ---- Emoji Stories + Zoom In ----
                'emoji', 'zoom'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
+  // ---- Two Truths and a Lie + Bible Taboo ----
+  var TABOO_CATEGORIES = ['Person', 'Place', 'Object', 'Event'];
+  // A room that spots the lie is always statement 2 stops reading and starts
+  // guessing. Past this share of the cards in one place, the deck is refused;
+  // under this many cards there is no balance to speak of.
+  var TRUTHS_MAX_SHARE = 0.4;
+  var TRUTHS_BALANCE_FROM = 6;
   // ---- Emoji Stories + Zoom In ----
   var EMOJI_CATEGORIES = ['A story', 'A person', 'A parable'];
 
@@ -231,6 +246,8 @@
         }
       }
     }
+    // ---- Bible Jeopardy ----
+    if (v.type === 'jeopardy') { checkJeopardy(v, where, errors); }
     if (v.type === 'quote') {
       // A quote with no text is DORMANT, not broken - it is a scaffold waiting
       // for a line to be pasted in, the same way a variant whose picture is
@@ -372,6 +389,210 @@
         errors.push(where + ': a zoom picture needs work: { title, artist, year }');
       }
       if (!v.ref && !p.ref) { errors.push(where + ': a zoom picture needs a ref'); }
+    }
+    // ---- Disappearing Verse + Sword Drill ----
+    if (v.type === 'fade') {
+      // The verse is the whole game and its reference stays on every screen.
+      // Guarded for type: a number or an array must report, not throw.
+      if (typeof v.quote !== 'string' || !v.quote.trim()) {
+        errors.push(where + ': a fade needs its quote (the verse text)');
+      } else {
+        // Four screens hide a quarter, a half, three quarters and all of the
+        // words. Under four words with a letter in them, two of those screens
+        // are the same screen, and a quote of punctuation alone hides nothing.
+        var hideable = v.quote.split(/\s+/).filter(function (w) {
+          for (var c = 0; c < w.length; c++) {
+            var ch = w.charAt(c);
+            if (ch.toLowerCase() !== ch.toUpperCase() || (ch >= '0' && ch <= '9')) { return true; }
+          }
+          return false;
+        }).length;
+        if (hideable < 4) {
+          errors.push(where + ': a fade needs at least four words to hide (got '
+            + hideable + ')');
+        }
+      }
+      if (typeof v.verse !== 'string' || !v.verse.trim()) {
+        errors.push(where + ': a fade needs its verse (the reference)');
+      }
+    }
+    if (v.type === 'drill') {
+      // A verse card is a reference and the text to check the reader against.
+      // A book card is a book and where it sits. Never both: the screen would
+      // ask for one and reveal the other.
+      var hasBook = v.book !== null && v.book !== undefined;
+      if (hasBook) {
+        var bp = v.bookPlace;
+        if (typeof v.book !== 'string' || !v.book.trim()) {
+          errors.push(where + ': a book card needs its book (non-empty text)');
+        }
+        if (v.verse || v.quote) {
+          errors.push(where + ': a drill is a book card or a verse card, not both');
+        }
+        if (!bp || typeof bp !== 'object') {
+          errors.push(where + ': a book card needs bookPlace { testament, position, previous, next }');
+        } else {
+          if (bp.testament !== 'Old' && bp.testament !== 'New') {
+            errors.push(where + ': bookPlace testament must be Old or New');
+          }
+          if (!(typeof bp.position === 'number' && bp.position % 1 === 0
+                && bp.position >= 1 && bp.position <= 66)) {
+            errors.push(where + ': bookPlace position must be a whole number from 1 to 66');
+          } else if ((bp.testament === 'Old' || bp.testament === 'New')
+              && (bp.position <= 39) !== (bp.testament === 'Old')) {
+            // Books 1-39 are the Old Testament (Malachi is 39, Matthew 40).
+            errors.push(where + ': bookPlace says book ' + bp.position + ' is in the '
+              + bp.testament + ' Testament');
+          }
+          if (!bp.previous && !bp.next) {
+            errors.push(where + ': bookPlace needs at least one neighbouring book');
+          }
+        }
+      } else {
+        if (typeof v.verse !== 'string' || !v.verse.trim()) {
+          errors.push(where + ': a drill needs its verse (the reference) or a book');
+        }
+        if (typeof v.quote !== 'string' || !v.quote.trim()) {
+          errors.push(where + ': a verse card needs its quote (the verse text)');
+        }
+      }
+    }
+    // ---- Name That Hymn ----
+    // Notes the room can hear: a real pitch or a rest, a length that takes
+    // time, and enough of them that four, then eight, then the whole phrase
+    // are three different things. A number in the 1985 hymnal (1-695) if it
+    // has one, and the first line to show at the answer.
+    if (v.type === 'hymn') {
+      var notes = v.notes || [];
+      var sung = notes.filter(function (n) { return n && n[0] !== null; }).length;
+      var badNote = notes.some(function (n) {
+        return !n || n.length !== 2 || !(n[1] > 0)
+          || (n[0] !== null && !(n[0] === Math.round(n[0]) && n[0] >= 36 && n[0] <= 96));
+      });
+      if (badNote) { errors.push(where + ': hymn notes must be [MIDI 36-96 or null, beats > 0]'); }
+      if (sung < 10) { errors.push(where + ': hymn needs at least 10 notes, has ' + sung); }
+      if (!(v.bpm >= 30 && v.bpm <= 240)) { errors.push(where + ': hymn bpm must be 30-240'); }
+      if (v.number !== null && !(v.number === Math.round(v.number) && v.number >= 1 && v.number <= 695)) {
+        errors.push(where + ': hymn number must be 1-695');
+      }
+      if (!v.firstLine) { errors.push(where + ': hymn needs its first line'); }
+    }
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    if (v.type === 'truths') {
+      // Three numbered statements, each read aloud and each with the verse that
+      // settles it, and the number of the one that is not true. Guarded for
+      // type: a number or an array here must report, not throw on .trim().
+      var st = v.statements;
+      if (!Array.isArray(st) || st.length !== 3) {
+        errors.push(where + ': two truths needs exactly three statements');
+      } else {
+        st.forEach(function (s, n) {
+          if (!s || typeof s.text !== 'string' || !s.text.trim()
+              || typeof s.ref !== 'string' || !s.ref.trim()) {
+            errors.push(where + ' statement ' + (n + 1) + ' needs its text and its ref');
+          }
+        });
+      }
+      if ([1, 2, 3].indexOf(v.lie) === -1) {
+        errors.push(where + ': the lie must be 1, 2 or 3 (got ' + v.lie + ')');
+      }
+    }
+    if (v.type === 'taboo') {
+      if (TABOO_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': taboo category must be one of '
+          + TABOO_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      // Four words the describer may not say: each a word, no two the same, and
+      // never the word on the card or a word of it - the describer may not say
+      // those anyway, so banning one wastes a slot.
+      var banned = v.banned;
+      var word = String(v.answer || p.answer || '').toLowerCase();
+      var parts = word.split(/[^a-z']+/).filter(Boolean);
+      if (!Array.isArray(banned) || banned.length !== 4) {
+        errors.push(where + ': taboo needs exactly four banned words');
+      } else {
+        var seenBan = {};
+        banned.forEach(function (b, n) {
+          var at = where + ' banned word ' + (n + 1);
+          if (typeof b !== 'string' || !b.trim()) {
+            errors.push(at + ' must be non-empty text');
+            return;
+          }
+          var low = b.trim().toLowerCase();
+          if (seenBan[low]) { errors.push(at + ': ' + b + ' twice'); }
+          seenBan[low] = true;
+          if (low === word || parts.indexOf(low) !== -1) {
+            errors.push(at + ': ' + b + ' is the word itself, or a word from it');
+          }
+        });
+      }
+    }
+  }
+
+  // ---- Bible Jeopardy ----
+  // A board is two to six categories, each a column of five tiles worth 1 to
+  // 5 in that order (the engine numbers a tile by its row, and the tag that
+  // lets Backspace reopen a tile names its value), and exactly one Double on a
+  // tile that exists. Every tile has a clue and an answer, and - rule 4 of
+  // docs/future-games.md - the clue and the category, both shown before the
+  // answer, never contain it. An answer may carry a second form in brackets,
+  // "Melita (Malta)"; each form is checked as a whole word.
+  var JEOPARDY_VALUES = [1, 2, 3, 4, 5];
+
+  function answerForms(answer) {
+    return String(answer).split(/\s*[()]\s*/).map(function (f) {
+      return f.replace(/^(the|a|an)\s+/i, '').trim();
+    }).filter(Boolean);
+  }
+
+  function containsWord(text, word) {
+    var esc = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('(^|[^a-z0-9])' + esc + '($|[^a-z0-9])', 'i').test(text);
+  }
+
+  function checkJeopardy(v, where, errors) {
+    var cats = v.categories;
+    if (!Array.isArray(cats) || cats.length < 2 || cats.length > 6) {
+      errors.push(where + ': a Jeopardy board needs two to six categories');
+      return;
+    }
+    cats.forEach(function (c, ci) {
+      var at = where + ' category ' + (ci + 1);
+      if (!c || typeof c.name !== 'string' || !c.name.trim()) {
+        errors.push(at + ': needs a name');
+      }
+      var tiles = c && c.tiles;
+      if (!Array.isArray(tiles) || tiles.length !== JEOPARDY_VALUES.length) {
+        errors.push(at + ': needs five tiles, worth 1 to 5');
+        return;
+      }
+      tiles.forEach(function (t, ti) {
+        var tat = at + ' tile ' + (ti + 1);
+        if (!t || t.value !== JEOPARDY_VALUES[ti]) {
+          errors.push(tat + ': must be worth ' + JEOPARDY_VALUES[ti] + ' (tiles go 1 to 5, in order)');
+        }
+        if (!t || typeof t.clue !== 'string' || !t.clue.trim()) {
+          errors.push(tat + ': needs a clue');
+          return;
+        }
+        if (typeof t.answer !== 'string' || !t.answer.trim()) {
+          errors.push(tat + ': needs an answer');
+          return;
+        }
+        answerForms(t.answer).forEach(function (form) {
+          if (containsWord(t.clue, form)) {
+            errors.push(tat + ': the clue contains its own answer "' + form + '"');
+          }
+          if (typeof c.name === 'string' && containsWord(c.name, form)) {
+            errors.push(tat + ': the category contains the answer "' + form + '"');
+          }
+        });
+      });
+    });
+    var d = v.double;
+    if (!d || typeof d !== 'object' || !(d.category >= 1 && d.category <= cats.length
+        && d.category % 1 === 0) || JEOPARDY_VALUES.indexOf(d.value) === -1) {
+      errors.push(where + ': a Jeopardy board needs one Double, { category, value }, on a tile it has');
     }
   }
 
@@ -517,6 +738,29 @@
                     ' puzzles for ' + room + ' slots at session size ' + size);
       }
     });
+
+    // ---- Two Truths and a Lie + Bible Taboo ----
+    // Where the lie sits, counted over the whole deck: no one place may hold
+    // more than its share, or the room learns the place instead of the Bible.
+    var liesAt = { 1: 0, 2: 0, 3: 0 };
+    var truthsCards = 0;
+    normalized.puzzles.forEach(function (p) {
+      p.variants.forEach(function (v) {
+        if (v.type === 'truths' && liesAt[v.lie] !== undefined) {
+          liesAt[v.lie] += 1;
+          truthsCards += 1;
+        }
+      });
+    });
+    if (truthsCards >= TRUTHS_BALANCE_FROM) {
+      [1, 2, 3].forEach(function (n) {
+        if (liesAt[n] > truthsCards * TRUTHS_MAX_SHARE) {
+          errors.push('the lie is statement ' + n + ' on ' + liesAt[n] + ' of '
+            + truthsCards + ' cards - no place may hold more than '
+            + Math.round(TRUTHS_MAX_SHARE * 100) + '%');
+        }
+      });
+    }
 
     return { errors: errors, notices: notices, playable: playable };
   }
