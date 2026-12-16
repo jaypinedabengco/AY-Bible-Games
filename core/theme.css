@@ -1037,3 +1037,57 @@ html, body {
                background: var(--card); border-radius: 1.6vmin; padding: 1vmin 3vmin; }
 .bj-standing.leader { color: var(--accent); }
 .bj-standing-score { font-variant-numeric: tabular-nums; }
+
+/* ---- Emoji Stories + Zoom In ---- */
+
+/* Emoji Stories. The emoji ARE the question, so they are the largest thing on
+   the screen, sized by how many there are (paint.js says es-n1..es-n5) and
+   capped on both axes like every other vmin size. They step down at the reveal
+   so the answer fits under them. A colour emoji font is asked for by name,
+   because a projector laptop's default text font may draw some of them as
+   black outlines. */
+.body-emoji { gap: 3vmin; }
+.es-category { font-size: 4.5vmin; font-size: min(4.5vmin, 3.6vw);
+               letter-spacing: 0.18em; text-transform: uppercase;
+               color: var(--accent); }
+.es-line { display: flex; justify-content: center; align-items: center;
+           flex-wrap: nowrap; gap: 3vmin; line-height: 1.15; }
+.es-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji",
+            "Twemoji Mozilla", "EmojiOne Color", sans-serif;
+            font-weight: 400; }
+.es-n1 { font-size: 36vmin; font-size: min(36vmin, 40vw); }
+.es-n2 { font-size: 30vmin; font-size: min(30vmin, 32vw); }
+.es-n3 { font-size: 26vmin; font-size: min(26vmin, 24vw); }
+.es-n4 { font-size: 21vmin; font-size: min(21vmin, 18vw); }
+.es-n5 { font-size: 17vmin; font-size: min(17vmin, 15vw); }
+.es-n1.es-revealed, .es-n2.es-revealed { font-size: 18vmin; font-size: min(18vmin, 18vw); }
+.es-n3.es-revealed { font-size: 15vmin; font-size: min(15vmin, 14vw); }
+.es-n4.es-revealed { font-size: 12vmin; font-size: min(12vmin, 11vw); }
+.es-n5.es-revealed { font-size: 10vmin; font-size: min(10vmin, 9vw); }
+.es-hint { font-size: 7vmin; font-size: min(7vmin, 6vw); font-weight: 700;
+           letter-spacing: 0.04em; text-align: center; max-width: 90vw; }
+.body-emoji .answer { font-size: 9vmin; font-size: min(9vmin, 6.5vw);
+                      max-width: 92vw; text-wrap: balance; }
+
+/* Zoom In. The painting fills a box of fixed height at the top, so it never
+   moves: only its scale changes, about the focus point paint.js sets, and the
+   transition glides between levels (under a second, nothing flashes). Under it
+   is the level and what it is worth, and at the end the answer, smaller than
+   usual so the whole picture can stay up beside it. */
+.body-zoom { align-self: stretch; height: 100%; box-sizing: border-box;
+             justify-content: flex-start; padding-top: 9vh; gap: 2.2vh; }
+/* 9vh at the top keeps the picture clear of the teams' scoreboard. */
+.zi-stage { height: 66vh; width: 100%; display: flex;
+            align-items: center; justify-content: center; }
+.zi-frame { overflow: hidden; line-height: 0; border-radius: 1vmin;
+            background: var(--card); box-shadow: 0 0 0 0.3vmin rgba(255, 255, 255, 0.08); }
+.zi-img { display: block; max-height: 66vh; max-width: 92vw;
+          transition: transform 0.8s ease-in-out; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .zi-img { transition: none; } }
+.zi-level { display: flex; gap: 3vmin; align-items: baseline;
+            font-size: 6vmin; font-size: min(6vmin, 5vw); font-weight: 700; }
+.zi-times { color: var(--accent); }
+.zi-points { font-size: 4vmin; font-size: min(4vmin, 3.4vw); color: var(--dim);
+             letter-spacing: 0.08em; text-transform: uppercase; }
+.body-zoom .answer { font-size: 7vmin; font-size: min(7vmin, 5.5vw);
+                     max-width: 92vw; text-align: center; text-wrap: balance; }

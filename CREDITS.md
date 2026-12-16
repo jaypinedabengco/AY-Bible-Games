@@ -194,3 +194,43 @@ from each score's own dates.
   tune is not the one the 1985 hymnal prints cannot get in. Nothing from that
   repository is played or shown: the notes the room hears are the Open
   Hymnal's.
+
+## Zoom In
+
+The paintings in `games/zoom-in/images/`, each copied from Wikimedia Commons at no more than
+1600 px on its long edge (never enlarged) by `tools/fetch-art.js`, which also wrote the author and licence
+below from what Commons says about the file (`tools/zoom-in-credits.json`).
+
+| File | Source | Author | Licence |
+|---|---|---|---|
+| `noahs-ark.jpg` | [Edward Hicks, American - Noah's Ark - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Edward_Hicks,_American_-_Noah%27s_Ark_-_Google_Art_Project.jpg) | Edward Hicks, American, 1780 - 1849 (1780 - 1849) | Public domain |
+| `tower-of-babel.jpg` | [Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg) | Pieter Bruegel the Elder | Public domain |
+| `jacobs-dream.jpg` | [021.Jacob's Dream.jpg](https://commons.wikimedia.org/wiki/File:021.Jacob%27s_Dream.jpg) | Gustave Doré | Public domain |
+| `moses-on-the-nile.jpg` | [030.The Child Moses on the Nile.jpg](https://commons.wikimedia.org/wiki/File:030.The_Child_Moses_on_the_Nile.jpg) | Gustave Doré | Public domain |
+| `samson-and-the-lion.jpg` | [060.Samson Slays a Lion.jpg](https://commons.wikimedia.org/wiki/File:060.Samson_Slays_a_Lion.jpg) | Gustave Doré | Public domain |
+| `ruth-and-boaz.jpg` | [069.Ruth and Boaz.jpg](https://commons.wikimedia.org/wiki/File:069.Ruth_and_Boaz.jpg) | Gustave Doré | Public domain |
+| `elijah-chariot.jpg` | [095.Elijah Ascends to Heaven in a Chariot of Fire.jpg](https://commons.wikimedia.org/wiki/File:095.Elijah_Ascends_to_Heaven_in_a_Chariot_of_Fire.jpg) | Gustave Doré | Public domain |
+| `fiery-furnace.jpg` | [129.Shadrach, Meshach and Abednego in the Furnace.jpg](https://commons.wikimedia.org/wiki/File:129.Shadrach,_Meshach_and_Abednego_in_the_Furnace.jpg) | Gustave Doré | Public domain |
+| `daniel-and-the-lions.jpg` | [Briton Riviere - Daniel's Answer to the King (Manchester Art Gallery).jpg](https://commons.wikimedia.org/wiki/File:Briton_Riviere_-_Daniel%27s_Answer_to_the_King_(Manchester_Art_Gallery).jpg) | Briton Rivière | Public domain |
+| `lot-flees-sodom.jpg` | [013.Lot Flees as Sodom and Gomorrah Burn.jpg](https://commons.wikimedia.org/wiki/File:013.Lot_Flees_as_Sodom_and_Gomorrah_Burn.jpg) | Gustave Doré | Public domain |
+| `shepherds-and-angel.jpg` | [The Shepherds and the Angel.jpg](https://commons.wikimedia.org/wiki/File:The_Shepherds_and_the_Angel.jpg) | Carl Bloch | Public domain |
+| `magi-journeying.jpg` | [Brooklyn Museum - The Magi Journeying (Les rois mages en voyage) - James Tissot - overall.jpg](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Magi_Journeying_(Les_rois_mages_en_voyage)_-_James_Tissot_-_overall.jpg) | James Tissot | Public domain |
+| `last-supper.jpg` | [Leonardo da Vinci - The Last Supper high res.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg) | Leonardo da Vinci | Public domain |
+| `storm-on-galilee.jpg` | [Rembrandt Christ in the Storm on the Lake of Galilee.jpg](https://commons.wikimedia.org/wiki/File:Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg) | Rembrandt | Public domain |
+| `prodigal-son.jpg` | [Rembrandt Harmensz. van Rijn - The Return of the Prodigal Son.jpg](https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg) | Rembrandt | Public domain |
+| `calling-of-matthew.jpg` | [Michelangelo Caravaggio 040.jpg](https://commons.wikimedia.org/wiki/File:Michelangelo_Caravaggio_040.jpg) | Michelangelo Merisi da Caravaggio | Public domain |
+| `good-samaritan.jpg` | [Vincent van Gogh - The Good Samaritan, 1890 - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Good_Samaritan,_1890_-_Google_Art_Project.jpg) | After Eugène Delacroix / Vincent van Gogh | Public domain |
+| `walking-on-water.jpg` | [Po vodam 1888.jpg](https://commons.wikimedia.org/wiki/File:Po_vodam_1888.jpg) | Ivan Aivazovsky | Public domain |
+| `draught-of-fishes.jpg` | [Raphael - The Miraculous Draft of Fishes - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Raphael_-_The_Miraculous_Draft_of_Fishes_-_Google_Art_Project.jpg) | Raphael | Public domain |
+| `sermon-on-the-mount.jpg` | [Carl Bloch - The Sermon on the Mount.jpg](https://commons.wikimedia.org/wiki/File:Carl_Bloch_-_The_Sermon_on_the_Mount.jpg) | Carl Bloch | Public domain |
+| `adoration-of-shepherds.jpg` | [Adoration of the shepherds, by Gerard van Honthorst.jpg](https://commons.wikimedia.org/wiki/File:Adoration_of_the_shepherds,_by_Gerard_van_Honthorst.jpg) | Gerard van Honthorst | Public domain |
+| `joseph-sold.jpg` | [026.Joseph Is Sold by His Brothers.jpg](https://commons.wikimedia.org/wiki/File:026.Joseph_Is_Sold_by_His_Brothers.jpg) | Gustave Doré | Public domain |
+| `samson-gates-of-gaza.jpg` | [062.Samson Carries away the Gates of Gaza.jpg](https://commons.wikimedia.org/wiki/File:062.Samson_Carries_away_the_Gates_of_Gaza.jpg) | Gustave Doré | Public domain |
+| `jonah-cast-out.jpg` | [137.Jonah Is Spewed Forth by the Whale.jpg](https://commons.wikimedia.org/wiki/File:137.Jonah_Is_Spewed_Forth_by_the_Whale.jpg) | Gustave Doré | Public domain |
+| `rebekah-at-the-well.jpg` | [018.Eliezer and Rebekah at the Well.jpg](https://commons.wikimedia.org/wiki/File:018.Eliezer_and_Rebekah_at_the_Well.jpg) | Gustave Doré | Public domain |
+| `queen-of-sheba.jpg` | [086.Solomon Receives the Queen of Sheba.jpg](https://commons.wikimedia.org/wiki/File:086.Solomon_Receives_the_Queen_of_Sheba.jpg) | Gustave Doré | Public domain |
+| `abraham-three-visitors.jpg` | [012.Abraham and the Three Angels.jpg](https://commons.wikimedia.org/wiki/File:012.Abraham_and_the_Three_Angels.jpg) | Gustave Doré | Public domain |
+| `supper-at-emmaus.jpg` | [1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg](https://commons.wikimedia.org/wiki/File:1602-3_Caravaggio,Supper_at_Emmaus_National_Gallery,_London.jpg) | Caravaggio | Public domain |
+| `annunciation.jpg` | [Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Henry_Ossawa_Tanner,_American_(active_France)_-_The_Annunciation_-_Google_Art_Project.jpg) | Henry Ossawa Tanner | Public domain |
+| `jacob-wrestles.jpg` | [024.Jacob Wrestles with the Angel.jpg](https://commons.wikimedia.org/wiki/File:024.Jacob_Wrestles_with_the_Angel.jpg) | Gustave Doré | Public domain |
+| `washing-feet.jpg` | [Jesus washing Peter's feet.jpg](https://commons.wikimedia.org/wiki/File:Jesus_washing_Peter%27s_feet.jpg) | Ford Madox Brown | Public domain |

@@ -19,7 +19,9 @@
                // ---- Two Truths and a Lie + Bible Taboo ----
                'truths', 'taboo',
                // ---- Bible Jeopardy ----
-               'jeopardy'];
+               'jeopardy',
+               // ---- Emoji Stories + Zoom In ----
+               'emoji', 'zoom'];
   var CHARADES_CATEGORIES = ['Character', 'Story', 'Object', 'Place'];
   // ---- Two Truths and a Lie + Bible Taboo ----
   var TABOO_CATEGORIES = ['Person', 'Place', 'Object', 'Event'];
@@ -28,6 +30,8 @@
   // under this many cards there is no balance to speak of.
   var TRUTHS_MAX_SHARE = 0.4;
   var TRUTHS_BALANCE_FROM = 6;
+  // ---- Emoji Stories + Zoom In ----
+  var EMOJI_CATEGORIES = ['A story', 'A person', 'A parable'];
 
   // task  - something to DO; three screens; its text lives in puzzle.answer
   // list  - a recall challenge, then the valid answers; four screens
@@ -347,6 +351,45 @@
       }
     }
 
+    // ---- Emoji Stories + Zoom In ----
+    if (v.type === 'emoji') {
+      // The line is the whole question. Each entry is one emoji, so a test can
+      // hold every one of them to the Unicode list it must come from.
+      if (!Array.isArray(v.emoji) || !v.emoji.length || v.emoji.some(function (e) {
+        return typeof e !== 'string' || !e.trim();
+      })) {
+        errors.push(where + ': an emoji story needs its emoji, a list of them');
+      }
+      if (EMOJI_CATEGORIES.indexOf(v.category) === -1) {
+        errors.push(where + ': emoji category must be one of '
+          + EMOJI_CATEGORIES.join(', ') + ' (got ' + v.category + ')');
+      }
+      // The hint is shown before the answer, so it must not contain it - in
+      // any of its forms: PAUL (SAUL) is given away by either name.
+      var forms = String(v.answer || p.answer).split(/\s*[()]\s*/).filter(Boolean);
+      if (v.hint && forms.some(function (f) {
+        return String(v.hint).toLowerCase().indexOf(f.toLowerCase()) !== -1;
+      })) {
+        errors.push(where + ': the hint "' + v.hint + '" contains the answer');
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': an emoji story needs a ref'); }
+    }
+
+    if (v.type === 'zoom') {
+      if (!v.img) { errors.push(where + ': a zoom picture needs its img'); }
+      // The point the picture zooms in on, as fractions of its width and
+      // height. Outside the picture there is nothing to zoom into.
+      var f = v.focus;
+      if (!Array.isArray(f) || f.length !== 2 || f.some(function (n) {
+        return typeof n !== 'number' || !(n >= 0 && n <= 1);
+      })) {
+        errors.push(where + ': a zoom picture needs focus: [x, y], each from 0 to 1');
+      }
+      if (!v.work || !v.work.title || !v.work.artist) {
+        errors.push(where + ': a zoom picture needs work: { title, artist, year }');
+      }
+      if (!v.ref && !p.ref) { errors.push(where + ': a zoom picture needs a ref'); }
+    }
     // ---- Disappearing Verse + Sword Drill ----
     if (v.type === 'fade') {
       // The verse is the whole game and its reference stays on every screen.

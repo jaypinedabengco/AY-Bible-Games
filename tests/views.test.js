@@ -1095,6 +1095,10 @@ function probeFor(kind) {
     // ---- Bible Jeopardy ----
     jeopardy: { variants: [{ type: 'jeopardy', double: { category: 1, value: 2 },
       categories: [{ name: 'C', tiles: [1, 2, 3, 4, 5].map((value) => ({ value, clue: 'Q' + value, answer: 'A' + value, ref: 'R' })) }] }] },
+    // ---- Emoji Stories + Zoom In ----
+    emoji: { variants: [{ type: 'emoji', category: 'A person', emoji: ['\u{1F41F}'], hint: 'Sea' }] },
+    zoom: { variants: [{ type: 'zoom', img: 'x.jpg', focus: [0.5, 0.5],
+      work: { title: 'T', artist: 'A', year: '1866' } }] },
   };
   if (!shapes[kind]) { return null; }
   return normalizePuzzle(Object.assign({ id: 'x-01', answer: 'A' }, shapes[kind]));

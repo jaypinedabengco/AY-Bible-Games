@@ -1,0 +1,811 @@
+{
+ "note": "Zoom In: one entry per painting. tools/fetch-art.js fetches `commons` into games/zoom-in/images/<file>; tools/fetch-picture-verses.js zoom-in fetches every proof verse; tools/make-zoom-in.js builds the deck. focus is the point zoomed into, as fractions of width and height, chosen by looking at the picture.",
+ "works": [
+  {
+   "id": "zi-01",
+   "file": "noahs-ark.jpg",
+   "commons": "File:Edward Hicks, American - Noah's Ark - Google Art Project.jpg",
+   "answer": "Noah's Ark",
+   "difficulty": 1,
+   "book": 1,
+   "from": [7, 1],
+   "to": [7, 16],
+   "focus": [0.5, 0.6],
+   "work": {
+    "title": "Noah's Ark",
+    "artist": "Edward Hicks",
+    "year": "1846"
+   },
+   "proofs": [
+    {
+     "at": [7, 7],
+     "needles": ["Noah", "into the ark"]
+    },
+    {
+     "at": [7, 9],
+     "needles": ["two and two"]
+    }
+   ]
+  },
+  {
+   "id": "zi-02",
+   "file": "tower-of-babel.jpg",
+   "commons": "File:Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+   "answer": "The Tower of Babel",
+   "difficulty": 1,
+   "book": 1,
+   "from": [11, 1],
+   "to": [11, 9],
+   "focus": [0.5, 0.45],
+   "work": {
+    "title": "The Tower of Babel",
+    "artist": "Pieter Bruegel the Elder",
+    "year": "1563"
+   },
+   "proofs": [
+    {
+     "at": [11, 4],
+     "needles": ["a city and a tower"]
+    },
+    {
+     "at": [11, 9],
+     "needles": ["Babel"]
+    }
+   ]
+  },
+  {
+   "id": "zi-03",
+   "file": "jacobs-dream.jpg",
+   "commons": "File:021.Jacob's Dream.jpg",
+   "answer": "Jacob's Ladder",
+   "difficulty": 2,
+   "book": 1,
+   "from": [28, 10],
+   "to": [28, 17],
+   "focus": [0.33, 0.82],
+   "work": {
+    "title": "Jacob's Dream",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [28, 10],
+     "needles": ["Jacob"]
+    },
+    {
+     "at": [28, 12],
+     "needles": ["he dreamed", "ladder", "angels of God ascending and descending"]
+    }
+   ]
+  },
+  {
+   "id": "zi-04",
+   "file": "moses-on-the-nile.jpg",
+   "commons": "File:030.The Child Moses on the Nile.jpg",
+   "answer": "Baby Moses in the Basket",
+   "difficulty": 2,
+   "book": 2,
+   "from": [2, 1],
+   "to": [2, 10],
+   "focus": [0.44, 0.74],
+   "work": {
+    "title": "The Child Moses on the Nile",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [2, 3],
+     "needles": ["ark of bulrushes", "by the river"]
+    },
+    {
+     "at": [2, 10],
+     "needles": ["Moses"]
+    }
+   ]
+  },
+  {
+   "id": "zi-05",
+   "file": "samson-and-the-lion.jpg",
+   "commons": "File:060.Samson Slays a Lion.jpg",
+   "answer": "Samson and the Lion",
+   "difficulty": 2,
+   "book": 7,
+   "from": [14, 5],
+   "to": [14, 6],
+   "focus": [0.55, 0.55],
+   "work": {
+    "title": "Samson Slays a Lion",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [14, 5],
+     "needles": ["Samson", "a young lion"]
+    },
+    {
+     "at": [14, 6],
+     "needles": ["rent him"]
+    }
+   ]
+  },
+  {
+   "id": "zi-06",
+   "file": "ruth-and-boaz.jpg",
+   "commons": "File:069.Ruth and Boaz.jpg",
+   "answer": "Ruth and Boaz",
+   "difficulty": 2,
+   "book": 8,
+   "from": [2, 1],
+   "to": [2, 17],
+   "focus": [0.5, 0.72],
+   "work": {
+    "title": "Ruth and Boaz",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [2, 3],
+     "needles": ["gleaned in the field"]
+    },
+    {
+     "at": [2, 8],
+     "needles": ["Boaz unto Ruth"]
+    }
+   ]
+  },
+  {
+   "id": "zi-07",
+   "file": "elijah-chariot.jpg",
+   "commons": "File:095.Elijah Ascends to Heaven in a Chariot of Fire.jpg",
+   "answer": "Elijah Taken Up to Heaven",
+   "difficulty": 1,
+   "book": 12,
+   "from": [2, 9],
+   "to": [2, 12],
+   "focus": [0.72, 0.15],
+   "work": {
+    "title": "Elijah Ascends to Heaven in a Chariot of Fire",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [2, 11],
+     "needles": ["chariot of fire", "Elijah went up by a whirlwind into heaven"]
+    }
+   ]
+  },
+  {
+   "id": "zi-08",
+   "file": "fiery-furnace.jpg",
+   "commons": "File:129.Shadrach, Meshach and Abednego in the Furnace.jpg",
+   "answer": "The Fiery Furnace",
+   "difficulty": 2,
+   "book": 27,
+   "from": [3, 19],
+   "to": [3, 27],
+   "focus": [0.55, 0.62],
+   "work": {
+    "title": "Shadrach, Meshach and Abednego in the Furnace",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [3, 23],
+     "needles": ["these three men", "burning fiery furnace"]
+    },
+    {
+     "at": [3, 25],
+     "needles": ["four men loose, walking in the midst of the fire"]
+    }
+   ]
+  },
+  {
+   "id": "zi-09",
+   "file": "daniel-and-the-lions.jpg",
+   "commons": "File:Briton Riviere - Daniel's Answer to the King (Manchester Art Gallery).jpg",
+   "answer": "Daniel in the Lions' Den",
+   "difficulty": 1,
+   "book": 27,
+   "from": [6, 16],
+   "to": [6, 22],
+   "focus": [0.62, 0.4],
+   "work": {
+    "title": "Daniel's Answer to the King",
+    "artist": "Briton Rivière",
+    "year": "1890"
+   },
+   "proofs": [
+    {
+     "at": [6, 16],
+     "needles": ["Daniel", "den of lions"]
+    },
+    {
+     "at": [6, 22],
+     "needles": ["shut the lions' mouths"]
+    }
+   ]
+  },
+  {
+   "id": "zi-10",
+   "file": "lot-flees-sodom.jpg",
+   "commons": "File:013.Lot Flees as Sodom and Gomorrah Burn.jpg",
+   "answer": "Lot Escapes from Sodom",
+   "difficulty": 3,
+   "book": 1,
+   "from": [19, 15],
+   "to": [19, 26],
+   "focus": [0.6, 0.55],
+   "work": {
+    "title": "Lot Flees as Sodom and Gomorrah Burn",
+    "artist": "Gustave Doré",
+    "year": "1875"
+   },
+   "proofs": [
+    {
+     "at": [19, 15],
+     "needles": ["Lot"]
+    },
+    {
+     "at": [19, 17],
+     "needles": ["Escape for thy life"]
+    },
+    {
+     "at": [19, 24],
+     "needles": ["Sodom", "brimstone and fire"]
+    }
+   ]
+  },
+  {
+   "id": "zi-11",
+   "file": "shepherds-and-angel.jpg",
+   "commons": "File:The Shepherds and the Angel.jpg",
+   "answer": "The Angel and the Shepherds",
+   "difficulty": 2,
+   "book": 42,
+   "from": [2, 8],
+   "to": [2, 14],
+   "focus": [0.55, 0.65],
+   "work": {
+    "title": "The Shepherds and the Angel",
+    "artist": "Carl Bloch",
+    "year": "1879"
+   },
+   "proofs": [
+    {
+     "at": [2, 8],
+     "needles": ["shepherds", "keeping watch over their flock by night"]
+    },
+    {
+     "at": [2, 9],
+     "needles": ["the angel of the Lord came upon them"]
+    }
+   ]
+  },
+  {
+   "id": "zi-12",
+   "file": "magi-journeying.jpg",
+   "commons": "File:Brooklyn Museum - The Magi Journeying (Les rois mages en voyage) - James Tissot - overall.jpg",
+   "answer": "The Wise Men Follow the Star",
+   "difficulty": 1,
+   "book": 40,
+   "from": [2, 1],
+   "to": [2, 12],
+   "focus": [0.55, 0.35],
+   "work": {
+    "title": "The Magi Journeying",
+    "artist": "James Tissot",
+    "year": "1886–1894"
+   },
+   "proofs": [
+    {
+     "at": [2, 1],
+     "needles": ["wise men from the east"]
+    },
+    {
+     "at": [2, 9],
+     "needles": ["the star, which they saw in the east, went before them"]
+    }
+   ]
+  },
+  {
+   "id": "zi-13",
+   "file": "last-supper.jpg",
+   "commons": "File:Leonardo da Vinci - The Last Supper high res.jpg",
+   "answer": "The Last Supper",
+   "difficulty": 1,
+   "book": 42,
+   "from": [22, 14],
+   "to": [22, 20],
+   "focus": [0.4, 0.66],
+   "work": {
+    "title": "The Last Supper",
+    "artist": "Leonardo da Vinci",
+    "year": "1498"
+   },
+   "proofs": [
+    {
+     "at": [22, 14],
+     "needles": ["sat down, and the twelve apostles with him"]
+    },
+    {
+     "at": [22, 20],
+     "needles": ["after supper"]
+    }
+   ]
+  },
+  {
+   "id": "zi-14",
+   "file": "storm-on-galilee.jpg",
+   "commons": "File:Rembrandt Christ in the Storm on the Lake of Galilee.jpg",
+   "answer": "Jesus Calms the Storm",
+   "difficulty": 2,
+   "book": 41,
+   "from": [4, 35],
+   "to": [4, 41],
+   "focus": [0.45, 0.62],
+   "work": {
+    "title": "Christ in the Storm on the Sea of Galilee",
+    "artist": "Rembrandt",
+    "year": "1633"
+   },
+   "proofs": [
+    {
+     "at": [4, 37],
+     "needles": ["a great storm of wind", "the waves beat into the ship"]
+    },
+    {
+     "at": [4, 39],
+     "needles": ["Peace, be still"]
+    }
+   ]
+  },
+  {
+   "id": "zi-15",
+   "file": "prodigal-son.jpg",
+   "commons": "File:Rembrandt Harmensz. van Rijn - The Return of the Prodigal Son.jpg",
+   "answer": "The Prodigal Son",
+   "difficulty": 2,
+   "book": 42,
+   "from": [15, 11],
+   "to": [15, 24],
+   "focus": [0.4, 0.5],
+   "work": {
+    "title": "The Return of the Prodigal Son",
+    "artist": "Rembrandt",
+    "year": "1668"
+   },
+   "proofs": [
+    {
+     "at": [15, 13],
+     "needles": ["younger son", "riotous living"]
+    },
+    {
+     "at": [15, 20],
+     "needles": ["his father saw him", "fell on his neck"]
+    }
+   ]
+  },
+  {
+   "id": "zi-16",
+   "file": "calling-of-matthew.jpg",
+   "commons": "File:Michelangelo Caravaggio 040.jpg",
+   "answer": "Jesus Calls Matthew",
+   "difficulty": 3,
+   "book": 40,
+   "from": [9, 9],
+   "to": [9, 13],
+   "focus": [0.75, 0.4],
+   "work": {
+    "title": "Calling of Saint Matthew",
+    "artist": "Caravaggio",
+    "year": "1599–1600"
+   },
+   "proofs": [
+    {
+     "at": [9, 9],
+     "needles": ["a man, named Matthew, sitting at the receipt of custom", "Follow me"]
+    }
+   ]
+  },
+  {
+   "id": "zi-17",
+   "file": "good-samaritan.jpg",
+   "commons": "File:Vincent van Gogh - The Good Samaritan, 1890 - Google Art Project.jpg",
+   "answer": "The Good Samaritan",
+   "difficulty": 1,
+   "book": 42,
+   "from": [10, 30],
+   "to": [10, 35],
+   "focus": [0.75, 0.55],
+   "work": {
+    "title": "The Good Samaritan (after Delacroix)",
+    "artist": "Vincent van Gogh",
+    "year": "1890"
+   },
+   "proofs": [
+    {
+     "at": [10, 33],
+     "needles": ["a certain Samaritan", "had compassion on him"]
+    },
+    {
+     "at": [10, 34],
+     "needles": ["set him on his own beast"]
+    }
+   ]
+  },
+  {
+   "id": "zi-18",
+   "file": "walking-on-water.jpg",
+   "commons": "File:Po vodam 1888.jpg",
+   "answer": "Jesus Walks on the Water",
+   "difficulty": 2,
+   "book": 40,
+   "from": [14, 22],
+   "to": [14, 33],
+   "focus": [0.3, 0.7],
+   "work": {
+    "title": "Walking on Water",
+    "artist": "Ivan Aivazovsky",
+    "year": "1888"
+   },
+   "proofs": [
+    {
+     "at": [14, 24],
+     "needles": ["tossed with waves"]
+    },
+    {
+     "at": [14, 25],
+     "needles": ["walking on the sea"]
+    }
+   ]
+  },
+  {
+   "id": "zi-19",
+   "file": "draught-of-fishes.jpg",
+   "commons": "File:Raphael - The Miraculous Draft of Fishes - Google Art Project.jpg",
+   "answer": "The Miraculous Catch of Fish",
+   "difficulty": 3,
+   "book": 42,
+   "from": [5, 1],
+   "to": [5, 11],
+   "focus": [0.3, 0.63],
+   "work": {
+    "title": "The Miraculous Draft of Fishes",
+    "artist": "Raphael",
+    "year": "1515"
+   },
+   "proofs": [
+    {
+     "at": [5, 4],
+     "needles": ["let down your nets"]
+    },
+    {
+     "at": [5, 6],
+     "needles": ["a great multitude of fishes"]
+    }
+   ]
+  },
+  {
+   "id": "zi-20",
+   "file": "sermon-on-the-mount.jpg",
+   "commons": "File:Carl Bloch - The Sermon on the Mount.jpg",
+   "answer": "The Sermon on the Mount",
+   "difficulty": 2,
+   "book": 40,
+   "from": [5, 1],
+   "to": [5, 12],
+   "focus": [0.5, 0.4],
+   "work": {
+    "title": "The Sermon on the Mount",
+    "artist": "Carl Bloch",
+    "year": "1877"
+   },
+   "proofs": [
+    {
+     "at": [5, 1],
+     "needles": ["went up into a mountain"]
+    },
+    {
+     "at": [5, 2],
+     "needles": ["taught them"]
+    }
+   ]
+  },
+  {
+   "id": "zi-21",
+   "file": "adoration-of-shepherds.jpg",
+   "commons": "File:Adoration of the shepherds, by Gerard van Honthorst.jpg",
+   "answer": "The Shepherds at the Manger",
+   "difficulty": 1,
+   "book": 42,
+   "from": [2, 15],
+   "to": [2, 20],
+   "focus": [0.72, 0.62],
+   "work": {
+    "title": "The Adoration of the Shepherds",
+    "artist": "Gerard van Honthorst",
+    "year": "1622"
+   },
+   "proofs": [
+    {
+     "at": [2, 15],
+     "needles": ["shepherds"]
+    },
+    {
+     "at": [2, 16],
+     "needles": ["found Mary, and Joseph, and the babe lying in a manger"]
+    }
+   ]
+  },
+  {
+   "id": "zi-22",
+   "file": "joseph-sold.jpg",
+   "commons": "File:026.Joseph Is Sold by His Brothers.jpg",
+   "answer": "Joseph Sold by His Brothers",
+   "difficulty": 2,
+   "book": 1,
+   "from": [37, 23],
+   "to": [37, 28],
+   "focus": [0.4, 0.62],
+   "work": {
+    "title": "Joseph Is Sold by His Brothers",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [37, 24],
+     "needles": ["cast him into a pit"]
+    },
+    {
+     "at": [37, 28],
+     "needles": ["sold Joseph to the Ishmeelites for twenty pieces of silver"]
+    }
+   ]
+  },
+  {
+   "id": "zi-23",
+   "file": "samson-gates-of-gaza.jpg",
+   "commons": "File:062.Samson Carries away the Gates of Gaza.jpg",
+   "answer": "Samson Carries Off the Gates of Gaza",
+   "difficulty": 3,
+   "book": 7,
+   "from": [16, 1],
+   "to": [16, 3],
+   "focus": [0.3, 0.38],
+   "work": {
+    "title": "Samson Carries away the Gates of Gaza",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [16, 1],
+     "needles": ["Samson to Gaza"]
+    },
+    {
+     "at": [16, 3],
+     "needles": ["took the doors of the gate of the city", "upon his shoulders"]
+    }
+   ]
+  },
+  {
+   "id": "zi-24",
+   "file": "jonah-cast-out.jpg",
+   "commons": "File:137.Jonah Is Spewed Forth by the Whale.jpg",
+   "answer": "Jonah and the Great Fish",
+   "difficulty": 1,
+   "book": 32,
+   "from": [1, 17],
+   "to": [2, 10],
+   "focus": [0.6, 0.55],
+   "work": {
+    "title": "Jonah Is Spewed Forth by the Whale",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [1, 17],
+     "needles": ["great fish to swallow up Jonah"]
+    },
+    {
+     "at": [2, 10],
+     "needles": ["vomited out Jonah upon the dry land"]
+    }
+   ]
+  },
+  {
+   "id": "zi-25",
+   "file": "rebekah-at-the-well.jpg",
+   "commons": "File:018.Eliezer and Rebekah at the Well.jpg",
+   "answer": "Rebekah at the Well",
+   "difficulty": 3,
+   "book": 1,
+   "from": [24, 15],
+   "to": [24, 20],
+   "focus": [0.47, 0.5],
+   "work": {
+    "title": "Eliezer and Rebekah at the Well",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [24, 15],
+     "needles": ["Rebekah came out"]
+    },
+    {
+     "at": [24, 16],
+     "needles": ["went down to the well"]
+    },
+    {
+     "at": [24, 19],
+     "needles": ["draw water for thy camels"]
+    }
+   ]
+  },
+  {
+   "id": "zi-26",
+   "file": "queen-of-sheba.jpg",
+   "commons": "File:086.Solomon Receives the Queen of Sheba.jpg",
+   "answer": "The Queen of Sheba Visits Solomon",
+   "difficulty": 3,
+   "book": 11,
+   "from": [10, 1],
+   "to": [10, 2],
+   "focus": [0.67, 0.6],
+   "work": {
+    "title": "Solomon Receives the Queen of Sheba",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [10, 1],
+     "needles": ["queen of Sheba", "Solomon"]
+    },
+    {
+     "at": [10, 2],
+     "needles": ["camels that bare spices"]
+    }
+   ]
+  },
+  {
+   "id": "zi-27",
+   "file": "abraham-three-visitors.jpg",
+   "commons": "File:012.Abraham and the Three Angels.jpg",
+   "answer": "Abraham's Three Visitors",
+   "difficulty": 3,
+   "book": 1,
+   "from": [18, 1],
+   "to": [18, 8],
+   "focus": [0.58, 0.7],
+   "work": {
+    "title": "Abraham and the Three Angels",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [18, 2],
+     "needles": ["three men stood by him"]
+    },
+    {
+     "at": [18, 6],
+     "needles": ["Abraham hastened into the tent"]
+    }
+   ]
+  },
+  {
+   "id": "zi-28",
+   "file": "supper-at-emmaus.jpg",
+   "commons": "File:1602-3 Caravaggio,Supper at Emmaus National Gallery, London.jpg",
+   "answer": "The Supper at Emmaus",
+   "difficulty": 3,
+   "book": 42,
+   "from": [24, 28],
+   "to": [24, 35],
+   "focus": [0.6, 0.7],
+   "work": {
+    "title": "Supper at Emmaus",
+    "artist": "Caravaggio",
+    "year": "1601"
+   },
+   "proofs": [
+    {
+     "at": [24, 30],
+     "needles": ["he took bread, and blessed it, and brake"]
+    },
+    {
+     "at": [24, 31],
+     "needles": ["their eyes were opened, and they knew him"]
+    }
+   ]
+  },
+  {
+   "id": "zi-29",
+   "file": "annunciation.jpg",
+   "commons": "File:Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+   "answer": "The Angel Visits Mary",
+   "difficulty": 2,
+   "book": 42,
+   "from": [1, 26],
+   "to": [1, 38],
+   "focus": [0.68, 0.5],
+   "work": {
+    "title": "The Annunciation",
+    "artist": "Henry Ossawa Tanner",
+    "year": "1898"
+   },
+   "proofs": [
+    {
+     "at": [1, 26],
+     "needles": ["the angel Gabriel was sent from God"]
+    },
+    {
+     "at": [1, 30],
+     "needles": ["Fear not, Mary"]
+    }
+   ]
+  },
+  {
+   "id": "zi-30",
+   "file": "jacob-wrestles.jpg",
+   "commons": "File:024.Jacob Wrestles with the Angel.jpg",
+   "answer": "Jacob Wrestles with the Angel",
+   "difficulty": 3,
+   "book": 1,
+   "from": [32, 24],
+   "to": [32, 30],
+   "focus": [0.55, 0.3],
+   "work": {
+    "title": "Jacob Wrestles with the Angel",
+    "artist": "Gustave Doré",
+    "year": "1866"
+   },
+   "proofs": [
+    {
+     "at": [32, 24],
+     "needles": ["Jacob was left alone; and there wrestled a man with him"]
+    },
+    {
+     "at": [32, 28],
+     "needles": ["Israel"]
+    }
+   ]
+  },
+  {
+   "id": "zi-31",
+   "file": "washing-feet.jpg",
+   "commons": "File:Jesus washing Peter's feet.jpg",
+   "answer": "Jesus Washes the Disciples' Feet",
+   "difficulty": 2,
+   "book": 43,
+   "from": [13, 4],
+   "to": [13, 10],
+   "focus": [0.6, 0.8],
+   "work": {
+    "title": "Jesus Washing Peter’s Feet",
+    "artist": "Ford Madox Brown",
+    "year": "1852–6"
+   },
+   "proofs": [
+    {
+     "at": [13, 5],
+     "needles": ["began to wash the disciples’ feet"]
+    },
+    {
+     "at": [13, 6],
+     "needles": ["Simon Peter"]
+    }
+   ]
+  }
+ ]
+}

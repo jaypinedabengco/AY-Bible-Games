@@ -471,6 +471,7 @@
       return { night: awardOnce(night, team, view.id), states: states };
     }
     if (view && view.kind === 'jeopardy') { return jeopardyTeamAward(night, team, view, states); }
+    if (view && view.kind === 'zoom') { return zoomAward(night, team, view, states); }
     if (!view || view.kind !== 'board') {
       return { night: awardPoints(night, team, 1, null), states: states };
     }
@@ -487,7 +488,9 @@
     var u = undoAward(night);
     var next = Object.assign({}, states);
     if (u.undone && u.undone.tag && next[u.undone.tag]) {
-      next[u.undone.tag] = setBoardAwarded(next[u.undone.tag], false);
+      next[u.undone.tag] = next[u.undone.tag].revealed
+        ? setBoardAwarded(next[u.undone.tag], false)
+        : Object.assign({}, next[u.undone.tag], { awarded: false, given: 0 });
     }
     // Bible Jeopardy: a tile's tag is its board, category and value.
     if (u.undone && u.undone.tag) { next = jeopardyReopen(next, u.undone.tag); }
@@ -811,6 +814,54 @@
   }
   // ---- end Bible Jeopardy ----
 
+  // ---- Emoji Stories + Zoom In ----
+  // Zoom In. A picture is worth what the FURTHEST-OUT level already shown says
+  // - 4 at 8x down to 1 at the answer - so stepping back to a closer level
+  // cannot raise it. It is given once, tagged with the picture's id, so
+  // Backspace takes it back and opens that picture again. Its state is
+  // { awarded, given, furthest }: whether it has been scored, how many points
+  // were given (the label shows that, not the worth of the level now on
+  // screen), and the furthest step shown. All pure.
+  function zoomState(s) {
+    return Object.assign({ awarded: false, given: 0, furthest: 0 }, s || {});
+  }
+
+  function zoomSeen(state, view) {
+    var s = zoomState(state);
+    s.furthest = Math.max(s.furthest, view.step || 0);
+    return s;
+  }
+
+  function zoomMerge(view, state) {
+    var s = zoomState(state);
+    var step = Math.max(view.step || 0, s.furthest);
+    return Object.assign({}, view, {
+      points: BG.views.zoomPoints(step), awarded: s.awarded, given: s.given });
+  }
+
+  // What a team key would award now: the picture at the stage on screen, with
+  // what has been shown and given laid over it. Null for anything else.
+  function zoomOnScreen(item, stage, states) {
+    var v = BG.views.viewForItem(item, stage);
+    if (!v || v.kind !== 'zoom') { return null; }
+    return zoomMerge(v, zoomSeen(states[v.id], v));
+  }
+
+  function zoomAward(night, team, view, states) {
+    var state = zoomState(states[view.id]);
+    if (state.awarded || !(view.points > 0)) { return { night: night, states: states }; }
+    var next = Object.assign({}, states);
+    next[view.id] = Object.assign(state, { awarded: true, given: view.points });
+    return { night: awardPoints(night, team, view.points, view.id), states: next };
+  }
+
+  // Whether a deck plays zoomed pictures (Zoom In). Asked of the normalized deck.
+  function hasZooms(normalized) {
+    return normalized.puzzles.some(function (p) {
+      return p.variants.some(function (v) { return v.type === 'zoom'; });
+    });
+  }
+
   var teamStore = T.store;
   var browserStore = T.browserStore;
 
@@ -908,6 +959,9 @@
     // A deck of boards scores ONLY by awarding a board: A on its round-done
     // card gave a meaningless +1. Set once the session exists.
     var boardDeck = false;
+    // ---- Emoji Stories + Zoom In ----
+    // A deck of zoomed pictures scores the same way: by the picture on screen.
+    var zoomDeck = false;
     var currentView = function () { return null; };
     var redraw = function () {};
     // ---- Two Truths and a Lie ----
@@ -921,7 +975,7 @@
     function onAward(team) {
       if (stopped) { return; }
       var view = currentView() || currentOnce();
-      if (boardDeck && !view) { return; }
+      if ((boardDeck || zoomDeck) && !view) { return; }
       if (onceDeck && !view) { return; }
       // Read the night as it is NOW, not as it was when the game began: the
       // Scoreboard tool in another tab may have given points or names since.
@@ -931,7 +985,7 @@
         return done.night;
       });
       drawBoard();
-      if (view && (view.kind === 'board' || view.kind === 'jeopardy')) { redraw(); }
+      if (view && (view.kind === 'board' || view.kind === 'jeopardy' || view.kind === 'zoom')) { redraw(); }
     }
 
     function onUndo() {
@@ -945,7 +999,7 @@
       });
       drawBoard();
       var view = currentView();
-      if (view && (view.kind === 'board' || view.kind === 'jeopardy')) { redraw(); }
+      if (view && (view.kind === 'board' || view.kind === 'jeopardy' || view.kind === 'zoom')) { redraw(); }
     }
 
     // Points given in another tab (the Scoreboard tool) show here as they land.
@@ -971,6 +1025,7 @@
     var items = session.items;
     round = 1;
     boardDeck = hasBoards(session.deck) || hasJeopardy(session.deck);
+    zoomDeck = hasZooms(session.deck);
     // ---- Name That Hymn ----
     var tuneDeck = hasHymns(session.deck);
     var machine = BG.machine.createMachine(items, BG.views.stagesForItem);
@@ -986,6 +1041,10 @@
     currentView = function () {
       if (finished) { return null; }
       var v = BG.views.viewForItem(machine.state().item, 0);
+      // Zoom In: the picture as it is NOW, since its worth falls stage by stage.
+      if (v && v.kind === 'zoom') {
+        return zoomOnScreen(machine.state().item, machine.state().stage, boardStates);
+      }
       return v && (v.kind === 'board' || v.kind === 'jeopardy') ? v : null;
     };
     // ---- Two Truths and a Lie ----
@@ -1138,6 +1197,13 @@
         var id = view.id;
         if (!boardStates[id]) { boardStates[id] = freshBoard(view.slots.length); }
         view = mergeBoard(view, boardStates[id]);
+      }
+      // ---- Emoji Stories + Zoom In ----
+      // Zoom In: note how far out this picture has been shown, and lay what
+      // it is worth and what was given over the view, for its label.
+      if (view.kind === 'zoom') {
+        boardStates[view.id] = zoomSeen(boardStates[view.id], view);
+        view = zoomMerge(view, boardStates[view.id]);
       }
       // Bible Jeopardy: the board's own state, or the night's standings.
       // An unfinished board's tiles are saved as they change, for a deck that
@@ -1757,6 +1823,14 @@
       standings: jeopardyStandings,
       tileFromTarget: tileFromTarget,
       hasJeopardy: hasJeopardy
+    },
+    // ---- Emoji Stories + Zoom In ----
+    zooms: {
+      award: zoomAward,
+      has: hasZooms,
+      seen: zoomSeen,
+      merge: zoomMerge,
+      onScreen: zoomOnScreen
     },
     teamStore: teamStore,
     autoDelayMs: autoDelayMs,

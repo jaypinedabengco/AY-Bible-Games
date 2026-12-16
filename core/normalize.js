@@ -20,7 +20,9 @@
                       // ---- Two Truths and a Lie + Bible Taboo ----
                       'statements', 'lie', 'banned',
                       // ---- Bible Jeopardy ----
-                      'categories', 'double'];
+                      'categories', 'double',
+                      // ---- Emoji Stories + Zoom In ----
+                      'emoji', 'hint', 'focus', 'work'];
 
   function normalizeVariant(v, puzzleDifficulty, spokenDefault) {
     return {
@@ -109,6 +111,18 @@
       statements: v.statements || null,
       lie: v.lie === undefined ? null : v.lie,
       banned: v.banned || null,
+      // ---- Emoji Stories + Zoom In ----
+      // Emoji Stories: the line of emoji, one sequence per entry, and the
+      // one-word hint for its second screen. Dropped here, every card would
+      // be blank - the same silent failure `kind` had.
+      emoji: v.emoji || null,
+      hint: v.hint || null,
+      // Zoom In: the point the picture is zoomed in on, [x, y] as fractions
+      // of its width and height, and the work itself ({ title, artist, year })
+      // for the Game Master. Dropped here, every picture would zoom on its
+      // top-left corner.
+      focus: v.focus || null,
+      work: v.work || null,
     };
   }
 

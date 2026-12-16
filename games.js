@@ -301,4 +301,25 @@ window.GAMES = [
     meta: '6 boards · English',
     status: 'ready',
   },
+  // ---- Emoji Stories + Zoom In ----
+  {
+    // A story, a person or a parable told in emoji, each emoji standing for
+    // words that are in the passage itself.
+    title: 'Emoji Stories',
+    group: 'guess',
+    href: 'games/emoji-stories/index.html',
+    blurb: 'A Bible story told in emoji. ⛵ 🌊 🐟 — who is it?',
+    meta: '54 stories, people and parables · English',
+    status: 'ready',
+  },
+  {
+    // A famous painting, first very close up, then further and further out;
+    // the sooner a team names the story, the more it is worth.
+    title: 'Zoom In',
+    group: 'guess',
+    href: 'games/zoom-in/index.html',
+    blurb: 'A famous Bible painting, starting very close up. Name the story before it zooms out.',
+    meta: '31 famous paintings · English',
+    status: 'ready',
+  },
 ];
